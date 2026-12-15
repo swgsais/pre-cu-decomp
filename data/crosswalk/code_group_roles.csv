@@ -1,0 +1,240 @@
+representative,area,role,note
+0x00402190,stl,vector_base4_dtor,_Vector_base<4-byte T>::~_Vector_base: deallocate (end_of_storage - start) through the node allocator; EH frame
+0x004099E0,stl,vector_base4_dtor,same as 0x00402190 without an EH frame
+0x004024B0,stl,find_ptr4,_STL::find over 4-byte elements; loop unrolled by four
+0x00403B90,stl,rbtree_begin,returns header->_M_left as an iterator
+0x00402440,stl,allocator4_deallocate,allocator<4-byte T>::deallocate(p n): node allocator up to 0x80 bytes else operator delete
+0x004277B0,stl,allocator20_deallocate,allocator::deallocate for 0x14-byte elements
+0x004060E0,stl,allocator24_deallocate,allocator::deallocate for 0x18-byte elements
+0x00403BB0,stl,pair_ptr_bool_ctor,pair<iterator bool> constructor
+0x00417B00,stl,rbtree_empty_initialize,_Rb_tree::_M_empty_initialize: header colour red and parent null and left/right to header
+0x00402330,stl,vector_base_ctor,zeroes start/finish/end_of_storage
+0x00407090,stl,rbtree_find_uint,_Rb_tree::find with an unsigned 4-byte key; returns node pointer
+0x004F1C50,stl,rbtree_find_uint,_Rb_tree::find with an unsigned 4-byte key; returns iterator through out parameter
+0x004EF170,messagedispatch,transceiver_dtor,MessageDispatch::Transceiver<...> destructor (stores the Transceiver vftable, then disconnects and erases every connection)
+0x00426490,messagedispatch,transceiver_dtor,MessageDispatch::Transceiver<...> destructor
+0x00427AC0,messagedispatch,transceiver_listen_for_any,MessageDispatch::Transceiver<...>::listenForAny (global receiver info by RTTI; while locked appends this to pendingAdds, else to the receivers)
+0x00428320,stl,vector4_push_back,vector<4-byte T>::push_back with reallocation path
+0x00402220,stl,vector4_insert_overflow,vector<4-byte T>::_M_insert_overflow
+0x004143F0,stl,vector4_erase_range,vector<4-byte T>::erase(first last) by memmove
+0x00426E80,stl,vector4_erase,vector<4-byte T>::erase(position) by memmove
+0x00426EB0,stl,vector4_clear,sets finish to start
+0x00416E20,stl,rbtree20_clear,_Rb_tree::clear for 0x14-byte nodes; EH frame
+0x004272F0,stl,rbtree20_clear,_Rb_tree::clear for 0x14-byte nodes
+0x00403150,stl,rbtree24_clear,_Rb_tree::clear for 0x18-byte nodes; EH frame
+0x00403DF0,stl,rbtree32_clear,_Rb_tree::clear for 0x20-byte nodes; EH frame
+0x00417A60,stl,rbtree20_base_dtor,_Rb_tree_base destructor: frees the 0x14-byte header node
+0x00403270,stl,rbtree24_base_dtor,_Rb_tree_base destructor: frees the 0x18-byte header node
+0x004059F0,stl,rbtree32_base_dtor,_Rb_tree_base destructor: frees the 0x20-byte header node
+0x00418260,stl,rbtree20_erase_subtree,_Rb_tree::_M_erase: recursive subtree free for 0x14-byte nodes
+0x00403320,stl,rbtree24_erase_subtree,_Rb_tree::_M_erase: recursive subtree free for 0x18-byte nodes
+0x004272B0,stl,rbtree20_erase_node,_Rb_tree::erase(iterator): rebalance then free a 0x14-byte node
+0x00427780,stl,rbtree20_base_ctor,_Rb_tree_base constructor: allocates the 0x14-byte header node
+0x009425E0,stl,rbtree20_ctor,_Rb_tree constructor: allocates and initializes the 0x14-byte header node
+0x00418590,stl,rbtree20_insert,_Rb_tree::_M_insert for 0x14-byte nodes with an unsigned key
+0x0044F900,stl,rbtree_insert_unique_uint,_Rb_tree::insert_unique with an unsigned 4-byte key
+0x00428440,stl,rbtree_insert_unique_uint,_Rb_tree::insert_unique with an unsigned 4-byte key (variant)
+0x00454330,stl,rbtree20_create_node,_Rb_tree::_M_create_node for a 0x14-byte node
+0x00403B60,stl,rbtree24_create_node,_Rb_tree::_M_create_node for a 0x18-byte node
+0x00407150,stl,rbtree32_create_node,_Rb_tree::_M_create_node for a 0x20-byte node
+0x00407100,stl,construct_copy4,_Construct: placement copy of a 4-byte value
+0x00403BD0,stl,construct_copy8,_Construct: placement copy of an 8-byte value
+0x00402530,stl,copy_trivial,__copy_trivial: memmove and return the end of the destination
+0x00402B70,foundation,mbm_operator_new,class operator new through that class's MemoryBlockManager
+0x00402B90,foundation,mbm_operator_delete,class operator delete through that class's MemoryBlockManager
+0x00403FF0,foundation,mbm_remove,deletes the class's MemoryBlockManager and nulls the pointer
+0x00406220,stl,rbtree32_erase_subtree,_Rb_tree::_M_erase for 0x20-byte nodes; destroys the value then frees the node
+0x00415780,stl,rbtree40_erase_subtree,_Rb_tree::_M_erase for 0x28-byte nodes; destroys the value then frees the node
+0x00406CD0,stl,fill_n4,fill_n over 4-byte elements
+0x004060A0,stl,allocator32_deallocate,allocator::deallocate for 0x20-byte elements
+0x00409960,stl,allocator8_deallocate,allocator::deallocate for 8-byte elements
+0x00414290,stl,allocator12_deallocate,allocator::deallocate for 0xc-byte elements
+0x00540970,stl,allocator16_deallocate,allocator::deallocate for 0x10-byte elements
+0x00775990,stl,allocator40_deallocate,allocator::deallocate for 0x28-byte elements
+0x00405500,stl,rbtree24_ctor,_Rb_tree constructor: allocates and initializes the 0x18-byte header node; EH frame
+0x00405A50,stl,rbtree24_ctor,_Rb_tree constructor taking the comparator; 0x18-byte header node
+0x00405480,stl,rbtree32_ctor,_Rb_tree constructor: allocates and initializes the 0x20-byte header node; EH frame
+0x00413C20,stl,rbtree40_ctor,_Rb_tree constructor: allocates and initializes the 0x28-byte header node; EH frame
+0x00401630,stl,string_base_dtor,_String_base<char>::~_String_base: deallocate (end_of_storage - start) bytes; EH frame
+0x004061F0,stl,string_base_dtor,same as 0x00401630 without an EH frame
+0x004244C0,stl,wstring_base_dtor,_String_base<unsigned short>::~_String_base: deallocate 2-byte characters
+0x0054A040,stl,vector_base16_dtor,_Vector_base<16-byte T>::~_Vector_base; EH frame
+0x00408E50,stl,vector_base8_dtor,_Vector_base<8-byte T>::~_Vector_base; EH frame
+0x004393E0,stl,vector_base8_dtor,_Vector_base<8-byte T>::~_Vector_base; EH frame (variant)
+0x004141E0,stl,vector_base12_dtor,_Vector_base<12-byte T>::~_Vector_base; EH frame
+0x00418950,foundation,mbm_operator_delete,class operator delete through that class's MemoryBlockManager (no null check)
+0x004146E0,stl,rbtree40_base_dtor,_Rb_tree_base destructor: frees the 0x28-byte header node
+0x00414430,stl,rbtree36_base_dtor,_Rb_tree_base destructor: frees the 0x24-byte header node
+0x0040B590,stl,rbtree40_clear,_Rb_tree::clear for 0x28-byte nodes; EH frame
+0x00405AC0,stl,rbtree24_clear,_Rb_tree::clear for 0x18-byte nodes
+0x00405990,stl,rbtree32_clear,_Rb_tree::clear for 0x20-byte nodes
+0x004A27F0,stl,rbtree40_create_node,_Rb_tree::_M_create_node for a 0x28-byte node
+0x0051FDE0,stl,rbtree24_base_ctor,_Rb_tree_base constructor: allocates the 0x18-byte header node
+0x004163C0,stl,rbtree_find_int,_Rb_tree::find with a signed 4-byte key
+0x00406160,stl,rbtree_lower_bound_uint,_Rb_tree::lower_bound with an unsigned 4-byte key; returns node pointer
+0x0044C130,stl,rbtree_lower_bound_uint,_Rb_tree::lower_bound with an unsigned 4-byte key; iterator through out parameter
+0x004D41E0,stl,rbtree_lower_bound_int,_Rb_tree::lower_bound with a signed 4-byte key; iterator through out parameter
+0x00540A00,stl,rbtree_lower_bound_int,_Rb_tree::lower_bound with a signed 4-byte key; returns node pointer
+0x00406410,stl,rbtree_insert_unique_uint,_Rb_tree::insert_unique with an unsigned 4-byte key (0x18-byte nodes)
+0x00532F90,stl,rbtree_insert_unique_int,_Rb_tree::insert_unique with a signed 4-byte key
+0x00406770,stl,rbtree_insert_unique_hint_uint,_Rb_tree::insert_unique(position value) with an unsigned 4-byte key
+0x004DC050,stl,rbtree_insert_unique_hint_int,_Rb_tree::insert_unique(position value) with a signed 4-byte key
+0x00406E60,stl,rbtree24_insert,_Rb_tree::_M_insert for 0x18-byte nodes with an unsigned key
+0x0054BDF0,stl,rbtree24_insert,_Rb_tree::_M_insert for 0x18-byte nodes with a signed key
+0x004038E0,stl,rbtree24_insert,_Rb_tree::_M_insert for 0x18-byte nodes (variant)
+0x0041E140,stl,vector4_allocate_and_copy,vector<4-byte T>::_M_allocate_and_copy
+0x00453EF0,stl,rbtree_find_string,_Rb_tree::find with a basic_string<char> key
+0x0044C190,stl,rbtree_lower_bound_string,_Rb_tree::lower_bound with a basic_string<char> key; returns node pointer
+0x0044B340,stl,rbtree_lower_bound_string,_Rb_tree::lower_bound with a basic_string<char> key; iterator through out parameter
+0x004162E0,stl,rbtree_find_crcstring,_Rb_tree::find with a CrcString pointer key (CrcString::operator<)
+0x00551490,stl,vector16_insert_overflow,vector<16-byte T>::_M_insert_overflow
+0x00448840,stl,vector8_insert_overflow,vector<8-byte T>::_M_insert_overflow
+0x0046B790,stl,vector4_fill_insert,vector<4-byte T>::_M_fill_insert (insert n copies)
+0x00405920,stl,rbtree32_ctor,_Rb_tree constructor taking the comparator; 0x20-byte header node
+0x004186F0,stl,rbtree_distance,distance between two _Rb_tree iterators by increment
+0x00416570,stl,rbtree36_create_node,_Rb_tree::_M_create_node for a 0x24-byte node
+0x004E4B00,stl,rbtree_insert_unique_int,_Rb_tree::insert_unique with a signed 4-byte key (0x20-byte nodes)
+0x004039A0,stl,rbtree_insert_unique_crcstring,_Rb_tree::insert_unique with a CrcString pointer key
+0x004D4E10,stl,rbtree_insert_unique_hint_uint,_Rb_tree::insert_unique(position value) with an unsigned 4-byte key (variant)
+0x00417D00,stl,rbtree_upper_bound_uint,_Rb_tree::upper_bound with an unsigned 4-byte key
+0x0066F2A0,stl,vector_base8_dtor,_Vector_base<8-byte T>::~_Vector_base without an EH frame
+0x0053FFA0,stl,vector_base16_dtor,_Vector_base<16-byte T>::~_Vector_base; EH frame (variant)
+0x00449160,stl,vector_base24_dtor,_Vector_base<24-byte T>::~_Vector_base; EH frame
+0x00414DB0,stl,allocator36_deallocate,allocator::deallocate for 0x24-byte elements
+0x004AED20,stl,allocator48_deallocate,allocator::deallocate for 0x30-byte elements
+0x0046BFA0,stl,construct_copy12,_Construct: placement copy of a 12-byte value
+0x004ACEA0,stl,rbtree48_clear,_Rb_tree::clear for 0x30-byte nodes; EH frame
+0x0040B130,stl,rbtree36_clear,_Rb_tree::clear for 0x24-byte nodes; EH frame
+0x00414680,stl,rbtree40_clear,_Rb_tree::clear for 0x28-byte nodes
+0x00415020,stl,rbtree36_erase_subtree,_Rb_tree::_M_erase for 0x24-byte nodes; destroys the value then frees the node
+0x004B1420,stl,rbtree48_erase_subtree,_Rb_tree::_M_erase for 0x30-byte nodes; destroys the value then frees the node
+0x004E4A40,stl,rbtree32_insert,_Rb_tree::_M_insert for 0x20-byte nodes with a signed key
+0x004EF3B0,messagedispatch,transceiver_dtor,MessageDispatch::Transceiver<...> destructor (variant)
+0x004459B0,stl,string_deallocate_block,_String_base::_M_deallocate_block
+0x00407120,misc,scalar_deleting_dtor,compiler-generated scalar deleting destructor: calls the class destructor then operator delete when bit 0 of the flag is set; class not identified
+0x010F0980,misc,scalar_deleting_dtor,compiler-generated scalar deleting destructor (variant with a named destructor callee); class not identified per member
+0x009D23E0,misc,deleting_dtor_adjustor,adjustor thunk: forwards to a class's deleting destructor from a secondary vtable
+0x00BA92B0,misc,deleting_dtor_adjusted,deleting destructor entered through a secondary base: destroys then frees and returns this minus the base offset
+0x0041C3D0,misc,dtor_set_vftable_call_base,destructor body: stores the class vftable then calls the base destructor
+0x004204C0,misc,set_vftable,stores a class vftable into this and returns (trivial destructor or base constructor)
+0x004073C0,misc,operator_new_forwarder,forwards its size argument to operator new
+0x004B1F30,misc,local_static_getter,function-local static: constructs on first call and registers atexit then returns the object
+0x0040D2C0,misc,set_global_byte,stores its byte argument to one global
+0x00503300,misc,set_global_dword,stores its argument to one global
+0x004E5160,stl,rbtree_find_pair_key,_Rb_tree::find with a two-word key compared high word first
+0x00406090,misc,store_arg2_to_member0,generic 14-byte body: this[0] = second argument; class not identified
+0x00409A10,misc,init_three_members,generic body: this[0..2] = three arguments; class not identified
+0x00413850,misc,get_member0_to_out,generic body: *out = this[0]; class not identified
+0x00403260,misc,copy_member0_from_ptr,generic body: this[0] = *arg; class not identified
+0x00402210,misc,return_arg,generic body: returns its argument
+0x00409AA0,misc,return_arg,generic body: returns its argument (variant)
+0x00417CE0,misc,init_two_members_from_ptrs,generic body: this[0] = *a and this[1] = *b; class not identified
+0x00466300,misc,init_two_members,generic body: this[0] = a and this[1] = b; class not identified
+0x004BE010,misc,zero_three_at_arg,generic body: zeroes three words at the argument
+0x00414280,misc,deref_member0_to_out,generic body: *out = *this[0]; class not identified
+0x004AEC20,stl,rbtree48_base_dtor,_Rb_tree_base destructor: frees the 0x30-byte header node
+0x004098B0,stl,rbtree28_base_dtor,_Rb_tree_base destructor: frees the 0x1c-byte header node
+0x004144F0,stl,rbtree44_base_dtor,_Rb_tree_base destructor: frees the 0x2c-byte header node
+0x00548F20,stl,vector_base12_dtor,_Vector_base<12-byte T>::~_Vector_base; EH frame (variant)
+0x0049F010,stl,vector_base20_dtor,_Vector_base<20-byte T>::~_Vector_base; EH frame
+0x004AEA70,stl,vector_base20_dtor,_Vector_base<20-byte T>::~_Vector_base; EH frame (variant)
+0x004394F0,stl,vector_base32_dtor,_Vector_base<32-byte T>::~_Vector_base; EH frame
+0x0060D020,stl,vector_base16_dtor,_Vector_base<16-byte T>::~_Vector_base without an EH frame
+0x005EB3C0,stl,uninitialized_copy16,uninitialized_copy over 16-byte elements
+0x00676B60,stl,uninitialized_copy8,uninitialized_copy over 8-byte elements
+0x004A13C0,stl,uninitialized_copy12,uninitialized_copy over 12-byte elements
+0x0041AE00,stl,copy4,copy over 4-byte elements
+0x00446CD0,stl,rbtree20_ctor,_Rb_tree constructor: allocates and initializes the 0x14-byte header node; EH frame
+0x004B6550,stl,rbtree20_ctor,_Rb_tree constructor taking the comparator; 0x14-byte header node
+0x0067D2A0,stl,rbtree40_ctor,_Rb_tree constructor taking the comparator; 0x28-byte header node
+0x005B2C50,stl,rbtree40_insert,_Rb_tree::_M_insert for 0x28-byte nodes
+0x0056E230,stl,rbtree32_insert,_Rb_tree::_M_insert for 0x20-byte nodes (variant)
+0x005F36C0,stl,rbtree48_create_node,_Rb_tree::_M_create_node for a 0x30-byte node
+0x0040A7D0,stl,rbtree28_create_node,_Rb_tree::_M_create_node for a 0x1c-byte node
+0x004138A0,stl,list12_clear,_List_base::clear for 0xc-byte nodes
+0x00414080,stl,vector12_insert_overflow,vector<12-byte T>::_M_insert_overflow
+0x00448FF0,stl,vector24_insert_overflow,vector<24-byte T>::_M_insert_overflow
+0x00449300,stl,vector32_insert_overflow,vector<32-byte T>::_M_insert_overflow
+0x00417BB0,stl,rbtree24_erase_node,_Rb_tree::erase(iterator): rebalance then free a 0x18-byte node
+0x0049AA50,stl,rbtree44_clear,_Rb_tree::clear for 0x2c-byte nodes; EH frame
+0x0049FC20,stl,rbtree44_erase_subtree,_Rb_tree::_M_erase for 0x2c-byte nodes; destroys the value then frees the node
+0x004D4840,stl,rbtree_lower_bound_pair_key,_Rb_tree::lower_bound with a two-word key compared high word first
+0x004DBE60,stl,rbtree_insert_unique_pair_key,_Rb_tree::insert_unique with a two-word key compared high word first
+0x004032E0,stl,rbtree_lower_bound_crcstring,_Rb_tree::lower_bound with a CrcString pointer key
+0x005F2700,stl,rbtree_lower_bound_crcstring,_Rb_tree::lower_bound with an embedded CrcString key
+0x00548B80,stl,rbtree_find_int,_Rb_tree::find with a signed 4-byte key; iterator through out parameter
+0x00551890,stl,rbtree32_base_ctor,_Rb_tree_base constructor: allocates the 0x20-byte header node
+0x00402340,stl,vector4_ctor_n,vector<4-byte T> constructor that allocates n elements
+0x0064D240,stl,vector4_reserve,vector<4-byte T>::reserve
+0x00622EB0,stl,construct_copy16,_Construct: placement copy of a 16-byte value
+0x0044B320,misc,copy_two_members,generic body: this[0..1] = arg[0..1]; class not identified
+0x010E5440,misc,store_arg2_to_member0,generic 11-byte body: this[0] = second argument; class not identified
+0x010F9140,misc,get_member0_to_out,generic 11-byte body: *out = this[0]; class not identified
+0x00A55A00,misc,deleting_dtor_adjusted,deleting destructor entered through a secondary base (variant)
+0x0081AFD0,misc,scalar_deleting_dtor_mbm,scalar deleting destructor that frees through the class MemoryBlockManager
+0x00BBF3D0,cui,release_mediator_member14,releases the CuiMediator held at this+0x14 and nulls the member
+0x0044C9C0,misc,invoke_member_callback,calls the callback object held in a member with two arguments when it is set (member at +0x2c)
+0x0044C9A0,misc,invoke_member_callback,tail-calls the callback object held in a member when it is set (member at +0x28)
+0x0044C9E0,misc,invoke_member_callback,calls the callback object held in a member with two arguments when it is set (member at +0x30)
+0x0044CA00,misc,invoke_member_callback,calls the callback object held in a member with three arguments when it is set (member at +0x34)
+0x012FB2F0,misc,forward_virtual_slot3,calls virtual slot 3 of this with one argument and returns the argument
+0x004B3830,misc,lazy_alloc_vector,allocates and zeroes a 12-byte vector object on first use
+0x004BA5E0,stl,wstring_deallocate_block,_String_base<unsigned short>::_M_deallocate_block for a string member at +4
+0x004AD780,stl,pair_string_string_dtor,destroys two adjacent basic_string<char> members; EH frame
+0x0066CFC0,stl,vector_string_erase_to_end,vector<basic_string<char>>: destroys elements from an index to the end and shrinks
+0x00404D80,stl,string_member4_dtor,destroys a basic_string<char> member at +4; EH frame
+0x004AD770,stl,vector_base_ctor,zeroes start/finish/end_of_storage (variant)
+0x00549A30,stl,vector12_insert_overflow,vector<12-byte T>::_M_insert_overflow (variant)
+0x005404E0,stl,vector16_insert_overflow,vector<16-byte T>::_M_insert_overflow (variant)
+0x010F1F10,misc,copy_member0_from_ptr,generic body: this[0] = *arg (variant)
+0x0046F0C0,misc,copy_four_members,generic body: this[0..3] = arg[0..3]; class not identified
+0x00414D70,stl,allocator44_deallocate,allocator::deallocate for 0x2c-byte elements
+0x004165A0,stl,rbtree44_create_node,_Rb_tree::_M_create_node for a 0x2c-byte node
+0x00417C80,stl,rbtree_iterator_postincrement,_Rb_tree iterator post-increment: returns the old position
+0x004AE9C0,stl,rbtree48_ctor,_Rb_tree constructor: allocates and initializes the 0x30-byte header node; EH frame
+0x004553D0,misc,deleting_dtor_adjusted,deleting destructor entered through a secondary base (variant)
+0x005F2980,stl,rbtree_insert_unique_hint_crcstring,_Rb_tree::insert_unique(position value) with an embedded CrcString key
+0x00403360,stl,rbtree_insert_unique_hint_crcstring,_Rb_tree::insert_unique(position value) with a CrcString pointer key
+0x004A0AE0,stl,rbtree_insert_unique_string,_Rb_tree::insert_unique with a basic_string<char> key
+0x0056E300,stl,rbtree_insert_unique_string,_Rb_tree::insert_unique with a basic_string<char> key (variant)
+0x0049FA50,stl,rbtree_insert_unique_string,_Rb_tree::insert_unique with a basic_string<char> key (variant 2)
+0x00454070,stl,rbtree_find_string,_Rb_tree::find with a basic_string<char> key; iterator through out parameter
+0x0056E540,stl,construct_copy_string,_Construct: placement copy-construction of a basic_string<char>
+0x0131D8BA,crt,cxxframehandler,__CxxFrameHandler entry: every __ehhandler stub jumps here with its FuncInfo in EAX
+0x00414D00,stl,allocator1_deallocate,allocator<char>::deallocate(p n): node allocator up to 0x80 bytes else operator delete
+0x00414DF0,stl,allocator1_deallocate,allocator<char>::deallocate(p n) (second copy)
+0x00402480,stl,allocator1_deallocate_nonnull,deallocate(p n) without the null check
+0x00437A70,stl,allocator2_deallocate,allocator<unsigned short>::deallocate(p n)
+0x00424B00,stl,allocator2_deallocate,allocator<unsigned short>::deallocate(p n) (second copy)
+0x00439760,stl,string_ctor_cstr,basic_string<char>(const char*) constructor
+0x012EB850,stl,throw_length_error,__stl_throw_length_error: called with the literal "basic_string" when a size overflows
+0x00406E20,stl,string_base_ctor,_String_base<char> constructor: zeroes the pointers and stores the allocator
+0x00425460,stl,container_base_ctor,STLport container base constructor (_String_base or _Vector_base taking an allocator): zeroes the three pointers and stores the allocator; the body does not tell which
+0x012F5930,stl,rbtree_rebalance,_Rb_global::_Rebalance after insertion
+0x012F6490,stl,rbtree_decrement,_Rb_tree iterator decrement
+0x00415BE0,stl,string_range_initialize,basic_string<char>::_M_range_initialize(first last)
+0x00415F40,stl,string_range_initialize,basic_string<char>::_M_range_initialize(first last) (variant)
+0x004166C0,stl,string_allocate_block,_String_base<char>::_M_allocate_block(n)
+0x00406C00,stl,string_copy_ctor,basic_string<char> copy constructor
+0x00414E20,stl,string_default_ctor,basic_string<char> default constructor: allocates the minimum block and terminates it
+0x00429D00,stl,wstring_default_ctor,basic_string<unsigned short> default constructor
+0x004240A0,stl,string_assign_range,basic_string<char>::assign(first last)
+0x00423DE0,stl,string_assign,basic_string<char>::operator=(const basic_string&)
+0x00425590,stl,string_append_range,basic_string<char>::append(first last)
+0x00437AB0,stl,wstring_assign_range,basic_string<unsigned short>::assign(first last)
+0x0048BB80,stl,wstring_append_range,basic_string<unsigned short>::append(first last)
+0x00425960,stl,wstring_append_range,basic_string<unsigned short>::append(first last) (variant)
+0x00424540,stl,string_erase_range,basic_string<char>::erase(first last) by memmove
+0x0040A950,stl,copy1,copy over 1-byte elements
+0x00424E50,stl,copy2,copy over 2-byte elements
+0x0046DEF0,stl,vector4_copy_ctor,vector<4-byte T> copy constructor
+0x00A55480,stl,vector4_insert_overflow,vector<4-byte T>::_M_insert_overflow (variant)
+0x0131E27C,crt,ftol,__ftol: float to integer conversion helper
+0x0131F6E4,crt,malloc,malloc
+0x0131F5FB,crt,free,free: releases a block through the CRT heap
+0x0131EC55,crt,cxxthrowexception,__CxxThrowException: raises the C++ exception
+0x0131F25B,crt,isnan,_isnan on a double passed as two words
+0x0131F247,crt,finite,_finite on a double passed as two words
+0x0131F31B,crt,ehvec_dtor,__ehvec_dtor: destroys an array back to front with an EH frame
+0x00AC1660,crt,operator_delete_array,operator delete[]: null check then MemoryManager::free(p true)
+0x00B59EF0,random,ran1_next,Park-Miller minimal standard generator with a shuffle table (multiplier 16807)

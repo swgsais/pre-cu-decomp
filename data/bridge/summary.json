@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 1,
+  "client": "0.0.119.798",
+  "core3": {
+    "repository": "https://github.com/swgemu/Core3",
+    "commit": "6ea64f60ef33b89121c2a8d188b93f4bc6f158e8"
+  },
+  "messageClasses": 257,
+  "join": {
+    "client-only-name": 148,
+    "in-sibling": 255,
+    "core3-match": 109,
+    "absent-in-sibling": 2
+  }
+}

@@ -1,0 +1,7 @@
+# classes whose hooks must not be installed: R1 (tools/python/r1_run.py) found no matching function,
+# which indicates member-layout drift (e.g. a v143 std:: container where the target has a 4-byte one)
+WaveForm
+WaveFormControlPoint
+WaveFormControlPointIter
+PolySolver
+Transform2d

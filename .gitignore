@@ -1,0 +1,66 @@
+# Never commit proprietary binaries or data.
+*.exe
+*.dll
+*.pdb
+*.lib
+*.exp
+*.ilk
+*.obj
+*.tre
+*.toc
+*.iff
+*.dmp
+*.mdmp
+*.pcap
+*.pcapng
+
+# Ghidra / RE databases and raw output.
+*.gpr
+*.rep
+*.gzf
+*.gdt
+*.fidb
+*.idb
+*.i64
+**/raw-exports/
+**/decompiled/
+**/vault/
+# Repo-local vault launchers (README: "the launchers that rebuild and
+# refresh the Ghidra project (tools/vault/)"); the blanket rule above is
+# for the decomp vault itself.
+!tools/vault/
+**/hints/
+*.local.*
+
+# Build output.
+build/
+out/
+cmake-build-*/
+__pycache__/
+*.pyc
+*.log
+.vs/
+
+# Credentials.
+.env
+.env.*
+*.key
+*.pem
+*.pfx
+credentials*.json
+secrets*.json
+token*.json
+
+# Region-review working area (results live in ../review, moved by the orchestrator).
+review-out/
+
+# LLM crosswalk progress ledgers (resumability state, not results).
+# Results live in d2_*_results.tsv / d2_prepass.tsv; ledgers are scratch.
+data/crosswalk/*_progress.tsv
+
+# mage working directory (local session state, never commit).
+.mage/
+
+# Optional local source tree (e.g. a SWGSource checkout). Never commit.
+/src
+/src/

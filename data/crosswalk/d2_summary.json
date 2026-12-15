@@ -1,0 +1,34 @@
+{
+  "total": 4518,
+  "byStatus": {
+    "divergent": 199,
+    "reconstructed": 3233,
+    "source-matched": 1086
+  },
+  "byLib": {
+    "archive": 1248,
+    "sharedFile": 258,
+    "sharedFoundation": 747,
+    "sharedMath": 1045,
+    "sharedNetworkMessages": 1220
+  },
+  "byLibStatus": {
+    "archive/divergent": 58,
+    "archive/reconstructed": 1189,
+    "archive/source-matched": 1,
+    "sharedFile/divergent": 3,
+    "sharedFile/reconstructed": 185,
+    "sharedFile/source-matched": 70,
+    "sharedFoundation/divergent": 9,
+    "sharedFoundation/reconstructed": 388,
+    "sharedFoundation/source-matched": 350,
+    "sharedMath/divergent": 8,
+    "sharedMath/reconstructed": 649,
+    "sharedMath/source-matched": 388,
+    "sharedNetworkMessages/divergent": 121,
+    "sharedNetworkMessages/reconstructed": 822,
+    "sharedNetworkMessages/source-matched": 277
+  },
+  "namedRemaining": 0,
+  "note": "D2 crosswalk complete: all D2 functions classified. reconstructed/verified = promoted during D3-D7 reconstruction; source-matched = has lineage body; divergent = no lineage counterpart (compiler-generated/STL/2005-only)."
+}

@@ -1,0 +1,70 @@
+va	verdict	evidence	phase
+0x004B8590	source-matched	manual: implicit dtor; wstring dealloc (m_locationName) + NetworkId dtor; no explicit dtor in lineage	manual
+0x004CB8F0	source-matched	manual: implicit dtor; 3x NetworkId dtor + 4 string deallocations match 3 NetworkId + 3 std::string + 1 Unicode::String members	manual
+0x004CC460	source-matched	manual: implicit copy-assign; vector<pair> copy (elem 0x18) + string copies + return *this	manual
+0x004CD4B0	source-matched	manual: implicit dtor; vector element dealloc (0x18) + string/wstring deallocations match members	manual
+0x004CF020	source-matched	manual: implicit copy-assign; string copy loops + return *this match member layout	manual
+0x005CA270	source-matched	manual: implicit copy-assign; wstring copy + vector copy (elem 0x20) + return *this	manual
+0x005CF7E0	source-matched	manual: implicit copy-ctor; wstring + int + vector copy via recursive ctor (elem 0x20) + bools match class layout	manual
+0x005D1320	source-matched	manual: implicit copy-assign; 3 string copies (characterName, details, language) + return *this	manual
+0x005F15F0	source-matched	manual: implicit dtor; 3x AutoVariable member destruction matches 3 AutoVariable members	manual
+0x005F16E0	source-matched	manual: implicit dtor; 8x AutoVariable member destruction matches 8 AutoVariable members	manual
+0x006B6120	source-matched	manual: implicit dtor; vector<Option> element loop + StringId + string deallocations match members	manual
+0x006B6230	source-matched	manual: implicit dtor; wstring dealloc + StringId cleanup match members	manual
+0x00A69280	source-matched	manual: implicit dtor; 2x vector<ChatAvatarId> element loops + string deallocations match members	manual
+0x00A96BA0	source-matched	target body matches lineage logic for draining completed requests, checking zlib compression, and calling TreeFile::addCachedFile.	llm
+0x00A980F0	source-matched	"target body matches lineage logic for finding ':' and handling network drives via swapChar and find(""//"")."	llm
+0x00A982E0	source-matched	"target body matches lineage logic for swapChar, rfind('/'), and find(""//"") to extract directory."	llm
+0x00A984F0	source-matched	target body matches lineage logic for swapChar, rfind('.'), and rfind('/') to extract filename.	llm
+0x00A98750	source-matched	target body matches lineage logic for rfind('.') and substr to extract extension.	llm
+0x00AB77F0	source-matched	target body matches lineage logic for allocating PackedArgbVector and resizing based on entryCount.	llm
+0x00AB7A00	source-matched	target body matches lineage logic for copying PackedArgbVector range in the constructor.	llm
+0x00B01010	source-matched	target inlines std::string::set (assign) on member at offset 0x44, matching lineage m_pageName.set(name)	llm
+0x00B01500	source-matched	target destructs vector of wstrings (Unicode::String) at offset 4, matching lineage m_parameters	llm
+0x00B03B10	source-matched	target copy-constructs vector of wstrings, matching lineage m_parameters	llm
+0x00B15D50	source-matched	target copy-constructs members in order matching lineage class layout (bond, creatorName, targetName, etc.)	llm
+0x00B15F20	source-matched	target assignment logic matches lineage class member layout and types	llm
+0x00B16160	source-matched	target destructor order and types match lineage class layout	llm
+0x00B16A80	source-matched	target copy-constructs TokenData members matching lineage struct layout	llm
+0x00B16C00	source-matched	target destructor order matches lineage TokenData struct layout	llm
+0x00B173C0	source-matched	target destructor order matches lineage MessageQueueMissionDetailsResponseData layout	llm
+0x00B17950	source-matched	manual: implicit dtor calls empty NetworkId::~NetworkId (FUN_00aa4940) 3x for 3 NetworkId members; lineage class has no explicit dtor	manual
+0x00B1A220	source-matched	target assignment logic matches lineage class layout (StringId, bool, vector, string)	llm
+0x00B1B430	source-matched	target reads NetworkId and Vector then constructs MessageQueueSitOnObject, matching lineage	llm
+0x00B1DE60	source-matched	target reads NetworkId, StringId, Unicode::String, float, 3 bytes, uint32 then constructs MessageQueueShowFlyText, matching lineage	llm
+0x013EAB10	source-matched	target switch on shape type calls getAxialBox, getOrientedBox, getYawedBox, matching lineage	llm
+0x0140F2C0	source-matched	target calls Unicode::wideToUTF8 and returns size, matching lineage	llm
+0x0140F3C0	source-matched	target calls Unicode::wideToUTF8 and returns size, matching lineage	llm
+0x0140F4C0	source-matched	target calls Unicode::wideToUTF8 and returns size, matching lineage	llm
+0x0140F5C0	source-matched	target calls Unicode::wideToUTF8 and returns size, matching lineage	llm
+0x0140F6C0	source-matched	target calls Unicode::wideToUTF8 and returns size, matching lineage	llm
+0x0140F7C0	source-matched	target calls Unicode::wideToUTF8 and returns size, matching lineage	llm
+0x0140F8C0	source-matched	calls Unicode::wideToUTF8 and returns UTF8 string size	llm
+0x0140F9C0	source-matched	calls Unicode::wideToUTF8 and returns UTF8 string size	llm
+0x0140FAC0	source-matched	calls Unicode::wideToUTF8 and returns UTF8 string size	llm
+0x0140FBC0	source-matched	calls Unicode::wideToUTF8 and returns UTF8 string size	llm
+0x0140FCC0	source-matched	calls Unicode::wideToUTF8 and returns UTF8 string size	llm
+0x0140FDC0	source-matched	calls Unicode::wideToUTF8 and returns UTF8 string size	llm
+0x0140FEC0	source-matched	calls Unicode::wideToUTF8 and returns UTF8 string size	llm
+0x0140FFC0	source-matched	calls Unicode::wideToUTF8 and returns UTF8 string size	llm
+0x01406F40	source-matched	uses rfind and substr logic to extract name between dots	llm
+0x0140A8D0	source-matched	manual: wstring copy in body is the inlined m_value = rhs.m_value (Unicode::String); cache-release + return *this match lineage operator=	manual
+0x0140E530	source-matched	destructor for class containing std::string member (deallocate logic)	llm
+0x0140EFC0	source-matched	calls Unicode::wideToUTF8 and returns UTF8 string size	llm
+0x0140F0C0	source-matched	calls Unicode::wideToUTF8 and returns UTF8 string size	llm
+0x0140F1C0	source-matched	calls Unicode::wideToUTF8 and returns UTF8 string size	llm
+0x00AB7D30	source-matched	Matches lineage: calls TreeFile::open with PriorityData (1) and false, calls load, and deletes the file.	llm
+0x00ABD0F0	source-matched	Matches lineage: calls addVertices and loops to push_back vertexIndices into m_indices.	llm
+0x00ABD260	source-matched	Matches lineage: calls addVertices and loops (numberOfVertices - 2) times with alternating index order (i&1 check) for push_back.	llm
+0x00ABD410	source-matched	Matches lineage: calls addVertices and loops (numberOfVertices - 2) times pushing vertexIndices[0], [i+1], [i+2].	llm
+0x00ABD5F0	source-matched	Matches lineage: calls addVertices and loops numberOfIndices times pushing vertexIndices[indices[i]].	llm
+0x00ABD770	source-matched	Matches lineage: calls addVertices and loops (numberOfIndices - 2) times with alternating index order using indices array.	llm
+0x00ABD930	source-matched	Matches lineage: calls addVertices and loops (numberOfIndices - 2) times pushing vertexIndices[indices[0]], [indices[i+1]], [indices[i+2]].	llm
+0x00ABEF20	source-matched	Matches lineage: iterates control points, calculates min/max with random offsets, and applies epsilon clamping logic.	llm
+0x00ABF290	source-matched	Matches lineage: iterates list to find prev/next, clamps percent, and reconstructs WaveFormControlPoint.	llm
+0x00ABF530	source-matched	Matches lineage: checks singleValue, iterates to find next control point, and performs interpolation.	llm
+0x00AD8E70	source-matched	Matches lineage: implements vector assignment logic (resize/copy) for m_nodes.	llm
+0x00AD8FF0	source-matched	Matches lineage: destructor cleans up AutoArray and base class members (lineage body is empty but target shows standard cleanup).	llm
+0x00AD93B0	source-matched	Matches lineage: destructor cleans up AutoVariable members and base class (lineage body is empty but target shows standard cleanup).	llm
+0x00AF1460	source-matched	manual: 1-arg ctor; 0x2e='.' rfind/substr logic matches lineage ChatAvatarId(const std::string&) dot-parsing	manual
+0x00AF19A0	divergent	"manual: target builds ""SOE+""(0x018b1d5c) + 0x2b(+) + member@0xc(cluster) = 3 operands; lineage is ""SOE+"" + gameCode +  + cluster = 4 operands; target lacks gameCode"	manual

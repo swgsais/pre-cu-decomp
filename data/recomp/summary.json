@@ -1,0 +1,66 @@
+{
+  "schemaVersion": 2,
+  "target": "0.0.119.798",
+  "units": 1919,
+  "registryRowsWithoutUnit": 126488,
+  "taggedNonActionable": 126488,
+  "exceptions": 0,
+  "assignmentMethods": {
+    "lineage": 5101,
+    "existing": 28986,
+    "func-match": 458,
+    "class-match": 45,
+    "class-consistency": 41,
+    "manual": 4
+  },
+  "byMilestone": {
+    "D3": {
+      "units": 214,
+      "units_no_seed": 10,
+      "named_functions": 4554,
+      "reconstructed_functions": 4423
+    },
+    "D4": {
+      "units": 314,
+      "units_no_seed": 1,
+      "named_functions": 5037,
+      "reconstructed_functions": 2464
+    },
+    "D5": {
+      "units": 429,
+      "units_no_seed": 0,
+      "named_functions": 6136,
+      "reconstructed_functions": 5344
+    },
+    "D6": {
+      "units": 421,
+      "units_no_seed": 10,
+      "named_functions": 8592,
+      "reconstructed_functions": 8088
+    },
+    "D7": {
+      "units": 378,
+      "units_no_seed": 0,
+      "named_functions": 8722,
+      "reconstructed_functions": 8172
+    },
+    "D8a": {
+      "units": 16,
+      "units_no_seed": 4,
+      "named_functions": 37,
+      "reconstructed_functions": 0
+    },
+    "D8b": {
+      "units": 144,
+      "units_no_seed": 6,
+      "named_functions": 1552,
+      "reconstructed_functions": 0
+    },
+    "D8c": {
+      "units": 3,
+      "units_no_seed": 0,
+      "named_functions": 5,
+      "reconstructed_functions": 0
+    }
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "schemaVersion": 1,
+  "stats": {
+    "added:ctor-dtor": 3113,
+    "agree-existing": 12,
+    "added:install-idiom": 263
+  },
+  "conflicts": [],
+  "conflictCount": 0
+}

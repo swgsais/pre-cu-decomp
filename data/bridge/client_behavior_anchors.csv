@@ -1,0 +1,16 @@
+va,name,contract,confidence,source
+0x00EC0660,SwgCuiSkills2Profession::SwgCuiSkills2Profession,"Binds profession/skill labels, skill-mod and command tables, surrender controls, learning cost/recovery pages, skill-point text, required-XP text and bar, schematic grant/revoke icons",strong,client-re-pilot-2026-07-12
+0x00EC0FE0,pc_ui_skills_profession_refresh_state_00EC0FE0,"Validates skill-point total; computes spent/free; updates acquire/surrender state, dependency presentation and required-XP progress for the selected skill",strong,client-re-pilot-2026-07-12
+0x00EC1760,pc_ui_skills_refresh_modifier_list_00EC1760,"Rebuilds the selected skill's modifier rows from live player/runtime data",strong,client-re-pilot-2026-07-14
+0x00EC1A40,pc_ui_skills_refresh_command_list_00EC1A40,"Rebuilds the selected skill's command/certification rows from live player/runtime data",strong,client-re-pilot-2026-07-14
+0x00FF2B60,SwgCuiSkills2ProfessionGraph::SwgCuiSkills2ProfessionGraph,"Binds 24 disciplineNext, 4 next and 4 prev editor objects; population later assigns only valid route targets",strong,client-re-pilot-2026-07-14
+0x00EC40A0,SwgCuiSkills2MyStats::SwgCuiSkills2MyStats,"Binds certification table myStats.comp.TableCerts.containerall.name",strong,client-re-pilot-2026-07-14
+0x00EC4C00,pc_ui_mystats_refresh_certifications_00EC4C00,"Enumerates current cert_* command grants, localizes through command data, rebuilds certification rows",strong,client-re-pilot-2026-07-14
+0x008B1270,pc_game_skill_request_surrender_008B1270,"Rejects absent skill; gathers learned dependents; presents dependency set or routes to confirmation/immediate surrender",strong,client-re-pilot-2026-07-12
+0x00F503A0,SwgCuiCombatQueue::SwgCuiCombatQueue,"Binds VolumePage, SampleItem, ClearButton, PeaceAttackButton, TargetNameText; subscribes to command-added, command-removing, creature-state-changed",strong,client-re-pilot-2026-07-12
+0x00F519C0,pc_ui_combatqueue_on_command_added_00F519C0,"Inserts a valid queued entry; keeps the viewport pinned to the newest item if it was at the end",strong,client-re-pilot-2026-07-12
+0x00F51AC0,pc_ui_combatqueue_on_command_removing_00F51AC0,"Deletes the matching visible queue item, activating the mediator first when needed",strong,client-re-pilot-2026-07-12
+0x00F51AA0,pc_ui_combatqueue_on_creature_state_changed_00F51AA0,"Player creature state change refreshes peace/attack presentation and mediator visibility",tentative,client-re-pilot-2026-07-12
+0x00F51860,pc_ui_combatqueue_update_peace_attack_00F51860,"Peace/attack presentation refresh used by the state-change callback",tentative,client-re-pilot-2026-07-12
+0x00F67990,pc_ui_toolbar_perform_action_00F67990,"Resolves selected slot, updates visual feedback, invokes the action, records failure when dispatch returns false",tentative,client-re-pilot-2026-07-12
+0x00DB8960,SwgCuiStatMigration::SwgCuiStatMigration,"Binds Health, Strength, Constitution, Action, Quickness, Stamina, Mind, Focus, Willpower plus points-left and OK/Cancel",strong,client-re-pilot-2026-07-12

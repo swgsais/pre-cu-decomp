@@ -1,0 +1,8 @@
+class,method,dropped,descendants_accepted,descendants,tied_sets,ambiguous_slots
+Appearance,brute,getSelectionExtent;renderShadowBlob,12,43,2,27
+Controller,align,asCreatureController;asCreatureController;asTangibleController;asTangibleController,13,14,1,
+ShaderPrimitive,brute,getRadius,12,33,1,
+CuiMediator,brute,loadSizeLocation,59,138,2,11
+ClientObject,align,asCellObject;asCellObject;asWeaponObject;asWeaponObject,4,20,1,
+SimplePolyPrimitive,brute,getRadius,1,1,1,
+TangibleObject,brute,doPostContainerChangeProcessing,4,9,4,39;40;41

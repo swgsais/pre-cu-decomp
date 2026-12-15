@@ -1,0 +1,32 @@
+{
+  "schemaVersion": 1,
+  "role": "authoritative-decomp-target",
+  "product": "Star Wars Galaxies client (Pre-Combat Upgrade, Publish 14.1 era)",
+  "distributedAs": "SWGEmu.exe",
+  "originalFilename": "SwgClient_r.exe",
+  "version": "0.0.119.798",
+  "buildIdString": "20050408-18:00",
+  "buildIdStringVa": "0x018AFBAC",
+  "format": "PE32",
+  "machine": "x86 (IMAGE_FILE_MACHINE_I386)",
+  "linkerVersion": "6.00",
+  "peTimestampUtc": "2005-04-14T20:36:40Z",
+  "imageBase": "0x00400000",
+  "entryPoint": "0x0131DC7A",
+  "sizeOfImage": "0x015BF000",
+  "sizeBytes": 22061142,
+  "sha256": "58012E57CEBC499454812BA7ED96B1289DB01E520963B4FC364EDB41C322B2A8",
+  "pdb": {
+    "format": "NB10",
+    "basename": "SwgClient_r.pdb",
+    "available": false
+  },
+  "pathHint": "<decomp-vault>/inputs/SwgClient_r-0.0.119.798.exe",
+  "crossReference": "internal evidence lock (not published)",
+  "codegen": {
+    "framePointers": "kept",
+    "framePointerPrologueShare": "67,427 / 91,795 functions (73.5%) start with push ebp; mov ebp,esp",
+    "recompFlagHint": "/Oy- (keep frame pointers) to match target stack frames",
+    "measuredWith": "entry-byte scan over data/target/functions.csv (2026-11-26)"
+  }
+}

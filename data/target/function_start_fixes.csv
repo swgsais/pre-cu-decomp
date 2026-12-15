@@ -1,0 +1,45 @@
+va,new_va,kind,reason
+0x01320B38,0x01320B40,move-entry,_except_handler3: Ghidra entry is the 8-byte VC20XC00 signature that precedes the code (exsup3.asm)
+0x008F2F6E,,remove,unaligned piece of CuiPersistentMessageManager::finishWritingEmailsToDisk (real entry 0x008F2DE0); uses the caller frame
+0x0050889B,,remove,entry inside TestIoWin::TestIoWin (real entry 0x00508890)
+0x012EB43B,,remove,unreachable code fragment after a call that does not return (STLport stl-02 review)
+0x012EB73B,,remove,unreachable code fragment after a call that does not return (STLport stl-02 review)
+0x012EB97B,,remove,unreachable code fragment after a call that does not return (STLport stl-02 review)
+0x012EBB4B,,remove,unreachable code fragment after a call that does not return (STLport stl-02 review)
+0x012EBD1B,,remove,unreachable code fragment after a call that does not return (STLport stl-02 review)
+0x012EC89B,,remove,unreachable code fragment after a call that does not return (STLport stl-02 review)
+0x012F172C,,remove,code after a try/catch inside the preceding function, split off by Ghidra (STLport stl-03 review)
+0x012F3C63,,remove,code after a try/catch inside the preceding function, split off by Ghidra (STLport stl-03 review)
+0x012F6B5B,,remove,code after a try/catch inside the preceding function, split off by Ghidra (STLport stl-03 review)
+0x012F6C09,,remove,code after a try/catch inside the preceding function, split off by Ghidra (STLport stl-03 review)
+0x012F6EFA,,remove,code after a try/catch inside the preceding function, split off by Ghidra (STLport stl-03 review)
+0x012F715A,,remove,code after a try/catch inside the preceding function, split off by Ghidra (STLport stl-03 review)
+0x012F7B78,,remove,code after a try/catch inside the preceding function, split off by Ghidra (STLport stl-03 review)
+0x012F7BE0,,remove,code after a try/catch inside the preceding function, split off by Ghidra (STLport stl-03 review)
+0x012F7E57,,remove,code after a try/catch inside the preceding function, split off by Ghidra (STLport stl-03 review)
+0x012F7F4A,,remove,code after a try/catch inside the preceding function, split off by Ghidra (STLport stl-03 review)
+0x012F81C5,,remove,code after a try/catch inside the preceding function, split off by Ghidra (STLport stl-03 review)
+0x012F8456,,remove,code after a try/catch inside the preceding function, split off by Ghidra (STLport stl-03 review)
+0x0130A0B2,0x0130A0C0,move-entry,dead tail after _CxxThrowException in _M_throw_failure merged with _STL::ios_base::failure::failure; split the real entry at 0x0130A0C0 (STLport stl-05 review)
+0x00A2923B,,remove,not a separate function: else/not-found branch reached by je inside the preceding CuiChatRoomManager function (region-063 review)
+0x00A295A9,,remove,not a separate function: else/not-found branch reached by je inside the preceding CuiChatRoomManager function (region-063 review)
+0x00A2A7FD,,remove,not a separate function: else/not-found branch reached by je inside the preceding CuiChatRoomManager function (region-063 review)
+0x004115B0,,remove,region-000 review: case block of the Audio::getRoomTypeString switch, not a function
+0x00602BB9,,remove,region-021 review: tail block of TrackingProjectile::alter (0x00602990) sharing its frame and epilogue
+0x00602C05,,remove,region-021 review: tail block of TrackingProjectile::alter (0x00602990) sharing its frame and epilogue
+0x00602C13,,remove,region-021 review: tail block of TrackingProjectile::alter (0x00602990) sharing its frame and epilogue
+0x00602C40,,remove,region-021 review: tail block of TrackingProjectile::alter (0x00602990) sharing its frame and epilogue
+0x00602CA4,,remove,region-021 review: tail block of TrackingProjectile::alter (0x00602990) sharing its frame and epilogue
+0x00572D80,,add,region-015 review: implicit HyperspaceIoWin ThirdPersonStageData destructor swallowed by the atexit thunk at 0x00572D70
+0x012CD5C3,,remove,region-144 review: starts mid-body of NetLogObserver::log (0x012CD5B0); registry size 19 is truncated
+0x006A78BF,,remove,region-028 review: tail of AuctionManagerClientData::constructLocalizedName (jump at 0x006A7895)
+0x00A8719F,,remove,region-066 review: tail of the 15-byte entry at 0x00A87190
+0x00A8738F,,remove,region-066 review: tail of the 15-byte entry at 0x00A87380
+0x0126BB24,,remove,region-137 review: falls mid-instruction inside IntersectLineTorus_local (0x0126BA50), which ends at 0x0126BB6F
+0x007F0AAE,,remove,region-044 review: mid-body of EditableAnimationState::addAction (0x007F0AA0), its push_back and sort code
+0x012C320F,,remove,region-143 review: case block of UdpConnection::InternalSend (0x012C3180) via jump table 0x012C3424
+0x012C3231,,remove,region-143 review: case block of UdpConnection::InternalSend (0x012C3180) via jump table 0x012C3424
+0x012C3286,,remove,region-143 review: case block of UdpConnection::InternalSend (0x012C3180) via jump table 0x012C3424
+0x012C3308,,remove,region-143 review: case block of UdpConnection::InternalSend (0x012C3180) via jump table 0x012C3424
+0x012C3386,,remove,region-143 review: case block of UdpConnection::InternalSend (0x012C3180) via jump table 0x012C3424
+0x012C3408,,remove,region-143 review: case block of UdpConnection::InternalSend (0x012C3180) via jump table 0x012C3424

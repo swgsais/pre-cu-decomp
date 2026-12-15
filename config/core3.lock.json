@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "role": "server-behavior-reference",
+  "repository": "https://github.com/swgemu/Core3",
+  "commit": "6ea64f60ef33b89121c2a8d188b93f4bc6f158e8",
+  "gitmcpEndpoint": "https://gitmcp.io/swgemu/Core3",
+  "license": "AGPL-3.0-or-later (repository level); used for behavioral cross-checks only, no code imported",
+  "notes": [
+    "Pinned so every Core3 path cited in data/bridge and docs/bridge resolves to the same tree.",
+    "Fetch files at this commit: https://raw.githubusercontent.com/swgemu/Core3/<commit>/<path>."
+  ]
+}

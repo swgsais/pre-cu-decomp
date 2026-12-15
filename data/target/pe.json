@@ -1,0 +1,54 @@
+{
+  "schemaVersion": 1,
+  "sha256": "58012E57CEBC499454812BA7ED96B1289DB01E520963B4FC364EDB41C322B2A8",
+  "imageBase": "0x00400000",
+  "entryPoint": "0x0131DC7A",
+  "timestamp": 1113511000,
+  "characteristics": "0x10f",
+  "linker": "6.00",
+  "sections": [
+    {
+      "name": ".text",
+      "va": "0x00401000",
+      "vsize": "0x11dac9d",
+      "raw": "0x1000",
+      "rsize": "0x11db000"
+    },
+    {
+      "name": ".rdata",
+      "va": "0x015DC000",
+      "vsize": "0x270b4d",
+      "raw": "0x11dc000",
+      "rsize": "0x271000"
+    },
+    {
+      "name": ".data",
+      "va": "0x0184D000",
+      "vsize": "0x16ffd0",
+      "raw": "0x144d000",
+      "rsize": "0xbb000"
+    },
+    {
+      "name": ".rsrc",
+      "va": "0x019BD000",
+      "vsize": "0x14e8",
+      "raw": "0x1508000",
+      "rsize": "0x2000"
+    }
+  ],
+  "importDlls": [
+    "ADVAPI32.dll",
+    "DINPUT8.dll",
+    "dpvs.dll",
+    "GDI32.dll",
+    "KERNEL32.dll",
+    "mss32.dll",
+    "MSWSOCK.dll",
+    "SHELL32.dll",
+    "USER32.dll",
+    "WINMM.dll",
+    "WS2_32.dll"
+  ],
+  "importCount": 356,
+  "exportCount": 78
+}

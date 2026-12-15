@@ -1,0 +1,13 @@
+{
+  "schemaVersion": 1,
+  "qualifiedStrings": 624,
+  "functionsReferencing": 551,
+  "validation": {
+    "agree": 0,
+    "conflict": 0,
+    "byEvidence": {}
+  },
+  "conflicts": [],
+  "newNameProposals": 394,
+  "newNameProposalsStrong": 323
+}

@@ -1,0 +1,222 @@
+#!/usr/bin/env python3
+"""Generate the hook table for the hybrid client (P2).
+
+Maps registry rows with status `reconstructed` to the symbol the recompiled library
+defines for them, matched by undecorated qualified name. Only names unique in both the
+registry and the library are emitted; overloads are left for signature matching.
+
+Symbols the library references but does not define (code that exists only in the
+original image) are bound to their ORIGINAL address when the registry names them
+uniquely; otherwise they become trap stubs that log the name and exit, so a run shows
+exactly which function still has to be located.
+
+usage: gen_hooks.py <libsyms.txt> <function-inventory.tsv> [--log build/msvc.log] [--out build/hooks]
+  libsyms.txt : dumpbin /linkermember:1 output for swgclient_recomp.lib
+  inventory   : <raw-exports>/function-inventory.tsv (sizes), kept outside the repo
+  --safe      : hook_safety.py output; hook only these symbols
+  --log       : msvc.log of a link with unresolved externals (second pass)
+output: <out>/hooks_table.obj  (i386 COFF), hooks_report.txt, unresolved.txt
+"""
+import collections, csv, ctypes, os, re, struct, sys
+
+REPO = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..'))
+_dh = ctypes.WinDLL('dbghelp')
+NUL = bytes(1)
+
+
+def undecorate(sym, flags=0x1000):
+    buf = ctypes.create_string_buffer(4096)
+    ok = _dh.UnDecorateSymbolName(sym.encode(), buf, 4096, flags)
+    return buf.value.decode('latin1') if ok else None
+
+
+def write_coff(path, hooks, bound, unbound):
+    """.data=[count,(va,&replacement)...]; .text=stubs; .rdata=names for trap stubs."""
+    n = len(hooks)
+    data = bytearray(struct.pack('<I', n))
+    for va, _, _ in hooks:
+        data += struct.pack('<II', va, 0)
+    syms, strtab = [], bytearray(4)
+
+    def name_field(nm):
+        if len(nm) <= 8:
+            return nm.encode().ljust(8, NUL)
+        off = len(strtab)
+        strtab.extend(nm.encode() + NUL)
+        return struct.pack('<II', 0, off)
+
+    def add_sym(nm, value, sect, cls=2):
+        syms.append(name_field(nm) + struct.pack('<IhHBB', value, sect, 0, cls, 0))
+        return len(syms) - 1
+
+    add_sym('_swg_hook_table', 0, 1)
+    drelocs = bytearray()
+    for i, (_, sym, _) in enumerate(hooks):
+        idx = add_sym(sym, 0, 0)
+        drelocs += struct.pack('<IIH', 4 + i * 8 + 4, idx, 6)  # IMAGE_REL_I386_DIR32
+    assert n < 65535
+
+    text, trelocs, rdata = bytearray(), bytearray(), bytearray()
+    unres_idx = add_sym('_swg_unresolved', 0, 0)
+    rd_idx = add_sym('.rdata_names', 0, 3, 3)
+    for sym, va in bound:
+        add_sym(sym, len(text), 2)
+        text += bytes([0x68]) + struct.pack('<I', va) + bytes([0xC3])      # push va; ret
+    for sym, shown in unbound:
+        add_sym(sym, len(text), 2)
+        off = len(rdata)
+        rdata += shown.encode('latin1', 'replace')[:200] + NUL
+        text += bytes([0x68]) + struct.pack('<I', off)                     # push .rdata+off
+        trelocs += struct.pack('<IIH', len(text) - 4, rd_idx, 6)
+        text += bytes([0xE8]) + struct.pack('<i', -4)                      # call _swg_unresolved
+        trelocs += struct.pack('<IIH', len(text) - 4, unres_idx, 20)       # IMAGE_REL_I386_REL32
+        text += bytes([0xCC])
+    assert len(trelocs) // 10 < 65535
+
+    strtab[0:4] = struct.pack('<I', len(strtab))
+    raw = 20 + 40 * 3
+    d_off = raw
+    dr_off = d_off + len(data)
+    t_off = dr_off + len(drelocs)
+    tr_off = t_off + len(text)
+    r_off = tr_off + len(trelocs)
+    sym_off = r_off + len(rdata)
+    hdr = struct.pack('<HHIIIHH', 0x14C, 3, 0, sym_off, len(syms), 0, 0)
+
+    def sec(nm, size, off, roff, nr, ch):
+        return struct.pack('<8sIIIIIIHHI', nm, 0, 0, size, off, roff, 0, nr, 0, ch)
+
+    secs = (sec(b'.data', len(data), d_off, dr_off, n, 0xC0300040)
+            + sec(b'.text', len(text), t_off, tr_off, len(trelocs) // 10, 0x60300020)
+            + sec(b'.rdata', len(rdata), r_off, 0, 0, 0x40300040))
+    with open(path, 'wb') as f:
+        f.write(hdr + secs + bytes(data) + bytes(drelocs) + bytes(text) + bytes(trelocs)
+                + bytes(rdata) + b''.join(syms) + bytes(strtab))
+
+
+def unresolved_from_log(log):
+    found = set()
+    pat = re.compile(r'unresolved external symbol .*? \((\?[^)]*|_[^)]*)\)')
+    for line in open(log, errors='replace'):
+        m = pat.search(line)
+        if m:
+            found.add(m[1])
+    return sorted(found)
+
+
+def arg(name):
+    if name in sys.argv:
+        return sys.argv[sys.argv.index(name) + 1]
+    return None
+
+
+def main():
+    out = arg('--out') or os.path.join(REPO, 'build', 'hooks')
+    log = arg('--log')
+    safe_file = arg('--safe')
+    safe = set(open(safe_file).read().split()) if safe_file else None
+    pos = [a for i, a in enumerate(sys.argv[1:], 1)
+           if not a.startswith('--') and sys.argv[i - 1] not in ('--out', '--log')]
+    libsyms, inv = pos[0], pos[1]
+    os.makedirs(out, exist_ok=True)
+
+    sizes = {}
+    with open(inv, encoding='utf-8') as f:
+        for r in csv.DictReader(f, delimiter='\t'):
+            sizes[int(r['entry'], 16)] = int(r['size'])
+
+    syms = [l.split()[1] for l in open(libsyms) if re.match(r'\s+[0-9A-F]{5,8} \?', l)]
+    byname = collections.defaultdict(list)
+    for s in syms:
+        n = undecorate(s)
+        if n:
+            byname[n].append(s)
+
+    allrows = collections.defaultdict(list)
+    with open(os.path.join(REPO, 'symbols', 'functions.csv'), encoding='utf-8') as f:
+        for r in csv.DictReader(f):
+            allrows[r['name']].append(r)
+    reg = [r for rows in allrows.values() for r in rows if r['status'] == 'reconstructed']
+    rc = collections.Counter(r['name'] for r in reg)
+
+    deny_libs = set()
+    dl = os.path.join(REPO, 'data', 'recomp', 'hook_deny_libs.txt')
+    if os.path.exists(dl):
+        deny_libs = {l.strip() for l in open(dl) if l.strip() and not l.startswith('#')}
+
+    deny_classes = set()
+    dc = os.path.join(REPO, 'data', 'recomp', 'hook_deny_classes.txt')
+    if os.path.exists(dc):
+        deny_classes = {l.strip() for l in open(dc) if l.strip() and not l.startswith('#')}
+
+    def in_denied_class(row):
+        return '::' in row['name'] and row['name'].split('::')[0] in deny_classes
+
+    def in_denied_lib(row):
+        parts = (row['unit'] or '').split('/')
+        return 'library' in parts and parts[parts.index('library') + 1] in deny_libs
+
+    hooks, skipped = [], collections.Counter()
+    for r in reg:
+        c = byname.get(r['name'])
+        va = int(r['va'], 16)
+        if not c:
+            skipped['no-symbol'] += 1
+        elif len(c) > 1 or rc[r['name']] > 1:
+            skipped['ambiguous-overload'] += 1
+        elif va not in sizes:
+            skipped['not-in-inventory'] += 1
+        elif in_denied_lib(r):
+            skipped['denied-library'] += 1
+        elif in_denied_class(r):
+            skipped['denied-class'] += 1
+        elif safe is not None and c[0] not in safe:
+            skipped['unsafe-touches-recompiled-globals'] += 1
+        elif sizes[va] < 5:
+            skipped['smaller-than-5-bytes'] += 1
+        else:
+            hooks.append((va, c[0], r['name']))
+    hooks.sort()
+
+    bound, unbound, report = [], [], collections.Counter()
+    if log:
+        defined = set(syms)
+        # accumulate across runs: once stubs exist, a later link no longer reports them
+        acc = os.path.join(out, 'unresolved_symbols.txt')
+        known = set(open(acc).read().split()) if os.path.exists(acc) else set()
+        known |= set(unresolved_from_log(log))
+        with open(acc, 'w') as fh:
+            for k in sorted(known):
+                fh.write(k + chr(10))
+        for sym in sorted(known):
+            if sym in defined:                  # the library does define it; the first link saw it too early
+                report['defined-in-lib'] += 1
+                continue
+            full = undecorate(sym, 0) or sym
+            if '(' not in full:                 # data symbol: the registry has no data VAs yet
+                report['data-symbol'] += 1
+                continue
+            rows = allrows.get(undecorate(sym) or '', [])
+            if len(rows) == 1:
+                bound.append((sym, int(rows[0]['va'], 16)))
+                report['bound-to-original'] += 1
+            else:
+                unbound.append((sym, full))
+                report['trap-ambiguous' if rows else 'trap-not-in-registry'] += 1
+
+    write_coff(os.path.join(out, 'hooks_table.obj'), hooks, bound, unbound)
+    with open(os.path.join(out, 'unresolved.txt'), 'w') as f:
+        for _, full in unbound:
+            f.write(full + '\n')
+    with open(os.path.join(out, 'hooks_symbols.txt'), 'w') as f:
+        for va, sym, n in hooks:
+            f.write('0x%08X %s' % (va, sym) + chr(10))
+    with open(os.path.join(out, 'hooks_report.txt'), 'w') as f:
+        f.write('hooks %d\nskipped %s\nunresolved %s\n' % (len(hooks), dict(skipped), dict(report)))
+        for va, _, n in hooks:
+            f.write('0x%08X %s\n' % (va, n))
+    print('hooks', len(hooks), dict(skipped), '| unresolved', dict(report))
+
+
+if __name__ == '__main__':
+    main()

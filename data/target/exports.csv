@@ -1,0 +1,79 @@
+va,ordinal,decorated,undecorated,qualified_name,section
+0x00428F10,61,?lock@StaticIndexBuffer@@QAEXXZ,public: void __thiscall StaticIndexBuffer::lock(void),StaticIndexBuffer::lock,.text
+0x00428F30,77,?unlock@StaticIndexBuffer@@QBEXXZ,public: void __thiscall StaticIndexBuffer::unlock(void)const ,StaticIndexBuffer::unlock,.text
+0x00428F50,29,?begin@StaticIndexBuffer@@QAEPAGXZ,public: unsigned short * __thiscall StaticIndexBuffer::begin(void),StaticIndexBuffer::begin,.text
+0x007552E0,72,?setLastError@Graphics@@SAXPBD0@Z,"public: static void __cdecl Graphics::setLastError(char const *,char const *)",Graphics::setLastError,.text
+0x0075CB50,13,??1ShaderImplementationGraphicsData@@UAE@XZ,public: virtual __thiscall ShaderImplementationGraphicsData::~ShaderImplementationGraphicsData(void),ShaderImplementationGraphicsData::~ShaderImplementationGraphicsData,.text
+0x00762640,15,??1ShaderImplementationPassVertexShaderGraphicsData@@UAE@XZ,public: virtual __thiscall ShaderImplementationPassVertexShaderGraphicsData::~ShaderImplementationPassVertexShaderGraphicsData(void),ShaderImplementationPassVertexShaderGraphicsData::~ShaderImplementationPassVertexShaderGraphicsData,.text
+0x00763560,14,??1ShaderImplementationPassPixelShaderProgramGraphicsData@@UAE@XZ,public: virtual __thiscall ShaderImplementationPassPixelShaderProgramGraphicsData::~ShaderImplementationPassPixelShaderProgramGraphicsData(void),ShaderImplementationPassPixelShaderProgramGraphicsData::~ShaderImplementationPassPixelShaderProgramGraphicsData,.text
+0x00763B30,39,?getFileName@ShaderImplementationPassPixelShaderProgram@@QBEPBDXZ,public: char const * __thiscall ShaderImplementationPassPixelShaderProgram::getFileName(void)const ,ShaderImplementationPassPixelShaderProgram::getFileName,.text
+0x00763B90,53,?getVersionMajor@ShaderImplementationPassPixelShaderProgram@@QBEHXZ,public: int __thiscall ShaderImplementationPassPixelShaderProgram::getVersionMajor(void)const ,ShaderImplementationPassPixelShaderProgram::getVersionMajor,.text
+0x00763BA0,54,?getVersionMinor@ShaderImplementationPassPixelShaderProgram@@QBEHXZ,public: int __thiscall ShaderImplementationPassPixelShaderProgram::getVersionMinor(void)const ,ShaderImplementationPassPixelShaderProgram::getVersionMinor,.text
+0x007688A0,20,??1TextureGraphicsData@@UAE@XZ,public: virtual __thiscall TextureGraphicsData::~TextureGraphicsData(void),TextureGraphicsData::~TextureGraphicsData,.text
+0x00768FA0,32,?fetch@Texture@@QBEXXZ,public: void __thiscall Texture::fetch(void)const ,Texture::fetch,.text
+0x00768FB0,69,?release@Texture@@QBEXXZ,public: void __thiscall Texture::release(void)const ,Texture::release,.text
+0x007699A0,17,??1StaticShaderGraphicsData@@UAE@XZ,public: virtual __thiscall StaticShaderGraphicsData::~StaticShaderGraphicsData(void),StaticShaderGraphicsData::~StaticShaderGraphicsData,.text
+0x0076A4C0,30,?containsPrecalculatedVertexLighting@StaticShader@@QBE_NXZ,public: bool __thiscall StaticShader::containsPrecalculatedVertexLighting(void)const ,StaticShader::containsPrecalculatedVertexLighting,.text
+0x0076AD80,43,?getMaterial@StaticShader@@QBE_NKAAVMaterial@@@Z,"public: bool __thiscall StaticShader::getMaterial(unsigned long,class Material &)const ",StaticShader::getMaterial,.text
+0x0076AEF0,47,?getTextureData@StaticShader@@QBE_NKAAUTextureData@StaticShaderTemplate@@@Z,"public: bool __thiscall StaticShader::getTextureData(unsigned long,struct StaticShaderTemplate::TextureData &)const ",StaticShader::getTextureData,.text
+0x0076AF80,46,?getTextureCoordinateSet@StaticShader@@QBE_NKAAE@Z,"public: bool __thiscall StaticShader::getTextureCoordinateSet(unsigned long,unsigned char &)const ",StaticShader::getTextureCoordinateSet,.text
+0x0076AFC0,48,?getTextureFactor@StaticShader@@QBE_NKAAK@Z,"public: bool __thiscall StaticShader::getTextureFactor(unsigned long,unsigned long &)const ",StaticShader::getTextureFactor,.text
+0x0076B000,49,?getTextureScroll@StaticShader@@QBE_NKAAUTextureScroll@StaticShaderTemplate@@@Z,"public: bool __thiscall StaticShader::getTextureScroll(unsigned long,struct StaticShaderTemplate::TextureScroll &)const ",StaticShader::getTextureScroll,.text
+0x0076B050,36,?getAlphaTestReferenceValue@StaticShader@@QBE_NKAAE@Z,"public: bool __thiscall StaticShader::getAlphaTestReferenceValue(unsigned long,unsigned char &)const ",StaticShader::getAlphaTestReferenceValue,.text
+0x0076B090,45,?getStencilReferenceValue@StaticShader@@QBE_NKAAK@Z,"public: bool __thiscall StaticShader::getStencilReferenceValue(unsigned long,unsigned long &)const ",StaticShader::getStencilReferenceValue,.text
+0x0076D9A0,44,?getName@Shader@@QBEPBDXZ,public: char const * __thiscall Shader::getName(void)const ,Shader::getName,.text
+0x0076D9E0,8,??1DynamicVertexBufferGraphicsData@@UAE@XZ,public: virtual __thiscall DynamicVertexBufferGraphicsData::~DynamicVertexBufferGraphicsData(void),DynamicVertexBufferGraphicsData::~DynamicVertexBufferGraphicsData,.text
+0x007795C0,18,??1StaticVertexBufferGraphicsData@@UAE@XZ,public: virtual __thiscall StaticVertexBufferGraphicsData::~StaticVertexBufferGraphicsData(void),StaticVertexBufferGraphicsData::~StaticVertexBufferGraphicsData,.text
+0x007798E0,7,??1DynamicIndexBufferGraphicsData@@UAE@XZ,public: virtual __thiscall DynamicIndexBufferGraphicsData::~DynamicIndexBufferGraphicsData(void),DynamicIndexBufferGraphicsData::~DynamicIndexBufferGraphicsData,.text
+0x00784120,40,?getInfo@TextureFormatInfo@@SAABU1@W4TextureFormat@@@Z,public: static struct TextureFormatInfo const & __cdecl TextureFormatInfo::getInfo(enum TextureFormat),TextureFormatInfo::getInfo,.text
+0x00784130,73,?setSupported@TextureFormatInfo@@SAXW4TextureFormat@@_N@Z,"public: static void __cdecl TextureFormatInfo::setSupported(enum TextureFormat,bool)",TextureFormatInfo::setSupported,.text
+0x00784230,1,??0Material@@QAE@XZ,public: __thiscall Material::Material(void),Material::Material,.text
+0x00784350,9,??1Material@@QAE@XZ,public: __thiscall Material::~Material(void),Material::~Material,.text
+0x007845A0,16,??1StaticIndexBufferGraphicsData@@UAE@XZ,public: virtual __thiscall StaticIndexBufferGraphicsData::~StaticIndexBufferGraphicsData(void),StaticIndexBufferGraphicsData::~StaticIndexBufferGraphicsData,.text
+0x007845E0,5,??0StaticIndexBuffer@@QAE@H@Z,public: __thiscall StaticIndexBuffer::StaticIndexBuffer(int),StaticIndexBuffer::StaticIndexBuffer,.text
+0x00A88F50,71,?setFlags@Report@@SAXH@Z,public: static void __cdecl Report::setFlags(int),Report::setFlags,.text
+0x00A890E0,65,?printf@Report@@SAXPBDZZ,"public: static void __cdecl Report::printf(char const *,...)",Report::printf,.text
+0x00A89530,66,?registerFlag@DebugFlags@@SAXAA_NPBD1@Z,"public: static void __cdecl DebugFlags::registerFlag(bool &,char const *,char const *)",DebugFlags::registerFlag,.text
+0x00A89580,67,?registerFlag@DebugFlags@@SAXAA_NPBD1P6AXXZH@Z,"public: static void __cdecl DebugFlags::registerFlag(bool &,char const *,char const *,void (__cdecl*)(void),int)",DebugFlags::registerFlag,.text
+0x00A89620,78,?unregisterFlag@DebugFlags@@SAXAA_N@Z,public: static void __cdecl DebugFlags::unregisterFlag(bool &),DebugFlags::unregisterFlag,.text
+0x00A89AD0,3,??0PerformanceTimer@@QAE@XZ,public: __thiscall PerformanceTimer::PerformanceTimer(void),PerformanceTimer::PerformanceTimer,.text
+0x00A89AE0,11,??1PerformanceTimer@@QAE@XZ,public: __thiscall PerformanceTimer::~PerformanceTimer(void),PerformanceTimer::~PerformanceTimer,.text
+0x00A89AF0,74,?start@PerformanceTimer@@QAEXXZ,public: void __thiscall PerformanceTimer::start(void),PerformanceTimer::start,.text
+0x00A89B00,70,?resume@PerformanceTimer@@QAEXXZ,public: void __thiscall PerformanceTimer::resume(void),PerformanceTimer::resume,.text
+0x00A89B30,75,?stop@PerformanceTimer@@QAEXXZ,public: void __thiscall PerformanceTimer::stop(void),PerformanceTimer::stop,.text
+0x00A89B40,37,?getElapsedTime@PerformanceTimer@@QBEMXZ,public: float __thiscall PerformanceTimer::getElapsedTime(void)const ,PerformanceTimer::getElapsedTime,.text
+0x00A89C40,68,?registerFlag@DebugKey@@SAXAA_NPBD@Z,"public: static void __cdecl DebugKey::registerFlag(bool &,char const *)",DebugKey::registerFlag,.text
+0x00A89C50,59,?isPressed@DebugKey@@SA_NH@Z,public: static bool __cdecl DebugKey::isPressed(int),DebugKey::isPressed,.text
+0x00A89C60,55,?isDown@DebugKey@@SA_NH@Z,public: static bool __cdecl DebugKey::isDown(int),DebugKey::isDown,.text
+0x00A8BA70,56,?isEnabled@DataLint@@SA_NXZ,public: static bool __cdecl DataLint::isEnabled(void),DataLint::isEnabled,.text
+0x00A8F070,31,?enter@Profiler@@CAXPBD@Z,private: static void __cdecl Profiler::enter(char const *),Profiler::enter,.text
+0x00A8F0A0,60,?leave@Profiler@@CAXPBD@Z,private: static void __cdecl Profiler::leave(char const *),Profiler::leave,.text
+0x00A8F0D0,76,?transfer@Profiler@@CAXPBD0@Z,"private: static void __cdecl Profiler::transfer(char const *,char const *)",Profiler::transfer,.text
+0x00A931E0,63,?open@TreeFile@@SAPAVAbstractFile@@PBDW4PriorityType@2@_N@Z,"public: static class AbstractFile * __cdecl TreeFile::open(char const *,enum AbstractFile::PriorityType,bool)",TreeFile::open,.text
+0x00A9CEA0,42,?getKeyInt@ConfigFile@@SAHPBD0H@Z,"public: static int __cdecl ConfigFile::getKeyInt(char const *,char const *,int)",ConfigFile::getKeyInt,.text
+0x00A9CEF0,41,?getKeyBool@ConfigFile@@SA_NPBD0_N@Z,"public: static bool __cdecl ConfigFile::getKeyBool(char const *,char const *,bool)",ConfigFile::getKeyBool,.text
+0x00AA0150,58,?isMainThread@Os@@SA_NXZ,public: static bool __cdecl Os::isMainThread(void),Os::isMainThread,.text
+0x00AA0F50,50,?getThreadId@Os@@SAIXZ,public: static unsigned int __cdecl Os::getThreadId(void),Os::getThreadId,.text
+0x00AA1D80,23,?Fatal@@YAXPBDZZ,"void __cdecl Fatal(char const *,...)",Fatal,.text
+0x00AA20D0,24,?Warning@@YAXPBDZZ,"void __cdecl Warning(char const *,...)",Warning,.text
+0x00AA2170,25,?WarningStrictFatal@@YAXPBDZZ,"void __cdecl WarningStrictFatal(char const *,...)",WarningStrictFatal,.text
+0x00AA21D0,57,?isFataling@ExitChain@@SA_NXZ,public: static bool __cdecl ExitChain::isFataling(void),ExitChain::isFataling,.text
+0x00AA2700,2,??0MemoryBlockManager@@QAE@PBD_NHHHH@Z,"public: __thiscall MemoryBlockManager::MemoryBlockManager(char const *,bool,int,int,int,int)",MemoryBlockManager::MemoryBlockManager,.text
+0x00AA28D0,10,??1MemoryBlockManager@@QAE@XZ,public: __thiscall MemoryBlockManager::~MemoryBlockManager(void),MemoryBlockManager::~MemoryBlockManager,.text
+0x00AA29B0,38,?getElementSize@MemoryBlockManager@@QBEHXZ,public: int __thiscall MemoryBlockManager::getElementSize(void)const ,MemoryBlockManager::getElementSize,.text
+0x00AA2A10,27,?allocate@MemoryBlockManager@@QAEPAX_N@Z,public: void * __thiscall MemoryBlockManager::allocate(bool),MemoryBlockManager::allocate,.text
+0x00AA2A60,34,?free@MemoryBlockManager@@QAEXPAX@Z,public: void __thiscall MemoryBlockManager::free(void *),MemoryBlockManager::free,.text
+0x00AA2F10,22,??MCrcString@@QBE_NABV0@@Z,public: bool __thiscall CrcString::operator<(class CrcString const &)const ,CrcString::operator<,.text
+0x00AA3B20,6,??0TemporaryCrcString@@QAE@PBD_N@Z,"public: __thiscall TemporaryCrcString::TemporaryCrcString(char const *,bool)",TemporaryCrcString::TemporaryCrcString,.text
+0x00AA3BE0,19,??1TemporaryCrcString@@UAE@XZ,public: virtual __thiscall TemporaryCrcString::~TemporaryCrcString(void),TemporaryCrcString::~TemporaryCrcString,.text
+0x00AA3F70,4,??0PersistentCrcString@@QAE@ABVCrcString@@@Z,public: __thiscall PersistentCrcString::PersistentCrcString(class CrcString const &),PersistentCrcString::PersistentCrcString,.text
+0x00AA4170,12,??1PersistentCrcString@@UAE@XZ,public: virtual __thiscall PersistentCrcString::~PersistentCrcString(void),PersistentCrcString::~PersistentCrcString,.text
+0x00AA4EC0,33,?frameTime@Clock@@SAMXZ,public: static float __cdecl Clock::frameTime(void),Clock::frameTime,.text
+0x00AA5270,26,?addStaticText@CrashReportInformation@@SAXPBDZZ,"public: static void __cdecl CrashReportInformation::addStaticText(char const *,...)",CrashReportInformation::addStaticText,.text
+0x00AA7AB0,52,?getVerboseHardwareLogging@ConfigSharedFoundation@@SA_NXZ,public: static bool __cdecl ConfigSharedFoundation::getVerboseHardwareLogging(void),ConfigSharedFoundation::getVerboseHardwareLogging,.text
+0x00AB9390,62,?multiply@Transform@@QAEXABV1@0@Z,"public: void __thiscall Transform::multiply(class Transform const &,class Transform const &)",Transform::multiply,.text
+0x00AC1EB0,28,?allocate@MemoryManager@@SAPAXIK_N0@Z,"public: static void * __cdecl MemoryManager::allocate(unsigned int,unsigned long,bool,bool)",MemoryManager::allocate,.text
+0x00AC20C0,35,?free@MemoryManager@@SAXPAX_N@Z,"public: static void __cdecl MemoryManager::free(void *,bool)",MemoryManager::free,.text
+0x00AC2250,64,?own@MemoryManager@@SAXPAX@Z,public: static void __cdecl MemoryManager::own(void *),MemoryManager::own,.text
+0x00B22C80,51,?getTransform_o2w@Object@@QBEABVTransform@@XZ,public: class Transform const & __thiscall Object::getTransform_o2w(void)const ,Object::getTransform_o2w,.text
+0x013A4BD0,21,??1VertexBufferVectorGraphicsData@@UAE@XZ,public: virtual __thiscall VertexBufferVectorGraphicsData::~VertexBufferVectorGraphicsData(void),VertexBufferVectorGraphicsData::~VertexBufferVectorGraphicsData,.text

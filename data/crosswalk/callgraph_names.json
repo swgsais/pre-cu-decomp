@@ -1,0 +1,10 @@
+{
+ "schemaVersion": 1,
+ "accepted": 2,
+ "strong": 0,
+ "rounds": [
+  2
+ ],
+ "minCallers": 1,
+ "minShare": 0.8
+}

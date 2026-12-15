@@ -1,0 +1,14 @@
+{
+  "schemaVersion": 1,
+  "role": "lineage-reference",
+  "repository": "SWGSource client-tools lineage (restoration fork)",
+  "branch": "x64-dx11",
+  "commit": "f82a52e6e8a5d97654ca736c145c362c10909cae",
+  "localPathHint": "<lineage-root>",
+  "notes": [
+    "Later-era SWGSource client lineage (post-NGE engine, x64/DX11 port).",
+    "Used for class/function naming, type layout hints and as the seed text for reconstruction.",
+    "Never authoritative over the 0.0.119.798 target: every reconstructed unit is reconciled to target behavior.",
+    "Not vendored. The materializer copies only units listed in src/ manifests."
+  ]
+}

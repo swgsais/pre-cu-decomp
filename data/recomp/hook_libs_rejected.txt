@@ -1,0 +1,10 @@
+# libraries rejected whole by hook_libs.py; hook_funcs.py recovers per-function hooks except for ui (>40 breaking functions)
+ui
+clientUserInterface
+sharedObject
+sharedMath
+sharedGame
+sharedFoundation
+sharedUtility
+sharedFile
+unicode

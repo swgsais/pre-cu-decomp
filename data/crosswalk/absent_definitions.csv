@@ -1,0 +1,3 @@
+leaf,scope,reason
+GetPropertyGroups,external/3rd/library/ui,later-era UI property-group API; body review found the 2005 slot holds GetLinkPropertyNames in every reviewed class
+GetStaticPropertyGroups,external/3rd/library/ui,later-era UI property-group API; the function so named is the base GetLinkPropertyNames

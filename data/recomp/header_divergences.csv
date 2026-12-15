@@ -1,0 +1,10 @@
+class,member,change,evidence,confidence,note
+UIBaseObject,GetPropertyGroups,virtual removed,"RTTI vtable slot comparison (tools/python/vtable_names.py, data/crosswalk/vtable_layout_check.csv)",high,"lineage declares virtual; target vtable has no such slot. 85 declarations across 73 headers under src/external/3rd/library/ui"
+UIBaseObject,GetCategories,virtual removed,"same",high,"declared in several classes of the hierarchy; all removed"
+UIBaseObject,GetPropertiesInCategory,virtual removed,"same",high,"declared in several classes of the hierarchy; all removed"
+UIWidget,RenderText,virtual removed,"same",high,"declared in several classes of the hierarchy; all removed"
+UIWidget,WrapChildren,virtual removed,"same",high,"declared in several classes of the hierarchy; all removed"
+UIPage,GetPreviousChild,virtual removed,"same",high,"declared in several classes of the hierarchy; all removed"
+UIPage,GetNextChild,virtual removed,"same",high,"declared in several classes of the hierarchy; all removed"
+UIDeformerRotate,Notify,redundant virtual removed,"layout checker counted a secondary-base override as a new slot; header-computed slots now 37 = binary",high,"override of a virtual from a secondary base keeps its slot"
+UIDeformerWave,Notify,redundant virtual removed,"same",high,"declared in several classes of the hierarchy; all removed"

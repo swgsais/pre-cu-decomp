@@ -1,0 +1,6 @@
+# libraries whose hooks crash the hybrid client (layout/vtable/global state differs from the target)
+# one library name per line; matched against the registry unit path
+clientParticle
+clientGraphics
+clientSkeletalAnimation
+clientAudio
