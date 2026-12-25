@@ -1,0 +1,94 @@
+verdict	va	name	target_slots	replacement_slots
+shifted	0x0053B8F0	ShipObject::getCurrentSpeed	30	40
+shifted	0x0055EA60	ClientWorldNamespace::NoSkeletalAppearanceFilter::operator()	78	80
+shifted	0x005A6A20	StartTrailsAction::killTrailAppearances	18 3C 0	18 38 0
+shifted	0x005FBF40	HardpointTargetAction::killTarget	18 3C	18 38
+shifted	0x0062A940	PlayerCreatureController::shouldApplyAnimationDrivenLocomotion	40 5C	3C 5C
+shifted	0x00638F40	CreatureController::initializeAnimationController	78	80
+shifted	0x00640250	TangibleObject::canAttackPlayer	A0	B0
+shifted	0x00640260	TangibleObject::isEnemy	A0	B0
+shifted	0x00640270	TangibleObject::isSameFaction	A4 A4 A4	B8 B8 B8
+shifted	0x00640480	TangibleObject::setTestDamageLevel	3C	38
+shifted	0x00641430	Archive::AutoDeltaVariableCallback<int,TangibleObject::Callbacks::DefaultCallback<TangibleObject::Messages::MaxHitPointsModified,int>,TangibleObject>::unpack	C B0	C C4
+shifted	0x00643360	Archive::AutoDeltaVariableCallback<int,TangibleObject::Callbacks::DefaultCallback<TangibleObject::Messages::ConditionModified,int>,TangibleObject>::unpack	C AC	C C0
+shifted	0x0064E570	LightsaberAppearance::addCustomizationVariables	30 30	34 34
+shifted	0x006C8170	WaterTestAppearance::getSphere	14	18
+shifted	0x006F2540	ClientSynchronizedUi::applyBaselines	C 4	8 4
+shifted	0x006F3200	ClientSharedObjectTemplateInterface::isShipObject	40 74	3C 74
+shifted	0x006F3240	ClientSharedObjectTemplateInterface::getShipChassisType	40 74	3C 74
+shifted	0x006F3270	ClientSharedObjectTemplateInterface::getShipComponentCrc	40 74	3C 74
+shifted	0x00715320	ClientManufactureSchematicSynchronizedUi::setCustomizationInfo	1C 38	1C 34
+shifted	0x00788100	DetailAppearance::setCustomizationData	2C	30
+shifted	0x00790A50	ShaderAppearance::getSphere	14	18
+shifted	0x00791850	RibbonAppearance::getSphere	4C	50
+shifted	0x007930F0	BeamAppearance::setCustomizationData	24	28
+shifted	0x00793110	BeamAppearance::addCustomizationVariables	28	2C
+shifted	0x00795380	RibbonTrailAppearance::getSphere	4C	50
+shifted	0x00796120	TrailAppearance::getSphere	4C	50
+shifted	0x007A0560	ComponentAppearance::setAlpha	24	28
+shifted	0x007A0FA0	ComponentAppearance::setTexture	64	68
+shifted	0x007A10A0	ComponentAppearance::setShadowBlobAllowed	68	6C
+shifted	0x00842B70	ClientStaticRadialFloraManager::StaticRadialNode::draw	24	28
+shifted	0x00843CD0	CelestialObject::setAlpha	24 24	28 28
+shifted	0x0084BAD0	ClientProceduralTerrainAppearance::setChunkLotShader	178	190
+shifted	0x0086B100	TextureRendererShaderPrimitive::getDepthSquaredSortKey	14	18
+shifted	0x0086B110	TextureRendererShaderPrimitive::getVertexBufferSortKey	18	1C
+shifted	0x0086B170	TextureRendererShaderPrimitive::prepareToDraw	1C	20
+shifted	0x0086B190	TextureRendererShaderPrimitive::setCustomizationData	4 24	4 28
+shifted	0x0086B1E0	TextureRendererShaderPrimitive::addCustomizationVariables	8 28	8 2C
+shifted	0x0086B230	TextureRendererShaderPrimitive::calculateSkinnedGeometryNow	2C	30
+shifted	0x0086B240	TextureRendererShaderPrimitive::setSkinningMode	30	34
+shifted	0x0086B260	TextureRendererShaderPrimitive::isReady	34 10	38 10
+shifted	0x0086B2A0	TextureRendererShaderPrimitive::collide	38	3C
+shifted	0x009C5CB0	CuiWorkspace::updateGlowRect	B4 78 B4	B4 B4 78
+shifted	0x00AA32C0	CrcLowerString::setString	10	C
+shifted	0x00AA3370	CrcLowerString::operator=	4 C	4 10
+shifted	0x00B22FF0	Object::stealAppearance	54 28	58 2C
+shifted	0x00B2C520	Appearance::isAlive	A8	B0
+shifted	0x00B5C3B0	TerrainObject::getChunkWidthInMeters	E8	FC
+shifted	0x00B5C3C0	TerrainObject::getMapWidthInMeters	E4	F8
+shifted	0x00B5C3E0	TerrainObject::getNumberOfChunks	EC	100
+shifted	0x00B5CA60	TerrainObject::preRender	10C	120
+shifted	0x00B5CA80	TerrainObject::postRender	110	124
+shifted	0x00B5CB10	TerrainObject::getPauseEnvironment	11C	130
+shifted	0x00B5CB20	TerrainObject::setPauseEnvironment	120	134
+shifted	0x00B5CB40	TerrainObject::getEnvironmentCycleTime	124	138
+shifted	0x00B5CB50	TerrainObject::getClearColor	128	13C
+shifted	0x00B5CB70	TerrainObject::getFogColor	12C	140
+shifted	0x00B5CB90	TerrainObject::getFogDensity	130	144
+shifted	0x00B5CBD0	TerrainObject::setTime	13C	150
+shifted	0x00B5CBF0	TerrainObject::isDay	140	154
+shifted	0x00B5CC00	TerrainObject::addClearCollidableFloraObject	144	15C
+shifted	0x00B5CC20	TerrainObject::removeClearCollidableFloraObject	148	160
+shifted	0x00B5CC40	TerrainObject::addClearNonCollidableFloraObject	14C	164
+shifted	0x00B5CC60	TerrainObject::removeClearNonCollidableFloraObject	150	168
+shifted	0x00B5CDF0	TerrainObject::isPassable	DC	EC
+shifted	0x00B5CE10	TerrainObject::isPassableForceChunkCreation	E0	F0
+shifted	0x00B5CE30	TerrainObject::getPolygonSoup	164	17C
+shifted	0x00B5CE50	TerrainObject::invalidateRegion	168	180
+shifted	0x00B5CE70	TerrainObject::purgeChunks	174	18C
+shifted	0x00B5D120	ProceduralTerrainAppearance::Chunk::_prepareForDelete	190	1A8
+shifted	0x00B5DCC0	ProceduralTerrainAppearance::getChunkHeight	178	190
+shifted	0x00B5DD80	ProceduralTerrainAppearance::createChunk	EC 18C EC F4 F8 188 188	100 1A4 100 108 10C 1A0 1A0
+shifted	0x00B5DE70	ProceduralTerrainAppearance::findFirstRenderableChunk	F4 F8 17C	108 10C 194
+shifted	0x00B5DEB0	ProceduralTerrainAppearance::findFirstRenderableChunk2D	F4 F8 17C	108 10C 194
+shifted	0x00B5DEF0	ProceduralTerrainAppearance::findChunk	F4 F8 178	108 10C 190
+shifted	0x00B62880	TerrainModificationHelper::setPosition	30	38
+shifted	0x00B628F0	TerrainModificationHelper::setRotation	34	3C
+shifted	0x00B63D20	TerrainGenerator::Layer::affect	18 1C 24 14 10 14 18	18 1C 34 14 10 14 18
+shifted	0x00B73800	BoundaryPoly::replacePoint	38	40
+shifted	0x00B73830	BoundaryPoly::removePoint	38	40
+shifted	0x00B73A20	BoundaryPoly::translate	38	40
+shifted	0x00B73A60	BoundaryPoly::scale	38	40
+shifted	0x00B74A80	BoundaryPolyline::setWidth	38	40
+shifted	0x00B7D350	ServerProceduralTerrainAppearance::CollisionChunkSorter::operator()	14 38 14 38	18 38 18 38
+shifted	0x00B7EF20	ServerProceduralTerrainAppearance::getTerrainType	B8 C8	C0 D4
+shifted	0x00B7FD00	ServerProceduralTerrainAppearance::findFirstRenderableChunk	178	190
+shifted	0x00B88FE0	AffectorFloraStatic::affect	1C	24
+shifted	0x00B89850	AffectorFloraDynamic::affect	1C	24
+shifted	0x00FF0090	SwgCuiOptBase::OnButtonPressed	38	3C
+shifted	0x00FF00B0	SwgCuiOptBase::onConfirmResetDefaultsClosed	38	3C
+shifted	0x0119FAD0	ShipComponentDescriptor::setCompatibility	10	C
+shifted	0x01290D40	DoorObject::scheduleForAlter	3C	38
+shifted	0x0139D5E0	Intro::setCameraHardpointName	4 10	4 C
+shifted	0x013BC050	CuiInputBox::handleResult	9C	C4

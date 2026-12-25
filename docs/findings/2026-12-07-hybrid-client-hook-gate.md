@@ -264,6 +264,9 @@ not yet re-measured with the working input path. Keyboard navigation is now a vi
 
 ## Avatar-creation transition gate (2026-12-08)
 
+**Superseded.** The PASS below is not valid: the single Enter never reached the galaxy
+list. See `2026-12-25-hook-vtable-slot-shift.md`.
+
 `hook_login_gate.py --crash-oracle --advance` sends one Enter (`SendInput`
 scan codes) on the galaxy list and fails if the client dies. Against local
 Core3 the hooked client crashed in `SwgCuiAvatarCreation::createPlayerModel`
