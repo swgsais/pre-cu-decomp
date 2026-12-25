@@ -53,7 +53,8 @@ original function and its replacement. It needs no client run and takes a few se
 | Different number of calls | 79 |
 | Not checked (address missing from the function table) | 3 |
 
-The 93 are in `data/recomp/hook_vslot_shifted.tsv`. The clearest groups are
+The table is the result before the fixes below; `data/recomp/hook_vslot_shifted.tsv` now
+lists the 65 that remain. The clearest groups are
 `TextureRendererShaderPrimitive` (+4), the `Appearance` family (mostly +4), `TerrainObject`
 (+0x10 to +0x18), `ProceduralTerrainAppearance`, `TangibleObject`, `BoundaryPoly` and
 `AffectorFlora*`. A row is a lead, not proof: a few may only be reordered instructions
@@ -63,12 +64,42 @@ a different number of calls were not reviewed.
 These hooks passed the galaxy-list gate, so that gate does not catch a wrong slot in code
 it never reaches.
 
+## Fixes (same day)
+
+| Step | Shifted | Same |
+|---|---|---|
+| Before | 93 | 345 |
+| `ShaderPrimitive` fixed | 79 | 359 |
+| `Appearance` fixed | 65 | 373 |
+
+No hook moved from "same" to "shifted" in either step. The DLL builds and its test load
+succeeds. **It has not been run in the client**, so the crash is not yet shown to be fixed.
+
+`ShaderPrimitive`: removed the virtual `getRadius`, its overrides, and the data member
+`m_radius`. Observed in the target: 19 slots; the constructor `0x00779430` writes only the
+vtable pointer; `TextureRendererShaderPrimitive` reads its inner primitive at `+4`, where the
+old build read `+8`; and `ShaderPrimitiveSorter::add` has no radius or clip-rectangle code, so
+that code was removed too. Inferred: where `startCompositing` used the radius, the source now
+uses 0.
+
+`Appearance`: removed the virtual `getSelectionExtent` and made `renderReticle` non-virtual.
+Observed in the target: 45 slots, `getExtent` at slot 5, and `getRadarShape` directly after
+the single render slot 27 (`renderShadowBlob`).
+
+## No-focus test mode
+
+`SWGRECOMP_NOFOCUS=1` makes the hook DLL keep the client window off screen and inactive, and
+take keys from a shared-memory section instead of the keyboard. `tools/python/nofocus.py`
+writes the keys and captures the window, and `hook_login_gate.py --no-focus` uses both. It
+refuses to start if a client is already running. The code builds and loads; **no client run
+has used it yet**.
+
 ## Next
 
-1. Remove `getRadius` from the virtual slots of `ShaderPrimitive` and its overrides, then
-   rebuild and rerun this check. The nine `TextureRendererShaderPrimitive` rows should clear.
-2. Repeat for `Appearance` and `TerrainObject`, comparing each header with
-   `data/rtti/vtable_slots.csv`.
+1. Fix `SharedTerrainAppearance` / `ProceduralTerrainAppearance` (+8 to +0x10, from slot
+   offset 0xDC), then `TangibleObject`, `BoundaryPoly` / `BoundaryPolyline` and `AffectorFlora*`,
+   comparing each header with `data/rtti/vtable_slots.csv`.
+2. Run the login gate with `--no-focus` and `--advance`, first without hooks as a control.
 3. Until a class is fixed, keep its shifted hooks out of `hook_allow.txt`. The list is
    unchanged here because a change needs a gate pass.
 4. Run the check before every gate run.

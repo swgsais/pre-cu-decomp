@@ -267,6 +267,189 @@ static DWORD WINAPI r1Thread(LPVOID)
 	return 0;
 }
 
+// ---- no-focus mode (SWGRECOMP_NOFOCUS=1) ---------------------------------------------
+// Lets a gate drive the client while the user keeps working. The window is created off
+// screen without activation, the cursor is never moved or clipped, message boxes go to
+// the log, and DirectInput reports ONLY the events a test writes to the shared section
+// "Local\swgrecomp_keys". Real keys and mouse input never reach the client.
+// All changes are inside this process: import slots of the exe and of the graphics
+// plugin (s20x_r.dll, which shows and moves the window), and DirectInput vtables.
+struct NfKeys { volatile LONG head; DWORD ev[256]; };     // ev = DIK code | 0x80000000 when pressed
+static NfKeys *g_nfKeys = 0;
+static LONG g_nfTail = 0;
+static void *g_nfKeyboard = 0;
+static HWND g_nfWindow = 0;
+
+static void *nfPatch(DWORD slot, void *fn)
+{
+	DWORD old, prev = *(DWORD *)slot;
+	if (prev == (DWORD)fn || !VirtualProtect((void *)slot, 4, PAGE_EXECUTE_READWRITE, &old)) return 0;
+	*(DWORD *)slot = (DWORD)fn;
+	VirtualProtect((void *)slot, 4, old, &old);
+	return (void *)prev;
+}
+
+static int nfOffscreen() { return GetSystemMetrics(SM_XVIRTUALSCREEN) + GetSystemMetrics(SM_CXVIRTUALSCREEN) + 64; }
+
+typedef HWND (WINAPI *NfCreateWindow)(DWORD, LPCSTR, LPCSTR, DWORD, int, int, int, int, HWND, HMENU, HINSTANCE, LPVOID);
+static NfCreateWindow g_nfCreateWindow;
+static HWND WINAPI nfCreateWindow(DWORD ex, LPCSTR cls, LPCSTR name, DWORD style, int x, int y, int w, int h, HWND parent, HMENU menu, HINSTANCE inst, LPVOID param)
+{
+	if (parent || (style & WS_CHILD) || g_nfWindow) return g_nfCreateWindow(ex, cls, name, style, x, y, w, h, parent, menu, inst, param);
+	int const left = nfOffscreen();
+	HWND wnd = g_nfCreateWindow(ex | WS_EX_NOACTIVATE | WS_EX_TOOLWINDOW, cls, name, style & ~WS_VISIBLE, left, 0, w, h, parent, menu, inst, param);
+	if (wnd)
+	{
+		if (style & WS_VISIBLE)
+			SetWindowPos(wnd, HWND_BOTTOM, 0, 0, 0, 0, SWP_NOMOVE | SWP_NOSIZE | SWP_NOACTIVATE | SWP_SHOWWINDOW);
+		PostMessageA(wnd, WM_ACTIVATEAPP, TRUE, 0);   // the client's own focus flag, not the real focus
+		PostMessageA(wnd, WM_ACTIVATE, WA_ACTIVE, 0);
+		g_nfWindow = wnd;
+	}
+	logf_("NOFOCUS window=%08lX left=%d\n", (DWORD)wnd, left);
+	return wnd;
+}
+static int WINAPI nfMessageBox(HWND, LPCSTR text, LPCSTR, UINT)
+{
+	char msg[300];
+	lstrcpynA(msg, text ? text : "", 280);
+	for (char *c = msg; *c; ++c) if (*c == '\r' || *c == '\n') *c = ' ';
+	logf_("NOFOCUS message box: %s\n", msg);
+	return IDOK;
+}
+static BOOL WINAPI nfSetCursorPos(int, int) { return TRUE; }
+static BOOL WINAPI nfClipCursor(const RECT *) { return TRUE; }
+static HWND WINAPI nfGetActiveWindow() { return g_nfWindow; }
+static SHORT WINAPI nfKeyState(int) { return 0; }
+static BOOL WINAPI nfKeyboardState(PBYTE state) { for (int i = 0; i < 256; ++i) state[i] = 0; return TRUE; }
+static VOID WINAPI nfKeybdEvent(BYTE, BYTE, DWORD, ULONG_PTR) {}
+static BOOL WINAPI nfSystemParameters(UINT action, UINT a, PVOID p, UINT flags)
+{
+	// Answer reads only; a test must not change system settings.
+	switch (action)
+	{
+		case SPI_GETMOUSE: case SPI_GETSTICKYKEYS: case SPI_GETTOGGLEKEYS: case SPI_GETFILTERKEYS: case SPI_GETWORKAREA:
+		case SPI_GETSCREENSAVEACTIVE: case SPI_GETKEYBOARDDELAY: case SPI_GETKEYBOARDSPEED: case SPI_GETWHEELSCROLLLINES:
+			return SystemParametersInfoA(action, a, p, 0);
+	}
+	logf_("NOFOCUS ignored SystemParametersInfo action %u\n", action);
+	(void)flags;
+	return TRUE;
+}
+
+// IDirectInputDevice8 methods, called with the interface pointer as the first argument.
+struct NfEvent { DWORD ofs, data, time, seq; UINT_PTR app; };
+static HRESULT WINAPI nfAcquire(void *) { return S_OK; }
+static HRESULT WINAPI nfSetCooperativeLevel(void *, HWND, DWORD) { return S_OK; }
+static HRESULT WINAPI nfGetDeviceState(void *, DWORD size, LPVOID data) { for (DWORD i = 0; i < size; ++i) ((BYTE *)data)[i] = 0; return S_OK; }
+static HRESULT WINAPI nfGetDeviceData(void *self, DWORD size, void *out, DWORD *count, DWORD)
+{
+	DWORD n = 0;
+	if (self == g_nfKeyboard && g_nfKeys && out && size == sizeof(NfEvent))
+		for (; n < *count && g_nfTail != g_nfKeys->head; ++n, ++g_nfTail)
+		{
+			DWORD const ev = g_nfKeys->ev[g_nfTail & 255];
+			NfEvent &e = ((NfEvent *)out)[n];
+			e.ofs = ev & 0xFF; e.data = (ev >> 31) ? 0x80 : 0; e.time = GetTickCount(); e.seq = (DWORD)g_nfTail + 1; e.app = 0;
+		}
+	*count = n;
+	return S_OK;
+}
+typedef HRESULT (WINAPI *NfCreateDevice)(void *, const GUID &, void **, void *);
+static NfCreateDevice g_nfCreateDevice;
+static HRESULT WINAPI nfCreateDevice(void *self, const GUID &guid, void **out, void *outer)
+{
+	HRESULT const hr = g_nfCreateDevice(self, guid, out, outer);
+	if (FAILED(hr)) return hr;
+	if (guid.Data1 == 0x6F1D2B61) g_nfKeyboard = *out;       // GUID_SysKeyboard
+	DWORD const vt = *(DWORD *)*out;
+	nfPatch(vt + 7 * 4, (void *)nfAcquire);
+	nfPatch(vt + 9 * 4, (void *)nfGetDeviceState);
+	nfPatch(vt + 10 * 4, (void *)nfGetDeviceData);
+	nfPatch(vt + 13 * 4, (void *)nfSetCooperativeLevel);
+	return hr;
+}
+typedef HRESULT (WINAPI *NfDirectInputCreate)(HINSTANCE, DWORD, const GUID &, void **, void *);
+static NfDirectInputCreate g_nfDirectInputCreate;
+static HRESULT WINAPI nfDirectInputCreate(HINSTANCE inst, DWORD ver, const GUID &iid, void **out, void *outer)
+{
+	HRESULT const hr = g_nfDirectInputCreate(inst, ver, iid, out, outer);
+	if (SUCCEEDED(hr))
+	{
+		void *const old = nfPatch(*(DWORD *)*out + 3 * 4, (void *)nfCreateDevice);
+		if (old) g_nfCreateDevice = (NfCreateDevice)old;
+	}
+	return hr;
+}
+
+// Replacements for modules loaded later (the graphics plugin).
+static BOOL WINAPI nfSetWindowPos(HWND wnd, HWND after, int x, int y, int w, int h, UINT flags)
+{
+	if (wnd != g_nfWindow) return SetWindowPos(wnd, after, x, y, w, h, flags);
+	return SetWindowPos(wnd, HWND_BOTTOM, nfOffscreen(), 0, w, h, (flags | SWP_NOACTIVATE) & ~(SWP_NOMOVE | SWP_NOZORDER));
+}
+static LONG WINAPI nfSetWindowLong(HWND wnd, int index, LONG value)
+{
+	if (wnd == g_nfWindow && index == GWL_EXSTYLE) value |= WS_EX_NOACTIVATE | WS_EX_TOOLWINDOW;
+	return SetWindowLongA(wnd, index, value);
+}
+
+static void nfPatchImports(HMODULE mod)
+{
+	BYTE *const base = (BYTE *)mod;
+	IMAGE_NT_HEADERS *nt = (IMAGE_NT_HEADERS *)(base + ((IMAGE_DOS_HEADER *)base)->e_lfanew);
+	IMAGE_DATA_DIRECTORY const dir = nt->OptionalHeader.DataDirectory[IMAGE_DIRECTORY_ENTRY_IMPORT];
+	if (!dir.VirtualAddress) return;
+	for (IMAGE_IMPORT_DESCRIPTOR *d = (IMAGE_IMPORT_DESCRIPTOR *)(base + dir.VirtualAddress); d->Name; ++d)
+	{
+		if (lstrcmpiA((const char *)(base + d->Name), "user32.dll") || !d->OriginalFirstThunk) continue;
+		DWORD const *names = (DWORD const *)(base + d->OriginalFirstThunk);
+		for (DWORD i = 0; names[i]; ++i)
+		{
+			if (names[i] & IMAGE_ORDINAL_FLAG32) continue;
+			const char *n = (const char *)((IMAGE_IMPORT_BY_NAME *)(base + names[i]))->Name;
+			void *fn = !lstrcmpA(n, "SetWindowPos") ? (void *)nfSetWindowPos
+				: !lstrcmpA(n, "SetWindowLongA") ? (void *)nfSetWindowLong
+				: !lstrcmpA(n, "GetForegroundWindow") ? (void *)nfGetActiveWindow : 0;
+			if (fn && nfPatch((DWORD)(base + d->FirstThunk) + i * 4, fn)) logf_("NOFOCUS %s patched in %08lX\n", n, (DWORD)base);
+		}
+	}
+}
+
+typedef HMODULE (WINAPI *NfLoadLibrary)(LPCSTR);
+static NfLoadLibrary g_nfLoadLibrary;
+static HMODULE WINAPI nfLoadLibrary(LPCSTR name)
+{
+	HMODULE const mod = g_nfLoadLibrary(name);
+	const char *file = name;
+	for (const char *c = name; c && *c; ++c) if (*c == '\\' || *c == '/') file = c + 1;
+	char p[5];
+	lstrcpynA(p, file ? file : "", 5);
+	if (mod && (!lstrcmpiA(p, "s205") || !lstrcmpiA(p, "s206") || !lstrcmpiA(p, "s207"))) nfPatchImports(mod);
+	return mod;
+}
+
+static void nfInstall()
+{
+	HANDLE map = CreateFileMappingA(INVALID_HANDLE_VALUE, 0, PAGE_READWRITE, 0, sizeof(NfKeys), "Local\\swgrecomp_keys");
+	if (map) g_nfKeys = (NfKeys *)MapViewOfFile(map, FILE_MAP_ALL_ACCESS, 0, 0, sizeof(NfKeys));
+	if (g_nfKeys) g_nfTail = g_nfKeys->head;
+	// Import slots: data/target/imports.csv.
+	g_nfDirectInputCreate = (NfDirectInputCreate)nfPatch(0x015DC02C, (void *)nfDirectInputCreate);
+	nfPatch(0x015DC294, (void *)nfKeyState);              // GetAsyncKeyState
+	nfPatch(0x015DC2BC, (void *)nfKeyState);              // GetKeyState
+	nfPatch(0x015DC2C4, (void *)nfKeyboardState);
+	nfPatch(0x015DC2D0, (void *)nfMessageBox);
+	g_nfCreateWindow = (NfCreateWindow)nfPatch(0x015DC2E4, (void *)nfCreateWindow);
+	nfPatch(0x015DC2F8, (void *)nfSetCursorPos);
+	nfPatch(0x015DC304, (void *)nfClipCursor);
+	nfPatch(0x015DC308, (void *)nfGetActiveWindow);
+	nfPatch(0x015DC2A0, (void *)nfKeybdEvent);
+	nfPatch(0x015DC2F4, (void *)nfSystemParameters);
+	g_nfLoadLibrary = (NfLoadLibrary)nfPatch(0x015DC26C, (void *)nfLoadLibrary);
+	logf_("NOFOCUS on, keys=%s\n", g_nfKeys ? "ok" : "FAILED");
+}
+
 static void install()
 {
 	AddVectoredExceptionHandler(1, crashLogger);
@@ -301,6 +484,9 @@ static void install()
 		logf_("refusing: exe not at 0x00400000\n");
 		return;
 	}
+
+	char nofocus[8];
+	if (GetEnvironmentVariableA("SWGRECOMP_NOFOCUS", nofocus, sizeof nofocus)) nfInstall();
 
 	unsigned done = 0;
 	for (unsigned i = lo; i < hi; ++i)

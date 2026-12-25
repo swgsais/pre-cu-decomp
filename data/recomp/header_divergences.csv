@@ -8,3 +8,7 @@ UIPage,GetPreviousChild,virtual removed,"same",high,"declared in several classes
 UIPage,GetNextChild,virtual removed,"same",high,"declared in several classes of the hierarchy; all removed"
 UIDeformerRotate,Notify,redundant virtual removed,"layout checker counted a secondary-base override as a new slot; header-computed slots now 37 = binary",high,"override of a virtual from a secondary base keeps its slot"
 UIDeformerWave,Notify,redundant virtual removed,"same",high,"declared in several classes of the hierarchy; all removed"
+ShaderPrimitive,getRadius,virtual removed,target vtable 0x015E385C has 19 slots; call displacements in 0x0086B110 and 0x0086B170,high,overrides removed too; docs/findings/2026-12-25-hook-vtable-slot-shift.md
+ShaderPrimitive,m_radius,data member removed,target constructor 0x00779430 writes only the vtable pointer; derived class reads its first member at +4,high,clip-rectangle code in ShaderPrimitiveSorter::add removed; radius in startCompositing set to 0 (inferred)
+Appearance,getSelectionExtent,virtual removed,target vtable has 45 slots with getExtent at slot 5; hook_vslot_check.py,high,also removed from ParticleEffectAppearance
+Appearance,renderReticle,made non-virtual,target has one render slot (27 renderShadowBlob) directly before getRadarShape,high,overrides in MeshAppearance and ClientChunk made non-virtual
