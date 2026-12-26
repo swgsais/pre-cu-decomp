@@ -150,8 +150,24 @@ Hooks with shifted fields went from 79 to 69 and hooks with wrong argument bytes
 parked hooks returned. The login gate passed with 2,851 hooks listed and a picture difference of
 1.6.
 
+## Target status windows
+
+`SwgCuiMfdStatusBar`, `SwgCuiStatusGround` and `SwgCuiAllTargets` were rewritten from the target's
+functions (0x00E16280 to 0x00E17110, 0x00BCE260 to 0x00BD0550 and 0x00FD4FB0 to 0x00FD7260). The
+later source had replaced them with skins, con icons, hover targets and a ham enhance state.
+
+- `TangibleObject` 0x2F0 is a vector of `CachedNetworkId`. Its first entry is the target the combat
+  arrow points at, so the field is now called `m_defenders`. The type is observed, the name is
+  inferred. An earlier note took it for a passenger list.
+- The target's attribute bars use the maximum minus the wounds. `getCurrentMaxAttribute` now does.
+- `SwgCuiAllTargets` keeps inactive status pages in a list (0x88) and uses them again.
+
+Hooks with shifted fields went from 69 to 59. Ten parked hooks returned. The login gate passed with
+2,861 hooks listed and a picture difference of 2.1. The gate logs in and compares the picture; it
+does not select a target, so the target windows have only been checked by layout and by reading.
+
 ## Next
 
-1. The window classes that `vtable_compare.py` and the field check still list, starting with
-   `SwgCuiMfdStatusBar`, `SwgCuiStatusGround` and `SwgCuiAllTargets`.
+1. The window classes that `vtable_compare.py` and the field check still list: the container and
+   inventory windows, the HUD window manager, the radar, the group windows and the message box.
 2. Run the three hook checks, `hook_unpark.py` and the gate after each group.
