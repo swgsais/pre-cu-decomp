@@ -3,10 +3,10 @@
   "registryRows": 161123,
   "byStatus": {
     "unmapped": 0,
-    "named": 132552,
+    "named": 132545,
     "source-matched": 62,
     "divergent": 19,
-    "reconstructed": 28490,
+    "reconstructed": 28497,
     "verified": 0
   },
   "ghidraFunctions": 315545,

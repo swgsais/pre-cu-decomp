@@ -95,12 +95,28 @@ writes the keys and captures the window, and `hook_login_gate.py --no-focus` use
 refuses to start if a client is already running. Its first client run (2026-12-26) worked without
 taking the focus.
 
+## Comparing whole vtables
+
+The slot check only sees slots a hook happens to use. Comparing every vtable the target's RTTI
+gives (`data/rtti/vtable_slots.csv`) with the compiler's own layout dump finds the cause directly:
+`tools/python/vtable_compare.py`. A few base classes explained most differences.
+
+| Measure | Before | After |
+|---|---|---|
+| Classes whose vtable differs | 92 | 32 |
+| Hooks with shifted slots | 60 | 48 |
+| Hooks with shifted fields | 205 | 108 |
+| Hooks with wrong argument bytes | 12 | 8 |
+
+Main fixes, observed in the target's vtables: `Object::detachFromParent` is slot 14 (0x00B237B0),
+there is no virtual `getObjectInfo`, `Controller` has no `as*` conversion pairs, and
+`ClientObject::asWeaponObject`, `ClientObject::asCellObject` and `CuiMediator::loadSizeLocation`
+are not virtual. `tools/python/hook_unpark.py` then returned 109 parked hooks to the allow list.
+The login gate passed with 2,771 hooks listed and a picture difference of 2.1 against the
+unhooked control.
+
 ## Next
 
-1. Fix `SharedTerrainAppearance` / `ProceduralTerrainAppearance` (+8 to +0x10, from slot
-   offset 0xDC), then `TangibleObject`, `BoundaryPoly` / `BoundaryPolyline` and `AffectorFlora*`,
-   comparing each header with `data/rtti/vtable_slots.csv`.
-2. Run the login gate with `--no-focus` and `--advance`, first without hooks as a control.
-3. Until a class is fixed, keep its shifted hooks out of `hook_allow.txt`. The list is
-   unchanged here because a change needs a gate pass.
-4. Run the check before every gate run.
+1. Terrain classes, then `GroundEnvironment`, then the window classes that
+   `vtable_compare.py` still lists.
+2. Run the three hook checks, `hook_unpark.py` and the gate after each group.
