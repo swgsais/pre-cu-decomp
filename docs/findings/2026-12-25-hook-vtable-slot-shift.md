@@ -133,8 +133,25 @@ that use it (0x00B63490 to 0x00B65F80). Check the registry before removing somet
 72 parked hooks returned and one (0x0084BF30) was parked until `GroundEnvironment` is done. The
 login gate passed with 2,842 hooks listed and a picture difference of 2.1.
 
+## Environment classes
+
+`GroundEnvironment`, `EnvironmentBlock` and `Light` now have the target's layout. What the later
+source had added, and the target does not have:
+
+- `GroundEnvironment` was a singleton with sky boxes, faction environments and distant appearances.
+  In the target `ClientProceduralTerrainAppearance` owns it at 0x1D0. Only the reference camera,
+  the reference object, the weather index and the fog switch are static.
+- `Light` (0x128 bytes) had back and tangent colours, ghost lights and a multi-cell point type.
+  Its accessors are inline, so none of the three hook checks reports a wrong `Light` size.
+- `ShadowVolume::renderShadowAlpha` (0x0078D990) uses the interior or exterior shadow colour only.
+  `ShadowManager` has no time of day.
+
+Hooks with shifted fields went from 79 to 69 and hooks with wrong argument bytes from 4 to 0. Nine
+parked hooks returned. The login gate passed with 2,851 hooks listed and a picture difference of
+1.6.
+
 ## Next
 
-1. `GroundEnvironment`, `Light` and `EnvironmentBlock`, then the window classes that
-   `vtable_compare.py` still lists.
+1. The window classes that `vtable_compare.py` and the field check still list, starting with
+   `SwgCuiMfdStatusBar`, `SwgCuiStatusGround` and `SwgCuiAllTargets`.
 2. Run the three hook checks, `hook_unpark.py` and the gate after each group.

@@ -15,15 +15,6 @@ va	name	failed_checks
 0x00845C80	GroundEnvironment::setReferenceObject	arguments
 0x00845C90	GroundEnvironment::setWeatherIndex	arguments
 0x00845CA0	GroundEnvironment::setEnableFog	arguments
-0x00846B50	GroundEnvironment::getClearColor	field
-0x00846BC0	GroundEnvironment::getHour	field
-0x00846BD0	GroundEnvironment::getMinute	field
-0x00846BF0	GroundEnvironment::setTime	field
-0x00846CB0	GroundEnvironment::getTerrainCloudShader	field
-0x00846CD0	GroundEnvironment::getCurrentInteriorEnvironmentBlock	field
-0x00846CF0	GroundEnvironment::setPaused	field
-0x0084AC20	ClientProceduralTerrainAppearance::getDpvsObject	field
-0x0084B640	ClientProceduralTerrainAppearance::createRadarShader	field
 0x0084DC40	SpaceEnvironment::disableEnvironmentForHyperspace	field
 0x00858340	ClientDynamicRadialFloraManager::DynamicRadialNode::shouldAlignToTerrain	field
 0x00896D00	CuiMessageBox::setTransitionTarget	field
