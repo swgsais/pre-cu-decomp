@@ -249,6 +249,15 @@ are parked with the reason `unresolved call` until the symbols resolve.
 Result: all seven wrong-slot hooks pass the slot check and are live; 2,875 hooks live, 61 parked.
 Login gate passed (figure difference 2.3).
 
+**Template readers and writers.** `archive/AutoDeltaByteStream.h` declares the
+stream-by-pointer templates `Archive::get<T>` / `put<T>` without a body, while most types define
+only the stream-by-reference functions. `recomp/harness/archive_bindings.cpp` (build glue, not
+reconstructed code) now gives 17 types that body. After it, 19 hooks still reach a trap
+(`ContainerInterface`, `SaddleManager`, `CutScene`, DPVS reference counting, terrain level of
+detail, `AttachmentData`, `ShipObject`, `get<char>`). Six hooks returned to the allow-list; the
+other 25 are no longer offered as hooks, because their bodies now reach rebuilt globals.
+2,881 hooks live; login gate passed.
+
 ## Next
 
 1. The window classes that `vtable_compare.py` and the field check still list: the container and

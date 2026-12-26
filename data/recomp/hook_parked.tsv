@@ -24,8 +24,6 @@ va	name	failed_checks
 0x0051FFC0	Archive::AutoVariable<NetworkId>::pack	unresolved call
 0x00520470	Archive::AutoVariable<NebulaLightningData>::pack	unresolved call
 0x00520490	Archive::AutoVariable<NebulaLightningData>::unpack	unresolved call
-0x005205F0	Archive::AutoVariable<PackedTransform>::pack	unresolved call
-0x00520660	Archive::AutoVariable<PackedTransform>::unpack	unresolved call
 0x00520770	Archive::AutoVariable<PackedRotationRate>::unpack	unresolved call
 0x00545670	Archive::AutoDeltaVariable<BitArray>::pack	unresolved call
 0x005456F0	Archive::AutoDeltaVariable<BitArray>::unpack	unresolved call
@@ -35,14 +33,10 @@ va	name	failed_checks
 0x006C52A0	Archive::AutoDeltaVariable<Location>::unpack	unresolved call
 0x006C5660	Archive::AutoDeltaVariable<Waypoint>::pack	unresolved call
 0x006C56E0	Archive::AutoDeltaVariable<Waypoint>::unpack	unresolved call
-0x00A47200	Archive::AutoDeltaVariable<SuiPageData>::pack	unresolved call
-0x00A47300	Archive::AutoDeltaVariable<SuiPageData>::unpack	unresolved call
 0x00AE8120	Archive::AutoVariable<Auction::ItemDataDetails>::pack	unresolved call
 0x00AE8140	Archive::AutoVariable<Auction::ItemDataDetails>::unpack	unresolved call
 0x00AF04E0	Archive::AutoVariable<ChatPersistentMessageToClientData>::pack	unresolved call
 0x00AF0500	Archive::AutoVariable<ChatPersistentMessageToClientData>::unpack	unresolved call
-0x00AF10D0	Archive::AutoVariable<ChatAvatarId>::pack	unresolved call
-0x00AF10F0	Archive::AutoVariable<ChatAvatarId>::unpack	unresolved call
 0x00AFFA40	Archive::AutoVariable<ChatRoomData>::pack	unresolved call
 0x00AFFA60	Archive::AutoVariable<ChatRoomData>::unpack	unresolved call
 0x0119AD80	Archive::AutoVariable<ProsePackage>::pack	unresolved call
