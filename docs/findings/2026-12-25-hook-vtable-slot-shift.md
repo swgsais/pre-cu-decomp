@@ -186,6 +186,25 @@ Hooks with shifted fields went from 59 to 55. Four parked hooks returned. The lo
 2,865 hooks listed and a picture difference of 2.0. The HUD actions themselves were compared by
 reading; the gate does not press them.
 
+## Small classes and records
+
+Thirty-three more hooks pass the checks after this batch (2,898 live, gate PASS, figure difference 1.7). Shifted fields fell from 55 to 22. Each change below was read from the target constructor or accessors before the source was edited.
+
+- `ResourceClassObject`: the friendly name is a plain `std::string` taken from the class-name column; there are no attribute ranges, and `setAttributesFromDataTable` is an empty virtual in the client.
+- `ResourceContainerObject`: quantity and maximum quantity are plain `AutoDeltaVariable<int>`; no name string id and no display name.
+- `ManufactureSchematicObject`: one more shared `AutoDeltaVariable<Unicode::String>` sits first (0x2A0). No client function reads it, so its name is a guess.
+- `CollisionProperty`: two floats after the footprint, the creature template's collision length and half of it plus the z offset.
+- `RadialGroup::FamilyChildData` and the dynamic flora node: width and height only, no random scale range. No hook check flagged this one, because the record is only reached through pointers.
+- `StructureFootprint`: no box test rectangle. `SpaceEnvironment`: no follow camera; the constructor also sets the planet halo scale.
+- `ClientDataFile` and the hover vehicle dynamics: no vehicle lightning effects.
+- `CuiTurntableAdapter`: a `UINotification` that turns the viewer from the UI clock, in milliseconds; 0x013CB290 is its `Notify`.
+- `CuiWidgetGroundRadar`: no background drawing and no stand-in texture. `CuiWidget3dObjectListViewer`: `m_renderObjectEffects` is a whole byte before the fit scale; the later-era members moved to the side table.
+- `FadingTextAppearance`: one constructor, a heavy-text flag in one byte, opacity that falls in a straight line, no screen-space placement.
+- `SwgCuiSplash`: three pages, the third chosen by locale and by the space expansion bit.
+- `Quest`, `SwgCuiPlanetMap`, `SwgCuiInventory`, `SwgCuiInventoryInfo`, `SwgCuiSpaceGroupLaunch`: later-era members moved to the side table for now.
+
+Two rows that still show as shifted are false alarms from inlining in our build: `ProceduralTerrainAppearance::Chunk::findSurface` and `GroupObject::getShipFormationSlotFromMember`. `GroupObject` itself still carries the later-era pickup timer and location after 0x38C; they go when the group window is rebuilt.
+
 ## Next
 
 1. The window classes that `vtable_compare.py` and the field check still list: the container and
