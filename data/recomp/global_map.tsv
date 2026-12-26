@@ -279,9 +279,9 @@ symbol	va	strong	other_strong	weak_agree
 ?ms_memoryBlockManager@AttackerTypeScriptSelector@ClientCombatPlaybackManager@@0PAVMemoryBlockManager@@A	0x0190A2BC	2	0	0
 ?ms_memoryBlockManager@RandomScriptSelector@ClientCombatPlaybackManager@@0PAVMemoryBlockManager@@A	0x0190A2C0	2	0	0
 ?ms_memoryBlockManager@SingleScriptSelector@ClientCombatPlaybackManager@@0PAVMemoryBlockManager@@A	0x0190A2C4	2	0	0
-?ms_memoryBlockManager@IntVariableFiller@ClientCombatPlaybackManager@@0PAVMemoryBlockManager@@A	0x0190A2C8	3	0	0
-?ms_memoryBlockManager@FloatVariableFiller@ClientCombatPlaybackManager@@0PAVMemoryBlockManager@@A	0x0190A2CC	3	0	0
-?ms_memoryBlockManager@StringVariableFiller@ClientCombatPlaybackManager@@0PAVMemoryBlockManager@@A	0x0190A2D0	3	0	0
+?ms_memoryBlockManager@IntVariableFiller@ClientCombatPlaybackManager@@0PAVMemoryBlockManager@@A	0x0190A2C8	4	0	0
+?ms_memoryBlockManager@FloatVariableFiller@ClientCombatPlaybackManager@@0PAVMemoryBlockManager@@A	0x0190A2CC	4	0	0
+?ms_memoryBlockManager@StringVariableFiller@ClientCombatPlaybackManager@@0PAVMemoryBlockManager@@A	0x0190A2D0	4	0	0
 ?ms_playbackScriptTemplateNames@ClientCombatPlaybackManager@@0V?$set@VCrcLowerString@@U?$less@VCrcLowerString@@@_STL@@V?$allocator@VCrcLowerString@@@3@@_STL@@A	0x0190A2F4	2	0	1
 ?ms_variableFillerBindingMap@ClientCombatPlaybackManager@@0V?$map@$$CBIUVariableFillerBinding@ClientCombatPlaybackManager@@U?$less@$$CBI@_STL@@V?$allocator@U?$pair@$$CBIUVariableFillerBinding@ClientCombatPlaybackManager@@@_STL@@@4@@_STL@@A	0x0190A304	2	0	0
 ?ms_scriptSelectorMap@ClientCombatPlaybackManager@@0V?$map@$$CBIPAVScriptSelector@ClientCombatPlaybackManager@@U?$less@$$CBI@_STL@@V?$allocator@U?$pair@$$CBIPAVScriptSelector@ClientCombatPlaybackManager@@@_STL@@@4@@_STL@@A	0x0190A314	2	0	1
@@ -439,7 +439,7 @@ symbol	va	strong	other_strong	weak_agree
 ?s_gameStart@CommunityManagerNamespace@@3_NA	0x01914213	2	0	1
 ?s_hideOfflineFriends@CommunityManagerNamespace@@3_NA	0x01914215	2	0	1
 ?s_resetColorCode@ClientTextManagerNamespace@@3V?$basic_string@_SV?$char_traits@_S@_STL@@V?$allocator@_S@2@@_STL@@A	0x01914218	2	0	0
-?s_coloredGameText@ClientTextManagerNamespace@@3V?$map@V?$basic_string@_SV?$char_traits@_S@_STL@@V?$allocator@_S@2@@_STL@@VColorCodedText@ClientTextManagerNamespace@@U?$less@V?$basic_string@_SV?$char_traits@_S@_STL@@V?$allocator@_S@2@@_STL@@@2@V?$allocator@U?$pair@$$CBV?$basic_string@_SV?$char_traits@_S@_STL@@V?$allocator@_S@2@@_STL@@VColorCodedText@ClientTextManagerNamespace@@@_STL@@@2@@_STL@@A	0x0191423C	2	0	2
+?s_coloredGameText@ClientTextManagerNamespace@@3V?$map@V?$basic_string@_SV?$char_traits@_S@_STL@@V?$allocator@_S@2@@_STL@@VColorCodedText@ClientTextManagerNamespace@@U?$less@V?$basic_string@_SV?$char_traits@_S@_STL@@V?$allocator@_S@2@@_STL@@@2@V?$allocator@U?$pair@$$CBV?$basic_string@_SV?$char_traits@_S@_STL@@V?$allocator@_S@2@@_STL@@VColorCodedText@ClientTextManagerNamespace@@@_STL@@@2@@_STL@@A	0x0191423C	2	0	3
 ?s_coloredSentences@ClientTextManagerNamespace@@3V?$map@V?$basic_string@_SV?$char_traits@_S@_STL@@V?$allocator@_S@2@@_STL@@VColorCodedText@ClientTextManagerNamespace@@U?$less@V?$basic_string@_SV?$char_traits@_S@_STL@@V?$allocator@_S@2@@_STL@@@2@V?$allocator@U?$pair@$$CBV?$basic_string@_SV?$char_traits@_S@_STL@@V?$allocator@_S@2@@_STL@@VColorCodedText@ClientTextManagerNamespace@@@_STL@@@2@@_STL@@A	0x01914248	3	0	2
 ?s_coloredWords@ClientTextManagerNamespace@@3V?$map@V?$basic_string@_SV?$char_traits@_S@_STL@@V?$allocator@_S@2@@_STL@@VColorCodedText@ClientTextManagerNamespace@@U?$less@V?$basic_string@_SV?$char_traits@_S@_STL@@V?$allocator@_S@2@@_STL@@@2@V?$allocator@U?$pair@$$CBV?$basic_string@_SV?$char_traits@_S@_STL@@V?$allocator@_S@2@@_STL@@VColorCodedText@ClientTextManagerNamespace@@@_STL@@@2@@_STL@@A	0x01914254	3	0	2
 ?s_installed@ChatLogManagerNamespace@@3_NA	0x0191500C	3	0	1
@@ -537,7 +537,7 @@ symbol	va	strong	other_strong	weak_agree
 ?cs_defaultCoveringLogicalAppearanceName@SaddleManagerNamespace@@3VConstCharCrcString@@B	0x01918558	2	0	0
 ?ms_enabled@BloomNamespace@@3_NA	0x01918588	2	0	1
 ?ms_enable@BloomNamespace@@3_NA	0x01918589	2	0	1
-?ms_memoryBlockManager@BladeInfo@LightsaberCollisionManagerNamespace@@0PAVMemoryBlockManager@@A	0x0191858C	3	0	0
+?ms_memoryBlockManager@BladeInfo@LightsaberCollisionManagerNamespace@@0PAVMemoryBlockManager@@A	0x0191858C	4	0	0
 ?s_installed@LightsaberCollisionManagerNamespace@@3_NA	0x019185B0	2	0	0
 ?ms_memoryBlockManager@LightsaberAppearance@@0PAVMemoryBlockManager@@A	0x019185E4	4	0	0
 ?cs_bladeTipHardpointNames@LightsaberAppearanceNamespace@@3QBVConstCharCrcLowerString@@B	0x01918644	2	0	1
@@ -1636,7 +1636,7 @@ symbol	va	strong	other_strong	weak_agree
 ?s_installed@?1???0SwgCuiClusterSelection@@QAE@AAVUIPage@@@Z@4_NA	0x01954C79	2	0	0
 ?s_inventoryList@SwgCuiInventoryNamespace@@3V?$list@PAVSwgCuiInventory@@V?$allocator@PAVSwgCuiInventory@@@_STL@@@_STL@@A	0x01954CD4	2	0	0
 ?prop_wasActive@?A0x8e417a03@@3VUILowerString@@B	0x01962054	2	0	0
-?s_swgCuiOpt@SwgCuiOptNamespace@@3PAVSwgCuiOptBase@@A	0x01962F88	2	0	0
+?s_swgCuiOpt@SwgCuiOptNamespace@@3PAVSwgCuiOptBase@@A	0x01962F88	3	0	0
 ?Category@Properties@SwgCuiPlanetMapNamespace@@3VUILowerString@@B	0x01964088	2	0	2
 ?s_completed@Settings@SwgCuiQuestJournalNamespace@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x0196739C	2	0	0
 ?ms_timeSinceUpdate@SwgCuiQuestJournalNamespace@@3MA	0x019673D0	2	0	0
@@ -2085,7 +2085,7 @@ symbol	va	strong	other_strong	weak_agree
 ?s_icons@ResourceIconManagerNamespace@@3V?$map@V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@UAppearanceInfo@ResourceIconManagerNamespace@@U?$less@V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@@2@V?$allocator@U?$pair@$$CBV?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@UAppearanceInfo@ResourceIconManagerNamespace@@@_STL@@@2@@_STL@@A	0x0190E9CC	3	0	shared by 3 of 3 users
 ?s_objects@?A0x8e13b459@@3V?$map@VNetworkId@@V?$Watcher@VClientObject@@@@U?$less@VNetworkId@@@_STL@@V?$allocator@U?$pair@$$CBVNetworkId@@V?$Watcher@VClientObject@@@@@_STL@@@4@@_STL@@A	0x0190EC84	5	0	shared by 5 of 5 users
 ?s_details@?A0x8e13b459@@3V?$map@VNetworkId@@UItemDataDetails@Auction@@U?$less@VNetworkId@@@_STL@@V?$allocator@U?$pair@$$CBVNetworkId@@UItemDataDetails@Auction@@@_STL@@@5@@_STL@@A	0x0190F160	7	0	shared by 7 of 7 users
-?s_currentIndices@?A0x8e13b459@@3PAHA	0x0190F174	10	0	shared by 10 of 11 users
+?s_currentIndices@?A0x8e13b459@@3PAHA	0x0190F174	9	0	shared by 9 of 10 users
 ?s_listValid@AuctionManagerClient@@0PA_NA	0x019102D4	4	0	shared by 4 of 4 users
 ?ms_auctionToSetPriceOn@AuctionManagerClient@@0VNetworkId@@A	0x019102F0	5	0	shared by 5 of 5 users
 ?s_nebulaShellShaderPrimitives@NebulaManagerClientNamespace@@3V?$vector@PAVNebulaShellShaderPrimitive@@V?$allocator@PAVNebulaShellShaderPrimitive@@@_STL@@@_STL@@A	0x01912EDC	4	0	shared by 4 of 4 users
@@ -2555,7 +2555,7 @@ symbol	va	strong	other_strong	weak_agree
 ?ri@?1??onReceive@GameNetworkConnection@@UAEXABVByteStream@Archive@@@Z@4VReadIterator@4@A	0x01914050	2	0	2 of 2 stretch votes
 ?s_installed@GameNetworkConnectionNamespace@@3_NA	0x01914071	2	0	2 of 2 stretch votes
 ?s_logNetworkTraffic@GameNetworkConnectionNamespace@@3_NA	0x01914072	2	0	2 of 2 stretch votes
-?s_defaultGameTextColors@ClientTextManagerNamespace@@3V?$map@W4TextType@ClientTextManager@@V?$basic_string@_SV?$char_traits@_S@_STL@@V?$allocator@_S@2@@_STL@@U?$less@W4TextType@ClientTextManager@@@4@V?$allocator@U?$pair@$$CBW4TextType@ClientTextManager@@V?$basic_string@_SV?$char_traits@_S@_STL@@V?$allocator@_S@2@@_STL@@@_STL@@@4@@_STL@@A	0x01914260	2	0	2 of 2 stretch votes
+?s_whiteColorCode@ClientTextManagerNamespace@@3VColorCode@1@A	0x01914230	2	0	one vote, the only unknown between mapped symbols
 ?s_installed@ClientTextManagerNamespace@@3_NA	0x0191426C	2	0	2 of 2 stretch votes
 ?s_dataChanged@ClientTextManagerNamespace@@3_NA	0x0191426D	2	0	one vote, the only unknown between mapped symbols
 ?s_installed@AlarmManagerNamespace@@3_NA	0x0191501C	2	0	one vote, the only unknown between mapped symbols

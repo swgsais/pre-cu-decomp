@@ -52,6 +52,8 @@ va	symbol	evidence
 0x005A3260	?getContents@?$SphereTreeNode@PBVNode@WorldSnapshotReaderWriter@@VNodeSphereExtentAccessor@WorldSnapshotNamespace@@@@AAEXABV?$SpatialSubdivisionFilter@PBVNode@WorldSnapshotReaderWriter@@@@AAV?$vector@PBVNode@WorldSnapshotReaderWriter@@V?$allocator@PBVNode@WorldSnapshotReaderWriter@@@_STL@@@_STL@@@Z	only member of its name group with ret 8
 0x005A33C0	?getContents@?$SphereTreeNode@PBVNode@WorldSnapshotReaderWriter@@VNodeSphereExtentAccessor@WorldSnapshotNamespace@@@@AAEXAAV?$vector@PBVNode@WorldSnapshotReaderWriter@@V?$allocator@PBVNode@WorldSnapshotReaderWriter@@@_STL@@@_STL@@@Z	only member of its name group with ret 4
 0x005CF7E0	??0CustomerServiceCategory@@QAE@ABV0@@Z	only member of its name group with ret 4
+0x005FA080	??0PlaySkeletalAnimationActionTemplate@@QAE@HI_NI@Z	only member of its name group with ret 16
+0x005FA1E0	??0PlaySkeletalAnimationActionTemplate@@AAE@AAVIff@@@Z	only member of its name group with ret 4
 0x005FD2E0	?createPlaybackAction@FireProjectileActionTemplate@@UBEPAVPlaybackAction@@XZ	only member of its name group with ret 0
 0x005FD340	?createPlaybackAction@FireProjectileActionTemplate@@UBEPAVPlaybackAction@@PAVCallbackAnimationNotification@@PBD@Z	only member of its name group with ret 8
 0x005FE280	??0WaitForBoltActionTemplate@@QAE@HH_N@Z	only member of its name group with ret 12

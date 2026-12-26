@@ -426,7 +426,7 @@ va	symbol	evidence
 0x011AC580	?readParamsFromCustomizationData@VehicleHoverDynamics@@SAXABVCustomizationData@@AAM11111111111111AA_N@Z	refers to the same things: 4 shared, similarity 0.80
 0x011C6060	?isLanguageValid@GameLanguageManager@@SA_NABV?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@@Z	last unpaired row and symbol of its name group, similarity 0.50
 0x011C6AA0	?getLocalizedLanguageName@GameLanguageManager@@SAXABV?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@AAV?$basic_string@_SV?$char_traits@_S@_STL@@V?$allocator@_S@2@@3@@Z	refers to the same things: 2 shared, similarity 1.00
-0x011CE320	?separateLocation@AuctionManager@@SA_NABV?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@AAV23@11AAVNetworkId@@AAH3@Z	last unpaired row and symbol of its name group, similarity 0.43
+0x011CE320	?separateLocation@AuctionManager@@SA_NABV?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@AAV23@11AAVNetworkId@@AAH3@Z	last unpaired row and symbol of its name group, similarity 0.47
 0x011CE6B0	?separateLocation@AuctionManager@@SA_NABV?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@AAV23@11@Z	refers to the same things: 2 shared, similarity 1.00
 0x011D0850	?put@Archive@@YAXAAVByteStream@1@ABVWaypointDataBase@@@Z	refers to the same things: 3 shared, similarity 1.00
 0x011D0DB0	??0WaypointData@@QAE@ABVNetworkId@@@Z	refers to the same things: 7 shared, similarity 0.64

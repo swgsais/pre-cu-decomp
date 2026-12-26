@@ -269,6 +269,8 @@ symbol	va	evidence
 ??_7?$GenericValueTypeMessage@U?$pair@VNetworkId@@_N@_STL@@@@6BAutoByteStream@Archive@@@	0x015DDADC	vtable of GenericValueTypeMessage<struct _STL::pair<class NetworkId,bool>> at offset 0x0 (base Archive::AutoByteStream)
 ??_7?$GenericValueTypeMessage@V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@@@6B?$Message@VByteStream@Archive@@@MessageDispatch@@@	0x015DD5CC	vtable of GenericValueTypeMessage<class _STL::basic_string<char,class _STL::char_traits<char>,class _STL::allocator<char>>> at offset 0x10 (base MessageDispatch::Message<class Archive::ByteStream>)
 ??_7?$GenericValueTypeMessage@V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@@@6BAutoByteStream@Archive@@@	0x015DD5B8	vtable of GenericValueTypeMessage<class _STL::basic_string<char,class _STL::char_traits<char>,class _STL::allocator<char>>> at offset 0x0 (base Archive::AutoByteStream)
+??_7?$GenericValueTypeMessage@_N@@6B?$Message@VByteStream@Archive@@@MessageDispatch@@@	0x015DE430	vtable of GenericValueTypeMessage<bool> at offset 0x10 (base MessageDispatch::Message<class Archive::ByteStream>)
+??_7?$GenericValueTypeMessage@_N@@6BAutoByteStream@Archive@@@	0x015DE438	vtable of GenericValueTypeMessage<bool> at offset 0x0 (base Archive::AutoByteStream)
 ??_7?$KeyframeTranslationOperation@VKeyframeEvaluator@CompressedKeyframeAnimationNamespace@@V12@V12@@CompressedKeyframeAnimationNamespace@@6B@	0x015E5E60	only vtable of CompressedKeyframeAnimationNamespace::KeyframeTranslationOperation<class CompressedKeyframeAnimationNamespace::KeyframeEvaluator,class CompressedKeyframeAnimationNamespace::KeyframeEvaluator,class CompressedKeyframeAnimationNamespace::KeyframeEvaluator>
 ??_7?$KeyframeTranslationOperation@VKeyframeEvaluator@CompressedKeyframeAnimationNamespace@@V12@VStaticEvaluator@2@@CompressedKeyframeAnimationNamespace@@6B@	0x015E5E30	only vtable of CompressedKeyframeAnimationNamespace::KeyframeTranslationOperation<class CompressedKeyframeAnimationNamespace::KeyframeEvaluator,class CompressedKeyframeAnimationNamespace::KeyframeEvaluator,class CompressedKeyframeAnimationNamespace::StaticEvaluator>
 ??_7?$KeyframeTranslationOperation@VKeyframeEvaluator@CompressedKeyframeAnimationNamespace@@VStaticEvaluator@2@V12@@CompressedKeyframeAnimationNamespace@@6B@	0x015E5E48	only vtable of CompressedKeyframeAnimationNamespace::KeyframeTranslationOperation<class CompressedKeyframeAnimationNamespace::KeyframeEvaluator,class CompressedKeyframeAnimationNamespace::StaticEvaluator,class CompressedKeyframeAnimationNamespace::KeyframeEvaluator>
@@ -577,6 +579,7 @@ symbol	va	evidence
 ??_7?$SpatialSubdivision@PBVChunk@ProceduralTerrainAppearance@@VSphere@@VChunkSphereExtentAccessor@ServerProceduralTerrainAppearance@@@@6B@	0x015EDD00	only vtable of SpatialSubdivision<class ProceduralTerrainAppearance::Chunk const *,class Sphere,class ServerProceduralTerrainAppearance::ChunkSphereExtentAccessor>
 ??_7?$SpatialSubdivision@PBVNebula@@VSphere@@VNebulaSphereAccessor@NebulaManagerNamespace@@@@6B@	0x015FEDB8	only vtable of SpatialSubdivision<class Nebula const *,class Sphere,class NebulaManagerNamespace::NebulaSphereAccessor>
 ??_7?$SpatialSubdivision@PBVNoBuildEntry@LotManager@@VSphere@@VNoBuildEntrySphereExtentAccessor@2@@@6B@	0x015EC9B8	only vtable of SpatialSubdivision<class LotManager::NoBuildEntry const *,class Sphere,class LotManager::NoBuildEntrySphereExtentAccessor>
+??_7?$SpatialSubdivision@PBVNode@WorldSnapshotReaderWriter@@VSphere@@VNodeSphereExtentAccessor@WorldSnapshotNamespace@@@@6B@	0x015DEDC8	only vtable of SpatialSubdivision<class WorldSnapshotReaderWriter::Node const *,class Sphere,class WorldSnapshotNamespace::NodeSphereExtentAccessor>
 ??_7?$SpatialSubdivisionFilter@PAVObject@@@@6B@	0x015DE54C	only vtable of SpatialSubdivisionFilter<class Object *>
 ??_7?$SphereTree@PAVClientRegionSphere@ClientRegionManager@@VClientRegionSphereExtentAccessor@2@@@6B@	0x015DD4B4	only vtable of SphereTree<class ClientRegionManager::ClientRegionSphere *,class ClientRegionManager::ClientRegionSphereExtentAccessor>
 ??_7?$SphereTree@PAVCollisionProperty@@VCollisionSphereAccessor@@@@6B@	0x015FFF8C	only vtable of SphereTree<class CollisionProperty *,class CollisionSphereAccessor>
@@ -587,6 +590,7 @@ symbol	va	evidence
 ??_7?$SphereTree@PBVChunk@ProceduralTerrainAppearance@@VChunkSphereExtentAccessor@ServerProceduralTerrainAppearance@@@@6B@	0x015EDCA4	only vtable of SphereTree<class ProceduralTerrainAppearance::Chunk const *,class ServerProceduralTerrainAppearance::ChunkSphereExtentAccessor>
 ??_7?$SphereTree@PBVNebula@@VNebulaSphereAccessor@NebulaManagerNamespace@@@@6B@	0x015FED5C	only vtable of SphereTree<class Nebula const *,class NebulaManagerNamespace::NebulaSphereAccessor>
 ??_7?$SphereTree@PBVNoBuildEntry@LotManager@@VNoBuildEntrySphereExtentAccessor@2@@@6B@	0x015EC95C	only vtable of SphereTree<class LotManager::NoBuildEntry const *,class LotManager::NoBuildEntrySphereExtentAccessor>
+??_7?$SphereTree@PBVNode@WorldSnapshotReaderWriter@@VNodeSphereExtentAccessor@WorldSnapshotNamespace@@@@6B@	0x015DED6C	only vtable of SphereTree<class WorldSnapshotReaderWriter::Node const *,class WorldSnapshotNamespace::NodeSphereExtentAccessor>
 ??_7?$StructParam@VObjectTemplate@@@@6B@	0x015FEAA4	only vtable of StructParam<class ObjectTemplate>
 ??_7?$TemplateBase@HH@@6B@	0x01609A94	only vtable of TemplateBase<int,int>
 ??_7?$TemplateBase@MM@@6B@	0x01609ADC	only vtable of TemplateBase<float,float>
@@ -597,6 +601,7 @@ symbol	va	evidence
 ??_7?$TemplateBase@V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@ABV12@@@6B@	0x01609B6C	only vtable of TemplateBase<class _STL::basic_string<char,class _STL::char_traits<char>,class _STL::allocator<char>>,class _STL::basic_string<char,class _STL::char_traits<char>,class _STL::allocator<char>> const &>
 ??_7?$TemplateBase@VDynamicVariableParamData@@ABV1@@@6B@	0x01609C94	only vtable of TemplateBase<class DynamicVariableParamData,class DynamicVariableParamData const &>
 ??_7?$TemplateBase@_N_N@@6B@	0x01609B24	only vtable of TemplateBase<bool,bool>
+??_7?$Transceiver@AAHULookAtTargetSlotChanged@Messages@ShipObject@@@MessageDispatch@@6B@	0x015E10F4	only vtable of MessageDispatch::Transceiver<int &,struct ShipObject::Messages::LookAtTargetSlotChanged>
 ??_7?$Transceiver@AAU?$pair@$$CBV?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@_N@_STL@@UCommandParserRequest@Messages@CuiMessageQueueManager@@@MessageDispatch@@6B@	0x015E8474	only vtable of MessageDispatch::Transceiver<struct _STL::pair<class _STL::basic_string<char,class _STL::char_traits<char>,class _STL::allocator<char>> const ,bool> &,struct CuiMessageQueueManager::Messages::CommandParserRequest>
 ??_7?$Transceiver@AAV?$Transceiver@ABVWaypoint@@PAX@MessageDispatch@@PAX@MessageDispatch@@6B@	0x015FED3C	only vtable of MessageDispatch::Transceiver<class MessageDispatch::Transceiver<class Waypoint const &,void *> &,void *>
 ??_7?$Transceiver@AAVCreatureObject@@UDamageTaken@Messages@1@@MessageDispatch@@6B@	0x015DD1D4	only vtable of MessageDispatch::Transceiver<class CreatureObject &,struct CreatureObject::Messages::DamageTaken>
@@ -665,6 +670,7 @@ symbol	va	evidence
 ??_7?$Transceiver@ABU?$pair@VNetworkId@@U?$pair@HV?$basic_string@_SV?$char_traits@_S@_STL@@V?$allocator@_S@2@@_STL@@@_STL@@@_STL@@UWithdrawn@Messages@CuiAuctionManager@@@MessageDispatch@@6B@	0x015E85E4	only vtable of MessageDispatch::Transceiver<struct _STL::pair<class NetworkId,struct _STL::pair<int,class _STL::basic_string<unsigned short,class _STL::char_traits<unsigned short>,class _STL::allocator<unsigned short>>>> const &,struct CuiAuctionManager::Messages::Withdrawn>
 ??_7?$Transceiver@ABU?$pair@VNetworkId@@U?$pair@U?$pair@HH@_STL@@V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@2@@_STL@@@_STL@@UVendorOwnerResponse@Messages@AuctionManagerClient@@@MessageDispatch@@6B@	0x015DD6D4	only vtable of MessageDispatch::Transceiver<struct _STL::pair<class NetworkId,struct _STL::pair<struct _STL::pair<int,int>,class _STL::basic_string<char,class _STL::char_traits<char>,class _STL::allocator<char>>>> const &,struct AuctionManagerClient::Messages::VendorOwnerResponse>
 ??_7?$Transceiver@ABU?$pair@VNetworkId@@V1@@_STL@@USplitContainer@Messages@CuiInventoryManager@@@MessageDispatch@@6B@	0x015E82C4	only vtable of MessageDispatch::Transceiver<struct _STL::pair<class NetworkId,class NetworkId> const &,struct CuiInventoryManager::Messages::SplitContainer>
+??_7?$Transceiver@ABU?$pair@VNetworkId@@V?$basic_string@_SV?$char_traits@_S@_STL@@V?$allocator@_S@2@@_STL@@@_STL@@UEditFormData@Messages@FormManagerClient@@@MessageDispatch@@6B@	0x015DEC44	only vtable of MessageDispatch::Transceiver<struct _STL::pair<class NetworkId,class _STL::basic_string<unsigned short,class _STL::char_traits<unsigned short>,class _STL::allocator<unsigned short>>> const &,struct FormManagerClient::Messages::EditFormData>
 ??_7?$Transceiver@ABU?$pair@VNetworkId@@_N@_STL@@UGroupMemberInvitationToLaunchReceived@Messages@PlayerCreatureController@@@MessageDispatch@@6B@	0x015E03F4	only vtable of MessageDispatch::Transceiver<struct _STL::pair<class NetworkId,bool> const &,struct PlayerCreatureController::Messages::GroupMemberInvitationToLaunchReceived>
 ??_7?$Transceiver@ABU?$pair@W4GroupType@ShipWeaponGroupManager@@H@_STL@@UWeaponGroupChanged@Messages@ShipWeaponGroupManager@@@MessageDispatch@@6B@	0x015DEBE8	only vtable of MessageDispatch::Transceiver<struct _STL::pair<enum ShipWeaponGroupManager::GroupType,int> const &,struct ShipWeaponGroupManager::Messages::WeaponGroupChanged>
 ??_7?$Transceiver@ABU?$pair@_NI@_STL@@UCreateTicketResponse@Messages@CuiCSManagerListener@@@MessageDispatch@@6B@	0x015E9574	only vtable of MessageDispatch::Transceiver<struct _STL::pair<bool,unsigned int> const &,struct CuiCSManagerListener::Messages::CreateTicketResponse>
@@ -757,6 +763,7 @@ symbol	va	evidence
 ??_7?$Transceiver@ABVManufactureSchematicObject@@UIngredients@Messages@1@@MessageDispatch@@6B@	0x015E221C	only vtable of MessageDispatch::Transceiver<class ManufactureSchematicObject const &,struct ManufactureSchematicObject::Messages::Ingredients>
 ??_7?$Transceiver@ABVManufactureSchematicObject@@UReady@Messages@1@@MessageDispatch@@6B@	0x015E2234	only vtable of MessageDispatch::Transceiver<class ManufactureSchematicObject const &,struct ManufactureSchematicObject::Messages::Ready>
 ??_7?$Transceiver@ABVMatchMakingId@@UWhoStatusChanged@Messages@PlayerObject@@@MessageDispatch@@6B@	0x015E0DE0	only vtable of MessageDispatch::Transceiver<class MatchMakingId const &,struct PlayerObject::Messages::WhoStatusChanged>
+??_7?$Transceiver@ABVMatchMakingResult@@UMatchFoundResult@Messages@MatchMakingManager@@@MessageDispatch@@6B@	0x015DEF78	only vtable of MessageDispatch::Transceiver<class MatchMakingResult const &,struct MatchMakingManager::Messages::MatchFoundResult>
 ??_7?$Transceiver@ABVMessageQueueHarvesterResourceData@@VPlayerCreatureController@@@MessageDispatch@@6B@	0x015E0394	only vtable of MessageDispatch::Transceiver<class MessageQueueHarvesterResourceData const &,class PlayerCreatureController>
 ??_7?$Transceiver@ABVMessageQueueMissionDetailsResponse@@UReceiveDetails@Messages@CuiMissionManager@@@MessageDispatch@@6B@	0x015E89EC	only vtable of MessageDispatch::Transceiver<class MessageQueueMissionDetailsResponse const &,struct CuiMissionManager::Messages::ReceiveDetails>
 ??_7?$Transceiver@ABVMessageQueueMissionGenericResponse@@UResponseAccept@Messages@CuiMissionManager@@@MessageDispatch@@6B@	0x015E89F8	only vtable of MessageDispatch::Transceiver<class MessageQueueMissionGenericResponse const &,struct CuiMissionManager::Messages::ResponseAccept>
@@ -808,9 +815,14 @@ symbol	va	evidence
 ??_7?$Transceiver@AB_NUCountersChanged@Messages@QuestJournalManager@@@MessageDispatch@@6B@	0x015DD47C	only vtable of MessageDispatch::Transceiver<bool const &,struct QuestJournalManager::Messages::CountersChanged>
 ??_7?$Transceiver@AB_NUDisconnectPlayerResponse@Messages@CuiCSManagerListener@@@MessageDispatch@@6B@	0x015E9568	only vtable of MessageDispatch::Transceiver<bool const &,struct CuiCSManagerListener::Messages::DisconnectPlayerResponse>
 ??_7?$Transceiver@AB_NUEmailListChanged@Messages@CuiPersistentMessageManager@@@MessageDispatch@@6B@	0x015E83DC	only vtable of MessageDispatch::Transceiver<bool const &,struct CuiPersistentMessageManager::Messages::EmailListChanged>
+??_7?$Transceiver@AB_NUFriendListChanged@Messages@CommunityManager@@@MessageDispatch@@6B@	0x015DEED0	only vtable of MessageDispatch::Transceiver<bool const &,struct CommunityManager::Messages::FriendListChanged>
+??_7?$Transceiver@AB_NUIgnoreListChanged@Messages@CommunityManager@@@MessageDispatch@@6B@	0x015DEEF4	only vtable of MessageDispatch::Transceiver<bool const &,struct CommunityManager::Messages::IgnoreListChanged>
 ??_7?$Transceiver@AB_NUListReset@Messages@SwgCuiInventoryContainer@@@MessageDispatch@@6B@	0x015F3E84	only vtable of MessageDispatch::Transceiver<bool const &,struct SwgCuiInventoryContainer::Messages::ListReset>
 ??_7?$Transceiver@AB_NULocationsRequested@Messages@PlanetMapManagerClient@@@MessageDispatch@@6B@	0x015DD5A0	only vtable of MessageDispatch::Transceiver<bool const &,struct PlanetMapManagerClient::Messages::LocationsRequested>
+??_7?$Transceiver@AB_NULoginServerConnectionChanged@Messages@GameNetwork@@@MessageDispatch@@6B@	0x015DD288	only vtable of MessageDispatch::Transceiver<bool const &,struct GameNetwork::Messages::LoginServerConnectionChanged>
 ??_7?$Transceiver@AB_NURequestTicketCategoriesResponse@Messages@CustomerServiceManager@@@MessageDispatch@@6B@	0x015DEF40	only vtable of MessageDispatch::Transceiver<bool const &,struct CustomerServiceManager::Messages::RequestTicketCategoriesResponse>
+??_7?$Transceiver@AB_NURequestTicketCommentsResponse@Messages@CustomerServiceManager@@@MessageDispatch@@6B@	0x015DEF34	only vtable of MessageDispatch::Transceiver<bool const &,struct CustomerServiceManager::Messages::RequestTicketCommentsResponse>
+??_7?$Transceiver@AB_NURequestTicketsResponse@Messages@CustomerServiceManager@@@MessageDispatch@@6B@	0x015DEF28	only vtable of MessageDispatch::Transceiver<bool const &,struct CustomerServiceManager::Messages::RequestTicketsResponse>
 ??_7?$Transceiver@AB_NURequestVerify@Messages@ClientSecureTradeManager@@@MessageDispatch@@6B@	0x015DF038	only vtable of MessageDispatch::Transceiver<bool const &,struct ClientSecureTradeManager::Messages::RequestVerify>
 ??_7?$Transceiver@AB_NUReset@Messages@ClientMacroManager@@@MessageDispatch@@6B@	0x015E1214	only vtable of MessageDispatch::Transceiver<bool const &,struct ClientMacroManager::Messages::Reset>
 ??_7?$Transceiver@AB_NUResponsesChanged@Messages@CuiConversationManager@@@MessageDispatch@@6B@	0x015E8314	only vtable of MessageDispatch::Transceiver<bool const &,struct CuiConversationManager::Messages::ResponsesChanged>
@@ -979,6 +991,8 @@ symbol	va	evidence
 ??_7ArcTargetAction@@6B@	0x015E1FC8	only vtable of ArcTargetAction
 ??_7ArcTargetActionTemplate@@6B@	0x015DF440	only vtable of ArcTargetActionTemplate
 ??_7AsteroidDynamics@@6B@	0x015E1D1C	only vtable of AsteroidDynamics
+??_7AttackerEndPostureScriptSelector@ClientCombatPlaybackManager@@6B@	0x015DD3A0	only vtable of ClientCombatPlaybackManager::AttackerEndPostureScriptSelector
+??_7AttackerTypeScriptSelector@ClientCombatPlaybackManager@@6B@	0x015DD370	only vtable of ClientCombatPlaybackManager::AttackerTypeScriptSelector
 ??_7AttributeListMessage@@6B?$Message@VByteStream@Archive@@@MessageDispatch@@@	0x015EAE58	vtable of AttributeListMessage at offset 0x10 (base MessageDispatch::Message<class Archive::ByteStream>)
 ??_7AttributeListMessage@@6BAutoByteStream@Archive@@@	0x015EAE60	vtable of AttributeListMessage at offset 0x0 (base Archive::AutoByteStream)
 ??_7AuctionQueryHeadersMessage@@6B?$Message@VByteStream@Archive@@@MessageDispatch@@@	0x015EADAC	vtable of AuctionQueryHeadersMessage at offset 0x10 (base MessageDispatch::Message<class Archive::ByteStream>)
@@ -996,7 +1010,10 @@ symbol	va	evidence
 ??_7BaseClass@@6B@	0x015FFB3C	only vtable of BaseClass
 ??_7BaseExtent@@6B@	0x015FFB94	only vtable of BaseExtent
 ??_7BaseKBNode@CuiKnowledgeBaseManager@@6B@	0x015E94F0	only vtable of CuiKnowledgeBaseManager::BaseKBNode
+??_7BasePostureScriptSelector@ClientCombatPlaybackManager@@6B@	0x015DD390	only vtable of ClientCombatPlaybackManager::BasePostureScriptSelector
 ??_7BasePriorityBlendAnimation@@6B@	0x015E5FF4	only vtable of BasePriorityBlendAnimation
+??_7BaseStringVariableFiller@ClientCombatPlaybackManager@@6B@	0x015DD2FC	only vtable of ClientCombatPlaybackManager::BaseStringVariableFiller
+??_7BaseTypeScriptSelector@ClientCombatPlaybackManager@@6B@	0x015DD360	only vtable of ClientCombatPlaybackManager::BaseTypeScriptSelector
 ??_7BaseUIWatcher@@6B@	0x015F9CB0	only vtable of BaseUIWatcher
 ??_7BaseWatcher@@6B@	0x015DC640	only vtable of BaseWatcher
 ??_7BaselinesMessage@@6B?$Message@VByteStream@Archive@@@MessageDispatch@@@	0x015EB278	vtable of BaselinesMessage at offset 0x10 (base MessageDispatch::Message<class Archive::ByteStream>)
@@ -1403,6 +1420,9 @@ symbol	va	evidence
 ??_7DebugTransformMessage@@6B?$Message@VByteStream@Archive@@@MessageDispatch@@@	0x015EB1B0	vtable of DebugTransformMessage at offset 0x10 (base MessageDispatch::Message<class Archive::ByteStream>)
 ??_7DebugTransformMessage@@6BAutoByteStream@Archive@@@	0x015EB1B8	vtable of DebugTransformMessage at offset 0x0 (base Archive::AutoByteStream)
 ??_7DebugYawedFloorNotification@@6B@	0x015EC9F8	only vtable of DebugYawedFloorNotification
+??_7DefenderDispositionScriptSelector@ClientCombatPlaybackManager@@6B@	0x015DD3C0	only vtable of ClientCombatPlaybackManager::DefenderDispositionScriptSelector
+??_7DefenderEndPostureScriptSelector@ClientCombatPlaybackManager@@6B@	0x015DD3B0	only vtable of ClientCombatPlaybackManager::DefenderEndPostureScriptSelector
+??_7DefenderTypeScriptSelector@ClientCombatPlaybackManager@@6B@	0x015DD380	only vtable of ClientCombatPlaybackManager::DefenderTypeScriptSelector
 ??_7DeferredSend@@6B@	0x01600658	only vtable of DeferredSend
 ??_7DeferredSendArchive@@6B@	0x01600668	only vtable of DeferredSendArchive
 ??_7DeferredSendLogicalPacket@@6B@	0x01600678	only vtable of DeferredSendLogicalPacket
@@ -1513,6 +1533,7 @@ symbol	va	evidence
 ??_7FireTurretActionTemplate@@6B@	0x015DF2EC	only vtable of FireTurretActionTemplate
 ??_7FlagController@@6B@	0x015E2C88	only vtable of FlagController
 ??_7FloatParam@@6B@	0x01609AB8	only vtable of FloatParam
+??_7FloatVariableFiller@ClientCombatPlaybackManager@@6B@	0x015DD314	only vtable of ClientCombatPlaybackManager::FloatVariableFiller
 ??_7Floor@@6BBaseClass@@@	0x015FFB80	vtable of Floor at offset 0x0 (base BaseClass)
 ??_7Floor@@6BCollisionSurface@@@	0x015FFB64	vtable of Floor at offset 0x4 (base CollisionSurface)
 ??_7FloorContactShape@@6B@	0x015FFB44	only vtable of FloorContactShape
@@ -1597,6 +1618,7 @@ symbol	va	evidence
 ??_7Instructions@SwgCuiTicketSubmission@@6BCuiMediator@@@	0x015F8C58	vtable of SwgCuiTicketSubmission::Instructions at offset 0x0 (base CuiMediator)
 ??_7Instructions@SwgCuiTicketSubmission@@6BUIEventCallback@@@	0x015F8BD4	vtable of SwgCuiTicketSubmission::Instructions at offset 0x84 (base UIEventCallback)
 ??_7IntVariableFactory@CustomizableShaderTemplate@@6B@	0x015E3900	only vtable of CustomizableShaderTemplate::IntVariableFactory
+??_7IntVariableFiller@ClientCombatPlaybackManager@@6B@	0x015DD320	only vtable of ClientCombatPlaybackManager::IntVariableFiller
 ??_7IntangibleNotification@ClientWorld@@6B@	0x015DE510	only vtable of ClientWorld::IntangibleNotification
 ??_7IntangibleObject@@6B@	0x015E19F4	only vtable of IntangibleObject
 ??_7IntegerParam@@6B@	0x01609A70	only vtable of IntegerParam
@@ -1634,6 +1656,7 @@ symbol	va	evidence
 ??_7Listener@CuiObjectTextManagerNamespace@@6B@	0x015E807C	only vtable of CuiObjectTextManagerNamespace::Listener
 ??_7Listener@CuiPersistentMessageManagerNamespace@@6B@	0x015E8380	only vtable of CuiPersistentMessageManagerNamespace::Listener
 ??_7Listener@CuiRadialMenuManager@@6B@	0x015E890C	only vtable of CuiRadialMenuManager::Listener
+??_7Listener@GameNetwork@@6B@	0x015DD27C	only vtable of GameNetwork::Listener
 ??_7Listener@ObjectAttributeManagerNamespace@@6B@	0x015DD790	only vtable of ObjectAttributeManagerNamespace::Listener
 ??_7Listener@PlanetMapManagerClientNamespace@@6B@	0x015DD578	only vtable of PlanetMapManagerClientNamespace::Listener
 ??_7Listener@SwgCuiAvatarCreationHelperNamespace@@6B@	0x015EE284	only vtable of SwgCuiAvatarCreationHelperNamespace::Listener
@@ -1818,6 +1841,7 @@ symbol	va	evidence
 ??_7NodeHandle@?$SphereTreeNode@PBVChunk@ProceduralTerrainAppearance@@VChunkSphereExtentAccessor@ServerProceduralTerrainAppearance@@@@6B@	0x015EDD28	only vtable of SphereTreeNode<class ProceduralTerrainAppearance::Chunk const *,class ServerProceduralTerrainAppearance::ChunkSphereExtentAccessor>::NodeHandle
 ??_7NodeHandle@?$SphereTreeNode@PBVNebula@@VNebulaSphereAccessor@NebulaManagerNamespace@@@@6B@	0x015FEDE0	only vtable of SphereTreeNode<class Nebula const *,class NebulaManagerNamespace::NebulaSphereAccessor>::NodeHandle
 ??_7NodeHandle@?$SphereTreeNode@PBVNoBuildEntry@LotManager@@VNoBuildEntrySphereExtentAccessor@2@@@6B@	0x015EC9E4	only vtable of SphereTreeNode<class LotManager::NoBuildEntry const *,class LotManager::NoBuildEntrySphereExtentAccessor>::NodeHandle
+??_7NodeHandle@?$SphereTreeNode@PBVNode@WorldSnapshotReaderWriter@@VNodeSphereExtentAccessor@WorldSnapshotNamespace@@@@6B@	0x015DEDF0	only vtable of SphereTreeNode<class WorldSnapshotReaderWriter::Node const *,class WorldSnapshotNamespace::NodeSphereExtentAccessor>::NodeHandle
 ??_7NonTrackingProjectile@@6B@	0x015DF52C	only vtable of NonTrackingProjectile
 ??_7Notification@CellPropertyNamespace@@6B@	0x015EC2E0	only vtable of CellPropertyNamespace::Notification
 ??_7Notification@MessageQueue@@6B@	0x015EAA38	only vtable of MessageQueue::Notification
@@ -1934,6 +1958,7 @@ symbol	va	evidence
 ??_7QuaternionOperation@CompressedKeyframeAnimation@@6B@	0x015E5D84	only vtable of CompressedKeyframeAnimation::QuaternionOperation
 ??_7QuaternionOperation@KeyframeSkeletalAnimation@@6B@	0x015E5C80	only vtable of KeyframeSkeletalAnimation::QuaternionOperation
 ??_7RadialNode@ClientRadialFloraManager@@6B@	0x015E7024	only vtable of ClientRadialFloraManager::RadialNode
+??_7RandomScriptSelector@ClientCombatPlaybackManager@@6B@	0x015DD34C	only vtable of ClientCombatPlaybackManager::RandomScriptSelector
 ??_7RangedIntCustomizationVariable@@6B@	0x015EC82C	only vtable of RangedIntCustomizationVariable
 ??_7RangedIntVariableFactory@CustomizableShaderTemplate@@6B@	0x015E3918	only vtable of CustomizableShaderTemplate::RangedIntVariableFactory
 ??_7ReadException@Archive@@6B@	0x015DD134	only vtable of Archive::ReadException
@@ -1978,6 +2003,7 @@ symbol	va	evidence
 ??_7RotationDynamics@@6B@	0x015EC4DC	only vtable of RotationDynamics
 ??_7SUIMessage@@6B?$Message@VByteStream@Archive@@@MessageDispatch@@@	0x015EBEA4	vtable of SUIMessage at offset 0x10 (base MessageDispatch::Message<class Archive::ByteStream>)
 ??_7SUIMessage@@6BAutoByteStream@Archive@@@	0x015EBEAC	vtable of SUIMessage at offset 0x0 (base Archive::AutoByteStream)
+??_7SaddleNonHardpointObject@SaddleManagerNamespace@@6B@	0x015E07B4	only vtable of SaddleManagerNamespace::SaddleNonHardpointObject
 ??_7Scene@@6B@	0x015E2B18	only vtable of Scene
 ??_7SceneCreateObjectByCrc@@6B?$Message@VByteStream@Archive@@@MessageDispatch@@@	0x015EAFE0	vtable of SceneCreateObjectByCrc at offset 0x10 (base MessageDispatch::Message<class Archive::ByteStream>)
 ??_7SceneCreateObjectByCrc@@6BAutoByteStream@Archive@@@	0x015EAFE8	vtable of SceneCreateObjectByCrc at offset 0x0 (base Archive::AutoByteStream)
@@ -1990,6 +2016,7 @@ symbol	va	evidence
 ??_7SceneRenderer@CuiBackdrop@@6BUINotification@@@	0x01608694	vtable of CuiBackdrop::SceneRenderer at offset 0x104 (base UINotification)
 ??_7SceneRenderer@CuiBackdrop@@6BUIWidget@@@	0x016086A4	vtable of CuiBackdrop::SceneRenderer at offset 0x0 (base UIWidget)
 ??_7ScriptMessageButtonKBNode@CuiKnowledgeBaseManager@@6B@	0x015E9520	only vtable of CuiKnowledgeBaseManager::ScriptMessageButtonKBNode
+??_7ScriptSelector@ClientCombatPlaybackManager@@6B@	0x015DD32C	only vtable of ClientCombatPlaybackManager::ScriptSelector
 ??_7SearchAbsolute@TreeFile@@6B@	0x015EA438	only vtable of TreeFile::SearchAbsolute
 ??_7SearchCache@TreeFile@@6B@	0x015EA48C	only vtable of TreeFile::SearchCache
 ??_7SearchKnowledgeBaseMessage@@6B?$Message@VByteStream@Archive@@@MessageDispatch@@@	0x01609A20	vtable of SearchKnowledgeBaseMessage at offset 0x10 (base MessageDispatch::Message<class Archive::ByteStream>)
@@ -2092,6 +2119,7 @@ symbol	va	evidence
 ??_7SimplePathGraph@@6B@	0x01600DBC	only vtable of SimplePathGraph
 ??_7SimplePolyPrimitive@@6B@	0x016084FC	only vtable of SimplePolyPrimitive
 ??_7SinglePrioritySkeletalAnimation@@6B@	0x015E5A0C	only vtable of SinglePrioritySkeletalAnimation
+??_7SingleScriptSelector@ClientCombatPlaybackManager@@6B@	0x015DD33C	only vtable of ClientCombatPlaybackManager::SingleScriptSelector
 ??_7SkeletalAnimation@@6B@	0x015E54FC	only vtable of SkeletalAnimation
 ??_7SkeletalAnimationTemplate@@6B@	0x015E53F8	only vtable of SkeletalAnimationTemplate
 ??_7SkeletalAppearance2@@6B@	0x015E529C	only vtable of SkeletalAppearance2
@@ -2168,6 +2196,7 @@ symbol	va	evidence
 ??_7StringParam@@6B@	0x01609B48	only vtable of StringParam
 ??_7StringSelectorSkeletalAnimation@@6B@	0x015E61FC	only vtable of StringSelectorSkeletalAnimation
 ??_7StringSelectorSkeletalAnimationTemplate@@6B@	0x015E59C4	only vtable of StringSelectorSkeletalAnimationTemplate
+??_7StringVariableFiller@ClientCombatPlaybackManager@@6B@	0x015DD308	only vtable of ClientCombatPlaybackManager::StringVariableFiller
 ??_7StructurePlacementCamera@@6B@	0x015E15FC	only vtable of StructurePlacementCamera
 ??_7SuiClosedOk@@6B?$Message@VByteStream@Archive@@@MessageDispatch@@@	0x015EBEEC	vtable of SuiClosedOk at offset 0x10 (base MessageDispatch::Message<class Archive::ByteStream>)
 ??_7SuiClosedOk@@6BAutoByteStream@Archive@@@	0x015EBEF4	vtable of SuiClosedOk at offset 0x0 (base Archive::AutoByteStream)
@@ -2777,6 +2806,7 @@ symbol	va	evidence
 ??_7UseLightningAction@@6B@	0x015DF104	only vtable of UseLightningAction
 ??_7UseLightningActionTemplate@@6B@	0x015DF128	only vtable of UseLightningActionTemplate
 ??_7VariableFactory@BlueprintTextureRendererTemplate@@6B@	0x015E7B88	only vtable of BlueprintTextureRendererTemplate::VariableFactory
+??_7VariableFiller@ClientCombatPlaybackManager@@6B@	0x015DD2F0	only vtable of ClientCombatPlaybackManager::VariableFiller
 ??_7VectorOperation@CompressedKeyframeAnimation@@6B@	0x015E5D9C	only vtable of CompressedKeyframeAnimation::VectorOperation
 ??_7VectorOperation@KeyframeSkeletalAnimation@@6B@	0x015E5C98	only vtable of KeyframeSkeletalAnimation::VectorOperation
 ??_7VectorParam@@6B@	0x01609B90	only vtable of VectorParam
@@ -2822,3 +2852,4 @@ symbol	va	evidence
 ??_7_RangedIntCustomizationVariable@SharedTangibleObjectTemplate@@6B@	0x015FF39C	only vtable of SharedTangibleObjectTemplate::_RangedIntCustomizationVariable
 ??_7_SchematicAttribute@SharedDraftSchematicObjectTemplate@@6B@	0x015FEB0C	only vtable of SharedDraftSchematicObjectTemplate::_SchematicAttribute
 ??_7bad_alloc@std@@6B@	0x01600F08	only vtable of std::bad_alloc
+??_7type_info@@6B@	0x016020A0	only vtable of type_info

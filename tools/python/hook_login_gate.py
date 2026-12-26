@@ -89,7 +89,12 @@ def main():
             if not a.no_focus: hv.grab(pid)
             enter(); time.sleep(8)
             if not hv.client_pid('SWGEmu.exe'): break
-            if ImageStat.Stat(ImageChops.difference(base, snap())).mean[0] > 8: advanced = True; break
+            # a slow Enter looks like a swallowed one: a second press then skips a page and fails the picture check
+            for _ in range(3):
+                advanced = ImageStat.Stat(ImageChops.difference(base, snap())).mean[0] > 8
+                if advanced: break
+                time.sleep(4)
+            if advanced: break
         pid = hv.client_pid('SWGEmu.exe')
     figure = None
     if a.control and pid and hv._find_window(pid):

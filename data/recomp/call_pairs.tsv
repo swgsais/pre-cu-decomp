@@ -255,6 +255,7 @@ va	symbol	kind	evidence
 0x005F5030	?standFromSaddle@GamePlaybackScript@@SAXAAVObject@@@Z	hook	1 of 1 call-site votes; registry has the same name
 0x005F54A0	??2UseLightningAction@@SAPAXI@Z	hook	1 of 1 call-site votes; registry has the same name
 0x005F8780	??2TemporaryAttachedObjectAction@@SAPAXI@Z	hook	1 of 1 call-site votes; registry has the same name
+0x005FA080	??0PlaySkeletalAnimationActionTemplate@@QAE@HI_NI@Z	hook	2 of 2 call-site votes; registry has the same name
 0x005FA1E0	??0PlaySkeletalAnimationActionTemplate@@AAE@AAVIff@@@Z	hook	1 of 1 call-site votes; registry has the same name
 0x005FAB50	??2PlayParticleSystemAction@@SAPAXI@Z	hook	1 of 1 call-site votes; registry has the same name
 0x005FCE60	??2FireProjectileAction@@SAPAXI@Z	hook	1 of 1 call-site votes; registry has the same name

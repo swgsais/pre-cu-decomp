@@ -81,3 +81,37 @@ said the 15 functions below were parked when the step that parks them had failed
 
 Parked for review: 15 functions whose source is known to differ (saddle manager, bug-report streams,
 schematic weights, resource names, snapshot unload).
+
+## Second pass: twelve classes at the original size
+
+The allocation in the original gives the size. The constructor writes, the control names it looks up
+and the loader versions show which member is later-era.
+
+| class | original | was | removed |
+|---|---|---|---|
+| AffectorRiver | 0x2610 | 0x2614 | water type and load version 0006; it saves version 0005 |
+| PlaySkeletalAnimationAction | 0x18 | 0x1C | initial appearance check |
+| PlaySkeletalAnimationActionTemplate | 0x24 | 0x28 | special attack effect variable and load version 0003 |
+| SwgCuiLoadingSpace | 0xA4 | 0xAC | escape button and default background page |
+| SwgCuiOpt | 0x9C | 0xA0 | separate keymap window and the later options page |
+
+The other seven are UIComboBox, UISliderbar, UITabbedPane, the network class, SwgCuiAuctionListPane,
+BoundaryRectangle and BoundaryPolygon. 679 classes now have the original size, 79 do not and 24 are
+unclear.
+
+`SwgCuiOpt` saves the options on every tab change and when the window closes (0x00D59570, 0x00D594A0).
+
+## The login test could skip a page
+
+One run of the new build failed the picture check with a score of 35. The screenshots show an intact
+picture of the next page: the first Enter took longer than eight seconds, the test took it for a lost
+key and pressed again. The test now waits up to 20 seconds before it presses again. Earlier picture
+failures without a crash, such as 0x004636E0, can have the same cause and are being tested again.
+
+| | before | now |
+|---|---|---|
+| functions in the hook table | 24,417 | 24,460 |
+| live | 9,317 | 10,579 |
+
+The live list of 10,579 passed five login tests out of six; the sixth is the skipped page above. The
+new waiting time itself has not been used in a run yet.
