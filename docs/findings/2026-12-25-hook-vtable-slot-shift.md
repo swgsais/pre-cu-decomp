@@ -115,8 +115,26 @@ are not virtual. `tools/python/hook_unpark.py` then returned 109 parked hooks to
 The login gate passed with 2,771 hooks listed and a picture difference of 2.1 against the
 unhooked control.
 
+## Terrain classes
+
+The terrain classes came from the later source too. After the rewrite their layouts match the
+offsets the target uses (`ProceduralTerrainAppearance` 0x1B4 bytes, its `Chunk` 0xB4,
+`ServerChunk` 0xBC, `ClientChunk` 0xEC, `GeneratorChunkData` 0x584, `TerrainGenerator` 0x64).
+
+| Measure | Before | After |
+|---|---|---|
+| Classes whose vtable differs | 32 | 14 |
+| Hooks with shifted slots | 48 | 7 |
+| Hooks with shifted fields | 108 | 79 |
+| Hooks with wrong argument bytes | 8 | 4 |
+
+`TerrainGenerator::Layer` keeps its profile data at 0x7C: the registry already named the functions
+that use it (0x00B63490 to 0x00B65F80). Check the registry before removing something as later-era.
+72 parked hooks returned and one (0x0084BF30) was parked until `GroundEnvironment` is done. The
+login gate passed with 2,842 hooks listed and a picture difference of 2.1.
+
 ## Next
 
-1. Terrain classes, then `GroundEnvironment`, then the window classes that
+1. `GroundEnvironment`, `Light` and `EnvironmentBlock`, then the window classes that
    `vtable_compare.py` still lists.
 2. Run the three hook checks, `hook_unpark.py` and the gate after each group.
