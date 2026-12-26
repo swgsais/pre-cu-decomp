@@ -24,13 +24,16 @@ def main():
     ap.add_argument('--exclude-areas', default=''); ap.add_argument('--exclude-file', default='')
     ap.add_argument('--wait', type=float, default=70); ap.add_argument('--no-hooks', action='store_true'); ap.add_argument('--crash-oracle', action='store_true'); ap.add_argument('--advance', action='store_true', help='press Enter on the galaxy list, then wait 15 s')
     ap.add_argument('--no-focus', action='store_true', help='do not touch the keyboard, mouse or foreground window')
+    ap.add_argument('--launcher', default=LAUNCHER, help='launcher built next to the DLL to test')
     ap.add_argument('--shots', default='', help='with --no-focus: folder that receives a capture at each step')
+    ap.add_argument('--control', default='', help='capture of an unhooked run at the same step; the figure on the creation screen must look alike')
+    ap.add_argument('--control-max', type=float, default=15, help='largest mean grey-level difference that passes (idle pose about 9, missing figure about 36)')
     a = ap.parse_args()
     if a.no_focus and hv.client_pid('SWGEmu.exe'):
         raise SystemExit('SWGEmu.exe is already running; not touching it')
     allow = [x for x in open(os.path.join(REPO, 'data', 'recomp', 'hook_allow.txt')).read().split()]
     areas = {x for x in a.exclude_areas.split(',') if x}
-    ex = {x.strip().upper() for x in open(a.exclude_file).read().split()} if a.exclude_file else set()
+    ex = {x.strip().upper().removeprefix('0X') for x in open(a.exclude_file).read().split()} if a.exclude_file else set()
     area = {}
     for r in csv.DictReader(open(os.path.join(REPO, 'symbols', 'functions.csv'), encoding='utf-8')):
         area[int(r['va'], 16)] = r['area']
@@ -56,7 +59,7 @@ def main():
         env.setdefault('SWGRECOMP_RANGE', '0-0')      # --no-hooks still needs the DLL's input
     advanced = False
     pw = open(a.pw_file).read().strip()
-    p = subprocess.Popen([LAUNCHER, a.exe, '--', '-s', 'ClientGame', 'skipSplash=1', 'skipIntro=1',
+    p = subprocess.Popen([os.path.abspath(a.launcher), a.exe, '--', '-s', 'ClientGame', 'skipSplash=1', 'skipIntro=1',
                           'autoConnectToLoginServer=1', 'loginClientID=' + a.user, 'loginClientPassword=' + pw],
                          env=env, stdout=subprocess.DEVNULL)
     time.sleep(a.wait)
@@ -87,6 +90,12 @@ def main():
             if not hv.client_pid('SWGEmu.exe'): break
             if ImageStat.Stat(ImageChops.difference(base, snap())).mean[0] > 8: advanced = True; break
         pid = hv.client_pid('SWGEmu.exe')
+    figure = None
+    if a.control and pid and hv._find_window(pid):
+        from PIL import Image, ImageChops
+        im = nofocus.capture(hv._find_window(pid)) if a.no_focus else ImageGrab.grab(bbox=(0, 0, 1920, 1080))
+        part = lambda i: i.convert('L').resize((480, 270)).crop((110, 20, 200, 250))
+        figure = ImageStat.Stat(ImageChops.difference(part(im), part(Image.open(a.control)))).mean[0]
     verdict = 'FAIL(no client)'
     if not a.advance: advanced = True
     logp = os.path.join(os.path.dirname(a.exe), 'swgrecomp.log')
@@ -94,8 +103,9 @@ def main():
     if a.crash_oracle:
         alive = bool(pid)
         verdict = 'PASS' if (alive and not crashed and (advanced if a.advance else True)) else 'FAIL'
+        if a.control and (figure is None or figure > a.control_max): verdict = 'FAIL'
         stop()
-        print('%s alive=%s crashed=%s advanced=%s hooks=%d' % (verdict, alive, crashed, advanced, len(keep))); return
+        print('%s alive=%s crashed=%s advanced=%s hooks=%d%s' % (verdict, alive, crashed, advanced, len(keep), '' if figure is None else ' figure_diff=%.1f' % figure)); return
     if pid and hv._find_window(pid):
         if a.no_focus: im = nofocus.capture(hv._find_window(pid)).crop((300, 120, 1620, 860)).convert('L')
         else:

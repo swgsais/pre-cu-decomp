@@ -1,15 +1,11 @@
 verdict	va	name	target_slots	replacement_slots
 shifted	0x0053B8F0	ShipObject::getCurrentSpeed	30	40
-shifted	0x005A6A20	StartTrailsAction::killTrailAppearances	18 3C 0	18 38 0
 shifted	0x005FBF40	HardpointTargetAction::killTarget	18 3C	18 38
 shifted	0x0062A940	PlayerCreatureController::shouldApplyAnimationDrivenLocomotion	40 5C	3C 5C
 shifted	0x00640250	TangibleObject::canAttackPlayer	A0	B0
 shifted	0x00640260	TangibleObject::isEnemy	A0	B0
 shifted	0x00640270	TangibleObject::isSameFaction	A4 A4 A4	B8 B8 B8
 shifted	0x00640480	TangibleObject::setTestDamageLevel	3C	38
-shifted	0x00641430	Archive::AutoDeltaVariableCallback<int,TangibleObject::Callbacks::DefaultCallback<TangibleObject::Messages::MaxHitPointsModified,int>,TangibleObject>::unpack	C B0	C C4
-shifted	0x00643360	Archive::AutoDeltaVariableCallback<int,TangibleObject::Callbacks::DefaultCallback<TangibleObject::Messages::ConditionModified,int>,TangibleObject>::unpack	C AC	C C0
-shifted	0x006F2540	ClientSynchronizedUi::applyBaselines	C 4	8 4
 shifted	0x006F3200	ClientSharedObjectTemplateInterface::isShipObject	40 74	3C 74
 shifted	0x006F3240	ClientSharedObjectTemplateInterface::getShipChassisType	40 74	3C 74
 shifted	0x006F3270	ClientSharedObjectTemplateInterface::getShipComponentCrc	40 74	3C 74
@@ -63,4 +59,3 @@ shifted	0x00FF00B0	SwgCuiOptBase::onConfirmResetDefaultsClosed	38	3C
 shifted	0x0119FAD0	ShipComponentDescriptor::setCompatibility	10	C
 shifted	0x01290D40	DoorObject::scheduleForAlter	3C	38
 shifted	0x0139D5E0	Intro::setCameraHardpointName	4 10	4 C
-shifted	0x013BC050	CuiInputBox::handleResult	9C	C4
