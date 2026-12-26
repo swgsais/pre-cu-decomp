@@ -66,11 +66,18 @@ inferred. Several were later confirmed by addresses that were read from the disa
 | | before | now |
 |---|---|---|
 | functions in the hook table | 21,987 | 24,417 |
-| pass every static check, wait for the login test | 11,163 | 13,568 |
-| fail a static check | 1,911 | 1,668 |
+| pass every static check, wait for the login test | 11,163 | 13,566 |
 | live | 9,225 | 9,317 |
+
+1,851 functions fail at least one static check. That counts each function once, over all checks; the
+1,911 reported before was counted differently, so the two do not compare. 157 of the failing ones are
+live: 90 fail the callee check and 76 the shape check (some fail both). They passed the login test,
+which, as shown above, does not prove them right.
 
 The live list passed the login test on the new build in two runs out of two, and the list without
 the newest 155 functions in two out of two.
+Correction: the first version of this page gave 1,668 failing functions, which was a wrong sum, and
+said the 15 functions below were parked when the step that parks them had failed. None was live.
+
 Parked for review: 15 functions whose source is known to differ (saddle manager, bug-report streams,
 schematic weights, resource names, snapshot unload).
