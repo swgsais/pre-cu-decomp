@@ -1,6 +1,9 @@
 #!/usr/bin/env python3
 """Static check: which hooks can reach a trap stub (a call to a symbol nobody defines), or a
 C runtime function that fails without runtime start-up (data/recomp/crt_unsafe.txt, `crt:` rows)?
+It also reports a call the linker left without a target: the DLL links with /FORCE:UNRESOLVED,
+so a symbol that got no stub (a C import, a GUID) ends as a call or an indirect call to an
+address outside the image (`unresolved at link` rows).
 
 Follows direct calls from each hook replacement through functions that have no pair, and
 stops at functions that jump back to the original (build/hooks/rev.txt, hook_rev_list.py).
@@ -17,6 +20,7 @@ def off(a):
     r=a-0x10000000
     for vs,va,rs,ro in S:
         if va<=r<va+max(vs,rs): return ro+r-va
+IMGEND=0x10000000+max(va+max(vs,rs) for vs,va,rs,ro in S)
 M=[]; ST=set(); RT=set()   # RT: functions of the DLL's own C runtime; the walk does not enter them
 for l in open('build/recomp_stl/Release/swgrecomp.map',errors='replace'):
     m=re.match(r' (\d{4}):[0-9a-f]{8}\s+(\S+)\s+([0-9a-f]{8}) ',l)
@@ -38,6 +42,10 @@ def calls(a):
             if ins.mnemonic in('call','jmp') and ins.op_str.startswith('0x'):
                 t=int(ins.op_str,16)
                 if t in nxt: r.add(t)
+                elif a not in ST and not 0x10000000<=t<IMGEND: r.add(-1)   # /FORCE:UNRESOLVED left this call without a target
+            elif ins.mnemonic in('call','jmp'):
+                m=re.match(r'dword ptr \[(0x[0-9a-f]+|\d+)\]$',ins.op_str)
+                if m and a not in ST and not 0x10000000<=int(m[1],0)<IMGEND: r.add(-1)   # an import pointer that was never resolved
     C[a]=r; return r
 CRT={l.strip() for l in open('data/recomp/crt_unsafe.txt') if l.strip() and not l.startswith('#')}
 CRT-={l.split()[0] for l in open('data/recomp/crt_bind.tsv') if l.strip() and not l.startswith('#')}  # these jump to the original's runtime
@@ -51,7 +59,8 @@ for l in open('build/hooks/hooks_symbols.txt'):
         nf=[]
         for f in fr:
             for t in calls(f):
-                if trap(t): out[N[t][0]].append(va)
+                if t==-1: out['unresolved at link, in '+N[f][0]].append(va)
+                elif trap(t): out[N[t][0]].append(va)
                 elif CRT.intersection(N[t]): out['crt:'+N[t][0]].append(va)
                 elif t not in seen and t not in REV and t not in RT: seen.add(t); nf.append(t)
         fr=nf

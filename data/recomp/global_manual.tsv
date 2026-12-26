@@ -32,3 +32,8 @@ symbol	va	evidence
 ?s_messageTypes@GameNetworkMessageNamespace@@3V?$hash_map@KV?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@U?$hash@K@2@U?$equal_to@K@2@V?$allocator@U?$pair@$$CBKV?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@@_STL@@@2@@_STL@@A	0x0194643C	GameNetworkMessage ctor 0x00ACB270: hashtable<pair<unsigned long,string>> calls with ecx=0x0194643C
 ?emptyString@Unicode@@3V?$basic_string@_SV?$char_traits@_S@_STL@@V?$allocator@_S@2@@_STL@@B	0x0191D7F8	GuildObject::getGuildAbbrevUnicode 0x0070BA70 returns it; static initialiser 0x0070B4A0 builds an empty wide string there. The target has one copy per source file (const at namespace scope); all are empty
 ?ms_currentCameraPosition@ShaderPrimitiveSorter@@0VVector@@A	0x0192350C	ShaderPrimitiveSorter::setCurrentCamera 0x00773530 stores the camera position (3 floats) there
+?empty@Range@@2V1@A	0x019BB4E8	static initialiser 0x013E87D0 stores (REAL_MAX, -REAL_MAX); Range::enclose 0x013E8910 returns it
+?inf@Range@@2V1@A	0x019BB4E0	static initialiser 0x013E8800 stores (-REAL_MAX, REAL_MAX)
+?plusInf@Range@@2V1@A	0x019BB4D8	static initialiser 0x013E8830 stores (0, REAL_MAX)
+?negInf@Range@@2V1@A	0x019BB4D0	static initialiser 0x013E8860 stores (-REAL_MAX, 0)
+?unit@Range@@2V1@A	0x019BB4C8	static initialiser 0x013E8890 stores (0, 1.0)

@@ -108,11 +108,16 @@ def write_coff(path, hooks, bound, unbound):
 
 def unresolved_from_log(log):
     found = set()
-    pat = re.compile(r'unresolved external symbol .*? \((\?[^)]*|_[^)]*)\)')
+    # C++ names come as "undecorated text" (decorated), C names bare. The undecorated text can
+    # hold parentheses of its own (a function-pointer parameter), so anchor on the quotes.
+    pat = re.compile(r'unresolved external symbol (?:"[^"]*" \(([^)\s]+)\)|([^\s"]+))')
     for line in open(log, errors='replace'):
         m = pat.search(line)
         if m:
-            found.add(m[1])
+            if m[1]:
+                found.add(m[1])
+            # bare C names are left out: most are data (import pointers, GUIDs) and a code stub
+            # in their place would be read as a pointer. hook_trap_check reports hooks that reach one.
     return sorted(found)
 
 
@@ -174,8 +179,11 @@ def main():
     # overloads paired by argument bytes (hook_overload_pairs.py): original va -> library symbol
     ovl = {}
     # pair_manual.tsv: hand-placed pairs, one evidence note per row. They win over the computed ones.
+    # overload_match.tsv (hook_overload_match.py) pairs what argument bytes cannot tell apart, by
+    # the texts, functions and data both sides refer to. It comes last, so it never replaces a row.
     for op in (os.path.join(REPO, 'data', 'recomp', 'pair_manual.tsv'),
-               os.path.join(REPO, 'data', 'recomp', 'overload_pairs.tsv')):
+               os.path.join(REPO, 'data', 'recomp', 'overload_pairs.tsv'),
+               os.path.join(REPO, 'data', 'recomp', 'overload_match.tsv')):
       if os.path.exists(op):
         have = set(syms)
         for line in open(op, encoding='utf-8').read().splitlines()[1:]:

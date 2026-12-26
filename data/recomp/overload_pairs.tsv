@@ -90,8 +90,8 @@ va	symbol	evidence
 0x007680F0	?projectInCameraSpace@Camera@@QBE_NABVVector@@AAM1PAM11AA_N@Z	only member of its name group with ret 28
 0x00768BB0	??0Texture@@AAE@ABVCrcString@@@Z	only member of its name group with ret 4
 0x00768C30	??0Texture@@AAE@HHHH@Z	only member of its name group with ret 16
-0x00768D60	??0Texture@@AAE@HHHHPBW4TextureFormat@@H@Z	only member of its name group with ret 24
-0x00768EB0	??0Texture@@AAE@PBXW4TextureFormat@@HHHPBW41@H@Z	only member of its name group with ret 28
+0x00768D60	??0Texture@@AAE@PBXW4TextureFormat@@HHPBW41@H@Z	only member of its name group with ret 24
+0x00768EB0	??0Texture@@AAE@_N0HHHPBW4TextureFormat@@H@Z	only member of its name group with ret 28
 0x007796E0	??0StaticVertexBuffer@@QAE@ABVVertexBufferFormat@@H@Z	only member of its name group with ret 8
 0x007797A0	??0StaticVertexBuffer@@QAE@AAVIff@@@Z	only member of its name group with ret 4
 0x00784230	??0Material@@QAE@XZ	only member of its name group with ret 0

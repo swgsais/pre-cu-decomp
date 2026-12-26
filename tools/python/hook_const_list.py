@@ -1,0 +1,65 @@
+#!/usr/bin/env python3
+"""List constants of our library that hold the same value as the original's own copy.
+
+usage: hook_const_list.py <swgclient_recomp.lib> <out.txt> [report.tsv]   (run from the repository root)
+
+Why: a const object with a constructor lives in writable memory (it is filled in at start-up), so
+hook_safety.py counts every function that reads one as touching our own globals. Many of them are
+plain values built from literals: `const StringId abort("ui", "abort")` in a header gives every
+source file its own copy, in the original as well. A hooked function that reads our copy sees the
+same value the original function reads in its copy.
+
+A symbol is listed when all of this holds for every definition of it in the library:
+  - its decorated name says const (storage class B) and its type is one of TYPES: a class without
+    virtual functions that owns nothing but its own text or numbers;
+  - its dynamic initialiser (??__E<symbol>@@YAXXZ), when it has one, refers only to the symbol
+    itself, literals, real-number constants and the functions in PURE: constructors and helpers
+    that depend on their arguments alone.
+Not listed: anything initialised from another global or from a function outside PURE.
+
+Inferred, not observed: that our constant equals the original's rests on our class layout and
+constructor being right, which the field check and the login gate test, not this tool.
+"""
+import sys,os,struct,collections,re
+sys.path.insert(0,os.path.dirname(os.path.abspath(__file__))); import hook_safety as H
+LIB,OUT=sys.argv[1:3]
+TYPES=(r'V\?\$basic_string@DV\?\$char_traits@D@_STL@@V\?\$allocator@D@2@@_STL@@', r'V\?\$basic_string@_SV\?\$char_traits@_S@_STL@@V\?\$allocator@_S@2@@_STL@@',
+       r'VStringId@@', r'VUILowerString@@', r'V1@', r'VVector@@', r'VVector2d@@', r'VVectorArgb@@', r'VPackedArgb@@', r'UUIColor@@', r'UUIPoint@@', r'UUISize@@',
+       r'[CDEFGHIJKMN]', r'_[NJK]', r'W4[A-Za-z0-9_@]+@@')
+TYPE_RE=re.compile(r'@@[0-3](?:'+'|'.join(TYPES)+r')B$')
+PURE=re.compile(r'^(\?\?[01]\?\$basic_string@|\?\?[01]\?\$_String_base@|\?\?0\?\$_STLP_alloc_proxy@|\?_M_range_initialize@\?\$basic_string@|\?_M_allocate_block@\?\$_String_base@|\?_M_throw_length_error@|\?_M_allocate@\?\$__node_alloc@|\?_M_deallocate@\?\$__node_alloc@|'
+                r'\?\?[01]StringId@@|\?updateHash@UILowerString@@|\?install@UILowerString@@|\?\?0Vector@@|\?\?0Vector2d@@|\?\?0VectorArgb@@|\?\?0PackedArgb@@|\?\?0UIColor@@|'
+                r'\?narrowToWide@Unicode@@|\?\?2@YAPAXI|\?\?3@YAXPAX|_atexit$|__ftol2|__CI|_memcpy$|_memset$|_strlen$|_wcslen$|__real@|__fltused|\?\?__F|\$T\d|__ehfuncinfo|__unwindfunclet|__ehhandler|___CxxFrameHandler|___security_cookie|@__security_check_cookie)')
+defs=collections.Counter(); good=collections.Counter(); why={}
+for mname,body in H.members(LIB):
+    p=H.parse_obj(body)
+    if not p: continue
+    secs,syms=p
+    nsec=struct.unpack_from('<H',body,2)[0]; optsz=struct.unpack_from('<H',body,16)[0]
+    raw=[struct.unpack_from('<8sIIIIIIHHI',body,20+optsz+i*40) for i in range(nsec)]
+    init={}
+    for s in syms:
+        if s and s[2]>0 and s[0].startswith('??__E') and s[0].endswith('@@YAXXZ') and raw[s[2]-1][9]&0x20: init[s[0][5:-7]]=s[2]-1
+    for s in syms:
+        if not s or s[2]<=0 or s[4] not in (2,3): continue
+        name=s[0]; ch=raw[s[2]-1][9]
+        if ch&0x20 or not ch&0x80000000 or not name.startswith('?') or not TYPE_RE.search(name): continue
+        defs[name]+=1; ok=True
+        if name in init:
+            r=raw[init[name]]
+            for k in range(r[7]):
+                off,sx,t=struct.unpack_from('<IIH',body,r[5]+k*10)
+                t2=syms[sx]
+                if not t2: continue
+                n=t2[0]
+                if n==name or n.startswith('??_C@') or PURE.match(n): continue
+                if t2[2]>0 and (n.startswith(('.','$')) or n=='') and not raw[t2[2]-1][9]&0x80000020: continue   # read-only data of this file
+                ok=False; why.setdefault(name,n); break
+        if ok: good[name]+=1
+keep=sorted(n for n in defs if good[n]==defs[n])
+open(OUT,'w',newline='\n').write('\n'.join(keep)+'\n')
+if len(sys.argv)>3:
+    with open(sys.argv[3],'w',newline='\n',encoding='utf-8') as f:
+        f.write('symbol\tcopies\tlisted\tfirst_other_reference\n')
+        for n in sorted(defs): f.write('%s\t%d\t%s\t%s\n'%(n,defs[n],'yes' if good[n]==defs[n] else 'no',why.get(n,'')))
+print('const symbols of the listed types',len(defs),'copies',sum(defs.values()),'listed',len(keep),'not listed',len(defs)-len(keep))

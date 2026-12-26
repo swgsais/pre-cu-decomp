@@ -4,7 +4,8 @@
 usage: hook_bind_list.py <swgrecomp.map> <out> [bound-symbols-out]   (run from the repository root)
   <out>  lines "dll-rva size original-va": the file to name in SWGRECOMP_BIND
   [bound-symbols-out]  symbol names, for the fifth argument of hook_safety.py
-Reads data/recomp/global_map.tsv (hook_global_map.py), data/recomp/global_manual.tsv and
+Reads data/recomp/global_map.tsv (hook_global_map.py), data/recomp/global_manual.tsv,
+data/recomp/init_map.tsv (hook_init_map.py) and
 data/recomp/vtable_map.tsv (hook_vtable_map.py). A mapped
 row is used only when no other row claims the same address and no strong vote disagrees. The size
 of a symbol is the distance to the next symbol in the map, at most 0x4000.
@@ -18,6 +19,9 @@ for r in rows:
     if dup[r[1]]==1 and int(r[3])==0: G[r[0]]=int(r[1],16)
 for l in open('data/recomp/global_manual.tsv').read().splitlines()[1:]:
     c=l.split('\t'); G[c[0]]=int(c[1],16); MAN.add(c[0])
+if os.path.exists('data/recomp/init_map.tsv'):   # hook_init_map.py: constants placed by the text they hash
+    for l in open('data/recomp/init_map.tsv').read().splitlines()[1:]:
+        c=l.split('\t'); G.setdefault(c[0],int(c[1],16)); MAN.add(c[0])
 VT=set()
 if os.path.exists('data/recomp/vtable_map.tsv'):
     for l in open('data/recomp/vtable_map.tsv').read().splitlines()[1:]:
@@ -31,6 +35,7 @@ for l in open(mp,errors='replace'):
 A.sort(); addrs=sorted({a for a,_ in A}); nxt={a:(addrs[i+1] if i+1<len(addrs) else a+4) for i,a in enumerate(addrs)}
 TSIZE={'_N':1,'D':1,'E':1,'C':1,'F':2,'G':2,'H':4,'I':4,'J':4,'K':4,'M':4,'N':8,'_J':8,'_K':8,'W4':4,'P':4,'Q':4}
 def tsize(name):      # size of a variable of a built-in type, from its decorated name
+    if re.search(r'@@[0-3]VUILowerString@@[AB]$',name): return 4   # one 4-byte hash, see UILowerString.h
     m=re.search(r'@@[0-3](_N|_J|_K|W4|[CDEFGHIJKMNPQ])',name)
     return TSIZE[m.group(1)] if m else 0x4000
 rows=[(G[s],4 if s in VT else min(nxt[a]-a,tsize(s)),a,s) for a,s in A if s in G]
