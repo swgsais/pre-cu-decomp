@@ -30,6 +30,9 @@ def undecorate(sym, flags=0x1000):
     return buf.value.decode('latin1') if ok else None
 
 
+IMPORT_SLOT = 1 << 40     # flag on a bound address: it is an import table slot, not code
+
+
 def nkey(name):
     """Registry names and undecorated symbols differ in spacing (`> >`, ` *`) and in how the
     wide character type is spelled; compare them without those differences."""
@@ -67,7 +70,10 @@ def write_coff(path, hooks, bound, unbound):
     rd_idx = add_sym('.rdata_names', 0, 3, 3)
     for sym, va in bound:
         add_sym(sym, len(text), 2)
-        text += bytes([0x68]) + struct.pack('<I', va) + bytes([0xC3])      # push va; ret
+        if va & IMPORT_SLOT:
+            text += bytes([0xFF, 0x25]) + struct.pack('<I', va & ~IMPORT_SLOT)  # jmp [original's import slot]
+        else:
+            text += bytes([0x68]) + struct.pack('<I', va) + bytes([0xC3])      # push va; ret
     for sym, shown in unbound:
         add_sym(sym, len(text), 2)
         off = len(rdata)
@@ -175,6 +181,25 @@ def main():
             if len(c) >= 2 and c[1] in have:
                 ovl[int(c[0], 16)] = c[1]
 
+    # pairs found by call-site votes (hook_call_pairs.py): kind `hook` resolves a registry row like
+    # an overload pair, `reverse` only sends calls to the original, `bind` is for symbols the
+    # library does not define
+    callrev, callbind = {}, {}
+    cp = os.path.join(REPO, 'data', 'recomp', 'call_pairs.tsv')
+    if os.path.exists(cp):
+        have = set(syms)
+        for line in open(cp, encoding='utf-8').read().splitlines()[1:]:
+            c = line.split('\t')
+            if len(c) < 3:
+                continue
+            if c[2] == 'bind':
+                callbind[c[1]] = int(c[0], 16)
+            elif c[1] in have:
+                if c[2] == 'hook':
+                    ovl.setdefault(int(c[0], 16), c[1])
+                else:
+                    callrev[c[1]] = int(c[0], 16)
+
     # every rebuilt function with exactly one registry row and one library symbol; hook_safety.py
     # treats these as boundaries, and the DLL sends the ones that are not hooked back to the original
     with open(os.path.join(out, 'pairs.txt'), 'w') as f:
@@ -192,6 +217,9 @@ def main():
             if (len(rows) == 1 and c and len(c) == 1 and r['status'] in ('named', 'source-matched')
                     and r['confidence'] in ('strong', 'confirmed') and int(r['va'], 16) in sizes):
                 f.write('%s %s\n' % (r['va'], c[0]))
+        for sym, va in sorted(callrev.items()):
+            if va in sizes:
+                f.write('0x%08X %s\n' % (va, sym))
     if '--pairs-only' in sys.argv:
         return
 
@@ -218,6 +246,12 @@ def main():
     hooks.sort()
 
     bound, unbound, report = [], [], collections.Counter()
+    imports = {}
+    im = os.path.join(REPO, 'data', 'recomp', 'import_map.tsv')
+    if os.path.exists(im):
+        for line in open(im, encoding='utf-8').read().splitlines()[1:]:
+            c = line.split('\t')
+            imports[c[0]] = int(c[1], 16)
     if log:
         defined = set(syms)
         # accumulate across runs: once stubs exist, a later link no longer reports them
@@ -231,9 +265,17 @@ def main():
             if sym in defined:                  # the library does define it; the first link saw it too early
                 report['defined-in-lib'] += 1
                 continue
+            if sym in imports:                  # the original imports it: go through its slot
+                bound.append((sym, imports[sym] | IMPORT_SLOT))
+                report['bound-to-import'] += 1
+                continue
             full = undecorate(sym, 0) or sym
             if '(' not in full:                 # data symbol: the registry has no data VAs yet
                 report['data-symbol'] += 1
+                continue
+            if sym in callbind:
+                bound.append((sym, callbind[sym]))
+                report['bound-by-call-sites'] += 1
                 continue
             rows = allrows.get(nkey(undecorate(sym) or ''), [])
             if len(rows) == 1:

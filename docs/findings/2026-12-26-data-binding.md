@@ -80,3 +80,38 @@ global. The checks so far: no symbol has votes for two addresses, and the login 
 - Hook table after these steps: 11,206 entries. Login gate on this build with the runtime
   started: passed (5,422 allowed, 5,414 installed, 10,841 jump to the original, 3,174 symbols
   bound).
+
+## Correction: string literals were counted as variables
+
+Observed: this compiler kept string literals in the writable data section, next to the
+variables (`.data`, 0x0184D000). The vote map took every absolute address in writable data as a
+variable, so a function that pushes a literal had one more "variable" in the original than in
+the rebuilt copy, where literals are `??_C@` symbols. Two faults followed:
+
+- Fewer votes: most functions with a literal never reached "one unknown on each side".
+- Wrong rows: 12 of the 1,302 mapped symbols pointed at text. Examples (observed bytes at the
+  mapped address): `Sphere::unit` at "Sphere has negat…", `Crc::crcInit` at "no buffe…",
+  `Game::ms_sceneId` at a float constant followed by "ui_plane". These rows were bound in the
+  live build until this change.
+
+Change in `tools/python/hook_global_map.py`:
+
+- Addresses where the original holds text (four or more printable characters, or three and a
+  terminator, or three or more UTF-16 characters) are left out of the original's list.
+- Every accepted row is compared with the initial values: ours zero and the original not means
+  the row is dropped; two different non-zero values are accepted only with two or more votes.
+  Dropped rows are written to `data/recomp/global_map_rejected.tsv`.
+- A third stage splits both orders at the mapped symbols and votes inside each stretch. A vote
+  counts only when both functions use the symbol the same way (address or memory operand,
+  operand sizes, float or not, written or not). One vote is accepted only when the symbol was
+  the only unknown of its stretch: with two unknowns the compilers can order them differently
+  (observed: `_STLP_mutex_spin<0>::__max` and `__last` came out swapped, and the initial values
+  30 and 0 showed it).
+- `hook_bind_list.py`: when a hand-placed symbol and a voted one overlap, the voted one is dropped.
+
+Result: 2,101 mapped symbols (1,460 by strong votes, 65 shared, 576 by stretches) instead of
+1,302. 16 earlier rows are gone and 2 moved. Some true rows are lost with them: a four-character
+tag such as `TAG_DOT3` looks like text.
+
+Limit that stays: two variables that both start as zero and are used the same way cannot be
+told apart by these checks. The rows remain inferred.

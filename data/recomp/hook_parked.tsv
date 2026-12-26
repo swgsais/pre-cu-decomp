@@ -54,3 +54,5 @@ va	name	failed_checks
 0x01193020	Unicode::toLowerWide	gate+register
 0x01193040	Unicode::toUpperWide	gate+register
 0x0125FF00	CollisionProperty::attachList	register
+0x00AECDB0	Archive::AutoArray<LoginClusterStatus_ClusterData>::unpack	gate
+0x00AF1110	Archive::AutoVariable<ChatAvatarId>::deleting_destructor	gate

@@ -617,8 +617,12 @@ static void install()
 	}
 	FlushInstructionCache(GetCurrentProcess(), NULL, 0);
 	logf_("installed %u of %u hooks (range %u-%u)\n", done, swg_hook_count, lo, hi);
-	installReverse();
+	// Bind first. A reverse detour overwrites the first 5 bytes of a rebuilt function, and those
+	// bytes can hold an address fixup (mov eax, [global]). Binding afterwards read the jump
+	// displacement as an address and, when it happened to fall inside a bound symbol, rewrote it:
+	// ConfigSharedMath::install then jumped to 0x0F701550 instead of 0x00AC1550.
 	installBind();
+	installReverse();
 }
 
 // The C runtime's own start-up, without the C++ static initializers of the recompiled units.

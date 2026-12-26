@@ -71,3 +71,46 @@ with their code. Each group now gets a library symbol:
 Hook table: 11,206 to 15,767 entries; 22,830 reverse pairs. Login gate with the earlier live
 set on this build: passed (5,422 allowed, 17,437 jump to the original, figure difference 2.1).
 9,614 table entries pass every static check and wait for group testing.
+
+## Pairs from call sites
+
+`tools/python/hook_call_pairs.py` pairs functions that names alone could not: for every paired
+function it lists the ordered call targets of the original and the ordered callee symbols of
+the rebuilt copy, splits both at callees that are already paired, and lets each stretch of equal
+length vote. Checks per accepted pair: two votes with 80% agreement (or one vote when the
+registry already has the same name at that address), the address starts a function of no other
+pair, and both sides remove the same argument bytes.
+
+Measured with a fifth of the known pairs hidden: 423 of 425 predictions for hidden pairs were
+right. Of the 584 pairs found with two or more votes, the registry had the same name at the
+address for 466, another name for 36 (dropped), and no name for 82.
+
+Result (`data/recomp/call_pairs.tsv`): 1,124 pairs. 536 resolve a `reconstructed` registry row
+that was ambiguous by name and can be hooked, 227 only send calls to the original, 361 give an
+address to symbols the library declares but does not define.
+
+Also new: calls to functions the original imports (dpvs.dll, mss32.dll) go through the
+original's import table (`data/recomp/import_map.tsv`, read from the import directory by
+`tools/python/hook_import_map.py`). Before, such calls ended in a trap stub.
+
+## Loader order: bind before the reverse detours
+
+Observed on the first build with 4,624 bound data symbols: the client crashed in start-up with
+`eip=0F701550`, called from `SetupSharedMath::install` (ours, live). The call went to our
+`ConfigSharedMath::install`, which has a reverse detour to 0x00AC1550.
+
+Cause: the loader wrote the reverse detours first and bound data second. A reverse detour
+overwrites the first 5 bytes of a rebuilt function. Those bytes can hold an address fixup
+(`mov eax, [global]`), which stays listed in the relocation table. The bind pass walks that
+table, read the jump displacement as an address and, because the value happened to fall inside
+a bound symbol, rewrote it. The more data symbols are bound, the more likely this is.
+
+Fix (`recomp/hooks/hook_main.cpp`): bind first, then write the reverse detours.
+
+Result: login check passes with 5,422 live functions (figure difference 1.5), and with the 497
+functions the fourth test wave accepted (5,919 live, figure difference 1.0). Two functions failed
+that wave and are parked: `Archive::AutoArray<LoginClusterStatus_ClusterData>::unpack`
+(0x00AECDB0) and `Archive::AutoVariable<ChatAvatarId>::deleting_destructor` (0x00AF1110).
+
+Numbers of this build: hook table 19,021 rows, 12,858 candidates before the promotion,
+696 failing a static check, 25,804 reverse pairs, 4,624 of 4,727 data symbols bound.

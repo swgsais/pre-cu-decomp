@@ -11,13 +11,13 @@ of a symbol is the distance to the next symbol in the map, at most 0x4000.
 """
 import sys,re,collections,os
 mp,out=sys.argv[1],sys.argv[2]
-G={}
+G={}; MAN=set()   # MAN: placed by hand, with evidence
 rows=[l.rstrip('\n').split('\t') for l in open('data/recomp/global_map.tsv')][1:]
 dup=collections.Counter(r[1] for r in rows)
 for r in rows:
     if dup[r[1]]==1 and int(r[3])==0: G[r[0]]=int(r[1],16)
 for l in open('data/recomp/global_manual.tsv').read().splitlines()[1:]:
-    c=l.split('\t'); G[c[0]]=int(c[1],16)
+    c=l.split('\t'); G[c[0]]=int(c[1],16); MAN.add(c[0])
 VT=set()
 if os.path.exists('data/recomp/vtable_map.tsv'):
     for l in open('data/recomp/vtable_map.tsv').read().splitlines()[1:]:
@@ -29,10 +29,17 @@ for l in open(mp,errors='replace'):
     m=re.match(r' (\d{4}):[0-9a-f]{8}\s+(\S+)\s+([0-9a-f]{8}) ',l)
     if m and m[1]!='0000': A.append((int(m[3],16),m[2]))
 A.sort(); addrs=sorted({a for a,_ in A}); nxt={a:(addrs[i+1] if i+1<len(addrs) else a+4) for i,a in enumerate(addrs)}
-rows=[(G[s],4 if s in VT else min(nxt[a]-a,0x4000),a,s) for a,s in A if s in G]
+TSIZE={'_N':1,'D':1,'E':1,'C':1,'F':2,'G':2,'H':4,'I':4,'J':4,'K':4,'M':4,'N':8,'_J':8,'_K':8,'W4':4,'P':4,'Q':4}
+def tsize(name):      # size of a variable of a built-in type, from its decorated name
+    m=re.search(r'@@[0-3](_N|_J|_K|W4|[CDEFGHIJKMNPQ])',name)
+    return TSIZE[m.group(1)] if m else 0x4000
+rows=[(G[s],4 if s in VT else min(nxt[a]-a,tsize(s)),a,s) for a,s in A if s in G]
 rows.sort(); drop=set()
 for (v0,z0,_,s0),(v1,_,_,s1) in zip(rows,rows[1:]):
-    if v1<v0+z0 and s0 not in VT and s1 not in VT: drop|={s0,s1}   # two symbols on overlapping original bytes: trust neither
+    if v1<v0+z0 and s0 not in VT and s1 not in VT:
+        # two symbols on overlapping original bytes: a symbol placed by hand wins, else trust neither
+        if (s0 in MAN)!=(s1 in MAN): drop.add(s1 if s0 in MAN else s0)
+        else: drop|={s0,s1}
 if drop: print('overlapping symbols dropped',len(drop),sorted(drop)[:6])
 G={s:v for s,v in G.items() if s not in drop}
 n=0

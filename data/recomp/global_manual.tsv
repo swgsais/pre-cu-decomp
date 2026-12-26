@@ -13,3 +13,4 @@ symbol	va	evidence
 ?xyz111@Vector@@2V1@B	0x0194596C	static initialiser 0x00AB5B30 stores 1, 1, 1
 ?maxXYZ@Vector@@2V1@B	0x01945960	static initialiser 0x00AB5B60 stores 3 x 3.40282e+38
 ?negativeMaxXYZ@Vector@@2V1@B	0x01945954	static initialiser 0x00AB5BA0 stores 3 x -3.40282e+38
+?gSingleton@UIManager@@0RAV1@A	0x01996E98	UIManager::gUIManager inlined at 0x005C9730: cmp [0x1996E98],0; new 0xF8; call UIManager ctor 0x010E62A0; mov [0x1996E98],eax

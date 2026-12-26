@@ -1,7 +1,11 @@
 #!/usr/bin/env python3
 """Map the vtable symbols of the hook DLL to the original's vtables through RTTI.
 
-usage: hook_vtable_map.py <swgrecomp.map> <out.tsv>   (run from the repository root)
+usage: hook_vtable_map.py <symbol-list>... <out.tsv>   (run from the repository root)
+
+A symbol list is any text file that names the vtable symbols: the DLL's map file, or the
+library's symbol list. Use the library's: a function that needs a vtable is only linked into the
+DLL once the vtable is known to be mapped, so the map file alone never shows the missing ones.
 
 Reads data/rtti/classes.csv, vtables.csv and bases.csv (observed in the original executable).
 A symbol `X::vftable` is mapped when the original has exactly one vtable for class X. A symbol
@@ -19,11 +23,12 @@ def und(sym):
 
 
 def norm(s):
-    return re.sub(r'\s+', ' ', s.replace(' >', '>').replace(', ', ',')).strip()
+    # the original's RTTI spells the wide character type `unsigned short`
+    return re.sub(r'\s+', ' ', s.replace('char16_t', 'unsigned short').replace(' >', '>').replace(', ', ',')).strip()
 
 
 def main():
-    mp, out = sys.argv[1], sys.argv[2]
+    *lists, out = sys.argv[1:]
     vt = collections.defaultdict(list)
     for r in csv.DictReader(open('data/rtti/vtables.csv', encoding='utf-8')):
         vt[norm(r['class'])].append((int(r['subobject_offset']), int(r['vtable'], 16)))
@@ -31,10 +36,9 @@ def main():
     for r in csv.DictReader(open('data/rtti/bases.csv', encoding='utf-8')):
         bases[(norm(r['class']), norm(r['base']))].append((int(r['mdisp']), r['virtual'] == 'True'))
     syms = set()
-    for l in open(mp, errors='replace'):
-        m = re.match(r' \d{4}:[0-9a-f]{8}\s+(\?\?_7\S+)\s+[0-9a-f]{8} ', l)
-        if m:
-            syms.add(m[1])
+    for mp in lists:
+        for l in open(mp, errors='replace'):
+            syms.update(re.findall(r'(?<!\S)\?\?_7\S+', l))
     rows, why = [], collections.Counter()
     for s in sorted(syms):
         u = und(s)
