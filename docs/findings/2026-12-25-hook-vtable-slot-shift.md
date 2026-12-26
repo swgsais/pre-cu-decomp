@@ -205,6 +205,15 @@ Thirty-three more hooks pass the checks after this batch (2,898 live, gate PASS,
 
 Two rows that still show as shifted are false alarms from inlining in our build: `ProceduralTerrainAppearance::Chunk::findSurface` and `GroupObject::getShipFormationSlotFromMember`. `GroupObject` itself still carries the later-era pickup timer and location after 0x38C; they go when the group window is rebuilt.
 
+## Larger windows and the skill table
+
+Twenty more hooks pass (2,918 live, gate PASS twice, figure difference 2.0 and 2.1). Two shifted-field rows remain and both are inlining false alarms.
+
+- `SkillObject::SkillData` is the Pre-CU skill table, 0xDC bytes. The target reads 23 columns: NAME, GRAPH_TYPE, POINTS_REQUIRED, JEDI_STATE_REQUIRED, IS_HIDDEN, SKILLS_REQUIRED, PRECLUSION_SKILLS, XP_TYPE, XP_COST, XP_CAP, SPECIES_REQUIRED, MISSIONS_REQUIRED, SKILLS_REQUIRED_COUNT, GOD_ONLY, MONEY_REQUIRED, PARENT, COMMANDS, SCHEMATICS_GRANTED, SCHEMATICS_REVOKED, SKILL_MODS, APPRENTICESHIPS_REQUIRED, IS_TITLE, IS_PROFESSION. TITLE, PROFESSION_MULTIPLIER and FUNCTIONAL_DESCRIPTION have name strings but no reader. There is no SEARCHABLE column; the two later-era callers now test `isHidden` instead, which is a guess. Five members are constructed but never loaded, so their names are guesses and are marked in the header.
+- `SwgCuiGroundRadar`: one compass top, the previous size sits after the last coordinate, no skins. `SwgCuiSpaceGroup`, `SwgCuiInventoryContainer`, `CuiMessageBox`: later-era members moved to the side table.
+- `SwgCuiGroup`: a composite pointer comes first (0x88); the target adds member pages to it, ours still adds them to the page. `SwgCuiChatWindow`: a window index and a settings flag sit before the scene type; the target constructor takes (page, scene type, flag, index). `SwgCuiAuctionFilter`: a constructor flag and one more word follow the item type list version; no attribute filters. These three still need their bodies rebuilt.
+- One gate run reported a figure difference of 17.6 with the same final picture; two reruns passed. The picture check can sample a frame before the figure settles, so rerun before reading a single high value as a fault.
+
 ## Next
 
 1. The window classes that `vtable_compare.py` and the field check still list: the container and
