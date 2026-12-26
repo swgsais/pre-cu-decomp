@@ -443,6 +443,7 @@ symbol	va	evidence
 ??_7?$OwnedTransceiver@ABVCreatureObject@@VCuiCommandTableParser@@UPlayerSetup@Messages@1@@MessageDispatch@@6B@	0x016095D0	only vtable of MessageDispatch::OwnedTransceiver<class CreatureObject const &,class CuiCommandTableParser,struct CreatureObject::Messages::PlayerSetup>
 ??_7?$OwnedTransceiver@ABVCreatureObject@@VMyCallback@CuiCombatManagerNamespace@@UIncapacityChanged@Messages@1@@MessageDispatch@@6B@	0x015E8208	only vtable of MessageDispatch::OwnedTransceiver<class CreatureObject const &,class CuiCombatManagerNamespace::MyCallback,struct CreatureObject::Messages::IncapacityChanged>
 ??_7?$OwnedTransceiver@ABVCreatureObject@@VMyCallback@CuiCombatManagerNamespace@@ULookAtTargetChanged@Messages@1@@MessageDispatch@@6B@	0x015E81FC	only vtable of MessageDispatch::OwnedTransceiver<class CreatureObject const &,class CuiCombatManagerNamespace::MyCallback,struct CreatureObject::Messages::LookAtTargetChanged>
+??_7?$OwnedTransceiver@ABVCreatureObject@@VMyCallback@CuiCombatManagerNamespace@@ULookAtTargetLost@Messages@1@@MessageDispatch@@6B@	0x015E81F0	only vtable of MessageDispatch::OwnedTransceiver<class CreatureObject const &,class CuiCombatManagerNamespace::MyCallback,struct CreatureObject::Messages::LookAtTargetLost>
 ??_7?$OwnedTransceiver@ABVCreatureObject@@VSwgCuiCombatQueue@@UStatesChanged@Messages@1@@MessageDispatch@@6B@	0x015F6568	only vtable of MessageDispatch::OwnedTransceiver<class CreatureObject const &,class SwgCuiCombatQueue,struct CreatureObject::Messages::StatesChanged>
 ??_7?$OwnedTransceiver@ABVCreatureObject@@VSwgCuiContainerProviderDraft@@UChanged@Messages@DraftSchematicManager@@@MessageDispatch@@6B@	0x015F44D8	only vtable of MessageDispatch::OwnedTransceiver<class CreatureObject const &,class SwgCuiContainerProviderDraft,struct DraftSchematicManager::Messages::Changed>
 ??_7?$OwnedTransceiver@ABVCreatureObject@@VSwgCuiExpMonitor@@UPlayerSetup@Messages@1@@MessageDispatch@@6B@	0x015F4684	only vtable of MessageDispatch::OwnedTransceiver<class CreatureObject const &,class SwgCuiExpMonitor,struct CreatureObject::Messages::PlayerSetup>
@@ -610,6 +611,7 @@ symbol	va	evidence
 ??_7?$Transceiver@AAVShipObject@@UGunnerDismounted@Messages@1@@MessageDispatch@@6B@	0x015DE250	only vtable of MessageDispatch::Transceiver<class ShipObject &,struct ShipObject::Messages::GunnerDismounted>
 ??_7?$Transceiver@AAVShipObject@@UGunnerMounted@Messages@1@@MessageDispatch@@6B@	0x015DE244	only vtable of MessageDispatch::Transceiver<class ShipObject &,struct ShipObject::Messages::GunnerMounted>
 ??_7?$Transceiver@AAVShipObject@@ULookAtTargetChanged@Messages@1@@MessageDispatch@@6B@	0x015DE214	only vtable of MessageDispatch::Transceiver<class ShipObject &,struct ShipObject::Messages::LookAtTargetChanged>
+??_7?$Transceiver@AAVShipObject@@ULookAtTargetLost@Messages@1@@MessageDispatch@@6B@	0x015DE220	only vtable of MessageDispatch::Transceiver<class ShipObject &,struct ShipObject::Messages::LookAtTargetLost>
 ??_7?$Transceiver@AAVShipObject@@UPilotDismounted@Messages@1@@MessageDispatch@@6B@	0x015DE238	only vtable of MessageDispatch::Transceiver<class ShipObject &,struct ShipObject::Messages::PilotDismounted>
 ??_7?$Transceiver@AAVShipObject@@UPilotMounted@Messages@1@@MessageDispatch@@6B@	0x015DE22C	only vtable of MessageDispatch::Transceiver<class ShipObject &,struct ShipObject::Messages::PilotMounted>
 ??_7?$Transceiver@AAVShipObject@@UTargetAcquisition@Messages@1@@MessageDispatch@@6B@	0x015DE208	only vtable of MessageDispatch::Transceiver<class ShipObject &,struct ShipObject::Messages::TargetAcquisition>
@@ -734,6 +736,7 @@ symbol	va	evidence
 ??_7?$Transceiver@ABVCreatureObject@@UGroupMissionCriticalObjectsChanged@Messages@1@@MessageDispatch@@6B@	0x015DD270	only vtable of MessageDispatch::Transceiver<class CreatureObject const &,struct CreatureObject::Messages::GroupMissionCriticalObjectsChanged>
 ??_7?$Transceiver@ABVCreatureObject@@UIncapacityChanged@Messages@1@@MessageDispatch@@6B@	0x015DD1E0	only vtable of MessageDispatch::Transceiver<class CreatureObject const &,struct CreatureObject::Messages::IncapacityChanged>
 ??_7?$Transceiver@ABVCreatureObject@@ULookAtTargetChanged@Messages@1@@MessageDispatch@@6B@	0x015DD1EC	only vtable of MessageDispatch::Transceiver<class CreatureObject const &,struct CreatureObject::Messages::LookAtTargetChanged>
+??_7?$Transceiver@ABVCreatureObject@@ULookAtTargetLost@Messages@1@@MessageDispatch@@6B@	0x015DD1F8	only vtable of MessageDispatch::Transceiver<class CreatureObject const &,struct CreatureObject::Messages::LookAtTargetLost>
 ??_7?$Transceiver@ABVCreatureObject@@UMaxAttributesChanged@Messages@1@@MessageDispatch@@6B@	0x015DD264	only vtable of MessageDispatch::Transceiver<class CreatureObject const &,struct CreatureObject::Messages::MaxAttributesChanged>
 ??_7?$Transceiver@ABVCreatureObject@@UPlayerSetup@Messages@1@@MessageDispatch@@6B@	0x015DD258	only vtable of MessageDispatch::Transceiver<class CreatureObject const &,struct CreatureObject::Messages::PlayerSetup>
 ??_7?$Transceiver@ABVCreatureObject@@UServerPostureChanged@Messages@1@@MessageDispatch@@6B@	0x015DD210	only vtable of MessageDispatch::Transceiver<class CreatureObject const &,struct CreatureObject::Messages::ServerPostureChanged>
@@ -1059,6 +1062,7 @@ symbol	va	evidence
 ??_7CallbackReceiver@@6B@	0x015DDB54	only vtable of CallbackReceiver
 ??_7CallbackReceiverShowGroupWaypoints@ClientWaypointObjectNamespace@@6B@	0x015DDB48	only vtable of ClientWaypointObjectNamespace::CallbackReceiverShowGroupWaypoints
 ??_7CallbackReceiverShowGroupWaypoints@SwgCuiDataStorage@@6B@	0x015F160C	only vtable of SwgCuiDataStorage::CallbackReceiverShowGroupWaypoints
+??_7CallbackReceiverWaypointMonitor@SwgCuiOptMisc@@6B@	0x015F49D0	only vtable of SwgCuiOptMisc::CallbackReceiverWaypointMonitor
 ??_7Camera@@6B@	0x015E351C	only vtable of Camera
 ??_7CameraAttachedController@EnvironmentBlockNamespace@@6B@	0x015E6AB8	only vtable of EnvironmentBlockNamespace::CameraAttachedController
 ??_7CameraController@@6B@	0x015E44F4	only vtable of CameraController

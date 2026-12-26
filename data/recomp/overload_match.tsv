@@ -21,10 +21,9 @@ va	symbol	evidence
 0x004AF890	?findInRange@?$SphereTree@PAVClientRegionSphere@ClientRegionManager@@VClientRegionSphereExtentAccessor@2@@@UBEXABVVector@@MABV?$SpatialSubdivisionFilter@PAVClientRegionSphere@ClientRegionManager@@@@AAV?$vector@PAVClientRegionSphere@ClientRegionManager@@V?$allocator@PAVClientRegionSphere@ClientRegionManager@@@_STL@@@_STL@@AAH@Z	refers to the same things: 3 shared, similarity 0.60
 0x004AFE70	?findInRange@?$SphereTree@PAVClientRegionSphere@ClientRegionManager@@VClientRegionSphereExtentAccessor@2@@@UBEXABVVector@@MAAV?$vector@PAVClientRegionSphere@ClientRegionManager@@V?$allocator@PAVClientRegionSphere@ClientRegionManager@@@_STL@@@_STL@@@Z	refers to the same things: 3 shared, similarity 0.60
 0x004CBFB0	?findAuction@AuctionManagerClient@@SAPAVAuctionManagerClientData@@AAV?$vector@VAuctionManagerClientData@@V?$allocator@VAuctionManagerClientData@@@_STL@@@_STL@@ABVNetworkId@@@Z	last unpaired row and symbol of its name group
-0x004D2EE0	?localizeLocation@AuctionManagerClient@@SA_NABV?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@AAV?$basic_string@_SV?$char_traits@_S@_STL@@V?$allocator@_S@2@@3@11@Z	refers to the same things: 8 shared, similarity 0.53
+0x004D2EE0	?localizeLocation@AuctionManagerClient@@SA_NABV?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@AAV?$basic_string@_SV?$char_traits@_S@_STL@@V?$allocator@_S@2@@3@11@Z	refers to the same things: 7 shared, similarity 0.50
 0x00519830	??0GroundScene@@QAE@PBD0PAVCreatureObject@@@Z	refers to the same things: 29 shared, similarity 0.88
 0x0051A4B0	?getCamera@GroundScene@@QBEPBVGameCamera@@H@Z	last unpaired row and symbol of its name group
-0x0051A4E0	?getCurrentCamera@GroundScene@@QBEPBVGameCamera@@XZ	last unpaired row and symbol of its name group
 0x00526070	?createClientWaypoint@ClientWaypointObject@@SAPAV1@ABV?$basic_string@_SV?$char_traits@_S@_STL@@V?$allocator@_S@2@@_STL@@V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@3@ABVVector@@ABV43@_NPBD44@Z	refers to the same things: 16 shared, similarity 0.62
 0x005263B0	?createClientWaypoint@ClientWaypointObject@@SAPAV1@ABVClientObject@@@Z	refers to the same things: 10 shared, similarity 0.91
 0x00526810	?requestWaypoint@ClientWaypointObject@@SAXABVWaypointDataBase@@@Z	refers to the same things: 2 shared, similarity 0.50
@@ -69,6 +68,7 @@ va	symbol	evidence
 0x0064F890	??2LightsaberAppearanceTemplate@@SAPAXIPAX@Z	last unpaired row and symbol of its name group
 0x00655100	?getVolumeContainmentProperty@ContainerInterface@@SAPAVVolumeContainmentProperty@@AAVObject@@@Z	refers to the same things: 2 shared, similarity 1.00
 0x00655150	?getVolumeContainmentProperty@ContainerInterface@@SAPBVVolumeContainmentProperty@@ABVObject@@@Z	refers to the same things: 2 shared, similarity 1.00
+0x006551D0	?getParentCellObject@ContainerInterface@@SAPBVObject@@ABV2@@Z	last unpaired row and symbol of its name group, similarity 1.00
 0x00655590	?getFirstParentInWorld@ContainerInterface@@SAPAVObject@@AAV2@@Z	last unpaired row and symbol of its name group, similarity 1.00
 0x006997F0	?createClientEffect@ClientEffectTemplate@@QBEPAVClientEffect@@PAVObject@@ABVTransform@@@Z	last unpaired row and symbol of its name group, similarity 1.00
 0x006D98B0	?rotateTranslate_w2o@Object@@QBE?BVVector@@ABV2@@Z	last unpaired row and symbol of its name group, similarity 1.00
@@ -78,7 +78,7 @@ va	symbol	evidence
 0x00702EB0	?setCustomizationInfo@ManufactureSchematicObject@@QAE_NHH@Z	last unpaired row and symbol of its name group, similarity 1.00
 0x007110A0	?create@ShipComponentDataManager@@SAPAVShipComponentData@@ABVTangibleObject@@@Z	refers to the same things: 6 shared, similarity 0.86
 0x00712310	??0VehicleThrusterSoundRuntimeData@@QAE@XZ	refers to the same things: 2 shared, similarity 0.50
-0x00714E00	?getIngredient@ClientManufactureSchematicSynchronizedUi@@QBE_NHAAUIngredientSlot@Crafting@@@Z	refers to the same things: 6 shared, similarity 0.75
+0x00714E00	?getIngredient@ClientManufactureSchematicSynchronizedUi@@QBE_NHAAUIngredientSlot@Crafting@@@Z	refers to the same things: 6 shared, similarity 0.86
 0x007150C0	?getIngredient@ClientManufactureSchematicSynchronizedUi@@QBE_NABVStringId@@AAUIngredientSlot@Crafting@@@Z	last unpaired row and symbol of its name group
 0x00755810	?present@Graphics@@SA_NPAUHWND__@@HH@Z	last unpaired row and symbol of its name group, similarity 1.00
 0x00756100	?drawLine@Graphics@@SAXMMMMABVVectorArgb@@@Z	last unpaired row and symbol of its name group, similarity 0.38
@@ -202,8 +202,8 @@ va	symbol	evidence
 0x00900A60	?sendMessageToCharacter@CuiInstantMessageManager@@SAXABUChatAvatarId@@ABV?$basic_string@_SV?$char_traits@_S@_STL@@V?$allocator@_S@2@@_STL@@1_N@Z	refers to the same things: 11 shared, similarity 0.65
 0x00905B20	?scanMessageQueue@CuiMessageQueueManager@@SAXAAVMessageQueue@@@Z	last unpaired row and symbol of its name group, similarity 0.47
 0x00951D20	?convertColor@CuiUtils@@YA?BVPackedArgb@@ABUUIColor@@@Z	last unpaired row and symbol of its name group
-0x0096C680	?updateRanges@CuiRadialMenuManager@@SA_NXZ	refers to the same things: 11 shared, similarity 0.85
-0x00970F80	?sendMessage@CuiSocialsManager@@SAXABVNetworkId@@0I_N1@Z	refers to the same things: 17 shared, similarity 0.89
+0x0096C680	?updateRanges@CuiRadialMenuManager@@SA_NXZ	refers to the same things: 11 shared, similarity 0.92
+0x00970F80	?sendMessage@CuiSocialsManager@@SAXABVNetworkId@@0I_N1@Z	refers to the same things: 16 shared, similarity 0.89
 0x00980A30	?getRawMessage@CuiStringGrammarManager@@SA_NABVStringId@@PBVClientObject@@1AAV?$basic_string@_SV?$char_traits@_S@_STL@@V?$allocator@_S@2@@_STL@@@Z	refers to the same things: 12 shared, similarity 0.86
 0x00980C00	?getRawMessage@CuiStringGrammarManager@@SA_NABVLocalizedString@@PBVClientObject@@1AAV?$basic_string@_SV?$char_traits@_S@_STL@@V?$allocator@_S@2@@_STL@@@Z	refers to the same things: 9 shared, similarity 0.64
 0x0098E620	?getSlotTransferStatus@CuiCraftManager@@SAABV?$vector@HV?$allocator@H@_STL@@@_STL@@XZ	last unpaired row and symbol of its name group, similarity 1.00
@@ -384,7 +384,7 @@ va	symbol	evidence
 0x00B9FB70	?findInRange@?$SphereTree@PAVNode@LocationManagerNamespace@@VNodeSphereExtentAccessor@2@@@UBEXABVVector@@MAAV?$vector@PAVNode@LocationManagerNamespace@@V?$allocator@PAVNode@LocationManagerNamespace@@@_STL@@@_STL@@@Z	refers to the same things: 4 shared, similarity 0.57
 0x00BCE960	?update@SwgCuiStatusGround@@UAEXM@Z	refers to the same things: 7 shared, similarity 1.00
 0x00BCEE90	?updateTargetHam@SwgCuiStatusGround@@AAEXABVCreatureObject@@M@Z	refers to the same things: 17 shared, similarity 0.55
-0x00BCF620	?setTarget@SwgCuiStatusGround@@UAEXABVNetworkId@@@Z	refers to the same things: 8 shared, similarity 0.80
+0x00BCF620	?setTarget@SwgCuiStatusGround@@UAEXABVNetworkId@@@Z	refers to the same things: 7 shared, similarity 0.78
 0x00BCF7E0	?setTarget@SwgCuiStatusGround@@UAEXPAVTangibleObject@@@Z	last unpaired row and symbol of its name group, similarity 1.00
 0x00BD0190	?updateDirectionArrow@SwgCuiStatusGround@@UAEXABVTangibleObject@@@Z	refers to the same things: 3 shared, similarity 1.00
 0x00BD01E0	?updateDirectionArrow@SwgCuiStatusGround@@UAEXABVVector@@@Z	refers to the same things: 2 shared, similarity 1.00
@@ -394,6 +394,7 @@ va	symbol	evidence
 0x00E55250	?findCustomizationGroup@SwgCuiAvatarCustomizationBase@@ABEPBUCustomizationGroup@1@ABV?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@@Z	last unpaired row and symbol of its name group, similarity 1.00
 0x00E81190	?getLastSelection@SwgCuiInventoryContainer@@QBEPBVClientObject@@XZ	last unpaired row and symbol of its name group
 0x00EAAE20	?get@SwgCuiAttachmentList@@QBEPBVRenderable@1@H@Z	last unpaired row and symbol of its name group
+0x00FD5F80	?update@SwgCuiAllTargets@@AAEXABVCamera@@@Z	refers to the same things: 55 shared, similarity 0.74
 0x00FF00E0	?registerSlider@SwgCuiOptBase@@IAEXAAVUISliderbar@@P6AXH@ZP6AHXZ2HHHP6AXABV1@ABV2@H@ZP6AX34@Z@Z	refers to the same things: 12 shared, similarity 0.75
 0x00FFB150	?setTarget@SwgCuiStatusSpace@@UAEXABVNetworkId@@@Z	last unpaired row and symbol of its name group, similarity 1.00
 0x00FFB1A0	?setTarget@SwgCuiStatusSpace@@UAEXPAVTangibleObject@@@Z	refers to the same things: 6 shared, similarity 0.86
@@ -428,10 +429,8 @@ va	symbol	evidence
 0x011AC580	?readParamsFromCustomizationData@VehicleHoverDynamics@@SAXABVCustomizationData@@AAM11111111111111AA_N@Z	refers to the same things: 4 shared, similarity 0.80
 0x011C6060	?isLanguageValid@GameLanguageManager@@SA_NABV?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@@Z	last unpaired row and symbol of its name group, similarity 0.50
 0x011C6AA0	?getLocalizedLanguageName@GameLanguageManager@@SAXABV?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@AAV?$basic_string@_SV?$char_traits@_S@_STL@@V?$allocator@_S@2@@3@@Z	refers to the same things: 2 shared, similarity 1.00
-0x011CE320	?separateLocation@AuctionManager@@SA_NABV?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@AAV23@11AAVNetworkId@@AAH3@Z	last unpaired row and symbol of its name group, similarity 0.47
-0x011CE6B0	?separateLocation@AuctionManager@@SA_NABV?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@AAV23@11@Z	refers to the same things: 2 shared, similarity 1.00
 0x011D0850	?put@Archive@@YAXAAVByteStream@1@ABVWaypointDataBase@@@Z	refers to the same things: 3 shared, similarity 1.00
-0x011D0DB0	??0WaypointData@@QAE@ABVNetworkId@@@Z	refers to the same things: 7 shared, similarity 0.64
+0x011D0DB0	??0WaypointData@@QAE@ABVNetworkId@@@Z	refers to the same things: 6 shared, similarity 0.60
 0x011D1130	??0Waypoint@@QAE@XZ	last unpaired row and symbol of its name group
 0x011D5E90	?getNebulaVector@NebulaManager@@SAABV?$vector@PBVNebula@@V?$allocator@PBVNebula@@@_STL@@@_STL@@ABV?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@3@@Z	refers to the same things: 2 shared, similarity 1.00
 0x011D5EB0	?getNebulaVector@NebulaManager@@SAABV?$vector@PBVNebula@@V?$allocator@PBVNebula@@@_STL@@@_STL@@XZ	refers to the same things: 3 shared, similarity 1.00
@@ -558,6 +557,7 @@ va	symbol	evidence
 0x013F3030	??0EditAppearanceMessage@@QAE@AAVReadIterator@Archive@@@Z	refers to the same things: 8 shared, similarity 0.67
 0x013F37A0	??0EnterTicketPurchaseModeMessage@@QAE@AAVReadIterator@Archive@@@Z	refers to the same things: 9 shared, similarity 0.64
 0x013F3E30	??0ResourceHarvesterActivatePageMessage@@QAE@ABVNetworkId@@@Z	refers to the same things: 7 shared, similarity 0.64
+0x013F40F0	??0BadgesResponseMessage@@QAE@ABVNetworkId@@@Z	refers to the same things: 6 shared, similarity 0.60
 0x013F5730	??0CharacterSheetResponseMessage@@QAE@AAVReadIterator@Archive@@@Z	refers to the same things: 10 shared, similarity 0.67
 0x013F5E00	??0FactionResponseMessage@@QAE@AAVReadIterator@Archive@@@Z	refers to the same things: 9 shared, similarity 0.64
 0x013F74D0	??0LogMessage@@QAE@XZ	refers to the same things: 10 shared, similarity 0.71

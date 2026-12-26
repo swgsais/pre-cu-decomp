@@ -149,6 +149,7 @@
 ?setToolbarItem@SwgCuiToolbar@@AAEXHHABVCuiDragInfo@@_N@Z
 ?setupMarkersForType@SwgCuiPlanetMap@@AAEXEEABVNetworkId@@_N1V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@@Z
 ?stopAllPlaybackScriptsForObject@ClientCombatPlaybackManager@@SAXABVObject@@D@Z
+?testFindObject@SwgCuiHudNamespace@@YAPAVObject@@PAV2@@Z
 ?triggerDamageFeedback@ShipProjectileMissHitData@@SAXQBVObject@@PAVShipObject@@ABVVector@@@Z
 ?unregisterMediatorObjects@CuiMediator@@IAEXXZ
 ?updateExperienceBar@SwgCuiRoadmap@@AAEXXZ
