@@ -563,6 +563,69 @@ static void nfInstall()
 	logf_("NOFOCUS on, keys=%s\n", g_nfKeys ? "ok" : "FAILED");
 }
 
+// SWGRECOMP_INIT=<file>: relative addresses (hexadecimal) of static initialisers in this DLL, made by
+// tools/python/hook_init_list.py. They fill constants that are built from literals only and that are not
+// bound to the original's copy; without this such a constant is all zeros. They run when the original's
+// start-up code calls WinMain: its heap, memory manager and own initialisers are ready by then.
+static unsigned g_initBuf[65536];
+static VaList g_init = { g_initBuf, 0, false };
+
+static void __cdecl runConstants()
+{
+	unsigned done = 0;
+	__try
+	{
+		for (; done < g_init.n; ++done) ((void (__cdecl *)())((unsigned)&__ImageBase + g_init.v[done]))();
+	}
+	__except (EXCEPTION_EXECUTE_HANDLER)
+	{
+		logf_("exception %08lX in initialiser %08X\n", GetExceptionCode(), g_init.v[done]);
+	}
+	logf_("constants: ran %u of %u initialisers\n", done, g_init.n);
+}
+
+static __declspec(naked) void startWinMain()
+{
+	__asm
+	{
+		call runConstants
+		mov eax, 0x00401810   // WinMain
+		jmp eax
+	}
+}
+
+static void installInit()
+{
+	char path[MAX_PATH];
+	if (!GetEnvironmentVariableA("SWGRECOMP_INIT", path, sizeof path) || !path[0]) return;
+	HANDLE f = CreateFileA(path, GENERIC_READ, FILE_SHARE_READ, 0, OPEN_EXISTING, 0, 0);
+	if (f == INVALID_HANDLE_VALUE) { logf_("constants: cannot open %s\n", path); return; }
+	char buf[4096];
+	DWORD got = 0;
+	unsigned v = 0;
+	bool in = false;
+	while (ReadFile(f, buf, sizeof buf, &got, 0) && got)
+		for (DWORD i = 0; i < got; ++i)
+		{
+			char const c = buf[i];
+			int const d = c >= '0' && c <= '9' ? c - '0' : c >= 'a' && c <= 'f' ? c - 'a' + 10 : -1;
+			if (d >= 0) { v = v * 16 + d; in = true; }
+			else if (in) { if (g_init.n < 65536) g_init.v[g_init.n++] = v; v = 0; in = false; }
+		}
+	CloseHandle(f);
+	// the call of WinMain in WinMainCRTStartup
+	unsigned char *const p = (unsigned char *)0x0131DD55;
+	DWORD old;
+	if (p[0] != 0xE8 || *(unsigned *)(p + 1) != 0x00401810 - 0x0131DD5A || !VirtualProtect(p, 5, PAGE_EXECUTE_READWRITE, &old))
+	{
+		logf_("constants: call of WinMain not found\n");
+		return;
+	}
+	*(unsigned *)(p + 1) = (unsigned)&startWinMain - 0x0131DD5A;
+	VirtualProtect(p, 5, old, &old);
+	FlushInstructionCache(GetCurrentProcess(), p, 5);
+}
+
 static void install()
 {
 	AddVectoredExceptionHandler(1, crashLogger);
@@ -623,6 +686,7 @@ static void install()
 	// ConfigSharedMath::install then jumped to 0x0F701550 instead of 0x00AC1550.
 	installBind();
 	installReverse();
+	installInit();
 }
 
 // The C runtime's own start-up, without the C++ static initializers of the recompiled units.

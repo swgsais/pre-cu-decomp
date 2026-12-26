@@ -63,3 +63,5 @@ va	name	failed_checks
 0x012CFAB0	ToolBugReporting::clearCrashReport	gate-review
 0x006E1880	onResetConfirmClosed	gate-review
 0x0059C1D0	WorldSnapshot::unload	gate-review
+0x0055E250	Archive::AutoVariable<bool>::pack	unresolved call
+0x0055E270	Archive::AutoVariable<bool>::unpack	unresolved call

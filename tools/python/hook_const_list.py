@@ -15,6 +15,10 @@ A symbol is listed when all of this holds for every definition of it in the libr
   - its dynamic initialiser (??__E<symbol>@@YAXXZ), when it has one, refers only to the symbol
     itself, literals, real-number constants and the functions in PURE: constructors and helpers
     that depend on their arguments alone.
+The hook DLL does not run static initialisers by itself. A listed constant that has one and is not
+bound to the original's copy holds its value only because the loader runs that initialiser: see
+hook_init_list.py. Until 2026-12-26 this was missing, and initialisers of namespace-scope constants
+(??__Ename@Namespace@@YAXXZ, no type in the name) were not checked at all.
 Not listed: anything initialised from another global or from a function outside PURE.
 
 Inferred, not observed: that our constant equals the original's rests on our class layout and
@@ -27,9 +31,18 @@ TYPES=(r'V\?\$basic_string@DV\?\$char_traits@D@_STL@@V\?\$allocator@D@2@@_STL@@'
        r'VStringId@@', r'VUILowerString@@', r'V1@', r'VVector@@', r'VVector2d@@', r'VVectorArgb@@', r'VPackedArgb@@', r'UUIColor@@', r'UUIPoint@@', r'UUISize@@',
        r'[CDEFGHIJKMN]', r'_[NJK]', r'W4[A-Za-z0-9_@]+@@')
 TYPE_RE=re.compile(r'@@[0-3](?:'+'|'.join(TYPES)+r')B$')
-PURE=re.compile(r'^(\?\?[01]\?\$basic_string@|\?\?[01]\?\$_String_base@|\?\?0\?\$_STLP_alloc_proxy@|\?_M_range_initialize@\?\$basic_string@|\?_M_allocate_block@\?\$_String_base@|\?_M_throw_length_error@|\?_M_allocate@\?\$__node_alloc@|\?_M_deallocate@\?\$__node_alloc@|'
+PURE=re.compile(r'^(\?_S_free_list@\?\$__node_alloc@|\?_S_lock@\?\$_Node_Alloc_Lock@|\?_S_chunk_alloc@\?\$__node_alloc@|\?\?1ConstCharCrcLowerString@@|\?\?[01]\?\$_Node_Alloc_Lock@|\?calculateCrc@CrcLowerString@@SA|\?normalizeAndCalculate@Crc@@SA|\?calculate@Crc@@SAIPBD@Z|\?\?0ConstCharCrcLowerString@@QAE@PBD@Z|\?\?\$\?H[D_]S?V\?\$char_traits@|\?\?[01]\?\$basic_string@|\?\?[01]\?\$_String_base@|\?\?0\?\$_STLP_alloc_proxy@|\?_M_range_initialize@\?\$basic_string@|\?_M_allocate_block@\?\$_String_base@|\?_M_throw_length_error@|\?_M_allocate@\?\$__node_alloc@|\?_M_deallocate@\?\$__node_alloc@|'
                 r'\?\?[01]StringId@@|\?updateHash@UILowerString@@|\?install@UILowerString@@|\?\?0Vector@@|\?\?0Vector2d@@|\?\?0VectorArgb@@|\?\?0PackedArgb@@|\?\?0UIColor@@|'
                 r'\?allocate@\?\$__node_alloc@|\?allocate@\?\$allocator@[D_]S?@_STL@@|\?narrowToWide@Unicode@@|\?\?2@YAPAXI|\?\?3@YAXPAX|_atexit$|__ftol2|__CI|_memcpy$|_memmove$|_memset$|_strlen$|_wcslen$|__real@|__fltused|\?\?__F|\$T\d|__ehfuncinfo|__unwindfunclet|__ehhandler|___CxxFrameHandler|___security_cookie|@__security_check_cookie)')
+def initname(sym):
+    # ??__E?name@Class@@2V..B@@YAXXZ (class static: the whole decorated name) or
+    # ??__Ename@Namespace@@YAXXZ (namespace scope: the name without its type)
+    n=sym[5:-7]
+    return n if n.startswith('?') else '?'+n
+def initkey(name,init):
+    if name in init: return name
+    b=re.split(r'@@(?=[0-3])',name)[0]
+    return b if b in init else None
 defs=collections.Counter(); why={}; copies=collections.defaultdict(list); hasinit=set()
 for mname,body in H.members(LIB):
     p=H.parse_obj(body)
@@ -39,15 +52,14 @@ for mname,body in H.members(LIB):
     raw=[struct.unpack_from('<8sIIIIIIHHI',body,20+optsz+i*40) for i in range(nsec)]
     init={}
     for s in syms:
-        if s and s[2]>0 and s[0].startswith('??__E') and s[0].endswith('@@YAXXZ') and raw[s[2]-1][9]&0x20: init[s[0][5:-7]]=s[2]-1
-    hasinit|=set(init)
+        if s and s[2]>0 and s[0].startswith('??__E') and s[0].endswith('@@YAXXZ') and raw[s[2]-1][9]&0x20: init[initname(s[0])]=s[2]-1
     for s in syms:
         if not s or s[2]<=0 or s[4] not in (2,3): continue
         name=s[0]; ch=raw[s[2]-1][9]
         if ch&0x20 or not ch&0x80000000 or not name.startswith('?') or not TYPE_RE.search(name): continue
-        defs[name]+=1; others=set()
-        if name in init:
-            r=raw[init[name]]
+        defs[name]+=1; others=set(); ik=initkey(name,init)
+        if ik:
+            hasinit.add(name); r=raw[init[ik]]
             for k in range(r[7]):
                 off,sx,t=struct.unpack_from('<IIH',body,r[5]+k*10)
                 t2=syms[sx]
