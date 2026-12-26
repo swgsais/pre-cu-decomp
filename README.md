@@ -22,17 +22,17 @@ published. See [Local source (optional)](#local-source-optional).
 
 ## Status
 
-Registry: [`symbols/functions.csv`](symbols/functions.csv), 161,183 functions.
+Registry: [`symbols/functions.csv`](symbols/functions.csv), 161,231 functions.
 
 | Status | Functions | Meaning |
 |---|---|---|
-| `named` | 131,125 | Name and evidence, body not yet tied to a source unit |
-| `reconstructed` | 29,985 | Tied to a reconstructed unit that compiles |
+| `named` | 129,591 | Name and evidence, body not yet tied to a source unit |
+| `reconstructed` | 31,567 | Tied to a reconstructed unit that compiles |
 | `source-matched` | 55 | Body matches the lineage source |
 | `divergent` | 18 | Pre-CU behaves differently from the lineage |
 | `verified` | 0 | Proven equivalent to the target binary |
 
-Confidence: 29,158 confirmed, 107,774 strong, 24,251 tentative.
+Confidence: 29,146 confirmed, 108,224 strong, 23,861 tentative.
 About 28% of non-trivial functions carry an original name; most of the rest
 have structured provisional names (`pc_*`). Nothing is `verified` yet:
 "reconstructed" means mapped and compiling, not proven equivalent.
