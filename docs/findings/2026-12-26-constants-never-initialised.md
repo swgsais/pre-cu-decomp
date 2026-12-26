@@ -36,11 +36,13 @@ file name.
 
 26,715 initialisers run (header constants have one copy per source file). With the same 15,490
 functions, including `loadHairStyles`, three runs of three pass and the hair is present; before the
-fix it was missing in three of three. The live list is now 15,490 functions.
+fix it was missing in three of three. One of the 61, 0x00A84620, reads
+`s_alias_cmd_slash`, which is built from another constant and is still empty; it was taken off the
+list again. The live list is now 15,489 functions.
 
 ## Limits
 
 - A rebuilt function that runs during the original's own static initialisation, before `WinMain`,
   still sees empty constants.
-- The test covers start-up, login and character creation only. The 61 functions are corrected by
+- The test covers start-up, login and character creation only. The other 60 functions are corrected by
   construction; most of them have not been exercised.
