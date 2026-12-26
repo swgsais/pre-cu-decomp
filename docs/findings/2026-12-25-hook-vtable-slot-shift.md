@@ -1,6 +1,6 @@
 # Hooks that call the wrong vtable slot (2026-12-25)
 
-Static result. The client was not run for this finding.
+Static result. The first client run came later: see `2026-12-26-hook-field-offsets.md`.
 
 ## Correction to the 2026-12-08 gate result
 
@@ -73,7 +73,8 @@ it never reaches.
 | `Appearance` fixed | 65 | 373 |
 
 No hook moved from "same" to "shifted" in either step. The DLL builds and its test load
-succeeds. **It has not been run in the client**, so the crash is not yet shown to be fixed.
+succeeds. It was run in the client the next day and still crashes, in another function
+(`2026-12-26-hook-field-offsets.md`).
 
 `ShaderPrimitive`: removed the virtual `getRadius`, its overrides, and the data member
 `m_radius`. Observed in the target: 19 slots; the constructor `0x00779430` writes only the
@@ -91,8 +92,8 @@ the single render slot 27 (`renderShadowBlob`).
 `SWGRECOMP_NOFOCUS=1` makes the hook DLL keep the client window off screen and inactive, and
 take keys from a shared-memory section instead of the keyboard. `tools/python/nofocus.py`
 writes the keys and captures the window, and `hook_login_gate.py --no-focus` uses both. It
-refuses to start if a client is already running. The code builds and loads; **no client run
-has used it yet**.
+refuses to start if a client is already running. Its first client run (2026-12-26) worked without
+taking the focus.
 
 ## Next
 

@@ -1,0 +1,691 @@
+verdict	va	name	target_offsets	replacement_offsets
+shifted	0x00434BB0	CreatureObject::clientSetMood	530	718
+shifted	0x00434C20	CreatureObject::getMood	53C 8D0 8D1	724 B12 B13
+shifted	0x00434C40	CreatureObject::setScaleFactor	728 734	960 96C
+shifted	0x00435830	CreatureObject::updateRidingMountStatus	98D	C48
+shifted	0x00437890	CreatureObject::isIncapacitated	3D4	5F4
+shifted	0x004378A0	CreatureObject::isDead	3D4	5F4
+shifted	0x00438020	CreatureObject::setPlaybackScriptIsAssignedToIncapacitateMe	980 984 988	C40 C44 C48
+shifted	0x00438840	CreatureObject::doScaleChangeFixupsForMount	38C 734	4A0 96C
+shifted	0x00438AC0	CreatureObject::clientSetMovementScale	62C 638	868 874
+shifted	0x00438AF0	CreatureObject::clientSetAccelScale	67C 688	8B8 8C4
+shifted	0x00438B20	CreatureObject::clientSetTurnPercent	6A4 6B0	8E0 8EC
+shifted	0x00438B60	CreatureObject::setWearableData	91C	BAC
+shifted	0x0051F8F0	GroundScene::setServerTimeOffset	C0	D0
+shifted	0x0051F900	GroundScene::getServerTime	C0	D0
+shifted	0x0051F960	GroundScene::setModeCallback	C4 C8 CC D0	D4 D8 DC E0
+shifted	0x005258C0	ClientWaypointObject::getCell	2C8	3F0
+shifted	0x00525900	ClientWaypointObject::getRegionName	33C	484
+shifted	0x00525910	ClientWaypointObject::getLocation	2E4	414
+shifted	0x005273B0	ClientWaypointObject::removeWorldObject	394	50C
+shifted	0x00527400	ClientWaypointObject::setVisible	354	4B4
+shifted	0x00527980	ClientWaypointObject::getDescription	3A4	528
+shifted	0x0053CA90	ShipObject::hasMissileTargetAcquisition	D6E	1026
+shifted	0x0053CAA0	ShipObject::isMissileTargetAcquiring	D6D	1025
+shifted	0x0053CAB0	ShipObject::hasMissiles	D6C	1024
+shifted	0x0053CB60	ShipObject::getNebulaEffectEngine	D54	100C
+shifted	0x0053E3E0	ShipObject::clientSetChassisHitPoints	3FC 408 410 41C	614 620 628 634
+shifted	0x0053E9A0	ShipObject::getInstalledDroidControlDevice	C08	DC0
+shifted	0x0053F4D0	ShipObject::getWingName	CB4	F0C
+shifted	0x0053F4E0	ShipObject::getTypeName	CD8	F48
+shifted	0x0053F4F0	ShipObject::getDifficulty	CFC	F84
+shifted	0x0053F500	ShipObject::getFaction	D20	FC0
+shifted	0x0053F9A0	ShipObject::isShipKillableByDestructionSequence	D8C	1040
+shifted	0x0053F9B0	ShipObject::setShipKillableByDestructionSequence	D8C	1040
+shifted	0x0053FB00	ShipObject::getChassisSpeedMaximumModifier	46C	684
+shifted	0x0053FB10	ShipObject::setChassisSpeedMaximumModifier	460 46C	678 684
+shifted	0x0053FB40	ShipObject::isTimerShieldHitClientExpired	D9C DA0	1050 1054
+shifted	0x0053FB60	ShipObject::isTimerShieldHitServerExpired	DA4 DA8	1058 105C
+shifted	0x0053FB80	ShipObject::isTimerShieldEventServerExpired	DAC DB0	1060 1064
+shifted	0x0053FBA0	ShipObject::resetTimerShieldHitClient	DA0	1054
+shifted	0x0053FBB0	ShipObject::resetTimerShieldHitServer	DA8	105C
+shifted	0x0053FBC0	ShipObject::resetTimerShieldEventServer	DB0	1064
+shifted	0x00540C90	Archive::AutoDeltaMap<int,float,Archive::DefaultObjectType>::clearDelta	1C 20	18 1C
+shifted	0x00540CF0	Archive::AutoDeltaMap<int,float,Archive::DefaultObjectType>::isDirty	1C 20	18 1C
+shifted	0x00540D80	Archive::AutoDeltaMap<int,float,Archive::DefaultObjectType>::packDelta	18 1C 20	14 18 1C
+shifted	0x00541B30	Archive::AutoDeltaMap<int,int,Archive::DefaultObjectType>::clearDelta	1C 20	18 1C
+shifted	0x00541B90	Archive::AutoDeltaMap<int,int,Archive::DefaultObjectType>::isDirty	1C 20	18 1C
+shifted	0x00541C20	Archive::AutoDeltaMap<int,int,Archive::DefaultObjectType>::packDelta	18 1C 20	14 18 1C
+shifted	0x00544610	Archive::AutoDeltaMap<int,NetworkId,Archive::DefaultObjectType>::clearDelta	1C 20	18 1C
+shifted	0x00544680	Archive::AutoDeltaMap<int,NetworkId,Archive::DefaultObjectType>::isDirty	1C 20	18 1C
+shifted	0x00544710	Archive::AutoDeltaMap<int,NetworkId,Archive::DefaultObjectType>::packDelta	18 1C 20	14 18 1C
+shifted	0x00555300	ClientObject::isInitialized	175	1B4
+shifted	0x005554E0	ClientObject::isSettingBaselines	174	1B4
+shifted	0x005554F0	ClientObject::setBeginBaselines	174	1B4
+shifted	0x00555510	ClientObject::getObjectName	1A8	20C
+shifted	0x00555550	ClientObject::getVolume	194	1F8
+shifted	0x00555FF0	ClientObject::setTransferInProgress	168	1A8
+shifted	0x005570A0	ClientObject::getObjectNameStringId	1D4	250
+shifted	0x005570B0	ClientObject::getComplexity	220	340
+shifted	0x005570C0	ClientObject::setComplexity	214 220	334 340
+shifted	0x00557110	ClientObject::getDescriptionStringId	10	2CC
+shifted	0x00557550	ClientObject::getNumberOfAuxilliaryObjects	284	3A4
+shifted	0x005576E0	ClientObject::setLocalizedNameDirty	184	1A8
+shifted	0x0056C6D0	FadingTextAppearance::getDpvsObject	80	8C
+shifted	0x0056C970	FadingTextAppearance::setUnBounded	80	8C
+shifted	0x0056CBF0	FadingTextAppearance::setFadeEnabled	84	90
+shifted	0x0056CC00	FadingTextAppearance::setRenderWithChatBubbles	86	98
+shifted	0x0056CC10	FadingTextAppearance::setColor	68	74
+shifted	0x00574D60	HyperspaceIoWin::draw	44	30
+shifted	0x005785B0	ZoneMapObject::getSceneId	A0	B0
+shifted	0x005785C0	ZoneMapObject::worldLocationToZoneLocation	AC	C8
+shifted	0x005786E0	ZoneMapObject::zoneLocationToWorldLocation	AC	C8
+shifted	0x00579CD0	ZoneMapObject::getAsteroids	D8	F4
+shifted	0x00579CE0	ZoneMapObject::getNebulas	E4	100
+shifted	0x00579CF0	ZoneMapObject::getHyperspacePoints	F0	10C
+shifted	0x00579D00	ZoneMapObject::getSpaceStations	FC	118
+shifted	0x00579D10	ZoneMapObject::getActiveWaypoints	108	124
+shifted	0x00579D20	ZoneMapObject::getInactiveWaypoints	114	12C
+shifted	0x00579D30	ZoneMapObject::getActivePoiWaypoints	120	134
+shifted	0x00579D40	ZoneMapObject::getInactivePoiWaypoints	12C	13C
+shifted	0x00579D50	ZoneMapObject::getMissionCriticals	138	144
+shifted	0x00579D60	ZoneMapObject::getAllTextAndLocations	168	170
+shifted	0x00579D70	ZoneMapObject::showAsteroid	144 145	14C 14D
+shifted	0x00579D90	ZoneMapObject::showNebula	144 146	14C 14E
+shifted	0x00579F40	ZoneMapObject::showPlayerShip	144 14B	14C 153
+shifted	0x00579F60	ZoneMapObject::showLookAtFocus	144 14C	14C 154
+shifted	0x0057A0F0	ZoneMapObject::setLookAtTargetLocationInZoneSpace	C4	E0
+shifted	0x0057A2B0	ZoneMapObject::isFocusedOnHighLightedTarget	14C 14D	154 155
+shifted	0x00582360	CockpitCamera::setMessageQueue	248	258
+shifted	0x005823E0	CockpitCamera::getMaximumZoomOutSetting	2D8	2E0
+shifted	0x00582B00	CockpitCamera::setYawAndYawTarget	25C 2FC	26C 304
+shifted	0x00582B20	CockpitCamera::setPitchAndPitchTarget	260 300	270 308
+shifted	0x00582B90	CockpitCamera::getCameraLockTarget	30C	314
+shifted	0x00582BA0	CockpitCamera::getHyperspaceCameraOffset	2A8	2B0
+shifted	0x00582BB0	CockpitCamera::setIsInHyperspace	30F	317
+shifted	0x00582BC0	CockpitCamera::isZoomWithinFirstPersonDistance	2E0 2E8	2E8 2F0
+shifted	0x00586ED0	SpaceDeath::nextCutSceneIfReady	BC C0	C8 CC
+shifted	0x00586F00	SpaceDeath::getCurrentCutSceneTime	BC	C8
+shifted	0x00601CB0	ShipProjectile::setWeaponIndex	140	138
+shifted	0x00601CC0	ShipProjectile::setTravelDistance	130	128
+shifted	0x006026A0	NonTrackingProjectile::setTravelDistance	128	12C
+shifted	0x0060AC00	ClientDataFile::getInterpolatedSoundVector	80	84
+shifted	0x00616680	ShipObjectDestruction::getDestructionSequence	EC	FC
+shifted	0x00616730	ShipObjectDestruction::getOriginalShipRadius	D4	E4
+shifted	0x006187B0	ShipController::endBaselines	8 14	10 20
+shifted	0x006187E0	ShipController::getCurrentSpeed	14	20
+shifted	0x00618830	ShipController::setShipDynamicsModelTransform	14	20
+shifted	0x0061C800	PlayerShipController::lockInputState	8C 8D 8E	94 95 96
+shifted	0x0061C830	PlayerShipController::isInputStateLocked	8C	94
+shifted	0x0061D460	PlayerShipController::isFollowing	90	98
+shifted	0x0061D470	PlayerShipController::isAutoPilotEngaged	8F	97
+shifted	0x0061D930	TurretObject::setBarrel	A4 A8 AC B0	B4 B8 BC C0
+shifted	0x006201C0	DynamicDebrisObject::getCurrentVelocity_w	A0	B0
+shifted	0x006201F0	DynamicDebrisObject::getCurrentYawPitchRollRates	AC	BC
+shifted	0x00620220	DynamicDebrisObject::getLifeTimer	C8	D8
+shifted	0x00620230	DynamicDebrisObject::setKeepalive	D4	E4
+shifted	0x00620240	DynamicDebrisObject::setLifeTimerToStartFade	C8	D8
+shifted	0x00629700	PlayerCreatureController::setDesiredYaw_w	5C 60	68 6C
+shifted	0x0062A940	PlayerCreatureController::shouldApplyAnimationDrivenLocomotion	8	10
+shifted	0x0062A970	PlayerCreatureController::setModeCallback	8 E0 E4 E8 EC	10 F4 F8 100 104
+shifted	0x0062CFE0	PlayerCreatureController::getDesiredSpeed	154	178
+shifted	0x006372D0	RemoteCreatureController::getCurrentSpeed	98	A4
+shifted	0x00637E80	RemoteCreatureController::pauseDeadReckoning	A0 A4	AC B0
+shifted	0x00637F40	RemoteCreatureController::getDesiredSpeed	C0	CC
+shifted	0x00638F40	CreatureController::initializeAnimationController	8 14	10 20
+shifted	0x00639C10	CreatureController::setHeldItemAnimationStateId	20 24	2C 30
+shifted	0x00639E70	CreatureController::stopFaceTracking	49 4C	55 58
+shifted	0x0063F620	TangibleObject::setUntargettableOverride	3BC	4F4
+shifted	0x0063F930	TangibleObject::getDamageTaken	2C4	404
+shifted	0x0063F940	TangibleObject::getMaxHitPoints	2E0	420
+shifted	0x0063FF20	TangibleObject::clientSetDamageTaken	2B8 2C4	3F8 404
+shifted	0x0063FF50	TangibleObject::clientSetMaxHitPoints	2D4 2E0	414 420
+shifted	0x006402B0	TangibleObject::getComponents	334	43C
+shifted	0x00640480	TangibleObject::setTestDamageLevel	3AC	4E4
+shifted	0x00640530	TangibleObject::setCondition	380 38C	494 4A0
+shifted	0x006405C0	TangibleObject::clearCondition	380 38C	494 4A0
+shifted	0x00642B40	Archive::AutoDeltaSet<int,Archive::DefaultObjectType>::clearDelta	1C 20	18 1C
+shifted	0x00642B70	Archive::AutoDeltaSet<int,Archive::DefaultObjectType>::isDirty	1C 20	18 1C
+shifted	0x0065F9A0	PlayerObject::getBiography	3F8	530
+shifted	0x0065F9B0	PlayerObject::haveBiography	411	548
+shifted	0x0065F9C0	PlayerObject::setHaveBiography	411	548
+shifted	0x0065FA30	PlayerObject::getMatchMakingPersonalId	42C	578
+shifted	0x0065FA40	PlayerObject::getMatchMakingCharacterProfileId	458	5A8
+shifted	0x0065FD70	PlayerObject::getTitle	4FC	64C
+shifted	0x0065FE90	PlayerObject::getSpokenLanguage	528	690
+shifted	0x00660940	PlayerObject::setLastSitOnAttemptUniqueId	600	768
+shifted	0x00660950	PlayerObject::getBornDate	54C	6B4
+shifted	0x00660960	PlayerObject::getPlayedTime	560 56C	6C8 6D4
+shifted	0x00660980	PlayerObject::clientSetMaxForcePower	360 36C	49C 4A8
+shifted	0x006609B0	PlayerObject::clientSetForcePower	374 380	4B0 4BC
+shifted	0x006609E0	PlayerObject::getFood	57C	6E4
+shifted	0x006609F0	PlayerObject::getMaxFood	590	6F8
+shifted	0x00660A00	PlayerObject::getDrink	5A4	70C
+shifted	0x00660A10	PlayerObject::getMaxDrink	5B8	720
+shifted	0x00660A20	PlayerObject::getMeds	5CC	734
+shifted	0x00660A30	PlayerObject::getMaxMeds	5E0	748
+shifted	0x00660A40	PlayerObject::isJedi	6B0	860
+shifted	0x00660E10	PlayerObject::updatePlayedTimeAccum	560 568 56C	6C8 6D0 6D4
+shifted	0x00664B50	Archive::AutoDeltaVariable<MatchMakingId>::clearDelta	C	10
+shifted	0x00664B60	Archive::AutoDeltaVariable<MatchMakingId>::isDirty	C	10
+shifted	0x00664BF0	Archive::AutoDeltaVariable<MatchMakingId>::unpack	C	10
+shifted	0x00669E10	Archive::AutoDeltaMap<NetworkId,Waypoint,PlayerObject>::isDirty	1C 20	18 1C
+shifted	0x00669EA0	Archive::AutoDeltaMap<NetworkId,Waypoint,PlayerObject>::packDelta	18 1C 20	14 18 1C
+shifted	0x0067C6D0	GroupObject::findMemberByIndex	2B8 2BC	3F8 3FC
+shifted	0x0067C850	GroupObject::getIndexForMember	2B8 2BC	3F8 3FC
+shifted	0x0067C900	GroupObject::getShipFormationSlotFromMember	2E4 2F0	3F8 3FC
+shifted	0x0067C950	GroupObject::findMemberFromFormationSlot	2AC 2E4 2F0	3EC 424 430
+shifted	0x0067CF10	GroupObject::getLootMaster	358	498
+shifted	0x0067CF20	GroupObject::getLootRule	37C	4BC
+shifted	0x0069B8B0	ConnectionServerConnection::getConnectionServerLag	FC	12C
+shifted	0x0069B8C0	ConnectionServerConnection::getGameServerLag	100	130
+shifted	0x006C4250	ClientMissionObject::getDifficulty	2F0	448
+shifted	0x006C4260	ClientMissionObject::getDescription	2AC	3D4
+shifted	0x006C4270	ClientMissionObject::getEndLocation	308	460
+shifted	0x006C4280	ClientMissionObject::getMissionCreator	354	4AC
+shifted	0x006C4290	ClientMissionObject::getType	378	4E8
+shifted	0x006C42A0	ClientMissionObject::getReward	394	504
+shifted	0x006C42B0	ClientMissionObject::getStartLocation	3B0	520
+shifted	0x006C42C0	ClientMissionObject::getTargetAppearanceCrc	3FC	56C
+shifted	0x006C42D0	ClientMissionObject::getTitle	410	580
+shifted	0x006C42E0	ClientMissionObject::getTargetName	470	610
+shifted	0x006C42F0	ClientMissionObject::getStatus	454	5F4
+shifted	0x006C4300	ClientMissionObject::getLocalWaypoint	518	6C8
+shifted	0x006CB8C0	StructurePlacementCamera::setMessageQueue	248	258
+shifted	0x006CB920	StructurePlacementCamera::setMouseCoordinates	268 26C	278 27C
+shifted	0x006CB940	StructurePlacementCamera::setStructureFootprint	270	280
+shifted	0x006CB950	StructurePlacementCamera::setStructureObject	274	284
+shifted	0x006CBA30	StructurePlacementCamera::getCreateLocation	278	288
+shifted	0x006D7AA0	FreeChaseCamera::setMessageQueue	248	258
+shifted	0x006D7BA0	FreeChaseCamera::getTarget	250	260
+shifted	0x006D7BB0	FreeChaseCamera::getOffset	26C	280
+shifted	0x006D7BD0	FreeChaseCamera::getYaw	278	28C
+shifted	0x006D7BE0	FreeChaseCamera::getRadius	288	29C
+shifted	0x006D7BF0	FreeChaseCamera::getZoom	280	294
+shifted	0x006D7C00	FreeChaseCamera::isFirstPerson	290	2A4
+shifted	0x006D7EE0	FreeChaseCamera::setZoomMultiplier	284	298
+shifted	0x006D9230	ShipTurretCamera::setMessageQueue	248	258
+shifted	0x006DAE60	DebugPortalCamera::getPathTime	26C	27C
+shifted	0x006DAE70	DebugPortalCamera::setPathTime	26C	27C
+shifted	0x006DAE80	DebugPortalCamera::getMinimumFrameRate	278	288
+shifted	0x006DAE90	DebugPortalCamera::getMaximumFrameRate	27C	28C
+shifted	0x006DAEA0	DebugPortalCamera::getAverageFrameRate	280	290
+shifted	0x006DAF00	DebugPortalCamera::clearPath	264	274
+shifted	0x006E4AC0	ClientController::endBaselines	C	14
+shifted	0x006E4AD0	ClientController::isSettingBaselines	8	10
+shifted	0x006E4AE0	ClientController::getNextSequenceNumber	10	18
+shifted	0x006E6850	CellObject::setAccessAllowed	29C	43C
+shifted	0x006E6860	CellObject::getRadarShape	2A0	440
+shifted	0x006E6870	CellObject::getRadarEdges	2A4	444
+shifted	0x006E6880	CellObject::getRadarPortalEdges	2A8	448
+shifted	0x006F5250	Missile::missTarget	A8	B8
+shifted	0x006F5440	Missile::getTargetObject	B0	C0
+shifted	0x006F5CF0	Projectile::setExpirationTime	C8	E8
+shifted	0x006FF7B0	SunTrackingObject::setBarrel	A4 A8 AC B0	B4 B8 BC C0
+shifted	0x006FF7F0	SunTrackingObject::setState	B4	C4
+shifted	0x00701B90	ManufactureSchematicObject::getIngredientCount	164	1A4
+shifted	0x007025C0	ManufactureSchematicObject::getExperimentMod	164	1A4
+shifted	0x007025E0	ManufactureSchematicObject::getExperimentAttribCount	164	1A4
+shifted	0x00702B20	ManufactureSchematicObject::getDraftSchematicSharedTemplate	32C	42C
+shifted	0x00702B50	ManufactureSchematicObject::getCustomizationCount	164	1A4
+shifted	0x00702C90	ManufactureSchematicObject::getCustomAppearanceCount	164	1A4
+shifted	0x00703180	Archive::AutoDeltaMap<StringId,float,Archive::DefaultObjectType>::isDirty	1C 20	18 1C
+shifted	0x00703210	Archive::AutoDeltaMap<StringId,float,Archive::DefaultObjectType>::packDelta	18 1C 20	14 18 1C
+shifted	0x0070A830	ResourceContainerObject::getResourceType	3D8	5F0
+shifted	0x0070A840	ResourceContainerObject::getQuantity	3FC	690
+shifted	0x0070A850	ResourceContainerObject::getMaxQuantity	410	6AC
+shifted	0x0070A870	ResourceContainerObject::getParentName	448	704
+shifted	0x0070B3A0	InstallationObject::setTurretObject	408	620
+shifted	0x0070B3B0	InstallationObject::getTurretObject	408	620
+shifted	0x007140E0	BannerController::getWindSpeed	C	14
+shifted	0x00714480	FlagController::getWindSpeed	C	14
+shifted	0x00714DF0	ClientManufactureSchematicSynchronizedUi::getIngredientCount	28	30
+shifted	0x00715230	ClientManufactureSchematicSynchronizedUi::getCustomizationCount	2E0	2E8
+shifted	0x00715320	ClientManufactureSchematicSynchronizedUi::setCustomizationInfo	2E0 318	2E8 320
+shifted	0x00715370	ClientManufactureSchematicSynchronizedUi::findCustomizationByName	2E0 2EC	2E8 2F4
+shifted	0x00725E90	ClientInstallationSynchronizedUi::hasResourcePool	4C 50	54 58
+shifted	0x00725F60	ClientInstallationSynchronizedUi::hasHopperContent	1F4 1F8	1FC 200
+shifted	0x00788E10	ShadowBlobObject::getRadius	A0	B0
+shifted	0x00790040	ObjectListCamera::addObjectList	1FC 200	20C 210
+shifted	0x00790070	ObjectListCamera::removeObjectList	1FC 200	20C 210
+shifted	0x00843CD0	CelestialObject::setAlpha	A4 A8 B0 B4	B4 B8 C0 C4
+shifted	0x00843D20	CelestialObject::setColor	A4 B0	B4 C0
+shifted	0x00843FF0	CelestialObject::getGlowAlpha	B4	C4
+shifted	0x00846B50	GroundEnvironment::getClearColor	88 8A	9C 9E
+shifted	0x00846BC0	GroundEnvironment::getHour	8C	A0
+shifted	0x00846BD0	GroundEnvironment::getMinute	90	A4
+shifted	0x00846BF0	GroundEnvironment::setTime	4 70 74 78 AC	14 84 88 8C C0
+shifted	0x00846CB0	GroundEnvironment::getTerrainCloudShader	94	A8
+shifted	0x00846CD0	GroundEnvironment::getCurrentInteriorEnvironmentBlock	B0	C4
+shifted	0x00846CF0	GroundEnvironment::setPaused	70	84
+shifted	0x0084AC20	ClientProceduralTerrainAppearance::getDpvsObject	240	24C
+shifted	0x0084ACB0	ClientProceduralTerrainAppearance::collideObjects	1C4	1CC
+shifted	0x0084ACF0	ClientProceduralTerrainAppearance::approximateCollideObjects	1C4	1CC
+shifted	0x0084B640	ClientProceduralTerrainAppearance::createRadarShader	244	250
+shifted	0x0084DC40	SpaceEnvironment::disableEnvironmentForHyperspace	14	18
+shifted	0x00858340	ClientDynamicRadialFloraManager::DynamicRadialNode::shouldAlignToTerrain	54	5C
+shifted	0x00896D00	CuiMessageBox::setTransitionTarget	24	2C
+shifted	0x00896ED0	CuiMessageBox::setCallbackFunc	38	58
+shifted	0x00904FC0	CuiStringVariablesData::CuiStringVariablesData	4 8 C 10 14 18 1C 20 24 28 2C 30 34	4 8 C 10 14 24 28 2C 3C 40 44 54 58
+shifted	0x00913BA0	CuiConsoleHelper::setMaxOutputTextLines	8 20	8 2C
+shifted	0x00915850	CuiConsoleHelper::setAlwaysProcessEscape	2D	39
+shifted	0x00915900	CuiConsoleHelper::setEcho	2C	38
+shifted	0x00915920	CuiConsoleHelper::setEscapeErasesInput	34	40
+shifted	0x00915930	CuiConsoleHelper::setEatEnterMessageOnInput	35	41
+shifted	0x009C0EA0	CuiMediator::setPreviousMediator	18	24
+shifted	0x009C0F10	CuiMediator::getLockedAspectRatio	24	30
+shifted	0x009C0F60	CuiMediator::setLockedAspectRatio	24	30
+shifted	0x009C0F80	CuiMediator::getIconLocation	20	2C
+shifted	0x009C1000	CuiMediator::restore	1C	28
+shifted	0x009C12E0	CuiMediator::setContainingWorkspace	2C	38
+shifted	0x009C1870	CuiMediator::setRestoreRect	28	34
+shifted	0x009C19F0	CuiMediator::isRegisteredMediatorObject	6C	78
+shifted	0x009C26A0	CuiMediator::openNextFrame	1C	28
+shifted	0x00A0BD90	CuiConsent::getId	A4	D8
+shifted	0x00A0BDA0	CuiConsent::setId	A4	D8
+shifted	0x00A0BDB0	CuiConsent::setClientOnly	A9	DD
+shifted	0x00A4C0B0	CuiGenericRenderer::setCallback	104	11C
+shifted	0x00A52410	CuiWidget3dObjectListViewer::setFlags	1A0	1B8
+shifted	0x00A52430	CuiWidget3dObjectListViewer::unsetFlags	1A0	1B8
+shifted	0x00A52BF0	CuiWidget3dObjectListViewer::getCameraFrame_k	108	120
+shifted	0x00A52FD0	CuiWidget3dObjectListViewer::setCameraPitch	128 144	140 15C
+shifted	0x00A53000	CuiWidget3dObjectListViewer::setCameraRoll	130	148
+shifted	0x00A53090	CuiWidget3dObjectListViewer::setLightYaw	168	180
+shifted	0x00A530A0	CuiWidget3dObjectListViewer::setLightYaw2	16C	184
+shifted	0x00A530B0	CuiWidget3dObjectListViewer::forceUpdate	104	11C
+shifted	0x00A54570	CuiWidget3dObjectListViewer::getRenderObjectCount	150	168
+shifted	0x00A548B0	CuiWidget3dObjectListViewer::setOverlay	20C	264
+shifted	0x00A54910	CuiWidget3dObjectListViewer::getFitDistanceFactor	200	258
+shifted	0x00A56370	CuiWidgetGroundRadar::setClipToCircle	144	18C
+shifted	0x00A56380	CuiWidgetGroundRadar::setAngle	34 38 108 148 14C 150 154 158 15C 160 164 168 16C 170 174 178 17C 180 184	40 44 120 190 194 198 19C 1A0 1A4 1A8 1AC 1B0 1B4 1B8 1BC 1C0 1C4 1C8 1CC
+shifted	0x00A568D0	CuiWidgetGroundRadar::getPixelsToWorldRatio	34 190	40 1DC
+shifted	0x00A62380	CuiWidget3dPaperdoll::IsDropOk	2B0 2E8 2F4	2D0 308 314
+shifted	0x00A62690	CuiWidget3dPaperdoll::setAllowManipulation	2F4	314
+shifted	0x00A66300	CuiWidget3dObjectViewer::setZoom	16C 170 178 17C 194 198 1C0	184 188 190 194 1AC 1B0 1D8
+shifted	0x00A66390	CuiWidget3dObjectViewer::setTargetZoom	1C4	1DC
+shifted	0x00A66470	CuiWidget3dObjectViewer::setObjectYaw	19C	1B4
+shifted	0x00A66480	CuiWidget3dObjectViewer::setRotateSpeed	1B8	1D0
+shifted	0x00A66750	CuiWidget3dObjectViewer::unsetFlags	200	218
+shifted	0x00A66930	CuiWidget3dObjectViewer::setOverlay	218	23C
+shifted	0x00A681F0	CuiPopupHelp::setForceClose	BC	F0
+shifted	0x00A7B8E0	CuiDataDrivenPage::getCallbackObject	98	C0
+shifted	0x00A7D720	CuiDataDrivenPage::handleMediatorPropertiesChanged	90	B8
+shifted	0x00AAF100	InputMap::getCommandCategories	A3C	A60
+shifted	0x00ABBF20	WaveForm3D::~WaveForm3D	18 30	1C 38
+shifted	0x00AD6C40	ShipUpdateTransformMessage::getVelocity	54 56	60 62
+shifted	0x00AD6CE0	ShipUpdateTransformMessage::getYawRate	5C	68
+shifted	0x00AD6D00	ShipUpdateTransformMessage::getPitchRate	64	70
+shifted	0x00AD6D20	ShipUpdateTransformMessage::getRollRate	6C	78
+shifted	0x00ADD4B0	PlayClientEffectLocMessage::getLocation	5C 64 6C	80 88 90
+shifted	0x00ADE160	PlayClientEventLocMessage::getLocation	6C 74 7C	9C A4 AC
+shifted	0x00AF39F0	ObjectMenuRequestData::setOutOfRange	3	4
+shifted	0x00AF3A10	ObjectMenuRequestData::setServerNotify	3	4
+shifted	0x00B00BA0	SUIMessage::setClientPageId	3C	48
+shifted	0x00B00EA0	SuiCreatePage::setAssociatedObjectId	68 6C	80 84
+shifted	0x00B00EC0	SuiCreatePage::setMaxRangeFromObject	74	8C
+shifted	0x00B01240	SuiCreatePage::getNumberOfCommands	54 58	6C 70
+shifted	0x00B01250	SuiCreatePage::getCommand	54	6C
+shifted	0x00B0AAD0	SuiEventNotification::getPropertyCount	60	6C
+shifted	0x00B0AAE0	SuiEventNotification::getProperty	6C	78
+shifted	0x00B0AB00	SuiEventNotification::addSubscribedProperty	60	6C
+shifted	0x00B2BC10	CellProperty::removePreVisibilityTraversalRenderHookFunction	54	5C
+shifted	0x00B2BC30	CellProperty::callPreVisibilityTraversalRenderHookFunctions	54	5C
+shifted	0x00B2BC60	CellProperty::removeEnterRenderHookFunction	58	60
+shifted	0x00B2BC80	CellProperty::callEnterRenderHookFunctions	58	60
+shifted	0x00B2BCB0	CellProperty::removePreDrawRenderHookFunction	5C	64
+shifted	0x00B2BCD0	CellProperty::callPreDrawRenderHookFunctions	5C	64
+shifted	0x00B2BD00	CellProperty::removeExitRenderHookFunction	60	68
+shifted	0x00B2BD20	CellProperty::callExitRenderHookFunctions	60	68
+shifted	0x00B2BE20	CellProperty::setFogEnabled	44	48
+shifted	0x00B2BE40	CellProperty::setFogColor	48	4C
+shifted	0x00B2BE60	CellProperty::setFogDensity	4C	50
+shifted	0x00B3D1F0	Controller::setOwner	8	10
+shifted	0x00B3D2F0	Controller::clearMessageAndData	4	C
+shifted	0x00B3D320	Controller::setMessageQueueNotification	4	C
+shifted	0x00B4AFF0	NetworkController::getAuthoritative	8	10
+shifted	0x00B4B1D0	StructureFootprint::getLotType	10	20
+shifted	0x00B5D4A0	ProceduralTerrainAppearance::Chunk::findSurface	54 A0	54 AC
+shifted	0x00B5DBC0	ProceduralTerrainAppearance::areValidChunkIndices	194	198
+shifted	0x00B5DC00	ProceduralTerrainAppearance::calculateChunkX	198	19C
+shifted	0x00B5DC60	ProceduralTerrainAppearance::calculateChunkZ	198	19C
+shifted	0x00B5DD80	ProceduralTerrainAppearance::createChunk	190 1A4	194 1A8
+shifted	0x00B5E1E0	ProceduralTerrainAppearance::getChunkWidthInMeters	198	19C
+shifted	0x00B5E1F0	ProceduralTerrainAppearance::getMapWidthInMeters	198	19C
+shifted	0x00B5E200	ProceduralTerrainAppearance::getEnvironmentCycleTime	198	19C
+shifted	0x00B5E2B0	ProceduralTerrainAppearance::getNumberOfTilesPerChunk	198	19C
+shifted	0x00B5E2C0	ProceduralTerrainAppearance::setClient	1A4	1A8
+shifted	0x00B5E2D0	ProceduralTerrainAppearance::getClearCollidableFloraMap	1B0	1B4
+shifted	0x00B5E3E0	ProceduralTerrainAppearance::removeLayer	198 19C	19C 1A0
+shifted	0x00B5E490	ProceduralTerrainAppearance::prepareGenerator	198	19C
+shifted	0x00B5F2C0	ProceduralTerrainAppearance::getShaderGroup	198	19C
+shifted	0x00B5F2D0	ProceduralTerrainAppearance::getFloraGroup	198	19C
+shifted	0x00B5F2E0	ProceduralTerrainAppearance::getRadialGroup	198	19C
+shifted	0x00B5F2F0	ProceduralTerrainAppearance::getEnvironmentGroup	198	19C
+shifted	0x00B63C50	TerrainGenerator::Layer::prepare	14 18 20 24 2C 30 38 3C 40 44 48 4C	14 18 20 24 2C 30 38 3C 40 41 42 44
+shifted	0x00B64730	TerrainGenerator::Layer::calculateExtent	14 18 38 3C 50 52 54 58 5C 60	14 18 38 3C 46 48 4C 50 54 58
+shifted	0x00B647B0	TerrainGenerator::Layer::setModificationHeight	64	5C
+shifted	0x00B653C0	TerrainGenerator::prepare	4C 50 60	4C 50 59
+shifted	0x00B65FF0	TerrainGenerator::Layer::setInvertBoundaries	50	46
+shifted	0x00B66000	TerrainGenerator::Layer::setInvertFilters	51	47
+shifted	0x00B66010	TerrainGenerator::Layer::setExpanded	68	60
+shifted	0x00B6E6D0	ProceduralTerrainAppearanceTemplate::getTerrainGenerator	98	A4
+shifted	0x00B7E180	ServerProceduralTerrainAppearance::ServerChunk::getChunkMemorySize	B4 B8	B8 BC
+shifted	0x00B7FC80	ServerProceduralTerrainAppearance::getNumberOfChunks	1B4	1BC
+shifted	0x00B7FD20	ServerProceduralTerrainAppearance::findAnyChunk	1B4	1BC
+shifted	0x00B7FD40	ServerProceduralTerrainAppearance::computeChunkMapKey	1B8	1C0
+shifted	0x00BBF3D0	CuiMediatorFactory::Constructor<CuiBackdrop>::detachMediator	14	20
+shifted	0x00BBF4E0	CuiMediatorFactory::Constructor<CuiColorPicker>::detachMediator	14	20
+shifted	0x00BBF5F0	CuiMediatorFactory::Constructor<CuiKeypad>::detachMediator	14	20
+shifted	0x00BBF700	CuiMediatorFactory::Constructor<CuiHueObject>::detachMediator	14	20
+shifted	0x00BBF810	CuiMediatorFactory::Constructor<CuiTransfer>::detachMediator	14	20
+shifted	0x00BBF920	CuiMediatorFactory::Constructor<CuiBugSubmissionPage>::detachMediator	14	20
+shifted	0x00BBFA30	CuiMediatorFactory::Constructor<CuiPopupHelp>::detachMediator	14	20
+shifted	0x00BBFB40	CuiMediatorFactory::Constructor<CuiTransition>::detachMediator	14	20
+shifted	0x00BBFC50	CuiMediatorFactory::Constructor<CuiInputBox>::detachMediator	14	20
+shifted	0x00BBFD60	CuiMediatorFactory::Constructor<CuiSetName>::detachMediator	14	20
+shifted	0x00BBFE70	CuiMediatorFactory::Constructor<CuiNotepad>::detachMediator	14	20
+shifted	0x00BBFF80	CuiMediatorFactory::Constructor<CuiDeleteSkillConfirmation>::detachMediator	14	20
+shifted	0x00BC0090	CuiMediatorFactory::Constructor<CuiVehicleProto>::detachMediator	14	20
+shifted	0x00BC01A0	CuiMediatorFactory::Constructor<CuiShipTargetInfo>::detachMediator	14	20
+shifted	0x00BC02B0	CuiMediatorFactory::Constructor<CuiShipSelfInfo>::detachMediator	14	20
+shifted	0x00BC03C0	CuiMediatorFactory::Constructor<SwgCuiBiographyEdit>::detachMediator	14	20
+shifted	0x00BC04D0	CuiMediatorFactory::Constructor<SwgCuiAvatarCreation>::detachMediator	14	20
+shifted	0x00BC05E0	CuiMediatorFactory::Constructor<SwgCuiAvatarCustomize2>::detachMediator	14	20
+shifted	0x00BC06F0	CuiMediatorFactory::Constructor<SwgCuiCredits>::detachMediator	14	20
+shifted	0x00BC0800	CuiMediatorFactory::Constructor<SwgCuiAuctionBid>::detachMediator	14	20
+shifted	0x00BC0910	CuiMediatorFactory::Constructor<SwgCuiAuctionBuy>::detachMediator	14	20
+shifted	0x00BC0A20	CuiMediatorFactory::Constructor<SwgCuiAuctionDetails>::detachMediator	14	20
+shifted	0x00BC0B30	CuiMediatorFactory::Constructor<SwgCuiAuctionList>::detachMediator	14	20
+shifted	0x00BC0C40	CuiMediatorFactory::Constructor<SwgCuiAuctionSell>::detachMediator	14	20
+shifted	0x00BC0D50	CuiMediatorFactory::Constructor<SwgCuiAvatarLocation2>::detachMediator	14	20
+shifted	0x00BC0E60	CuiMediatorFactory::Constructor<SwgCuiAvatarSelection>::detachMediator	14	20
+shifted	0x00BC0F70	CuiMediatorFactory::Constructor<SwgCuiAvatarSetupProf>::detachMediator	14	20
+shifted	0x00BC1080	CuiMediatorFactory::Constructor<SwgCuiAvatarSummary>::detachMediator	14	20
+shifted	0x00BC1190	CuiMediatorFactory::Constructor<SwgCuiClusterSelection>::detachMediator	14	20
+shifted	0x00BC12A0	CuiMediatorFactory::Constructor<SwgCuiDebugInfoPage>::detachMediator	14	20
+shifted	0x00BC13B0	CuiMediatorFactory::Constructor<SwgCuiGameMenu>::detachMediator	14	20
+shifted	0x00BC14C0	CuiMediatorFactory::Constructor<SwgCuiHudGround>::detachMediator	14	20
+shifted	0x00BC15D0	CuiMediatorFactory::Constructor<SwgCuiHudSpace>::detachMediator	14	20
+shifted	0x00BC1740	CuiMediatorFactory::Constructor<SwgCuiInventory>::detachMediator	14	20
+shifted	0x00BC1850	CuiMediatorFactory::Constructor<SwgCuiLoadingGround>::detachMediator	14	20
+shifted	0x00BC1960	CuiMediatorFactory::Constructor<SwgCuiLocations>::detachMediator	14	20
+shifted	0x00BC1A70	CuiMediatorFactory::Constructor<SwgCuiLoginScreen>::detachMediator	14	20
+shifted	0x00BC1B80	CuiMediatorFactory::Constructor<SwgCuiMissionBrowser>::detachMediator	14	20
+shifted	0x00BC1C90	CuiMediatorFactory::Constructor<SwgCuiMissionDetails>::detachMediator	14	20
+shifted	0x00BC1DA0	CuiMediatorFactory::Constructor<SwgCuiNews>::detachMediator	14	20
+shifted	0x00BC1EB0	CuiMediatorFactory::Constructor<SwgCuiSceneSelection>::detachMediator	14	20
+shifted	0x00BC1FC0	CuiMediatorFactory::Constructor<SwgCuiServerDisconnected>::detachMediator	14	20
+shifted	0x00BC20D0	CuiMediatorFactory::Constructor<SwgCuiIMEInput>::detachMediator	14	20
+shifted	0x00BC21E0	CuiMediatorFactory::Constructor<SwgCuiSplash>::detachMediator	14	20
+shifted	0x00BC22F0	CuiMediatorFactory::Constructor<SwgCuiStructurePlacement>::detachMediator	14	20
+shifted	0x00BC2400	CuiMediatorFactory::Constructor<SwgCuiVendor>::detachMediator	14	20
+shifted	0x00BC2510	CuiMediatorFactory::Constructor<SwgCuiVendorSetPrice>::detachMediator	14	20
+shifted	0x00BC2620	CuiMediatorFactory::Constructor<SwgCuiChatRooms>::detachMediator	14	20
+shifted	0x00BC2730	CuiMediatorFactory::Constructor<SwgCuiCommandBrowser>::detachMediator	14	20
+shifted	0x00BC2950	CuiMediatorFactory::Constructor<SwgCuiCraftAssembly>::detachMediator	14	20
+shifted	0x00BC2A60	CuiMediatorFactory::Constructor<SwgCuiCraftCustomize>::detachMediator	14	20
+shifted	0x00BC2B70	CuiMediatorFactory::Constructor<SwgCuiCraftDraft>::detachMediator	14	20
+shifted	0x00BC2C80	CuiMediatorFactory::Constructor<SwgCuiCraftExperiment>::detachMediator	14	20
+shifted	0x00BC2D90	CuiMediatorFactory::Constructor<SwgCuiCraftOption>::detachMediator	14	20
+shifted	0x00BC2EA0	CuiMediatorFactory::Constructor<SwgCuiCraftSummary>::detachMediator	14	20
+shifted	0x00BC2FB0	CuiMediatorFactory::Constructor<SwgCuiDataStorage>::detachMediator	14	20
+shifted	0x00BC30C0	CuiMediatorFactory::Constructor<SwgCuiExamine>::detachMediator	14	20
+shifted	0x00BC31D0	CuiMediatorFactory::Constructor<SwgCuiExpMonitorBox>::detachMediator	14	20
+shifted	0x00BC32E0	CuiMediatorFactory::Constructor<SwgCuiWaypointMonitorBox>::detachMediator	14	20
+shifted	0x00BC3500	CuiMediatorFactory::Constructor<SwgCuiNetStatus>::detachMediator	14	20
+shifted	0x00BC3610	CuiMediatorFactory::Constructor<SwgCuiOpt>::detachMediator	14	20
+shifted	0x00BC3720	CuiMediatorFactory::Constructor<SwgCuiPersistentMessageBrowser>::detachMediator	14	20
+shifted	0x00BC3830	CuiMediatorFactory::Constructor<SwgCuiPersistentMessageComposer>::detachMediator	14	20
+shifted	0x00BC3940	CuiMediatorFactory::Constructor<SwgCuiPlanetMap>::detachMediator	14	20
+shifted	0x00BC3A50	CuiMediatorFactory::Constructor<SwgCuiResourceExtraction>::detachMediator	14	20
+shifted	0x00BC3B60	CuiMediatorFactory::Constructor<SwgCuiResourceExtraction_Hopper>::detachMediator	14	20
+shifted	0x00BC3C70	CuiMediatorFactory::Constructor<SwgCuiResourceExtraction_Quantity>::detachMediator	14	20
+shifted	0x00BC3D80	CuiMediatorFactory::Constructor<SwgCuiResourceExtraction_SetResource>::detachMediator	14	20
+shifted	0x00BC3FA0	CuiMediatorFactory::Constructor<SwgCuiTicketPurchase>::detachMediator	14	20
+shifted	0x00BC40B0	CuiMediatorFactory::Constructor<SwgCuiTrade>::detachMediator	14	20
+shifted	0x00BC41C0	CuiMediatorFactory::Constructor<SwgCuiImageDesignerDesigner>::detachMediator	14	20
+shifted	0x00BC42D0	CuiMediatorFactory::Constructor<SwgCuiImageDesignerRecipient>::detachMediator	14	20
+shifted	0x00BC43E0	CuiMediatorFactory::Constructor<SwgCuiQuestJournal>::detachMediator	14	20
+shifted	0x00BC45D0	CuiMediatorFactory::Constructor<SwgCuiStatMigration>::detachMediator	14	20
+shifted	0x00BC47C0	CuiMediatorFactory::Constructor<SwgCuiSpaceConversation>::detachMediator	14	20
+shifted	0x00BC49B0	CuiMediatorFactory::Constructor<SwgCuiHyperspaceMap>::detachMediator	14	20
+shifted	0x00BC4BA0	CuiMediatorFactory::Constructor<SwgCuiShipComponentDetail>::detachMediator	14	20
+shifted	0x00BC4D90	CuiMediatorFactory::Constructor<SwgCuiSpaceAssignPlayerFormation>::detachMediator	14	20
+shifted	0x00BC4F80	CuiMediatorFactory::Constructor<SwgCuiSpaceZoneMap>::detachMediator	14	20
+shifted	0x00BC5170	CuiMediatorFactory::Constructor<SwgCuiWeaponGroupAssignment>::detachMediator	14	20
+shifted	0x00BC5360	CuiMediatorFactory::Constructor<SwgCuiLoadingSpace>::detachMediator	14	20
+shifted	0x00BC5550	CuiMediatorFactory::Constructor<SwgCuiShipComponentManagement>::detachMediator	14	20
+shifted	0x00BC5740	CuiMediatorFactory::Constructor<SwgCuiShipChoose>::detachMediator	14	20
+shifted	0x00BC5930	CuiMediatorFactory::Constructor<SwgCuiShipView>::detachMediator	14	20
+shifted	0x00BC5B20	CuiMediatorFactory::Constructor<SwgCuiDroidCommand>::detachMediator	14	20
+shifted	0x00BC5D10	CuiMediatorFactory::Constructor<SwgCuiSpaceGroupLaunch>::detachMediator	14	20
+shifted	0x00BC5F00	CuiMediatorFactory::Constructor<SwgCuiService::TicketList::AddComment>::detachMediator	14	20
+shifted	0x00BC60F0	CuiMediatorFactory::Constructor<SwgCuiResourceSplitter>::detachMediator	14	20
+shifted	0x00BC62E0	CuiMediatorFactory::Constructor<SwgCuiHarassmentReport>::detachMediator	14	20
+shifted	0x00BC64D0	CuiMediatorFactory::Constructor<SwgCuiIMEIndicator>::detachMediator	14	20
+shifted	0x00BC66C0	CuiMediatorFactory::Constructor<SwgCuiIMEIndicatorSpace>::detachMediator	14	20
+shifted	0x00BCFF90	SwgCuiStatusGround::setDisplayStates	CC CD CE	114 115 116
+shifted	0x00BD5020	SwgCuiHud::getHudEnabled	1AC	1D8
+shifted	0x00BD63F0	SwgCuiHud::getChatWindow	1A4	1D0
+shifted	0x00BD6410	SwgCuiHud::colorTest	1A4	1D0
+shifted	0x00BD6430	SwgCuiHud::hueObjectTest	1A4	1D0
+shifted	0x00BD6C70	SwgCuiHud::setAction	198	1C4
+shifted	0x00BD6C80	SwgCuiHud::setWindowManager	1A4	1D0
+shifted	0x00BD6C90	SwgCuiHud::getWorkspace	8C	B4
+shifted	0x00BD6CC0	SwgCuiHud::getPlayerIdentificationString	1D4	200
+shifted	0x00BD6E80	SwgCuiHud::getWindowManager	1A4	1D0
+shifted	0x00BF9EC0	SwgCuiCredits::update	88 A8	B0 D0
+shifted	0x00C065A0	SwgCuiAuctionBid::onMessageBoxClosed	10 AC	1C D4
+shifted	0x00C138B0	SwgCuiAuctionBuy::onMessageBoxClosed	10 A0	1C C8
+shifted	0x00C20540	SwgCuiAuctionDetails::setBuyButtonEnabled	F0	118
+shifted	0x00C51850	SwgCuiAvatarLocation2::onMessageBoxClosed	C4	F8
+shifted	0x00C87EC0	SwgCuiInventory::setSendClose	A8	D4
+shifted	0x00C88200	SwgCuiInventory::getContainerObject	8C	B4
+shifted	0x00CA73E0	SwgCuiMissionDetails::showDetailsPage	94 98 9C A0 A4 A8 AC B0	BC C0 C4 C8 CC D0 D4 D8
+shifted	0x00CA9820	SwgCuiSplash::OnMessage	18	1C
+shifted	0x00D00FD0	SwgCuiCraftAssembly::findSlotViewerIndex	90	B8
+shifted	0x00D02AB0	SwgCuiCraftAssembly::OnCheckboxSet	BC C0 C8	C8 CC D4
+shifted	0x00D02AE0	SwgCuiCraftAssembly::OnCheckboxUnset	BC C0 C8	C8 CC D4
+shifted	0x00D2BFE0	SwgCuiCraftExperiment::recoverAllExperimentPoints	98	C0
+shifted	0x00D2C010	SwgCuiCraftExperiment::onCustomize	90	B8
+shifted	0x00D2C4B0	SwgCuiCraftExperiment::fetchPoints	C8 CC	F0 F4
+shifted	0x00D35490	SwgCuiCraftOption::onCustomize	94	BC
+shifted	0x00D44590	SwgCuiWaypointMonitorBox::onPlayerWaypointsChanged	98	C0
+shifted	0x00D445A0	SwgCuiWaypointMonitorBox::onWaypointChanged	98	C0
+shifted	0x00D592C0	CuiMediator::setState	1C	28
+shifted	0x00D72750	SwgCuiPlanetMap::computeCenterPoint	88 A0 A4	B0 C8 CC
+shifted	0x00D727B0	SwgCuiPlanetMap::getTargetPoint	88 A0 A4 B4 B8	B0 C8 CC DC E0
+shifted	0x00D7C1A0	SwgCuiResourceExtraction::toggleShowData	98	C0
+shifted	0x00D80BB0	SwgCuiResourceExtraction_Hopper::getNumResources	BC C0	E4 E8
+shifted	0x00D80BC0	SwgCuiResourceExtraction_Hopper::getHopperSizeForResource	A8	D0
+shifted	0x00D80C10	SwgCuiResourceExtraction_Hopper::clearResources	B0 B4 BC C0 C8 CC	D8 DC E4 E8 F0 F4
+shifted	0x00D82C50	SwgCuiResourceExtraction_SetResource::getNumResources	A8 AC	D0 D4
+shifted	0x00D85D20	SwgCuiTicketPurchase::getDepartPlanet	E4	10C
+shifted	0x00D85D30	SwgCuiTicketPurchase::getDepartLocation	F0	124
+shifted	0x00D86B10	SwgCuiTicketPurchase::setTravelType	108	148
+shifted	0x00D86BE0	SwgCuiTicketPurchase::setTerminalId	110 114	150 154
+shifted	0x00D86C10	SwgCuiTicketPurchase::setShipControlDeviceId	118 11C	158 15C
+shifted	0x00D9E460	SwgCuiImageDesignerDesigner::setTerminal	1E0 1E4	228 22C
+shifted	0x00D9E610	SwgCuiImageDesignerDesigner::getRecipientId	138	178
+shifted	0x00DB1FC0	SwgCuiImageDesignerRecipient::setTerminal	E0 E4	110 114
+shifted	0x00DB2170	SwgCuiImageDesignerRecipient::getDesignerId	90	B8
+shifted	0x00DB2E50	SwgCuiImageDesignerRecipient::setAccepted	F5	131
+shifted	0x00DC4D60	SwgCuiSpaceConversation::getText	90	C0
+shifted	0x00DC51C0	SwgCuiSpaceConversation::clearResponses	10 2C 94	1C 38 C4
+shifted	0x00DCD060	SwgCuiSpaceAssignPlayerFormation::previousFormation	C4 C8 D0	EC F0 F8
+shifted	0x00DCD0A0	SwgCuiSpaceAssignPlayerFormation::nextFormation	C4 C8 D0	EC F0 F8
+shifted	0x00DD5740	SwgCuiSpaceZoneMap::onPlayerWaypointsChanged	F5	129
+shifted	0x00DD5750	SwgCuiSpaceZoneMap::onPlayerMissionCriticalsChanged	F6	12A
+shifted	0x00DD5840	SwgCuiSpaceZoneMap::getParametricZoomTime	118	14C
+shifted	0x00DD5850	SwgCuiSpaceZoneMap::setParametricZoomTime	118	14C
+shifted	0x00DD58A0	SwgCuiSpaceZoneMap::calculateZoom	118	14C
+shifted	0x00DD58C0	SwgCuiSpaceZoneMap::moveCamera	E4 FC 100 104	10C 130 134 138
+shifted	0x00DFFB20	SwgCuiSpaceGroupLaunch::onMembersChanged	9C	D0
+shifted	0x00DFFB30	SwgCuiSpaceGroupLaunch::onGroupChanged	9C	D0
+shifted	0x00E15230	SwgCuiHarassmentReport::performActivate	9C	C4
+shifted	0x00E16FE0	SwgCuiMfdStatusBar::getOrientedScalar	BC	C8
+shifted	0x00E17020	SwgCuiMfdStatusBar::getOrientedLocation	BC	C8
+shifted	0x00E17060	SwgCuiMfdStatusBar::setOrientedLength	BC	C8
+shifted	0x00E17090	SwgCuiMfdStatusBar::setOrientedLocation	BC	C8
+shifted	0x00E17100	SwgCuiMfdStatusBar::setAttributeIndex	DC	E8
+shifted	0x00E17110	SwgCuiMfdStatusBar::setUseVerboseTooltip	D8	E4
+shifted	0x00E22280	SwgCuiHudWindowManagerSpace::setReticleVisible	70	80
+shifted	0x00E426A0	SwgCuiHudWindowManager::onBeginTrade	38	3D
+shifted	0x00E426B0	SwgCuiHudWindowManager::onTradeRequested	39 40 44	3E 40 44
+shifted	0x00E43760	SwgCuiHudWindowManager::setStatusMediator	10	14
+shifted	0x00E54AF0	SwgCuiAvatarCustomizationBase::populatePatterns	CC	100
+shifted	0x00E55360	SwgCuiAvatarCustomizationBase::getGroup	E0	114
+shifted	0x00E55EE0	SwgCuiAvatarCustomizationBase::detachFromMorphWidgets	94 98 9C A0	BC C0 C4 C8
+shifted	0x00E56B30	SwgCuiAvatarCustomizationBase::setCustomizationGroupNameVisible	114	154
+shifted	0x00E56B40	SwgCuiAvatarCustomizationBase::SetDisableSubPagesWhenNotSelected	115	155
+shifted	0x00E56B60	SwgCuiAvatarCustomizationBase::setIsCreation	11C	15C
+shifted	0x00E56B70	SwgCuiAvatarCustomizationBase::setYawOnCustomizationSelection	11D	15D
+shifted	0x00E73EE0	SwgCuiInventoryInfo::getInfoObject	B4	F0
+shifted	0x00E80F20	SwgCuiInventoryContainer::setContainerProvider	D4	110
+shifted	0x00E80F50	SwgCuiInventoryContainer::setFilter	90 A0	B8 C8
+shifted	0x00E80F70	SwgCuiInventoryContainer::getVolumePage	A8	D0
+shifted	0x00E814B0	SwgCuiInventoryContainer::preHandleDragOver	D4	110
+shifted	0x00E814E0	SwgCuiInventoryContainer::preHandleDrop	D4	110
+shifted	0x00E81500	SwgCuiInventoryContainer::preHandleDragStart	D4	110
+shifted	0x00E815E0	SwgCuiInventoryContainer::getCurrentSortOnColumnState	A4	CC
+shifted	0x00E81620	SwgCuiInventoryContainer::getDefaultSortColumn	A4	CC
+shifted	0x00EE0090	SwgCuiSpaceGroup::onMembersChanged	A1	DD
+shifted	0x00EE00A0	SwgCuiSpaceGroup::onGroupChanged	A1	DD
+shifted	0x00EE0100	SwgCuiSpaceGroup::performActivate	A1	DD
+shifted	0x00EE0130	SwgCuiSpaceGroup::OnButtonPressed	10 14 1C 1D	18 1C 30 31
+shifted	0x00EE7A00	SwgCuiShipReticle::enableReticle	94 98	BC C0
+shifted	0x00EE7CD0	SwgCuiShipReticle::setReticleVisible	98	C0
+shifted	0x00EEA740	SwgCuiAllTargetsSpace::joystickImageRelease	10 F0	1C 114
+shifted	0x00EEA7B0	SwgCuiAllTargetsSpace::joystickImageHide	F0 F4	114 118
+shifted	0x00EF0170	SwgCuiSpaceRadar::releaseRadarPages	C4	F4
+shifted	0x00EF0240	SwgCuiSpaceRadar::getRadarActiveIndex	C8	F8
+shifted	0x00EF0250	SwgCuiSpaceRadar::getRadarActiveMediator	C4 C8	F4 F8
+shifted	0x00EF3110	SwgCuiGroup::OnWidgetRectChanging	24	34
+shifted	0x00F034A0	SwgCuiGroundRadar::performDeactivate	10	1C
+shifted	0x00F03850	SwgCuiGroundRadar::setAngle	8C 90 94 AC	BC C0 D0 E8
+shifted	0x00F03A10	SwgCuiGroundRadar::setConMode	C0 EC	FC 120
+shifted	0x00F03A30	SwgCuiGroundRadar::getConMode	EC	120
+shifted	0x00F10250	SwgCuiSurvey::clearPoints	120 124	154 158
+shifted	0x00F10330	SwgCuiSurvey::getResourceAtPosition	F8	12C
+shifted	0x00F10360	SwgCuiSurvey::getResourceIconAtPosition	114	148
+shifted	0x00F10380	SwgCuiSurvey::getNumResources	F8 FC	12C 130
+shifted	0x00F10390	SwgCuiSurvey::hasSurvey	E8	11C
+shifted	0x00F105D0	SwgCuiSurvey::convertUIPointToMapSpace	D4 D8 E4 108 110	108 10C 118 13C 144
+shifted	0x00F10630	SwgCuiSurvey::convertMapSpacePointToUIPoint	D4 D8 E4 108 110	108 10C 118 13C 144
+shifted	0x00F11ED0	SwgCuiGroupLootLottery::getContainer	A0	C8
+shifted	0x00F3C900	SwgCuiChatWindow::findChatTabByTabId	D0	114
+shifted	0x00F9D970	SwgCuiHarassmentMessage::setFromKBSearch	90	B8
+shifted	0x00FD7050	SwgCuiAllTargets::raiseReticle	10 AC	1C D0
+shifted	0x00FEBE90	SwgCuiInventoryContainerDetails::getType	8C	B4
+shifted	0x00FEBF00	SwgCuiInventoryContainerDetails::getSortOnColumnState	8C	B4
+shifted	0x00FEBF20	SwgCuiInventoryContainerDetails::getDefaultSortColumn	8C	B4
+shifted	0x00FECFB0	SwgCuiInventoryContainerIcons::setContainerMediator	90	B8
+shifted	0x00FF00B0	SwgCuiOptBase::onConfirmResetDefaultsClosed	94	BC
+shifted	0x00FF7810	SwgCuiSpaceRadarPlanar::updateViewInfo	10 B8 BC C0 C4 C8 CC	1C E0 E4 E8 EC F0 F4
+shifted	0x00FFB990	SwgCuiStatusSpace::setShowRange	B0 B4	EC F0
+shifted	0x00FFB9B0	SwgCuiStatusSpace::setDisplayStates	10	1C
+shifted	0x01014F90	SwgCuiCommandParserDefault::setAliasHandler	54	84
+shifted	0x010A81F0	SwgCuiChatRoomsBan::performActivate	90	B8
+shifted	0x010A8FF0	SwgCuiChatRoomsInvite::performActivate	90	BC
+shifted	0x010BF020	SwgCuiAuctionFilter::requestUpdate	B4	150
+shifted	0x010BF040	SwgCuiAuctionFilter::getSelectedLocation	90 94 98	B8 BC C0
+shifted	0x010BF2B0	SwgCuiAuctionFilter::getPriceFilterIncludesEntranceFee	AC	D4
+shifted	0x010CB390	SwgCuiInventoryContainerDetailsTableModel::setContainerMediator	4C	58
+shifted	0x010CBB30	SwgCuiInventoryContainerDetailsTableModel::FindColumnCount	48	54
+shifted	0x010CBDF0	SwgCuiInventoryContainerDetailsTableModel::getDefaultSortColumn	48	54
+shifted	0x010DF540	SwgCuiAuctionPaneTableModel::FindColumnCount	48	54
+shifted	0x010DF5A0	SwgCuiAuctionPaneTableModel::FindRowCount	4C	58
+shifted	0x010DFF00	SwgCuiAuctionPaneTableModel::findVisualRowForAuction	4C	58
+shifted	0x0118A7B0	Archive::AutoDeltaByteStream::addOnDirtyCallback	1C	24
+shifted	0x0118A9F0	Archive::AutoDeltaByteStream::removeOnDirtyCallback	1C	24
+shifted	0x0118B6E0	Archive::AutoByteStream::getItemCount	4 8	10 14
+shifted	0x011A5C00	SharedObjectTemplate::getTemplateVersion	340	354
+shifted	0x011AC3B0	VehicleHoverDynamics::setDampRoll	28	30
+shifted	0x011AC3C0	VehicleHoverDynamics::setDampPitch	2C	34
+shifted	0x011AC3D0	VehicleHoverDynamics::setDampHeight	30	38
+shifted	0x011AC3E0	VehicleHoverDynamics::setGlide	34	3C
+shifted	0x011AC3F0	VehicleHoverDynamics::setPitchAccel	38	40
+shifted	0x011AC400	VehicleHoverDynamics::setPitchDecel	3C	44
+shifted	0x011AC410	VehicleHoverDynamics::setRollTurn	40	48
+shifted	0x011AC420	VehicleHoverDynamics::setAutoLevel	A0	A8
+shifted	0x011AC430	VehicleHoverDynamics::setHoverHeight	68	70
+shifted	0x011ACA00	VehicleHoverDynamics::onCustomizationDataModified	B0 B8	B8 C0
+shifted	0x011AD290	SharedCreatureObjectTemplate::getTemplateVersion	77C	7CC
+shifted	0x011CA8A0	Quest::getNumberOfTasks	50	B4
+shifted	0x011CF710	SharedShipObjectTemplate::getTemplateVersion	468	4B8
+shifted	0x011F2D20	HyperspaceManager::HyperspaceLocation::HyperspaceLocation	4 8 C 10 14 18 1C 20 24 28 2C	10 14 18 28 2C 30 34 38 3C 4C 50
+shifted	0x01202860	FormManager::Field::isIntType	C	18
+shifted	0x01202880	FormManager::Field::isFloatType	C	18
+shifted	0x012028A0	FormManager::Field::isStringType	C	18
+shifted	0x012028C0	FormManager::Field::isArrayType	C	18
+shifted	0x01212620	ResourceClassObject::isDerivedFrom	10	1C
+shifted	0x012133C0	ResourceClassObject::isLeaf	50	70
+shifted	0x01213660	ResourceClassObject::getRecycledVersion	10 4C	1C 68
+shifted	0x01214C70	CustomizationManager::MorphParameter::setTarget	2C	50
+shifted	0x01225F60	SharedTangibleObjectTemplate::getTemplateVersion	3FC	434
+shifted	0x01226070	SharedTangibleObjectTemplate::getStructureFootprint	404	43C
+shifted	0x012404C0	Nebula::setShipEffects	78 7C 80	90 94 98
+shifted	0x012408D0	Nebula::setDensity	20	2C
+shifted	0x01240AA0	Nebula::setCameraJitterAngle	104	164
+shifted	0x01240AB0	Nebula::setLightningDamage	88 8C	A0 A4
+shifted	0x01240B40	Nebula::setSpatialSubdivisionHandle	14C	1AC
+shifted	0x0124D1C0	SuiPageData::setAssociatedObjectIdWithMaxRange	20 24 28	28 2C 3C
+shifted	0x0124D6D0	SuiPageData::findSubscribeToEventCommandByIndex	10 14	1C 20
+shifted	0x0125EFA0	AuctionToken::AuctionToken	4 8 C 10 14	10 14 18 28 2C
+shifted	0x012609A0	CollisionProperty::attachSourceExtent	AC B0 B4	84 88 8C
+shifted	0x01260A50	CollisionProperty::setShip	7C	CE
+shifted	0x01260B40	CollisionProperty::isInCollisionWorld	81	CE
+shifted	0x01261500	CollisionProperty::setServerSide	7F	CE
+shifted	0x01261680	CollisionProperty::blocksInteraction	84	CE
+shifted	0x012616B0	CollisionProperty::blocksMovement	78	CE
+shifted	0x012617E0	CollisionProperty::getLastTransform_p	10 40 74	C 3C 70
+shifted	0x01261AA0	CollisionProperty::getSpatialSubdivisionHandle	DC	B4
+shifted	0x01261AF0	CollisionProperty::getDisableCollisionWorldAddRemove	FD	CE
+shifted	0x012901E0	DoorObject::getCurrentPos	A0 D0 D4 D8	B0 E0 E4 E8
+shifted	0x01290250	DoorObject::setPortal	DC	EC
+shifted	0x01290280	DoorObject::getNumberOfDrawnDoors	F0	100
+shifted	0x012902C0	DoorObject::getBarrier	F8	108
+shifted	0x01290B60	DoorObject::tween	E4 E8	F4 F8
+shifted	0x01290CB0	DoorObject::setNeighbor	E0 F8	F0 108
+shifted	0x012A50A0	BarrierObject::isActive	A8	B8
+shifted	0x012A50C0	BarrierObject::shouldRender	A8	B8
+shifted	0x012A5100	BarrierObject::getDoor	A8	B8
+shifted	0x012A7380	NeighborObject::setNeighbor	A0	B0
+shifted	0x012AF140	SkillObject::getPrerequisiteExperience	20 24	10 14
+shifted	0x012AF210	SkillObject::getStatisticModifiers	C4	78
+shifted	0x012AF360	SkillObject::findCategory	9C	5C
+shifted	0x012AF3A0	SkillObject::isTitle	DD	85
+shifted	0x012B7260	Connection::setDisconnecting	B4	D8
+shifted	0x012B7480	Connection::getRemotePort	44	5C
+shifted	0x012B8620	Connection::setOverflowLimit	5C	74
+shifted	0x012B8630	Connection::getTcpClient	A8	CC
+shifted	0x012B8640	Connection::getService	94	AC
+shifted	0x012B8650	Connection::setService	94	AC
+shifted	0x012B89A0	Connection::getConnectionDescription	98	B0
+shifted	0x012B8B20	Connection::getDisconnectReason	B8	DC
+shifted	0x012CA6D0	TcpServer::getBindPort	20	2C
+shifted	0x012CD4E0	NetLogObserver::onConnectionOpened	34	40
+shifted	0x012CD4F0	NetLogObserver::onConnectionClosed	30 34	3C 40
+shifted	0x012CD510	NetLogObserver::onConnectionDestroyed	30	3C
+shifted	0x012CDF80	FileLogObserver::flush	14	20
+shifted	0x012CE530	NetLogConnection::onConnectionClosed	C8	F8
+shifted	0x012CE540	NetLogConnection::onConnectionOpened	C8	F8
+shifted	0x012CE550	NetLogConnection::clearOwner	C8	F8
+shifted	0x013A5290	ObjectWatcherListCamera::removeObjectWatcherList	1F8	208
+shifted	0x013A6D20	CuiBackdrop::setBackdrop	88 8C	B0 B4
+shifted	0x013A8520	CuiColorPicker::getPalette	A4	D0
+shifted	0x013A8690	CuiColorPicker::setForceColumns	C8	100
+shifted	0x013A86A0	CuiColorPicker::setAutoForceColumns	C8 CC	100 104
+shifted	0x013A8A10	CuiColorPicker::setMaximumPaletteIndex	A0	CC
+shifted	0x013AAAE0	CuiHueObject::setForceColumns	B8	EC
+shifted	0x013AAAF0	CuiHueObject::setAutoForceColumns	B8 BC	EC F0
+shifted	0x013AB600	CuiTransfer::calculateTotal	BC C0	E4 E8
+shifted	0x013BC020	CuiInputBox::setCallbackFunc	9C	C4
+shifted	0x013BC030	CuiInputBox::setObject	A0 A4	C8 CC
+shifted	0x013BC050	CuiInputBox::handleResult	98 9C A0	C0 C4 C8
+shifted	0x013BD620	CuiVehicleProto::findTypeBySlider	88	B0
+shifted	0x013BD650	CuiVehicleProto::findTypeByTextBox	B8	E0
+shifted	0x013CB560	CuiTurntableAdapter::setSpacingModifier	30	28
+shifted	0x013CB570	CuiTurntableAdapter::setTurnToFace	34	2C
+shifted	0x013D0A30	CuiLocationManager::Planet::getNumberOfLocations	18 1C	30 34
+shifted	0x013D0A50	CuiLocationManager::Planet::getLocationName	18	30
+shifted	0x013D0A70	CuiLocationManager::Planet::getLocationPosition	24	3C
+shifted	0x013D0A90	CuiLocationManager::Planet::getLocationSnapshotName	30	48
+shifted	0x013D0AB0	CuiLocationManager::Planet::getLocationCameraPathName	3C	54
+shifted	0x013DF250	CuiShipInfo::performActivate	84	AC
+shifted	0x013DFE60	CuiShipInfo::setVisible	84	AC
+shifted	0x013EF350	ClientMfdStatusUpdateMessage::setWorldCoordinates	5C 60 64 68 80	74 78 7C 80 98
+shifted	0x013EF3B0	ClientMfdStatusUpdateMessage::setHasChanged	68	80
+shifted	0x013EF3C0	ClientMfdStatusUpdateMessage::updateMemberUpdateTimer	78 7C	90 94
+shifted	0x01409A50	DynamicVariableList::releasePosition	34 40	30 3C
+shifted	0x0140C800	DynamicVariable::setPosition	10	1C

@@ -57,8 +57,9 @@ def slot_calls(md, code, va):
     return out
 
 
-def main():
-    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+def run(doc, extract, columns):
+    """Compare `extract(md, code, va)` of every hooked function and its replacement."""
+    ap = argparse.ArgumentParser(description=doc, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument('target'); ap.add_argument('dll'); ap.add_argument('map')
     ap.add_argument('--allow', help='only check the VAs in this file')
     ap.add_argument('--out', help='write every compared row as TSV')
@@ -101,8 +102,8 @@ def main():
             continue
         i = bisect.bisect_right(syms, new)
         end = syms[i] if i < len(syms) else new + sizes[va] * 4
-        old_s = slot_calls(md, exe.get_data(va - ebase, sizes[va]), va)
-        new_s = slot_calls(md, dll.get_data(new - dbase, min(end - new, 65536)), new)
+        old_s = extract(md, exe.get_data(va - ebase, sizes[va]), va)
+        new_s = extract(md, dll.get_data(new - dbase, min(end - new, 65536)), new)
         verdict = ('none' if not old_s and not new_s else 'same' if old_s == new_s
                    else 'shifted' if len(old_s) == len(new_s) else 'different')
         tally[verdict] += 1
@@ -114,9 +115,9 @@ def main():
             print('\t'.join(r))
     if a.out:
         with open(a.out, 'w', encoding='utf-8', newline='\n') as f:
-            f.write('verdict\tva\tname\ttarget_slots\treplacement_slots\n')
+            f.write('verdict\tva\tname\ttarget_%s\treplacement_%s\n' % (columns, columns))
             f.writelines('\t'.join(r) + '\n' for r in rows)
 
 
 if __name__ == '__main__':
-    main()
+    run(__doc__, slot_calls, 'slots')

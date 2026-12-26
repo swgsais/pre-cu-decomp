@@ -24,6 +24,7 @@ def main():
     ap.add_argument('--exclude-areas', default=''); ap.add_argument('--exclude-file', default='')
     ap.add_argument('--wait', type=float, default=70); ap.add_argument('--no-hooks', action='store_true'); ap.add_argument('--crash-oracle', action='store_true'); ap.add_argument('--advance', action='store_true', help='press Enter on the galaxy list, then wait 15 s')
     ap.add_argument('--no-focus', action='store_true', help='do not touch the keyboard, mouse or foreground window')
+    ap.add_argument('--shots', default='', help='with --no-focus: folder that receives a capture at each step')
     a = ap.parse_args()
     if a.no_focus and hv.client_pid('SWGEmu.exe'):
         raise SystemExit('SWGEmu.exe is already running; not touching it')
@@ -72,6 +73,7 @@ def main():
         from PIL import ImageChops
         def snap():
             im = nofocus.capture(hv._find_window(pid)) if a.no_focus else ImageGrab.grab(bbox=(0, 0, 1920, 1080))
+            if a.shots and a.no_focus: im.save(os.path.join(a.shots, '%d.png' % time.time()))
             return im.convert('L').resize((240, 135))
         def enter():
             if a.no_focus: keys.press(nofocus.RETURN); return
