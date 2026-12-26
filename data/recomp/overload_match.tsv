@@ -39,7 +39,7 @@ va	symbol	evidence
 0x005A16A0	?findInRange@?$SphereTreeNode@PBVNode@WorldSnapshotReaderWriter@@VNodeSphereExtentAccessor@WorldSnapshotNamespace@@@@QBEXABVSphere@@AAV?$vector@PBVNode@WorldSnapshotReaderWriter@@V?$allocator@PBVNode@WorldSnapshotReaderWriter@@@_STL@@@_STL@@AAH@Z	refers to the same things: 3 shared, similarity 0.50
 0x005A1CE0	?findOnSegment@?$SphereTreeNode@PBVNode@WorldSnapshotReaderWriter@@VNodeSphereExtentAccessor@WorldSnapshotNamespace@@@@QBEXABVVector@@0AAV?$vector@PBVNode@WorldSnapshotReaderWriter@@V?$allocator@PBVNode@WorldSnapshotReaderWriter@@@_STL@@@_STL@@@Z	refers to the same things: 3 shared, similarity 0.50
 0x005A8DF0	?send@GameNetworkConnection@@UAEXABVByteStream@Archive@@_N@Z	last unpaired row and symbol of its name group, similarity 0.33
-0x005B7250	?getColorCode@ClientTextManager@@SA?AV?$basic_string@_SV?$char_traits@_S@_STL@@V?$allocator@_S@2@@_STL@@W4TextType@1@@Z	refers to the same things: 3 shared, similarity 0.50
+0x005B7250	?getColorCode@ClientTextManager@@SA?AV?$basic_string@_SV?$char_traits@_S@_STL@@V?$allocator@_S@2@@_STL@@W4TextType@1@@Z	refers to the same things: 4 shared, similarity 0.57
 0x005F1CD0	?playEvent@ClientEventManager@@SA_NABVCrcLowerString@@PAVObject@@PBV3@0ABVTransform@@@Z	refers to the same things: 11 shared, similarity 1.00
 0x005F1EB0	?playEvent@ClientEventManager@@SA_NABVCrcLowerString@@0PBVCellProperty@@ABVVector@@2@Z	refers to the same things: 6 shared, similarity 1.00
 0x005F4240	?createClientEffect@ClientEffectTemplateList@@SAPAVClientEffect@@ABVCrcLowerString@@PBVCellProperty@@ABVVector@@2@Z	refers to the same things: 3 shared, similarity 1.00
@@ -104,7 +104,7 @@ va	symbol	evidence
 0x00769CA0	??0StaticShader@@AAE@ABV0@@Z	last unpaired row and symbol of its name group, similarity 0.43
 0x0076D940	??0Shader@@IAE@ABV0@@Z	refers to the same things: 2 shared, similarity 1.00
 0x00773AE0	?add@ShaderPrimitiveSorter@@SAXABVShaderPrimitive@@ABV?$bitset@$0CA@@_STL@@@Z	refers to the same things: 2 shared, similarity 0.67
-0x00773B10	?pushCell@ShaderPrimitiveSorter@@CAXPBVCellProperty@@PBVTexture@@_NMABVPackedArgb@@@Z	refers to the same things: 8 shared, similarity 0.50
+0x00773B10	?pushCell@ShaderPrimitiveSorter@@CAXPBVCellProperty@@PBVTexture@@_NMABVPackedArgb@@@Z	refers to the same things: 10 shared, similarity 0.56
 0x00782CF0	?fetch@ShaderImplementationList@@SAPBVShaderImplementation@@PBD@Z	refers to the same things: 7 shared, similarity 1.00
 0x00782E50	?fetch@ShaderImplementationList@@CAPBVShaderImplementation@@PBDAAVIff@@@Z	last unpaired row and symbol of its name group, similarity 0.61
 0x00788EE0	??2HardpointObject@@SAPAXIPAX@Z	last unpaired row and symbol of its name group
@@ -191,7 +191,8 @@ va	symbol	evidence
 0x0086A350	?fetch@TextureRendererList@@SAPBVTextureRendererTemplate@@PBD@Z	refers to the same things: 3 shared, similarity 1.00
 0x0086A3B0	?fetch@TextureRendererList@@SAPBVTextureRendererTemplate@@PAVIff@@@Z	refers to the same things: 2 shared, similarity 1.00
 0x008ADD90	?process@CuiStringVariablesManager@@SAXABVStringId@@ABVCuiStringVariablesData@@AAV?$basic_string@_SV?$char_traits@_S@_STL@@V?$allocator@_S@2@@_STL@@@Z	last unpaired row and symbol of its name group, similarity 0.40
-0x008C7FC0	?simulateSinglePlayerCombat@CuiCombatManager@@SA_NABVNetworkId@@@Z	refers to the same things: 19 shared, similarity 0.83
+0x008C7E00	?simulateSinglePlayerCombat@CuiCombatManager@@SA_NXZ	last unpaired row and symbol of its name group, similarity 0.33
+0x008C7FC0	?simulateSinglePlayerCombat@CuiCombatManager@@SA_NABVNetworkId@@@Z	refers to the same things: 22 shared, similarity 1.00
 0x008C9910	?getConMessage@CuiCombatManager@@SA_NABVCreatureObject@@AAV?$basic_string@_SV?$char_traits@_S@_STL@@V?$allocator@_S@2@@_STL@@@Z	last unpaired row and symbol of its name group, similarity 1.00
 0x008CC050	?getActionMap@CuiActionManager@@SAPAV?$map@V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@UActionInfo@CuiActionManager@@U?$less@V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@@2@V?$allocator@U?$pair@$$CBV?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@UActionInfo@CuiActionManager@@@_STL@@@2@@_STL@@H@Z	last unpaired row and symbol of its name group, similarity 1.00
 0x008CC0A0	?getActionMap@CuiActionManager@@SAPAV?$map@V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@UActionInfo@CuiActionManager@@U?$less@V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@@2@V?$allocator@U?$pair@$$CBV?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@UActionInfo@CuiActionManager@@@_STL@@@2@@_STL@@XZ	refers to the same things: 2 shared, similarity 0.67

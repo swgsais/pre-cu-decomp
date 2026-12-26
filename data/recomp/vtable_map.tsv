@@ -1666,6 +1666,7 @@ symbol	va	evidence
 ??_7LocalShaderPrimitive@BeamAppearance@@6B@	0x015E4624	only vtable of BeamAppearance::LocalShaderPrimitive
 ??_7LocalShaderPrimitive@CelestialAppearance@@6B@	0x015E7094	only vtable of CelestialAppearance::LocalShaderPrimitive
 ??_7LocalShaderPrimitive@ClientGlobalWaterManager2@@6B@	0x015E6EF4	only vtable of ClientGlobalWaterManager2::LocalShaderPrimitive
+??_7LocalShaderPrimitive@ClientLocalWaterManager@@6B@	0x015E73E4	only vtable of ClientLocalWaterManager::LocalShaderPrimitive
 ??_7LocalShaderPrimitive@CloudLayerAppearance@@6B@	0x015E6D1C	only vtable of CloudLayerAppearance::LocalShaderPrimitive
 ??_7LocalShaderPrimitive@DustAppearance@@6B@	0x015DE9E4	only vtable of DustAppearance::LocalShaderPrimitive
 ??_7LocalShaderPrimitive@DynamicMeshAppearance@@6B@	0x015E40DC	only vtable of DynamicMeshAppearance::LocalShaderPrimitive

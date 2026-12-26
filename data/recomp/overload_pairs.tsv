@@ -732,6 +732,8 @@ va	symbol	evidence
 0x0119B130	??0PermissionListCreateMessage@@QAE@AAVReadIterator@Archive@@@Z	only member of its name group with ret 4
 0x0119BF10	?setAttacker@MessageQueueCombatAction@@QAEXABVNetworkId@@0@Z	only member of its name group with ret 8
 0x0119BF40	?setAttacker@MessageQueueCombatAction@@QAEXABVNetworkId@@0D@Z	only member of its name group with ret 12
+0x0119BFA0	?addDefender@MessageQueueCombatAction@@QAEXABVNetworkId@@W4CombatDefense@CombatEngineData@@@Z	only member of its name group with ret 8
+0x0119C050	?addDefender@MessageQueueCombatAction@@QAEXABVNetworkId@@W4CombatDefense@CombatEngineData@@DH@Z	only member of its name group with ret 16
 0x0119C100	?setDefenderPosture@MessageQueueCombatAction@@QAEXABVNetworkId@@D@Z	only member of its name group with ret 8
 0x0119C140	?setDefenderPosture@MessageQueueCombatAction@@QAEXABVNetworkId@@DH@Z	only member of its name group with ret 12
 0x011B9F00	??0MapResult@WearableAppearanceMap@@QAE@ABV01@@Z	only member of its name group with ret 4

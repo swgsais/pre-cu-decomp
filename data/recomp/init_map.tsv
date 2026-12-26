@@ -212,10 +212,10 @@ symbol	va	text	how	same_text
 ?TextCapital@PropertyName@UIButton@@2VUILowerString@@B	0x01997AF8	TextCapital	vote	3
 ?Text@PropertyName@UIButton@@2VUILowerString@@B	0x01997AFC	Text	vote	11
 ?Style@PropertyName@UIButton@@2VUILowerString@@B	0x01997B00	Style	vote	17
-?ReleaseSound@PropertyName@UIButton@@2VUILowerString@@B	0x01997B04	ReleaseSound	text	2
-?PressSound@PropertyName@UIButton@@2VUILowerString@@B	0x01997B08	PressSound	text	2
+?ReleaseSound@PropertyName@UIButton@@2VUILowerString@@B	0x01997B04	ReleaseSound	vote	2
+?PressSound@PropertyName@UIButton@@2VUILowerString@@B	0x01997B08	PressSound	vote	2
 ?OnPress@PropertyName@UIButton@@2VUILowerString@@B	0x01997B0C	OnPress	vote	1
-?MouseOverSound@PropertyName@UIButton@@2VUILowerString@@B	0x01997B10	MouseOverSound	text	2
+?MouseOverSound@PropertyName@UIButton@@2VUILowerString@@B	0x01997B10	MouseOverSound	vote	2
 ?MaxTextLines@PropertyName@UIButton@@2VUILowerString@@B	0x01997B14	MaxTextLines	vote	1
 ?LocalText@PropertyName@UIButton@@2VUILowerString@@B	0x01997B18	LocalText	vote	7
 ?IsDefaultButton@PropertyName@UIButton@@2VUILowerString@@B	0x01997B1C	IsDefaultButton	vote	1
@@ -332,7 +332,7 @@ symbol	va	text	how	same_text
 ?SetSound@PropertyName@UICheckbox@@2VUILowerString@@B	0x01997E80	SetSound	text	2
 ?Radio@PropertyName@UICheckbox@@2VUILowerString@@B	0x01997E84	Radio	text	1
 ?OnUnset@PropertyName@UICheckbox@@2VUILowerString@@B	0x01997E88	OnUnset	text	1
-?OnSet@PropertyName@UICheckbox@@2VUILowerString@@B	0x01997E8C	OnSet	text	1
+?OnSet@PropertyName@UICheckbox@@2VUILowerString@@B	0x01997E8C	OnSet	vote	1
 ?MaxLines@PropertyName@UIText@@2VUILowerString@@B	0x01997E90	MaxLines	text	3
 ?LocalText@PropertyName@UICheckbox@@2VUILowerString@@B	0x01997E94	LocalText	vote	7
 ?Checked@PropertyName@UICheckbox@@2VUILowerString@@B	0x01997E98	Checked	vote	1
@@ -516,12 +516,12 @@ symbol	va	text	how	same_text
 ?SelectedTextMargin@PropertyName@UIButtonStyle@@2VUILowerString@@B	0x01998704	SelectedTextMargin	text	1
 ?SelectedTextColor@PropertyName@UIButtonStyle@@2VUILowerString@@B	0x01998708	SelectedTextColor	vote	1
 ?SelectedIconColor@PropertyName@UIButtonStyle@@2VUILowerString@@B	0x0199870C	SelectedIconColor	vote	1
-?ReleaseSound@PropertyName@UIButtonStyle@@2VUILowerString@@B	0x01998710	ReleaseSound	text	2
+?ReleaseSound@PropertyName@UIButtonStyle@@2VUILowerString@@B	0x01998710	ReleaseSound	vote	2
 ?PressedTextStyle@PropertyName@UIButtonStyle@@2VUILowerString@@B	0x01998714	PressedTextStyle	vote	1
 ?PressedTextMargin@PropertyName@UIButtonStyle@@2VUILowerString@@B	0x01998718	PressedTextMargin	text	1
 ?PressedTextColor@PropertyName@UIButtonStyle@@2VUILowerString@@B	0x0199871C	PressedTextColor	vote	1
 ?PressedIconColor@PropertyName@UIButtonStyle@@2VUILowerString@@B	0x01998720	PressedIconColor	vote	1
-?PressSound@PropertyName@UIButtonStyle@@2VUILowerString@@B	0x01998724	PressSound	text	2
+?PressSound@PropertyName@UIButtonStyle@@2VUILowerString@@B	0x01998724	PressSound	vote	2
 ?NormalTextStyle@PropertyName@UIButtonStyle@@2VUILowerString@@B	0x01998728	NormalTextStyle	vote	3
 ?NormalTextMargin@PropertyName@UIButtonStyle@@2VUILowerString@@B	0x0199872C	NormalTextMargin	vote	1
 ?NormalTextColor@PropertyName@UIButtonStyle@@2VUILowerString@@B	0x01998730	NormalTextColor	vote	1
@@ -529,7 +529,7 @@ symbol	va	text	how	same_text
 ?MouseOverTextStyle@PropertyName@UIButtonStyle@@2VUILowerString@@B	0x01998738	MouseOverTextStyle	vote	1
 ?MouseOverTextMargin@PropertyName@UIButtonStyle@@2VUILowerString@@B	0x0199873C	MouseOverTextMargin	text	1
 ?MouseOverTextColor@PropertyName@UIButtonStyle@@2VUILowerString@@B	0x01998740	MouseOverTextColor	vote	1
-?MouseOverSound@PropertyName@UIButtonStyle@@2VUILowerString@@B	0x01998744	MouseOverSound	text	2
+?MouseOverSound@PropertyName@UIButtonStyle@@2VUILowerString@@B	0x01998744	MouseOverSound	vote	2
 ?MouseOverIconColor@PropertyName@UIButtonStyle@@2VUILowerString@@B	0x01998748	MouseOverIconColor	vote	1
 ?DisabledTextStyle@PropertyName@UIButtonStyle@@2VUILowerString@@B	0x0199874C	DisabledTextStyle	vote	3
 ?DisabledTextMargin@PropertyName@UIButtonStyle@@2VUILowerString@@B	0x01998750	DisabledTextMargin	text	1
@@ -551,8 +551,8 @@ symbol	va	text	how	same_text
 ?NormalVStartCap@PropertyName@UIGridStyle@@2VUILowerString@@B	0x01998790	Normal.VStartCap	vote	1
 ?NormalJunction@PropertyName@UIGridStyle@@2VUILowerString@@B	0x01998794	Normal.Junction	vote	1
 ?NormalBackground@PropertyName@UIGridStyle@@2VUILowerString@@B	0x01998798	Normal.Background	vote	2
-?UnsetSound@PropertyName@UICheckboxStyle@@2VUILowerString@@B	0x0199879C	UnsetSound	text	2
-?SetSound@PropertyName@UICheckboxStyle@@2VUILowerString@@B	0x019987A0	SetSound	text	2
+?UnsetSound@PropertyName@UICheckboxStyle@@2VUILowerString@@B	0x0199879C	UnsetSound	vote	2
+?SetSound@PropertyName@UICheckboxStyle@@2VUILowerString@@B	0x019987A0	SetSound	vote	2
 ?TextOffset@PropertyName@UICheckboxStyle@@2VUILowerString@@B	0x019987A4	TextOffset	vote	1
 ?DisabledCheckedImage@PropertyName@UICheckboxStyle@@2VUILowerString@@B	0x019987A8	DisabledCheckedImage	vote	1
 ?DisabledUncheckedImage@PropertyName@UICheckboxStyle@@2VUILowerString@@B	0x019987AC	DisabledUncheckedImage	vote	1
@@ -644,8 +644,8 @@ symbol	va	text	how	same_text
 ?LowerLimit@PropertyName@UISliderplane@@2VUILowerString@@B	0x01998954	LowerLimit	vote	2
 ?Style@PropertyName@UIProgressbar@@2VUILowerString@@B	0x01998958	Style	vote	17
 ?Progress@PropertyName@UIProgressbar@@2VUILowerString@@B	0x0199895C	Progress	vote	1
-?CloseSound@PropertyName@UIDropdownbox@@2VUILowerString@@B	0x01998960	CloseSound	text	2
-?OpenSound@PropertyName@UIDropdownbox@@2VUILowerString@@B	0x01998964	OpenSound	text	2
+?CloseSound@PropertyName@UIDropdownbox@@2VUILowerString@@B	0x01998960	CloseSound	vote	2
+?OpenSound@PropertyName@UIDropdownbox@@2VUILowerString@@B	0x01998964	OpenSound	vote	2
 ?Template@PropertyName@UIDropdownbox@@2VUILowerString@@B	0x01998968	RowTemplate	vote	2
 ?Style@PropertyName@UIDropdownbox@@2VUILowerString@@B	0x0199896C	Style	vote	17
 ?SelectedItemIndex@PropertyName@UIDropdownbox@@2VUILowerString@@B	0x01998970	SelectedItemIndex	vote	2
@@ -734,7 +734,7 @@ symbol	va	text	how	same_text
 ?PressedDownArrow@PropertyName@UIDropdownboxStyle@@2VUILowerString@@B	0x01998BCC	Pressed.DownArrow	vote	1
 ?PressedBackground@PropertyName@UIDropdownboxStyle@@2VUILowerString@@B	0x01998BD0	Pressed.Background	vote	1
 ?Padding@PropertyName@UIDropdownboxStyle@@2VUILowerString@@B	0x01998BD4	Padding	vote	2
-?OpenSound@PropertyName@UIDropdownboxStyle@@2VUILowerString@@B	0x01998BD8	OpenSound	text	2
+?OpenSound@PropertyName@UIDropdownboxStyle@@2VUILowerString@@B	0x01998BD8	OpenSound	vote	2
 ?NormalStartCap@PropertyName@UIDropdownboxStyle@@2VUILowerString@@B	0x01998BDC	Normal.StartCap	vote	1
 ?NormalDownArrow@PropertyName@UIDropdownboxStyle@@2VUILowerString@@B	0x01998BE0	Normal.DownArrow	vote	1
 ?NormalBackground@PropertyName@UIDropdownboxStyle@@2VUILowerString@@B	0x01998BE4	Normal.Background	vote	2
@@ -743,7 +743,7 @@ symbol	va	text	how	same_text
 ?DisabledStartCap@PropertyName@UIDropdownboxStyle@@2VUILowerString@@B	0x01998BF0	Disabled.StartCap	vote	1
 ?DisabledDownArrow@PropertyName@UIDropdownboxStyle@@2VUILowerString@@B	0x01998BF4	Disabled.DownArrow	vote	1
 ?DisabledBackground@PropertyName@UIDropdownboxStyle@@2VUILowerString@@B	0x01998BF8	Disabled.Background	vote	1
-?CloseSound@PropertyName@UIDropdownboxStyle@@2VUILowerString@@B	0x01998BFC	CloseSound	text	2
+?CloseSound@PropertyName@UIDropdownboxStyle@@2VUILowerString@@B	0x01998BFC	CloseSound	vote	2
 ?SourceFile@PropertyName@UIFontCharacter@@2VUILowerString@@B	0x01998C00	SourceFile	vote	1
 ?SourceRect@PropertyName@UIFontCharacter@@2VUILowerString@@B	0x01998C04	SourceRect	vote	3
 ?AdvancePre@PropertyName@UIFontCharacter@@2VUILowerString@@B	0x01998C08	AdvancePre	vote	1
