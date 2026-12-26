@@ -14,7 +14,10 @@ boundary too: when it is not hooked itself, the DLL makes the rebuilt copy jump 
 original (SWGRECOMP_REV), so a caller's walk ends there. Pairs listed in the optional
 bad file (different argument bytes) are not boundaries.
 
-usage: hook_safety.py <lib> <out.txt> [pairs.txt [bad-pairs.txt]]
+Data symbols listed in the optional bound file are the original's own copy at run time
+(SWGRECOMP_BIND), so using them is safe.
+
+usage: hook_safety.py <lib> <out.txt> [pairs.txt [bad-pairs.txt [bound-data.txt]]]
   out.txt: one decorated symbol per line, `safe` functions only
 """
 import ctypes, struct, sys, collections
@@ -91,6 +94,7 @@ def main():
         boundary = {l.split()[1] for l in open(sys.argv[3]) if len(l.split()) > 1}
         if len(sys.argv) > 4:
             boundary -= set(open(sys.argv[4]).read().split())
+    bound = set(open(sys.argv[5]).read().split()) if len(sys.argv) > 5 else set()
     defsec = {}           # decorated name -> (obj id, section index)  (functions)
     sec_relocs = {}       # (obj id, section idx) -> list of target decorated names / section refs
     sec_info = {}         # (obj id, section idx) -> (name, characteristics)
@@ -157,8 +161,10 @@ def main():
             if STD_MARK in name and not name.startswith('??_C'):
                 bad = True
                 break
-            if name in boundary:
-                continue            # runs the original when not hooked itself
+            if name in boundary or name in bound:
+                continue            # runs the original when not hooked itself / the original's data
+            if name.startswith('??_R0') or '__local_stdio_printf_options' in name:
+                continue            # type descriptors compare by name; printf options are CRT-local
             if kind == 'sec':
                 if sec_info[tgt][1] & IMAGE_SCN_CNT_CODE:
                     if unsafe(tgt, stack):

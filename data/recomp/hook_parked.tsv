@@ -45,3 +45,8 @@ va	name	failed_checks
 0x00A47300	Archive::AutoDeltaVariable<SuiPageData>::unpack	unresolved call
 0x00AF10D0	Archive::AutoVariable<ChatAvatarId>::pack	unresolved call
 0x00AF10F0	Archive::AutoVariable<ChatAvatarId>::unpack	unresolved call
+0x012DFC90	StdioFile::close	gate
+0x00B8D550	Thread::start	gate
+0x012C1990	UdpManager::EstablishConnection	gate
+0x01193020	Unicode::toLowerWide	gate
+0x01193040	Unicode::toUpperWide	gate

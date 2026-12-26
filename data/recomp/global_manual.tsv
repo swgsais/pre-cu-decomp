@@ -1,0 +1,5 @@
+symbol	va	evidence
+?_S_free_list@?$__node_alloc@$00$0A@@_STL@@0RCRAV_Node_alloc_obj@2@C	0x019A8F08	_M_allocate 0x012EA770 indexes [eax*4+0x19A8F08]
+?_S_lock@?$_Node_Alloc_Lock@$00$0A@@_STL@@2U_STLP_mutex_base@2@A	0x019A8F48	_M_allocate 0x012EA770 passes 0x19A8F48 to InterlockedExchange
+?__max@?$_STLP_mutex_spin@$0A@@_STL@@2IA	0x018EC800	_M_allocate 0x012EA770 loop bound, reset to 1000 at 0x012EA7F3
+?__last@?$_STLP_mutex_spin@$0A@@_STL@@2IA	0x019A8F4C	_M_allocate 0x012EA770 stores the spin count at 0x012EA7ED

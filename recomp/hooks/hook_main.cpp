@@ -136,6 +136,58 @@ static void loadPairs(const char *var, VaList &list, unsigned cap)
 
 extern "C" IMAGE_DOS_HEADER __ImageBase;
 
+// SWGRECOMP_BIND=<file>: triples "dll-rva size original-va" (hexadecimal) of data symbols in this
+// DLL whose original address is known. Every address fixup of the DLL that points into such a
+// symbol is rewritten to point at the original's copy, so rebuilt code reads and writes the same
+// global as the original code.
+static unsigned g_bindBuf[65536];
+static VaList g_bind = { g_bindBuf, 0, false };
+
+static void installBind()
+{
+	loadPairs("SWGRECOMP_BIND", g_bind, 65536);
+	if (!g_bind.active || g_bind.n < 3) return;
+	unsigned char *base = (unsigned char *)&__ImageBase;
+	IMAGE_NT_HEADERS *nt = (IMAGE_NT_HEADERS *)(base + __ImageBase.e_lfanew);
+	IMAGE_DATA_DIRECTORY &dir = nt->OptionalHeader.DataDirectory[IMAGE_DIRECTORY_ENTRY_BASERELOC];
+	unsigned count = g_bind.n / 3, done = 0;
+	unsigned lo = g_bind.v[0], hi = g_bind.v[(count - 1) * 3] + g_bind.v[(count - 1) * 3 + 1];
+	for (unsigned off = 0; off + 8 <= dir.Size;)
+	{
+		IMAGE_BASE_RELOCATION *blk = (IMAGE_BASE_RELOCATION *)(base + dir.VirtualAddress + off);
+		if (!blk->SizeOfBlock) break;
+		unsigned n = (blk->SizeOfBlock - 8) / 2;
+		WORD *e = (WORD *)(blk + 1);
+		DWORD old = 0, old2 = 0;
+		bool open = false, open2 = false;
+		for (unsigned i = 0; i < n; ++i)
+		{
+			if ((e[i] >> 12) != IMAGE_REL_BASED_HIGHLOW) continue;
+			unsigned *site = (unsigned *)(base + blk->VirtualAddress + (e[i] & 0xFFF));
+			unsigned rva = *site - (unsigned)base;
+			if (rva < lo || rva >= hi) continue;
+			// binary search: last entry with start <= rva (the list is sorted by rva)
+			unsigned a = 0, b = count;
+			while (b - a > 1) { unsigned m = (a + b) / 2; if (g_bind.v[m * 3] <= rva) a = m; else b = m; }
+			if (rva - g_bind.v[a * 3] >= g_bind.v[a * 3 + 1]) continue;
+			if (!open)
+			{
+				if (!VirtualProtect(base + blk->VirtualAddress, 0x1000, PAGE_EXECUTE_READWRITE, &old)) break;
+				open = true;
+				// a fixup can straddle the page end; the next page may belong to another section
+				open2 = VirtualProtect(base + blk->VirtualAddress + 0x1000, 0x1000, PAGE_EXECUTE_READWRITE, &old2) != 0;
+			}
+			*site = g_bind.v[a * 3 + 2] + (rva - g_bind.v[a * 3]);
+			++done;
+		}
+		if (open2) VirtualProtect(base + blk->VirtualAddress + 0x1000, 0x1000, old2, &old2);
+		if (open) VirtualProtect(base + blk->VirtualAddress, 0x1000, old, &old);
+		off += blk->SizeOfBlock;
+	}
+	FlushInstructionCache(GetCurrentProcess(), NULL, 0);
+	logf_("bind: %u data symbols, %u references now point at the original\n", count, done);
+}
+
 static void installReverse()
 {
 	loadPairs("SWGRECOMP_REV", g_rev, 131072);
@@ -565,6 +617,7 @@ static void install()
 	FlushInstructionCache(GetCurrentProcess(), NULL, 0);
 	logf_("installed %u of %u hooks (range %u-%u)\n", done, swg_hook_count, lo, hi);
 	installReverse();
+	installBind();
 }
 
 // Entry point replaces the CRT startup (/ENTRY:DllMain): the recompiled units carry
