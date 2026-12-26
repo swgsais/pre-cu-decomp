@@ -1,0 +1,81 @@
+#!/usr/bin/env python3
+"""Map the vtable symbols of the hook DLL to the original's vtables through RTTI.
+
+usage: hook_vtable_map.py <swgrecomp.map> <out.tsv>   (run from the repository root)
+
+Reads data/rtti/classes.csv, vtables.csv and bases.csv (observed in the original executable).
+A symbol `X::vftable` is mapped when the original has exactly one vtable for class X. A symbol
+`X::vftable{for B}` is mapped when B is listed once as a non-virtual base of X and exactly one
+vtable of X sits at that base's offset. Everything else is left out.
+"""
+import sys, re, csv, ctypes, collections
+
+_dh = ctypes.WinDLL('dbghelp')
+
+
+def und(sym):
+    buf = ctypes.create_string_buffer(4096)
+    return buf.value.decode('latin1') if _dh.UnDecorateSymbolName(sym.encode(), buf, 4096, 0) else None
+
+
+def norm(s):
+    return re.sub(r'\s+', ' ', s.replace(' >', '>').replace(', ', ',')).strip()
+
+
+def main():
+    mp, out = sys.argv[1], sys.argv[2]
+    vt = collections.defaultdict(list)
+    for r in csv.DictReader(open('data/rtti/vtables.csv', encoding='utf-8')):
+        vt[norm(r['class'])].append((int(r['subobject_offset']), int(r['vtable'], 16)))
+    bases = collections.defaultdict(list)
+    for r in csv.DictReader(open('data/rtti/bases.csv', encoding='utf-8')):
+        bases[(norm(r['class']), norm(r['base']))].append((int(r['mdisp']), r['virtual'] == 'True'))
+    syms = set()
+    for l in open(mp, errors='replace'):
+        m = re.match(r' \d{4}:[0-9a-f]{8}\s+(\?\?_7\S+)\s+[0-9a-f]{8} ', l)
+        if m:
+            syms.add(m[1])
+    rows, why = [], collections.Counter()
+    for s in sorted(syms):
+        u = und(s)
+        m = re.match(r"const (.*)::`vftable'(?:\{for `(.*)'\})?$", u or '')
+        if not m:
+            why['not parsed'] += 1
+            continue
+        cls, base = norm(m[1]), m[2]
+        cls = re.sub(r'^(class|struct) ', '', cls)
+        v = vt.get(cls)
+        if not v:
+            why['class has no vtable in the original'] += 1
+            continue
+        if base is None:
+            if len(v) != 1:
+                why['one symbol, several original vtables'] += 1
+                continue
+            rows.append((s, v[0][1], 'only vtable of ' + cls))
+            continue
+        if "'s `" in base:
+            why['base path'] += 1
+            continue
+        b = bases.get((cls, norm(base)), [])
+        if len(b) != 1 or b[0][1]:
+            why['base missing, repeated or virtual'] += 1
+            continue
+        at = [a for o, a in v if o == b[0][0]]
+        if len(at) != 1:
+            why['no single vtable at the base offset'] += 1
+            continue
+        rows.append((s, at[0], 'vtable of %s at offset 0x%X (base %s)' % (cls, b[0][0], norm(base))))
+    dup = collections.Counter(a for _, a, _ in rows)
+    with open(out, 'w', newline='\n') as f:
+        f.write('symbol\tva\tevidence\n')
+        for s, a, e in rows:
+            if dup[a] == 1:
+                f.write('%s\t0x%08X\t%s\n' % (s, a, e))
+            else:
+                why['address claimed twice'] += 1
+    print('vtable symbols', len(syms), 'mapped', sum(1 for _, a, _ in rows if dup[a] == 1), dict(why))
+
+
+if __name__ == '__main__':
+    main()

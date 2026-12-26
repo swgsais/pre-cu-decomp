@@ -26,4 +26,17 @@ with open(out,'w') as f, open(out+'.rt','w') as g:
         s=[s for s in ss if s in P][0]
         if s in bad: continue
         v=vs.pop()[2:]; f.write('%x %s %s\n'%(a-base,v,s)); g.write('%x %s\n'%(a-base,v)); n+=1
-print('reverse pairs',n,'shared address skipped',shared)
+    # C runtime functions that must run in the original's runtime (data/recomp/crt_bind.tsv)
+    crt=0
+    if os.path.exists('data/recomp/crt_bind.tsv'):
+        import csv
+        R={}
+        for r in csv.DictReader(open('symbols/functions.csv',encoding='utf-8')):
+            if r['area']=='crt': R.setdefault(r['name'],[]).append(r['va'])
+        S={s:a for a,ss in A.items() for s in ss}
+        for l in open('data/recomp/crt_bind.tsv'):
+            c=l.split()
+            if len(c)!=2 or l.startswith('#') or c[0]=='symbol' or c[0] not in S: continue
+            if len(R.get(c[1],[]))!=1: sys.exit('crt_bind.tsv: %s is not one registry row in area crt'%c[1])
+            v=R[c[1]][0][2:]; f.write('%x %s %s\n'%(S[c[0]]-base,v,c[0])); g.write('%x %s\n'%(S[c[0]]-base,v)); crt+=1
+print('reverse pairs',n,'shared address skipped',shared,'runtime functions',crt)

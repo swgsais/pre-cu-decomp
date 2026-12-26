@@ -4,6 +4,8 @@
 ??$getCodeDataObject@VUIOpacityEffector@@@CuiMediator@@QBEXW4UITypeID@@AAPAVUIOpacityEffector@@PBD@Z
 ??$getCodeDataObject@VUIRunner@@@CuiMediator@@QBEXW4UITypeID@@AAPAVUIRunner@@PBD@Z
 ??0Customization@CustomizationManager@@QAE@XZ
+??0HyperspaceLocation@HyperspaceManager@@QAE@XZ
+??0IconCallback@SwgCuiAuctionSellNamespace@@QAE@AAVSwgCuiAuctionSell@@_N@Z
 ??0MessageQueueDataTransform@@QAE@IHABVTransform@@MM_N@Z
 ??0MessageQueueDataTransformWithParent@@QAE@IHABVNetworkId@@ABVTransform@@MM_N@Z
 ??0PlayParticleSystemActionTemplate@@AAE@AAVIff@@_N@Z
@@ -28,8 +30,11 @@
 ?_loadTypes@DataTableWriter@@AAEXPAVNamedDataTable@1@PBD@Z
 ?addArriveLocationUiText@SwgCuiTicketPurchase@@AAEXABV?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@_NPBV23@@Z
 ?addArrivePlanetUiText@SwgCuiTicketPurchase@@AAEXXZ
+?addAssemblyWeight@MessageQueueResourceWeights@@QAEXHHHH@Z
 ?addCommand@SwgCuiCombatQueue@@AAEXIABVClientCommandQueueEntry@@@Z
 ?addFlyText@ClientObject@@QAEPAVObject@@ABV?$basic_string@_SV?$char_traits@_S@_STL@@V?$allocator@_S@2@@_STL@@MABVVectorArgb@@MH_N22@Z
+?addObject@Node@InteriorLayoutReaderWriter@@QAEXPBDABVTransform@@@Z
+?addResourceMaxWeight@MessageQueueResourceWeights@@QAEXHHHH@Z
 ?alter@SpaceEnvironment@@SAXM@Z
 ?calculateTerrainAndSwimmingInfo@CreatureController@@ABE_NAA_NAAVVector@@0AAM20@Z
 ?clearWidgets@SwgCuiToolbar@@AAEX_N@Z
@@ -39,6 +44,7 @@
 ?discoverToolbarSlot@SwgCuiToolbar@@AAEHPAVUIWidget@@_N@Z
 ?dismountRemoteCustomizationData@CustomizationData@@QAE_NABV?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@_N@Z
 ?draftSchematicsOnInit@PlayerObject@@AAEXIABU?$pair@II@_STL@@@Z
+?emitMessage@?$Transceiver@_NUAllModifiersRemoved@Messages@CuiModifierManager@@@MessageDispatch@@QBEX_N@Z
 ?erase@?$AutoDeltaSet@HUDefaultObjectType@Archive@@@Archive@@UAE?AU?$_Rb_tree_iterator@HU?$_Const_traits@H@_STL@@@_STL@@AAU34@@Z
 ?erase@?$AutoDeltaSet@U?$pair@VNetworkId@@V1@@_STL@@VCreatureObject@@@Archive@@UAE?AU?$_Rb_tree_iterator@U?$pair@VNetworkId@@V1@@_STL@@U?$_Const_traits@U?$pair@VNetworkId@@V1@@_STL@@@2@@_STL@@AAU34@@Z
 ?find@AffectorBoundaryPoly@@IBE_NABVVector2d@@MAAUFindData@1@_N@Z
@@ -49,6 +55,7 @@
 ?getFloorTri@FloorLocator@@QBEABVFloorTri@@XZ
 ?getModValue@CreatureObject@@QBE?BHABV?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@_N@Z
 ?getNumberOfShaderPrimitiveTemplates@ShaderPrimitiveSetTemplate@@QBEHXZ
+?getProfessionTitles@SwgCuiCommunity@@QBEXABV?$vector@PBVSkillObject@@V?$allocator@PBVSkillObject@@@_STL@@@_STL@@AAV?$map@V?$basic_string@_SV?$char_traits@_S@_STL@@V?$allocator@_S@2@@_STL@@V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@2@U?$less@V?$basic_string@_SV?$char_traits@_S@_STL@@V?$allocator@_S@2@@_STL@@@2@V?$allocator@U?$pair@$$CBV?$basic_string@_SV?$char_traits@_S@_STL@@V?$allocator@_S@2@@_STL@@V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@2@@_STL@@@2@@3@_N@Z
 ?getProjectileEndPosition@FireProjectileActionTemplate@@ABE_NAAVPlaybackScript@@_NABVVector@@AAV3@@Z
 ?getProjectileStartPosition@FireProjectileActionTemplate@@ABE_NAAVPlaybackScript@@AAPBVCellProperty@@AAVVector@@AAVCrcLowerString@@@Z
 ?getTangibleObject@TangibleObject@@SAPAV1@ABVNetworkId@@@Z

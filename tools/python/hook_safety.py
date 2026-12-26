@@ -155,7 +155,7 @@ def main():
         stack.add(key)
         bad = False
         for kind, tgt, name in sec_relocs.get(key, []):
-            if name.startswith('??_7'):
+            if name.startswith('??_7') and name not in bound:
                 bad = True          # plants a recompiled vtable into objects the original code uses
                 break
             if STD_MARK in name and not name.startswith('??_C'):

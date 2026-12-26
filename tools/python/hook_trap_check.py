@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-"""Static check: which hooks can reach a trap stub (a call to a symbol nobody defines)?
+"""Static check: which hooks can reach a trap stub (a call to a symbol nobody defines), or a
+C runtime function that fails without runtime start-up (data/recomp/crt_unsafe.txt, `crt:` rows)?
 
 Follows direct calls from each hook replacement through functions that have no pair, and
 stops at functions that jump back to the original (build/hooks/rev.txt, hook_rev_list.py).
@@ -16,16 +17,18 @@ def off(a):
     r=a-0x10000000
     for vs,va,rs,ro in S:
         if va<=r<va+max(vs,rs): return ro+r-va
-M=[]
+M=[]; ST=set(); RT=set()   # RT: functions of the DLL's own C runtime; the walk does not enter them
 for l in open('build/recomp_stl/Release/swgrecomp.map',errors='replace'):
     m=re.match(r' (\d{4}):[0-9a-f]{8}\s+(\S+)\s+([0-9a-f]{8}) ',l)
     if m and m[1]=='0001': M.append((int(m[3],16),m[2]))
+    if m and m[1]=='0001' and l.rstrip().endswith('hooks_table.obj'): ST.add(int(m[3],16))
+    if m and m[1]=='0001' and re.search(r' (libucrt|LIBCMT|libvcruntime|libcpmt)[^ :]*:\S+\s*$',l): RT.add(int(m[3],16))
 M=sorted(set(M)); A=[a for a,_ in M]; N=collections.defaultdict(list)
 for a,n in M: N[a].append(n)
 B={n:a for a,n in M}
 U=sorted(set(A)); nxt={a:(U[i+1] if i+1<len(U) else a+16) for i,a in enumerate(U)}
 def trap(a):
-    o=off(a); return o is not None and d[o]==0x68 and d[o+5]==0xE8 and d[o+10]==0xCC
+    o=off(a); return a in ST and o is not None and d[o]==0x68 and d[o+5]==0xE8 and d[o+10]==0xCC   # ST: stubs from hooks_table.obj
 md=Cs(CS_ARCH_X86,CS_MODE_32); C={}
 def calls(a):
     if a in C: return C[a]
@@ -36,6 +39,8 @@ def calls(a):
                 t=int(ins.op_str,16)
                 if t in nxt: r.add(t)
     C[a]=r; return r
+CRT={l.strip() for l in open('data/recomp/crt_unsafe.txt') if l.strip() and not l.startswith('#')}
+CRT-={l.split()[0] for l in open('data/recomp/crt_bind.tsv') if l.strip() and not l.startswith('#')}  # these jump to the original's runtime
 REV={0x10000000+int(l.split()[0],16) for l in open('build/hooks/rev.txt')} if __import__('os').path.exists('build/hooks/rev.txt') else set()
 out=collections.defaultdict(list)
 for l in open('build/hooks/hooks_symbols.txt'):
@@ -47,7 +52,8 @@ for l in open('build/hooks/hooks_symbols.txt'):
         for f in fr:
             for t in calls(f):
                 if trap(t): out[N[t][0]].append(va)
-                elif t not in seen and t not in REV: seen.add(t); nf.append(t)
+                elif CRT.intersection(N[t]): out['crt:'+N[t][0]].append(va)
+                elif t not in seen and t not in REV and t not in RT: seen.add(t); nf.append(t)
         fr=nf
 for k,v in sorted(out.items(),key=lambda x:-len(x[1]))[:int(sys.argv[1]) if len(sys.argv)>1 else 0]: print(len(set(v)),k[:110],' '.join(sorted(set(v))[:4]))
 import csv

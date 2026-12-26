@@ -3,3 +3,13 @@ symbol	va	evidence
 ?_S_lock@?$_Node_Alloc_Lock@$00$0A@@_STL@@2U_STLP_mutex_base@2@A	0x019A8F48	_M_allocate 0x012EA770 passes 0x19A8F48 to InterlockedExchange
 ?__max@?$_STLP_mutex_spin@$0A@@_STL@@2IA	0x018EC800	_M_allocate 0x012EA770 loop bound, reset to 1000 at 0x012EA7F3
 ?__last@?$_STLP_mutex_spin@$0A@@_STL@@2IA	0x019A8F4C	_M_allocate 0x012EA770 stores the spin count at 0x012EA7ED
+?unitX@Vector@@2V1@B	0x019459C0	static initialiser 0x00AB59E0 stores 1, 0, 0
+?unitY@Vector@@2V1@B	0x019459B4	static initialiser 0x00AB5A10 stores 0, 1, 0
+?unitZ@Vector@@2V1@B	0x019459A8	static initialiser 0x00AB5A40 stores 0, 0, 1
+?negativeUnitX@Vector@@2V1@B	0x0194599C	static initialiser 0x00AB5A70 stores -1, 0, 0
+?negativeUnitY@Vector@@2V1@B	0x01945990	static initialiser 0x00AB5AA0 stores 0, -1, 0
+?negativeUnitZ@Vector@@2V1@B	0x01945984	static initialiser 0x00AB5AD0 stores 0, 0, -1
+?zero@Vector@@2V1@B	0x01945978	static initialiser 0x00AB5B00 stores 0, 0, 0
+?xyz111@Vector@@2V1@B	0x0194596C	static initialiser 0x00AB5B30 stores 1, 1, 1
+?maxXYZ@Vector@@2V1@B	0x01945960	static initialiser 0x00AB5B60 stores 3 x 3.40282e+38
+?negativeMaxXYZ@Vector@@2V1@B	0x01945954	static initialiser 0x00AB5BA0 stores 3 x -3.40282e+38

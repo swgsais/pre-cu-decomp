@@ -56,3 +56,27 @@ global. The checks so far: no symbol has votes for two addresses, and the login 
 - Login gate on the build with data binding and the new live set: passed (5,420 allowed,
   5,404 installed, 9,515 rebuilt functions jump to the original, figure difference 2.1).
 - 2,852 further table entries pass every static check and wait for group testing.
+
+## Later the same day: vtables, constants, named helpers
+
+- **Vtables.** `tools/python/hook_vtable_map.py` maps the DLL's vtable symbols to the original's
+  vtables through `data/rtti/` (class name; for a class with several vtables, the base named in
+  the symbol and that base's offset). 2,020 of 2,325 are mapped (`data/recomp/vtable_map.tsv`);
+  303 classes have no vtable in the original. A bound vtable is rewritten at its first slot
+  only. `hook_safety.py` no longer rejects a function for storing a bound vtable, so rebuilt
+  constructors and destructors put the original's vtable into the object.
+- **Second mapping stage.** A symbol that never stands alone is mapped to the one address that
+  at least 90% of its paired users also use (63 symbols). The ten `Vector` constants were placed
+  by hand from their static initialisers (0x00AB59E0 to 0x00AB5BA0), which agreed with the two
+  the vote had already found (`unitY`, `xyz111`).
+- **Overlap guard.** `hook_bind_list.py` drops two mapped symbols when the first one, with the
+  size it has in the DLL, would reach into the second one's original address (87 symbols, most
+  of them `UILowerString` objects, whose rebuilt layout is known to be larger).
+- **Named helpers as pairs.** A registry row that is only named, with a strong or confirmed name
+  and exactly one library symbol, now also counts as a pair for the reverse list (never as a
+  hook). This sends the inline STLport helpers to the original; `__node_alloc::allocate` alone
+  stood in the way of about 1,700 functions. Two rows that carried that name by mistake were
+  renamed (0x0068A330 and 0x0067D490 are the member forms: `ret 4` and `ret 8`).
+- Hook table after these steps: 11,206 entries. Login gate on this build with the runtime
+  started: passed (5,422 allowed, 5,414 installed, 10,841 jump to the original, 3,174 symbols
+  bound).

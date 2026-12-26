@@ -163,6 +163,14 @@ def main():
             c = byname.get(r['name'])
             if c and len(c) == 1 and rc[r['name']] == 1 and int(r['va'], 16) in sizes:
                 f.write('%s %s\n' % (r['va'], c[0]))
+        # rows that are only named, with a strong name: never hooked, but a call into the rebuilt
+        # copy can still be sent to the original (inline library helpers such as the STLport allocator)
+        for name, rows in allrows.items():
+            r = rows[0]
+            c = byname.get(name)
+            if (len(rows) == 1 and c and len(c) == 1 and r['status'] in ('named', 'source-matched')
+                    and r['confidence'] in ('strong', 'confirmed') and int(r['va'], 16) in sizes):
+                f.write('%s %s\n' % (r['va'], c[0]))
     if '--pairs-only' in sys.argv:
         return
 

@@ -1,0 +1,28 @@
+# C runtime functions of the hook DLL that are replaced by a jump to the original's runtime.
+# symbol = name in the DLL (x86 C decoration); registry_name = row in symbols/functions.csv (area crt).
+# hook_rev_list.py adds them to the reverse list, so the DLL's copy starts with a jump to the original.
+# Only functions whose arguments and result have the same form in both runtimes belong here.
+symbol	registry_name
+_malloc	malloc
+_free	free
+_realloc	realloc
+_calloc	calloc
+_rand	rand
+_srand	srand
+_fopen	fopen
+_fclose	fclose
+_fread	fread
+_fwrite	fwrite
+_fseek	fseek
+_ftell	ftell
+_fflush	fflush
+_fputc	fputc
+_fputs	fputs
+_fgets	fgets
+_getc	getc
+_fgetc	fgetc
+__fullpath	_fullpath
+__beginthreadex	_beginthreadex
+__endthreadex	_endthreadex
+_getenv	getenv
+_atexit	atexit

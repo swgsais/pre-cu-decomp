@@ -1,9 +1,5 @@
 va	name	failed_checks
 0x0067C900	GroupObject::getShipFormationSlotFromMember	field
-0x00845C70	GroundEnvironment::setReferenceCamera	arguments
-0x00845C80	GroundEnvironment::setReferenceObject	arguments
-0x00845C90	GroundEnvironment::setWeatherIndex	arguments
-0x00845CA0	GroundEnvironment::setEnableFog	arguments
 0x00B5D4A0	ProceduralTerrainAppearance::Chunk::findSurface	field
 0x01261680	CollisionProperty::blocksInteraction	field
 0x0127A380	FloorTri::getEdgeType	arguments
@@ -13,13 +9,9 @@ va	name	failed_checks
 0x0084B900	ClientProceduralTerrainAppearance::getHighLevelOfDetailThreshold	unresolved call
 0x0084B9B0	ClientProceduralTerrainAppearance::getLevelOfDetailThreshold	unresolved call
 0x00520770	Archive::AutoVariable<PackedRotationRate>::unpack	unresolved call
-0x00664B70	Archive::AutoDeltaVariable<MatchMakingId>::pack	unresolved call
-0x00664BF0	Archive::AutoDeltaVariable<MatchMakingId>::unpack	unresolved call
 0x006C5220	Archive::AutoDeltaVariable<Location>::pack	unresolved call
 0x006C5660	Archive::AutoDeltaVariable<Waypoint>::pack	unresolved call
 0x006C56E0	Archive::AutoDeltaVariable<Waypoint>::unpack	unresolved call
-0x00AE8140	Archive::AutoVariable<Auction::ItemDataDetails>::unpack	unresolved call
-0x00AF0500	Archive::AutoVariable<ChatPersistentMessageToClientData>::unpack	unresolved call
 0x00AFFA40	Archive::AutoVariable<ChatRoomData>::pack	unresolved call
 0x00AFFA60	Archive::AutoVariable<ChatRoomData>::unpack	unresolved call
 0x0119AD80	Archive::AutoVariable<ProsePackage>::pack	unresolved call
@@ -45,8 +37,20 @@ va	name	failed_checks
 0x00A47300	Archive::AutoDeltaVariable<SuiPageData>::unpack	unresolved call
 0x00AF10D0	Archive::AutoVariable<ChatAvatarId>::pack	unresolved call
 0x00AF10F0	Archive::AutoVariable<ChatAvatarId>::unpack	unresolved call
+0x00AA0F70	Os::convertTimeToGMT	unresolved call
+0x00AA0FA0	Os::convertGMTToTime	unresolved call
+0x011F2D20	HyperspaceManager::HyperspaceLocation::HyperspaceLocation	arguments
+0x009525E0	CuiUtils::GetTimeZoneDifferenceFromUTC	unresolved call
+0x012C80E0	UdpReliableChannel::ProcessPacket	unresolved call
+0x0089A400	CuiLoginManager::connectToCluster	gate
+0x0089A430	CuiLoginManager::disconnectFromCluster	gate
+0x0089A480	CuiLoginManager::pingServer	gate
+0x0089A630	CuiLoginManager::setAllPingsEnabled	gate
+0x0089A670	CuiLoginManager::setPingEnabled	gate
+0x0089A6A0	CuiLoginManager::getConnectedClusterId	gate
 0x012DFC90	StdioFile::close	gate
 0x00B8D550	Thread::start	gate
 0x012C1990	UdpManager::EstablishConnection	gate
-0x01193020	Unicode::toLowerWide	gate
-0x01193040	Unicode::toUpperWide	gate
+0x01193020	Unicode::toLowerWide	gate+register
+0x01193040	Unicode::toUpperWide	gate+register
+0x0125FF00	CollisionProperty::attachList	register

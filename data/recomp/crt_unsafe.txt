@@ -1,0 +1,33 @@
+# C runtime functions that rebuilt code must not reach in the hook DLL.
+# The DLL starts its own runtime by hand (hook_main.cpp, startRuntime), so most calls work.
+# These do not, because their result or argument crosses to the original's runtime, which has
+# its own heap, stream table and file numbers. Functions listed in crt_bind.tsv are sent to the
+# original's runtime instead and are not reported.
+# See docs/findings/2026-12-26-crt-without-startup.md.
+_malloc
+_free
+_realloc
+_calloc
+__strdup
+_rand
+_srand
+_fopen
+_fopen_s
+_fclose
+_fread
+_fwrite
+_fseek
+_ftell
+_fflush
+_fputc
+_fputs
+_fgets
+_getc
+___stdio_common_vfprintf
+___stdio_common_vfscanf
+__beginthreadex
+__endthreadex
+__fullpath
+_atexit
+_getenv
+__write
