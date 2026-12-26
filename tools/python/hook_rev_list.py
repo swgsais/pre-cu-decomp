@@ -22,7 +22,8 @@ with open(out,'w') as f, open(out+'.rt','w') as g:
     for a,ss in sorted(A.items()):
         vs={P[s] for s in ss if s in P}
         if not vs: continue
-        if len(vs)>1 or any(s not in P for s in ss if not s.startswith('_swg')) and len(ss)>1: shared+=1; continue
+        # `??_E` (vector deleting destructor) is the linker's alias of the `??_G` one at the same address
+        if len(vs)>1 or any(s not in P for s in ss if not s.startswith(('_swg','??_E'))) and len(ss)>1: shared+=1; continue
         s=[s for s in ss if s in P][0]
         if s in bad: continue
         v=vs.pop()[2:]; f.write('%x %s %s\n'%(a-base,v,s)); g.write('%x %s\n'%(a-base,v)); n+=1

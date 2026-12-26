@@ -30,6 +30,12 @@ def undecorate(sym, flags=0x1000):
     return buf.value.decode('latin1') if ok else None
 
 
+def nkey(name):
+    """Registry names and undecorated symbols differ in spacing (`> >`, ` *`) and in how the
+    wide character type is spelled; compare them without those differences."""
+    return name.replace(' ', '').replace('unsignedshort', 'char16_t')
+
+
 def write_coff(path, hooks, bound, unbound):
     """.data=[count,(va,&replacement)...]; .text=stubs; .rdata=names for trap stubs."""
     n = len(hooks)
@@ -130,14 +136,17 @@ def main():
     for s in syms:
         n = undecorate(s)
         if n:
-            byname[n].append(s)
+            # the registry calls the compiler's deleting destructor `X::deleting_destructor`
+            if n.endswith("::`scalar deleting destructor'") and s.startswith('??_G'):
+                n = n[:-len("`scalar deleting destructor'")] + 'deleting_destructor'
+            byname[nkey(n)].append(s)
 
     allrows = collections.defaultdict(list)
     with open(os.path.join(REPO, 'symbols', 'functions.csv'), encoding='utf-8') as f:
         for r in csv.DictReader(f):
-            allrows[r['name']].append(r)
+            allrows[nkey(r['name'])].append(r)
     reg = [r for rows in allrows.values() for r in rows if r['status'] == 'reconstructed']
-    rc = collections.Counter(r['name'] for r in reg)
+    rc = collections.Counter(nkey(r['name']) for r in reg)
 
     deny_libs = set()
     dl = os.path.join(REPO, 'data', 'recomp', 'hook_deny_libs.txt')
@@ -156,13 +165,25 @@ def main():
         parts = (row['unit'] or '').split('/')
         return 'library' in parts and parts[parts.index('library') + 1] in deny_libs
 
+    # overloads paired by argument bytes (hook_overload_pairs.py): original va -> library symbol
+    ovl = {}
+    op = os.path.join(REPO, 'data', 'recomp', 'overload_pairs.tsv')
+    if os.path.exists(op):
+        have = set(syms)
+        for line in open(op, encoding='utf-8').read().splitlines()[1:]:
+            c = line.split('\t')
+            if len(c) >= 2 and c[1] in have:
+                ovl[int(c[0], 16)] = c[1]
+
     # every rebuilt function with exactly one registry row and one library symbol; hook_safety.py
     # treats these as boundaries, and the DLL sends the ones that are not hooked back to the original
     with open(os.path.join(out, 'pairs.txt'), 'w') as f:
         for r in reg:
-            c = byname.get(r['name'])
-            if c and len(c) == 1 and rc[r['name']] == 1 and int(r['va'], 16) in sizes:
+            c = byname.get(nkey(r['name']))
+            if c and len(c) == 1 and rc[nkey(r['name'])] == 1 and int(r['va'], 16) in sizes:
                 f.write('%s %s\n' % (r['va'], c[0]))
+            elif int(r['va'], 16) in ovl and int(r['va'], 16) in sizes:
+                f.write('%s %s\n' % (r['va'], ovl[int(r['va'], 16)]))
         # rows that are only named, with a strong name: never hooked, but a call into the rebuilt
         # copy can still be sent to the original (inline library helpers such as the STLport allocator)
         for name, rows in allrows.items():
@@ -176,11 +197,11 @@ def main():
 
     hooks, skipped = [], collections.Counter()
     for r in reg:
-        c = byname.get(r['name'])
+        c = byname.get(nkey(r['name']))
         va = int(r['va'], 16)
         if not c:
             skipped['no-symbol'] += 1
-        elif len(c) > 1 or rc[r['name']] > 1:
+        elif (len(c) > 1 or rc[nkey(r['name'])] > 1) and va not in ovl:
             skipped['ambiguous-overload'] += 1
         elif va not in sizes:
             skipped['not-in-inventory'] += 1
@@ -188,12 +209,12 @@ def main():
             skipped['denied-library'] += 1
         elif in_denied_class(r):
             skipped['denied-class'] += 1
-        elif safe is not None and c[0] not in safe:
+        elif safe is not None and ovl.get(va, c[0]) not in safe:
             skipped['unsafe-touches-recompiled-globals'] += 1
         elif sizes[va] < 5:
             skipped['smaller-than-5-bytes'] += 1
         else:
-            hooks.append((va, c[0], r['name']))
+            hooks.append((va, ovl.get(va, c[0]), r['name']))
     hooks.sort()
 
     bound, unbound, report = [], [], collections.Counter()
@@ -214,7 +235,7 @@ def main():
             if '(' not in full:                 # data symbol: the registry has no data VAs yet
                 report['data-symbol'] += 1
                 continue
-            rows = allrows.get(undecorate(sym) or '', [])
+            rows = allrows.get(nkey(undecorate(sym) or ''), [])
             if len(rows) == 1:
                 bound.append((sym, int(rows[0]['va'], 16)))
                 report['bound-to-original'] += 1

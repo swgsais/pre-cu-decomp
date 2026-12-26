@@ -1029,6 +1029,7 @@ symbol	va	evidence
 ??_7DynamicMeshAppearance@@6B@	0x015E412C	only vtable of DynamicMeshAppearance
 ??_7DynamicRadialNode@ClientDynamicRadialFloraManager@@6B@	0x015E6FD4	only vtable of ClientDynamicRadialFloraManager::DynamicRadialNode
 ??_7DynamicShaderPrimitive@ClientGlobalWaterManager2@@6B@	0x015E6EA4	only vtable of ClientGlobalWaterManager2::DynamicShaderPrimitive
+??_7DynamicVariableParamData@@6B@	0x01609C68	only vtable of DynamicVariableParamData
 ??_7DynamicVertexBuffer@@6B@	0x015E3798	only vtable of DynamicVertexBuffer
 ??_7DynamicVertexBufferGraphicsData@@6B@	0x015E3778	only vtable of DynamicVertexBufferGraphicsData
 ??_7Dynamics@@6B@	0x015EC9EC	only vtable of Dynamics
@@ -1056,6 +1057,7 @@ symbol	va	evidence
 ??_7FactoryObject@@6BCallbackReceiver@@@	0x015E27E4	vtable of FactoryObject at offset 0x288 (base CallbackReceiver)
 ??_7FactoryObject@@6BClientObject@@@	0x015E27F4	vtable of FactoryObject at offset 0x0 (base ClientObject)
 ??_7FadingTextAppearance@@6B@	0x015DE5EC	only vtable of FadingTextAppearance
+??_7FileLogObserver@@6B@	0x0160091C	only vtable of FileLogObserver
 ??_7FileStreamerFile@@6B@	0x015EA518	only vtable of FileStreamerFile
 ??_7Filter@TerrainGenerator@@6B@	0x015ED160	only vtable of TerrainGenerator::Filter
 ??_7FilterBitmap@@6B@	0x015ED798	only vtable of FilterBitmap
@@ -1167,6 +1169,7 @@ symbol	va	evidence
 ??_7LocalizedStringTable@@6B@	0x015FE3F0	only vtable of LocalizedStringTable
 ??_7LogMessage@@6B?$Message@VByteStream@Archive@@@MessageDispatch@@@	0x01609A3C	vtable of LogMessage at offset 0x10 (base MessageDispatch::Message<class Archive::ByteStream>)
 ??_7LogMessage@@6BAutoByteStream@Archive@@@	0x01609A44	vtable of LogMessage at offset 0x0 (base Archive::AutoByteStream)
+??_7LogObserver@@6B@	0x01600930	only vtable of LogObserver
 ??_7LookAtTransformModifier@@6B@	0x015E5394	only vtable of LookAtTransformModifier
 ??_7LotManagerNotification@@6B@	0x015FF928	only vtable of LotManagerNotification
 ??_7MainThread@@6B@	0x015EDF3C	only vtable of MainThread
@@ -1222,6 +1225,7 @@ symbol	va	evidence
 ??_7NebulaShellShaderPrimitive@@6B@	0x015E1B9C	only vtable of NebulaShellShaderPrimitive
 ??_7NeighborObject@@6B@	0x0160059C	only vtable of NeighborObject
 ??_7NetLogConnection@@6B@	0x01600944	only vtable of NetLogConnection
+??_7NetLogObserver@@6B@	0x016008FC	only vtable of NetLogObserver
 ??_7NetworkController@@6B@	0x015EC8F0	only vtable of NetworkController
 ??_7NetworkHandler@@6B@	0x0160063C	only vtable of NetworkHandler
 ??_7NetworkScene@@6BReceiver@MessageDispatch@@@	0x015E1588	vtable of NetworkScene at offset 0x10 (base MessageDispatch::Receiver)

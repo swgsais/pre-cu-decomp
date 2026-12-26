@@ -48,3 +48,26 @@ calls inside the DLL. It now jumps to the original.
   those data symbols to the original addresses is the next step.
 - 1,043 only reference a vtable (constructors and destructors).
 - 1,642 only reach an unpaired callee, mostly overloads the pairing cannot tell apart.
+
+## Later the same day: more functions get a pair
+
+`gen_hooks.py` left out four groups of rebuilt functions for reasons that had nothing to do
+with their code. Each group now gets a library symbol:
+
+- **Overloads.** `tools/python/hook_overload_pairs.py` pairs the members of a name group by
+  their argument bytes: the group must have as many registry rows as library symbols, each
+  function must return with a single `ret N`, and all N must differ. 430 groups match, 887
+  functions (`data/recomp/overload_pairs.tsv`). The pairing rests on argument bytes only.
+- **Deleting destructors.** The registry name `X::deleting_destructor` is the compiler's scalar
+  deleting destructor (`??_G`). The linker's vector form (`??_E`) is an alias at the same
+  address and is accepted in the reverse list. About 1,460 rows.
+- **Spelling.** Registry names and undecorated symbols differ in spacing (`> >`, ` *`) and in
+  the name of the wide character type. Names are now compared without those differences
+  (about 680 rows).
+- **Denied libraries.** `data/recomp/hook_deny_libs.txt` switched off four libraries wholesale
+  (graphics, particles, skeletal animation, audio) before the static checks existed. The list
+  is empty now; their hooks go through the same checks and group tests as all others.
+
+Hook table: 11,206 to 15,767 entries; 22,830 reverse pairs. Login gate with the earlier live
+set on this build: passed (5,422 allowed, 17,437 jump to the original, figure difference 2.1).
+9,614 table entries pass every static check and wait for group testing.
