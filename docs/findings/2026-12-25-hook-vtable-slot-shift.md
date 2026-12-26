@@ -166,8 +166,28 @@ Hooks with shifted fields went from 69 to 59. Ten parked hooks returned. The log
 2,861 hooks listed and a picture difference of 2.1. The gate logs in and compares the picture; it
 does not select a target, so the target windows have only been checked by layout and by reading.
 
+## HUD window manager and later-era windows
+
+`SwgCuiHudWindowManager` and its ground and space versions were rewritten from the target's
+constructors and members. The seed had 26 window registrations, a lockable window base class and a
+set of HUD actions that the target does not have.
+
+- `SwgCuiLockableMediator` has no name, vtable or RTTI in the target. Twelve windows now derive from
+  `CuiMediator` directly.
+- Eleven later-era windows and pages (damage and kill meters, quest helper, voice windows and
+  others) have no trace in the target and were deleted.
+- The target's action ids are `static const std::string` objects, so code compares against unnamed
+  globals. The static initialisers between 0x00ED4000 and 0x00EDB570 give the text of each global.
+  With that map the HUD action handler (`SwgCuiHudAction::performAction`) could be matched branch
+  by branch.
+- `SwgCuiHolocron::openPage` is a placeholder. The original (0x00D56650) is not rebuilt.
+
+Hooks with shifted fields went from 59 to 55. Four parked hooks returned. The login gate passed with
+2,865 hooks listed and a picture difference of 2.0. The HUD actions themselves were compared by
+reading; the gate does not press them.
+
 ## Next
 
 1. The window classes that `vtable_compare.py` and the field check still list: the container and
-   inventory windows, the HUD window manager, the radar, the group windows and the message box.
+   inventory windows, the radar, the group windows and the message box.
 2. Run the three hook checks, `hook_unpark.py` and the gate after each group.

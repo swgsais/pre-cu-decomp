@@ -35,10 +35,6 @@ va	name	failed_checks
 0x00D74510	SwgCuiPlanetMap::onSceneChanged	field
 0x00DFFB20	SwgCuiSpaceGroupLaunch::onMembersChanged	field
 0x00DFFB30	SwgCuiSpaceGroupLaunch::onGroupChanged	field
-0x00E22280	SwgCuiHudWindowManagerSpace::setReticleVisible	field
-0x00E426A0	SwgCuiHudWindowManager::onBeginTrade	field
-0x00E426B0	SwgCuiHudWindowManager::onTradeRequested	field
-0x00E43760	SwgCuiHudWindowManager::setStatusMediator	field
 0x00E73EE0	SwgCuiInventoryInfo::getInfoObject	field
 0x00E80F20	SwgCuiInventoryContainer::setContainerProvider	field
 0x00E814B0	SwgCuiInventoryContainer::preHandleDragOver	field
