@@ -173,13 +173,15 @@ def main():
 
     # overloads paired by argument bytes (hook_overload_pairs.py): original va -> library symbol
     ovl = {}
-    op = os.path.join(REPO, 'data', 'recomp', 'overload_pairs.tsv')
-    if os.path.exists(op):
+    # pair_manual.tsv: hand-placed pairs, one evidence note per row. They win over the computed ones.
+    for op in (os.path.join(REPO, 'data', 'recomp', 'pair_manual.tsv'),
+               os.path.join(REPO, 'data', 'recomp', 'overload_pairs.tsv')):
+      if os.path.exists(op):
         have = set(syms)
         for line in open(op, encoding='utf-8').read().splitlines()[1:]:
             c = line.split('\t')
             if len(c) >= 2 and c[1] in have:
-                ovl[int(c[0], 16)] = c[1]
+                ovl.setdefault(int(c[0], 16), c[1])
 
     # pairs found by call-site votes (hook_call_pairs.py): kind `hook` resolves a registry row like
     # an overload pair, `reverse` only sends calls to the original, `bind` is for symbols the

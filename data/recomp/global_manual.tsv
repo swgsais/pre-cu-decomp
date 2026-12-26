@@ -14,3 +14,21 @@ symbol	va	evidence
 ?maxXYZ@Vector@@2V1@B	0x01945960	static initialiser 0x00AB5B60 stores 3 x 3.40282e+38
 ?negativeMaxXYZ@Vector@@2V1@B	0x01945954	static initialiser 0x00AB5BA0 stores 3 x -3.40282e+38
 ?gSingleton@UIManager@@0RAV1@A	0x01996E98	UIManager::gUIManager inlined at 0x005C9730: cmp [0x1996E98],0; new 0xF8; call UIManager ctor 0x010E62A0; mov [0x1996E98],eax
+?ms_debugDumpOnRemove@UiMemoryBlockManagerNamespace@@3_NA	0x01998528	UiMemoryBlockManager::install 0x011603F0 stores its argument byte there
+?ms_memoryBlockManager@ExpressionTree@@0PAVUiMemoryBlockManager@@A	0x019976EC	ExpressionTree::install 0x010F7050 stores the new manager there
+?ms_memoryBlockManager@UIText@@0PAVUiMemoryBlockManager@@A	0x01997A44	UIText::install 0x0110E2D0 stores the new manager there
+?ms_memoryBlockManager@UIButton@@0PAVUiMemoryBlockManager@@A	0x01997B44	UIButton::install 0x01114310 stores the new manager there
+?ms_memoryBlockManager@UIImageStyle@@0PAVUiMemoryBlockManager@@A	0x01997C0C	UIImageStyle::install 0x0111A5B0 stores the new manager there
+?ms_memoryBlockManager@UIRectangleStyle@@0PAVUiMemoryBlockManager@@A	0x01997DA0	UIRectangleStyle::install 0x01125250 stores the new manager there
+?ms_memoryBlockManager@UIWidgetRectangleStyles@@0PAVUiMemoryBlockManager@@A	0x01997DC4	UIWidgetRectangleStyles::install 0x01127580 stores the new manager there
+?ms_memoryBlockManager@UIDataSource@@0PAVUiMemoryBlockManager@@A	0x01997EF0	UIDataSource::install 0x01131550 stores the new manager there
+?ms_memoryBlockManager@UIData@@0PAVUiMemoryBlockManager@@A	0x01997F14	UIData::install 0x01133050 stores the new manager there
+?ms_memoryBlockManager@LocationInfo@UIPacking@@0PAVUiMemoryBlockManager@@A	0x019984FC	UIPacking::LocationInfo::install 0x0115CDF0 stores the new manager there
+?ms_memoryBlockManager@SizeInfo@UIPacking@@0PAVUiMemoryBlockManager@@A	0x019984F8	UIPacking::SizeInfo::install 0x0115CEE0 stores the new manager there
+?ms_memoryBlockManager@UIImageFragment@@0PAVUiMemoryBlockManager@@A	0x019986CC	UIImageFragment::install 0x01168460 stores the new manager there
+?ms_memoryBlockManager@UIImageFrame@@0PAVUiMemoryBlockManager@@A	0x019986E8	UIImageFrame::install 0x01168FB0 stores the new manager there
+?ms_memoryBlockManager@UIWidgetBoundaries@@0PAVUiMemoryBlockManager@@A	0x019986EC	UIWidgetBoundaries::install 0x01169910 stores the new manager there
+?gs_messageCount@GameNetworkMessageNamespace@@3V?$hash_map@KHU?$hash@K@_STL@@U?$equal_to@K@2@V?$allocator@U?$pair@$$CBKH@_STL@@@2@@_STL@@A	0x01946450	GameNetworkMessage ctor 0x00ACB270: hashtable<pair<unsigned long,int>> calls with ecx=0x01946450
+?s_messageTypes@GameNetworkMessageNamespace@@3V?$hash_map@KV?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@U?$hash@K@2@U?$equal_to@K@2@V?$allocator@U?$pair@$$CBKV?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@@_STL@@@2@@_STL@@A	0x0194643C	GameNetworkMessage ctor 0x00ACB270: hashtable<pair<unsigned long,string>> calls with ecx=0x0194643C
+?emptyString@Unicode@@3V?$basic_string@_SV?$char_traits@_S@_STL@@V?$allocator@_S@2@@_STL@@B	0x0191D7F8	GuildObject::getGuildAbbrevUnicode 0x0070BA70 returns it; static initialiser 0x0070B4A0 builds an empty wide string there. The target has one copy per source file (const at namespace scope); all are empty
+?ms_currentCameraPosition@ShaderPrimitiveSorter@@0VVector@@A	0x0192350C	ShaderPrimitiveSorter::setCurrentCamera 0x00773530 stores the camera position (3 floats) there

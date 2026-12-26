@@ -1,0 +1,20 @@
+va	symbol	evidence
+0x010F7100	??2ExpressionTree@@SAPAXI@Z	calls UiMemoryBlockManager::allocate 0x011604F0 on [0x019976EC]
+0x0110E380	??2UIText@@SAPAXI@Z	calls UiMemoryBlockManager::allocate 0x011604F0 on [0x01997A44]
+0x011143C0	??2UIButton@@SAPAXI@Z	calls UiMemoryBlockManager::allocate 0x011604F0 on [0x01997B44]
+0x0111A660	??2UIImageStyle@@SAPAXI@Z	calls UiMemoryBlockManager::allocate 0x011604F0 on [0x01997C0C]
+0x01125300	??2UIRectangleStyle@@SAPAXI@Z	calls UiMemoryBlockManager::allocate 0x011604F0 on [0x01997DA0]
+0x01127630	??2UIWidgetRectangleStyles@@SAPAXI@Z	calls UiMemoryBlockManager::allocate 0x011604F0 on [0x01997DC4]
+0x01131600	??2UIDataSource@@SAPAXI@Z	calls UiMemoryBlockManager::allocate 0x011604F0 on [0x01997EF0]
+0x011330F0	??2UIData@@SAPAXI@Z	calls UiMemoryBlockManager::allocate 0x011604F0 on [0x01997F14]
+0x0115CEA0	??2LocationInfo@UIPacking@@SAPAXI@Z	calls UiMemoryBlockManager::allocate 0x011604F0 on [0x019984FC]
+0x0115CF90	??2SizeInfo@UIPacking@@SAPAXI@Z	calls UiMemoryBlockManager::allocate 0x011604F0 on [0x019984F8]
+0x01168500	??2UIImageFragment@@SAPAXI@Z	calls UiMemoryBlockManager::allocate 0x011604F0 on [0x019986CC]
+0x01169060	??2UIImageFrame@@SAPAXI@Z	calls UiMemoryBlockManager::allocate 0x011604F0 on [0x019986E8]
+0x011699C0	??2UIWidgetBoundaries@@SAPAXI@Z	calls UiMemoryBlockManager::allocate 0x011604F0 on [0x019986EC]
+0x0118C3F0	?localize@StringId@@QBE_NAAV?$basic_string@_SV?$char_traits@_S@_STL@@V?$allocator@_S@2@@_STL@@@Z	ret 4; passes this, its argument and 0 to getLocalizedStringValue 0x0118E4D0; returns a bool
+0x0118C410	?localize@StringId@@QBE?AV?$basic_string@_SV?$char_traits@_S@_STL@@V?$allocator@_S@2@@_STL@@XZ	ret 4; fills the function static at 0x01998CE0 and returns a copy through the hidden pointer
+0x0118C5A0	?localize@StringId@@QBE_NAAV?$basic_string@_SV?$char_traits@_S@_STL@@V?$allocator@_S@2@@_STL@@ABV?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@3@@Z	ret 8; copies the locale string for getManager 0x0118DA40; returns a bool
+0x0118C5E0	?localize@StringId@@QBE?AV?$basic_string@_SV?$char_traits@_S@_STL@@V?$allocator@_S@2@@_STL@@ABV?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@3@@Z	ret 8; fills the function static at 0x01998CD0 and returns a copy through the hidden pointer
+0x00ACB270	??0GameNetworkMessage@@QAE@ABV?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@@Z	inserts a copy of its string argument into the name table 0x0194643C; the CrcString and ReadIterator constructors are paired elsewhere
+0x00ACB880	??0GameNetworkMessage@@QAE@ABV0@@Z	copies the byte stream of its argument (ByteStream copy constructor 0x0118AE30); ret 4
