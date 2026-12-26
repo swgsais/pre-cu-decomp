@@ -3,45 +3,13 @@ va	name	failed_checks
 0x00B5D4A0	ProceduralTerrainAppearance::Chunk::findSurface	field
 0x01261680	CollisionProperty::blocksInteraction	field
 0x0127A380	FloorTri::getEdgeType	arguments
-0x00799120	ComponentAppearanceTemplate::fetchDpvsTestShape	unresolved call
-0x00799140	ComponentAppearanceTemplate::setDpvsTestShape	unresolved call
-0x00799900	DetailAppearanceTemplate::setDpvsTestShape	unresolved call
 0x0084B900	ClientProceduralTerrainAppearance::getHighLevelOfDetailThreshold	unresolved call
 0x0084B9B0	ClientProceduralTerrainAppearance::getLevelOfDetailThreshold	unresolved call
 0x00520770	Archive::AutoVariable<PackedRotationRate>::unpack	unresolved call
-0x006C5220	Archive::AutoDeltaVariable<Location>::pack	unresolved call
-0x006C5660	Archive::AutoDeltaVariable<Waypoint>::pack	unresolved call
-0x006C56E0	Archive::AutoDeltaVariable<Waypoint>::unpack	unresolved call
-0x00AFFA40	Archive::AutoVariable<ChatRoomData>::pack	unresolved call
-0x00AFFA60	Archive::AutoVariable<ChatRoomData>::unpack	unresolved call
-0x0119AD80	Archive::AutoVariable<ProsePackage>::pack	unresolved call
-0x0119ADA0	Archive::AutoVariable<ProsePackage>::unpack	unresolved call
-0x00EAA900	SwgCuiAttachmentList::Renderable::~Renderable	unresolved call
-0x00EAADC0	SwgCuiAttachmentList::clear	unresolved call
-0x00EAAEB0	SwgCuiAttachmentList::erase	unresolved call
-0x008DA1F0	CuiInventoryManager::isNestedInContainer	unresolved call
-0x00435830	CreatureObject::updateRidingMountStatus	unresolved call
-0x00438840	CreatureObject::doScaleChangeFixupsForMount	unresolved call
-0x0056C970	FadingTextAppearance::setUnBounded	unresolved call
 0x00574D60	HyperspaceIoWin::draw	unresolved call
-0x0064EE00	LightsaberAppearance::getWielderObject	unresolved call
-0x0070E240	ClientShipObjectInterface::getSpeedAcceleration	unresolved call
-0x0084B640	ClientProceduralTerrainAppearance::createRadarShader	unresolved call
-0x00E86760	SwgCuiContainerProviderDefault::getTotalVolume	unresolved call
-0x00E86790	SwgCuiContainerProviderDefault::getCurrentVolume	unresolved call
-0x00545550	Archive::AutoDeltaVariableCallback<int,ShipObject::Callbacks::DefaultCallback<ShipObject::Messages::LookAtTargetSlotChanged,int>,ShipObject>::unpack	unresolved call
-0x00669EA0	Archive::AutoDeltaMap<NetworkId,Waypoint,PlayerObject>::packDelta	unresolved call
 0x005205F0	Archive::AutoVariable<PackedTransform>::pack	unresolved call
 0x00520660	Archive::AutoVariable<PackedTransform>::unpack	unresolved call
-0x00A47200	Archive::AutoDeltaVariable<SuiPageData>::pack	unresolved call
-0x00A47300	Archive::AutoDeltaVariable<SuiPageData>::unpack	unresolved call
-0x00AF10D0	Archive::AutoVariable<ChatAvatarId>::pack	unresolved call
-0x00AF10F0	Archive::AutoVariable<ChatAvatarId>::unpack	unresolved call
-0x00AA0F70	Os::convertTimeToGMT	unresolved call
-0x00AA0FA0	Os::convertGMTToTime	unresolved call
 0x011F2D20	HyperspaceManager::HyperspaceLocation::HyperspaceLocation	arguments
-0x009525E0	CuiUtils::GetTimeZoneDifferenceFromUTC	unresolved call
-0x012C80E0	UdpReliableChannel::ProcessPacket	unresolved call
 0x0089A400	CuiLoginManager::connectToCluster	gate
 0x0089A430	CuiLoginManager::disconnectFromCluster	gate
 0x0089A480	CuiLoginManager::pingServer	gate
@@ -69,3 +37,14 @@ va	name	failed_checks
 0x007C8A80	SkeletalAppearance2::getSphere	gate
 0x007CA490	SkeletalAppearance2::clearAllTransformModifiers	gate
 0x007CAB70	SkeletalAppearance2::areAllMeshGeneratorsReadyForDetailLevel	gate
+0x00439E80	Archive::AutoDeltaVariable<_STL::basic_string<char,_STL::char_traits<char>,_STL::allocator<char>>>::set	field
+0x0043ABF0	Archive::AutoDeltaVector<int,CreatureObject>::insert	field
+0x0043BC30	Archive::AutoDeltaVector<int,Archive::DefaultObjectType>::insert	field
+0x0043D560	Archive::AutoDeltaSet<SkillObject const*,CreatureObject>::clear	field
+0x00642C70	Archive::AutoDeltaSet<int,Archive::DefaultObjectType>::clear	field
+0x0067F620	Archive::AutoDeltaVector<_STL::pair<NetworkId,int>,GroupObject>::set	field
+0x00726F30	Archive::AutoDeltaVector<NetworkId,ClientInstallationSynchronizedUi>::set	field
+0x0072A370	Archive::AutoDeltaVector<_STL::pair<NetworkId,float>,Archive::DefaultObjectType>::set	field
+0x00A47240	Archive::AutoDeltaVariable<SuiPageData>::set	field
+0x00641D20	Archive::AutoDeltaVector<CachedNetworkId,Archive::DefaultObjectType>::set	field
+0x007041F0	Archive::AutoDeltaVariableCallback<_STL::basic_string<char,_STL::char_traits<char>,_STL::allocator<char>>,ManufactureSchematicObject::Callbacks::AppearanceDataCallback<_STL::basic_string<char,_STL::char_traits<char>,_STL::allocator<char>>>,ManufactureSchematicObject>::unpackDelta	field

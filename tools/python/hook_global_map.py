@@ -116,6 +116,7 @@ def badvalue(n,v,multi):
     if not lz and oz and not multi and tsize(n): return 'ours starts non-zero, the original as zero, and a single vote'
     return None
 F={}; ddef=set(); allobj=0; LSIG={}; LINIT={}; SDEF=collections.Counter()
+TEXT={}   # string literal symbol (`??_C@...`) -> its bytes, for the text-anchor stage
 GRE=re.compile(r'^\?\$S\d+@'); LCODE={}   # LCODE: functions that use a local-static guard word
 for mname,body in H.members(LIB):
     p=H.parse_obj(body)
@@ -129,6 +130,8 @@ for mname,body in H.members(LIB):
         name,value,sect,typ,cls=s
         # File-private data (storage class 3: anonymous namespaces, statics of a function) counts too,
         # as long as its decorated name is defined in one object only (checked after the loop).
+        if sect>0 and name.startswith('??_C@') and name not in TEXT:
+            TEXT[name]=body[raw[sect-1][4]+value:raw[sect-1][4]+raw[sect-1][3]]
         priv=sect>0 and cls==3 and name.startswith('?') and not raw[sect-1][9]&0x20 and raw[sect-1][9]&0x80000000
         if priv: SDEF[name]+=1
         if sect>0 and (cls==2 or priv):
@@ -349,6 +352,87 @@ for rnd in range(8):
     print('third stage round',rnd,'new',len(new))
     if not new: break
     M3.update({n:t[:2] for n,t in new.items()}); K.update({n:t[0] for n,t in new.items()}); taken|={t[0] for t in new.values()}
+# Text-anchor stage: a string literal is the same text on both sides, so a literal that a function
+# uses once marks the same place in the original and in the rebuilt copy. Between two such places
+# (or a place and a mapped symbol) the unknown variables are compared as in the third stage. This
+# places the variables of functions that register many options by name, where every call passes one
+# variable and its name (CuiPreferences::install 0x0090FA10: about 80 calls).
+import difflib
+def tkey(b,wide):
+    if wide:
+        k=0
+        while k+1<len(b) and (b[k] or b[k+1]): k+=2
+        return bytes(b[:k+2])
+    k=b.find(b'\0'); return bytes(b[:k+1] if k>=0 else b)
+def oseq(va):
+    out=[]; seen=set()
+    for ins in md.disasm(pe.get_data(va-base,sizes[va]),va):
+        if ins.id==X.X86_INS_INT3: break
+        for o in ins.operands:
+            v=o.imm&0xffffffff if o.type==X.X86_OP_IMM else (o.mem.disp&0xffffffff if o.type==X.X86_OP_MEM else None)
+            if v is None or v in seen or not ind(v): continue
+            if istext(v):
+                b=obytes(v,512); seen.add(v); out.append(('T',tkey(b,len(b)>3 and b[1]==0 and b[3]==0),v))
+            elif inw(v): seen.add(v); out.append(('V',v,v))
+    return out
+def lseq(name):
+    out=[]; seen=set()
+    for off,n,sect,add in F[name]:
+        if (n,add) in seen: continue
+        if n.startswith('??_C@'):
+            if n in TEXT and add==0: seen.add((n,add)); out.append(('T',tkey(TEXT[n],n.startswith('??_C@_1')),None))
+        elif isdata(n,sect): seen.add((n,add)); out.append(('V',(n,add),None))
+    return out
+SEQ={}
+M4={}
+EV4={}   # (symbol, address) -> [(function, text before, text after, unknowns in the stretch)], for review
+for rnd in range(8):
+    v4=collections.defaultdict(collections.Counter); alone4=set()
+    for va,name,O,U in PAIRS:
+        if name not in SEQ: SEQ[name]=(oseq(va),lseq(name))
+        A,B=SEQ[name]
+        ta=collections.Counter(k for t,k,_ in A if t=='T'); tb=collections.Counter(k for t,k,_ in B if t=='T')
+        ka={K[n]+add for t,(k),_ in B if t=='V' for n,add in [k] if n in K}
+        ia=[('T',k) if t=='T' and ta[k]==1 and tb[k]==1 else ('K',k) if t=='V' and k in ka else ('a',i) for i,(t,k,_) in enumerate(A)]
+        ib=[('T',k) if t=='T' and ta[k]==1 and tb[k]==1 else ('K',K[k[0]]+k[1]) if t=='V' and k[0] in K else ('b',j) for j,(t,k,_) in enumerate(B)]
+        if not any(x[0]=='T' for x in ia): continue
+        match=[(-1,-1,'K')]
+        for i,j,n in difflib.SequenceMatcher(None,ia,ib,autojunk=False).get_matching_blocks():
+            for d in range(n): match.append((i+d,j+d,ia[i+d][0]))
+        match.append((len(A),len(B),'K'))
+        for (i0,j0,k0),(i1,j1,k1) in zip(match,match[1:]):
+            if k0!='T' and k1!='T': continue                    # no text on either side: the third stage's case
+            os_=[k for t,k,_ in A[i0+1:i1] if t=='V' and k not in taken and k not in ka]
+            us=[k for t,k,_ in B[j0+1:j1] if t=='V' and k[0] not in K]
+            if not us or len(us)!=len(os_): continue
+            for (n,add),v in zip(us,os_):
+                if samesig(name,va,n,add,v):
+                    v4[n][v-add]+=1
+                    if len(us)==1: alone4.add((n,v-add))
+                    EV4.setdefault((n,v-add),[]).append((va,A[i0][1] if k0=='T' else b'',A[i1][1] if k1=='T' else b'',len(us)))
+                else: v4[n][None]+=1
+    new={}
+    for n,c in v4.items():
+        (v,k),=c.most_common(1)
+        if v is None: continue
+        if k>=2 and k>=0.8*sum(c.values()): new[n]=(v,'%d of %d votes between text anchors'%(k,sum(c.values())),True)
+        elif k==1 and len(c)==1 and (n,v) in alone4: new[n]=(v,'one vote, the only unknown next to a string literal both functions use once',False)
+    d=collections.Counter(t[0] for t in new.values())
+    new={n:t for n,t in new.items() if d[t[0]]==1 and t[0] not in taken}
+    for n,(v,why,multi) in list(new.items()):
+        w=badvalue(n,v,multi)
+        if w: REJ[n]=(v,w); del new[n]
+    print('text-anchor stage round',rnd,'new',len(new))
+    if not new: break
+    M4.update({n:t[:2] for n,t in new.items()}); K.update({n:t[0] for n,t in new.items()}); taken|={t[0] for t in new.values()}
+if os.environ.get('GM_ANCHOR_DUMP'):
+    def show(b):
+        t=b.decode('utf-16-le','replace') if len(b)>3 and b[1]==0 else b.decode('latin1')
+        return t.rstrip('\0').replace('\t',' ').replace('\n',' ')[:60]
+    with open(os.environ['GM_ANCHOR_DUMP'],'w',encoding='utf-8',newline='\n') as f:
+        for n,(v,why) in sorted(M4.items(),key=lambda x:x[1]):
+            for va,t0,t1,k in EV4.get((n,v),[]):
+                f.write('%s\t0x%08X\t0x%08X\t%d\t%s\t%s\n'%(n,v,va,k,show(t0),show(t1)))
 # A hand-placed symbol keeps its hand-placed address, and one address goes to one symbol:
 # the bind step drops every symbol of a shared address, so a weak wrong vote would unbind
 # a strong right one. Keep the claimant with at least three times the votes, else none.
@@ -375,12 +459,14 @@ with open(OUT,'w',newline='\n') as f:
     for n,c in votes.items():
         if n in M: continue
         (v,k),=c.most_common(1)
-        if k==1 and len(c)==1 and weak[n][v]>=1 and n not in M2 and n not in M3 and v not in taken and not badvalue(n,v,False): f.write('%s\t0x%08X\t1\t0\t%d\n'%(n,v,weak[n][v])); one+=1
+        if k==1 and len(c)==1 and weak[n][v]>=1 and n not in M2 and n not in M3 and n not in M4 and v not in taken and not badvalue(n,v,False): f.write('%s\t0x%08X\t1\t0\t%d\n'%(n,v,weak[n][v])); one+=1
     for n,(v,k,t) in sorted(M2.items(),key=lambda x:x[1]):
         f.write('%s\t0x%08X\t%d\t0\tshared by %d of %d users\n'%(n,v,max(k,2),k,t))
     for n,v in sorted(MG.items(),key=lambda x:x[1]):
         f.write('%s\t0x%08X\t2\t0\tguard word: same count, order and bits as the original function\n'%(n,v))
     for n,(v,why) in sorted(M3.items(),key=lambda x:x[1]):
+        f.write('%s\t0x%08X\t2\t0\t%s\n'%(n,v,why))
+    for n,(v,why) in sorted(M4.items(),key=lambda x:x[1]):
         f.write('%s\t0x%08X\t2\t0\t%s\n'%(n,v,why))
 print('mapped strong',len(M),'single vote with weak support',one,'symbols with any vote',len(votes),'distinct data symbols',len({n for _,_,_,U in PAIRS for n,_ in U}))
 with open(os.path.splitext(OUT)[0]+'_rejected.tsv','w',newline='\n') as f:
@@ -389,3 +475,35 @@ with open(os.path.splitext(OUT)[0]+'_rejected.tsv','w',newline='\n') as f:
         if n not in K: f.write('%s\t0x%08X\t%s\n'%(n,v,w))
 print('rejected by initial value',sum(1 for n in REJ if n not in K))
 dup=collections.Counter(M.values()); print('addresses claimed by 2+ symbols',sum(1 for v,k in dup.items() if k>1))
+if os.environ.get('GM_WHY_DUMP'):
+    # one more stretch pass with everything placed: why is each remaining candidate not taken?
+    v5=collections.defaultdict(collections.Counter); ev=collections.defaultdict(list)
+    for va,name,O,U in PAIRS:
+        for os_,us in stretches(O,U):
+            for (n,add),v in zip(us,os_):
+                ok=samesig(name,va,n,add,v)
+                v5[n][v-add if ok else None]+=1
+                ev[n].append((va,v-add,len(us),ok,LSIG.get(name,{}).get((n,add)),OSIG.get((va,v))))
+    cand=collections.Counter()
+    for n,c in v5.items():
+        for v in c:
+            if v is not None: cand[v]+=1
+    with open(os.environ['GM_WHY_DUMP'],'w',encoding='utf-8',newline='\n') as f:
+        for n,c in sorted(v5.items()):
+            good={v:k for v,k in c.items() if v is not None}
+            if not good: why='signature differs'
+            elif len(good)>1: why='addresses disagree'
+            elif None in c: why='signature differs in another function'
+            elif cand[next(iter(good))]>1: why='address wanted by two symbols'
+            elif badvalue(n,next(iter(good)),sum(good.values())>1): why='initial value: '+badvalue(n,next(iter(good)),sum(good.values())>1)
+            else: why='single vote in a stretch of several'
+            f.write('%s\t%s\t%s\t%s\n'%(n,why,' '.join('%08X*%d'%(v,k) for v,k in good.items()),' ; '.join('%08X>%08X k%d %s L%s O%s'%(a,b,k,'ok' if ok else 'SIG',[sorted(x) if isinstance(x,set) else x for x in (l or [])],[sorted(x) if isinstance(x,set) else x for x in (o or [])]) for a,b,k,ok,l,o in ev[n][:3])))
+if os.environ.get('GM_LEFT_DUMP'):
+    # what is still unplaced, per paired function: for review and for the hand-placement work lists
+    with open(os.environ['GM_LEFT_DUMP'],'w',encoding='utf-8',newline='\n') as f:
+        for va,name,O,U in PAIRS:
+            u=[(n,add) for n,add in U if n not in K]
+            if not u: continue
+            kn={K[n]+add for n,add in U if n in K}
+            o=[v for v in O if v not in kn and v not in taken]
+            f.write('0x%08X\t%s\t%d\t%d\t%s\t%s\n'%(va,name,len(u),len(o),' '.join('%s%+d'%(n,add) if add else n for n,add in u),' '.join('%08X'%v for v in o)))

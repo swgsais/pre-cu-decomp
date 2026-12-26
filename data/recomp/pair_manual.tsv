@@ -38,7 +38,7 @@ va	symbol	evidence
 0x00B94AD0	??0WearableEntry@@QAE@ABV0@@Z	copy constructor, called at 0x00441831
 0x00B94BC0	??4WearableEntry@@QAEAAV0@ABV0@@Z	assignment, third in source order
 0x00445C20	??1WearableEntry@@QAE@XZ	destructor
-0x00B94C60	?get@Archive@@YAXAAVReadIterator@1@AAVWearableEntry@@@Z	reads four fields, called at 0x0044180D
+0x00B94C60	?get@Archive@@YAXAAVReadIterator@1@AAVWearableEntry@@@Z	Called from AutoDeltaVector<WearableEntry,CreatureObject>::unpack 0x00441740 and unpackDelta 0x00441920. The put at 0x00B94CA0 is already paired.
 0x00B94CA0	?put@Archive@@YAXAAVByteStream@1@ABVWearableEntry@@@Z	writes four fields
 0x008E7CA0	?setTarget@CuiConversationManager@@SAXABVNetworkId@@I@Z	original takes two arguments (cdecl, no sound effect); reads [ebp+8] and [ebp+0xC] only
 0x008E7E30	?onServerStopConversing@CuiConversationManager@@SAXABVNetworkId@@@Z	original takes one argument; calls setTarget with two at 0x008E7F5B
@@ -47,3 +47,64 @@ va	symbol	evidence
 0x0110CA70	?Center@UIWidget@@QAEXXZ	no arguments: plain ret, reads only this
 0x00655170	?getContainedByObject@ContainerInterface@@SAPAVObject@@AAV2@@Z	first of the two overloads in header order; both bodies are the same; the unit is not in the build
 0x00655190	?getContainedByObject@ContainerInterface@@SAPBVObject@@ABV2@@Z	second overload
+0x00755030	?supportsMipmappedCubeMaps@Graphics@@SA_NXZ	mov eax,[0x1922E6C]; jmp [eax+0x3C]; our body calls ms_api->supportsMipmappedCubeMaps, now at 0x3C.
+0x00755050	?supportsTwoSidedStencil@Graphics@@SA_NXZ	jmp [table+0x48]; our body calls ms_api->supportsTwoSidedStencil, now at 0x48.
+0x00755060	?supportsStreamOffsets@Graphics@@SA_NXZ	jmp [table+0x4C]; our body calls ms_api->supportsStreamOffsets, now at 0x4C.
+0x00755070	?isGdiVisible@Graphics@@SA_NXZ	jmp [table+0x24]; our body calls ms_api->isGdiVisible at 0x24.
+0x00755F10	?setDynamicIndexBufferSize@Graphics@@SAXH@Z	push [ebp+8]; call [table+0x10C]; add esp,4. New function of ours with the same body.
+0x00755FD0	?drawPoint@Graphics@@SAXMMABVVectorArgb@@@Z	Three stack arguments (ebp+8, +0xC, +0x10); called by 0x007560D0 after fild/fstp of two ints with 12 argument bytes. The drawPoint overloads are not in pairs.txt.
+0x007560D0	?drawPoint@Graphics@@SAXHHABVVectorArgb@@@Z	fild [ebp+0xC], fild [ebp+8], push [ebp+0x10], call 0x00755FD0, add esp,0xC.
+0x00756BE0	?drawPoint@Graphics@@SAXABVVector@@ABVVectorArgb@@@Z	Two stack arguments (ebp+8, ebp+0xC); only caller is drawVertexNormals at 0x007597B4; calls setVertexBuffer 0x00759B00 and drawPointList 0x00759B60.
+0x007CBB50	?rebuildIfDirtyAndAvailable@SkeletalAppearance2@@AAE_NH@Z	0x007C9340 loads [ecx+0xC0] and calls it; body tests lodIndex and [esi+0xC8], the dirty bit at +0x8C/+0x90, calls 0x007CAB70 then rebuildMesh 0x007C9350; ret 4. Currently paired with ?usesRenderEffectsFlag@Appearance@@QB
+0x0126AFB0	?intersect@BaseExtent@@QBE_NABVVector@@0@Z	push 0; push 0; push end; push begin; call [vtable+0x44]; ret 8. Sits right after the 4-argument (0x0126AF70) and 3-argument (0x0126AF90) intersect overloads. Nine callers, all collide functions (e.g. 0x007C88C5, 0x00793
+0x007C9660	?getSkeleton@SkeletalAppearance2@@QAEAAVSkeleton@@H@Z	mov eax,[ecx+0x58]; mov ecx,[eax]; mov eax,[ecx+arg*4]; ret 4 (m_skeletons index, no dirty test). Six call sites, among them SoftwareBlendSkeletalShaderPrimitive::calculateBoundingBox 0x00807FE4, getSkinnedVertexBuffer 0
+0x007C77A0	?getDetailLevelBias@SkeletalAppearance2@@SAMXZ	fld dword [0x01923DB4]; ret. Follows the setter at 0x007C7790 that stores the argument to 0x01923DB4. Replaces the pairing at 0x007D0400.
+0x007C7790	?setDetailLevelBias@SkeletalAppearance2@@SAXM@Z	mov eax,[ebp+8]; mov [0x01923DB4],eax; ret (cdecl, one float).
+0x007C77B0	?setShowSkeleton@SkeletalAppearance2@@SAX_N@Z	Single ret, between getDetailLevelBias (0x007C77A0) and getBatchRenderScreenFraction (0x007C77D0) in source order; production build body is empty.
+0x007C77C0	?getShowSkeleton@SkeletalAppearance2@@SA_NXZ	xor al,al; ret; same source-order position, production build returns false.
+0x007C7850	?getUiContextEnabled@SkeletalAppearance2@@SA_NXZ	mov al,[0x01923DB9]; ret; directly after setUiContextEnabled 0x007C7840, which stores that byte.
+0x007C8880	?asSkeletalAppearance2@SkeletalAppearance2@@UBEPBV1@XZ	mov eax,ecx; ret; vtable 0x015E529C slot 0x74, the slot the const callers use (0x007C9D65, 0x007CAC1C).
+0x007C8870	?asSkeletalAppearance2@SkeletalAppearance2@@UAEPAV1@XZ	mov eax,ecx; ret; vtable 0x015E529C slot 0x78, the slot the non-const callers use (0x007C9ABD, 0x007C9DA5).
+0x007C95C0	?getAnimationController@SkeletalAppearance2@@QAEPAVTransformAnimationController@@XZ	mov ecx,[ecx+0x68]; push 0; call 0x007D7BF0; ret. Registry already names it; not in pairs.txt. Which of 0x007C95C0/0x007C95D0 is the const one is inferred from source order (non-const first); the two bodies are identical
+0x007C95D0	?getAnimationController@SkeletalAppearance2@@QBEPBVTransformAnimationController@@XZ	Identical body to 0x007C95C0; second in source order.
+0x0043D670	?erase@?$AutoDeltaSet@PBVSkillObject@@VCreatureObject@@@Archive@@UAEXABQBVSkillObject@@@Z	New signature of slot 9 (void, value by const reference, ret 4). Name derived from the insert symbol in the map by swapping the function name. Replaces the pair with the iterator-erase symbol.
+0x0043E0C0	?erase@?$AutoDeltaSet@U?$pair@VNetworkId@@V1@@_STL@@VCreatureObject@@@Archive@@UAEXABU?$pair@VNetworkId@@V1@@_STL@@@Z	Same change; 0x0043E0C0 ends in ret 4. Name derived from the insert symbol.
+0x00642D70	?erase@?$AutoDeltaSet@HUDefaultObjectType@Archive@@@Archive@@UAEXABH@Z	Same change; 0x00642D70 ends in ret 4. Name derived from the insert symbol.
+0x0070C240	?erase@?$AutoDeltaSet@V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@VGuildObject@@@Archive@@UAEXABV?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@@Z	Same change; 0x0070C240 ends in ret 4. Name derived from the insert symbol.
+0x00AA5890	?put@Archive@@YAXAAVByteStream@1@ABVNetworkId@@@Z	Called at 0x0044029B from AutoDeltaVariable<NetworkId>::pack with the stream and this+0x10; our template now calls this symbol directly.
+0x00AA5830	?get@Archive@@YAXAAVReadIterator@1@AAVNetworkId@@@Z	Called at 0x0044031E and 0x0044034E (AutoDeltaVariable<NetworkId>::unpack/unpackDelta) and from 0x0051FFE0.
+0x012B3010	?put@Archive@@YAXAAVByteStream@1@ABQBVSkillObject@@@Z	Called at 0x0043D4AB and 0x0043D524 (AutoDeltaSet<SkillObject const*,CreatureObject>::pack/packDelta). Defined in SkillObjectArchive.cpp; name derived from the declaration.
+0x012B2EB0	?get@Archive@@YAXAAVReadIterator@1@AAPBVSkillObject@@@Z	Called at 0x0043D8B6 and 0x0043DA0E (AutoDeltaSet unpack/unpackDelta). Name derived from the declaration.
+0x00B1B6B0	?put@Archive@@YAXAAVByteStream@1@ABVMapLocation@@@Z	Called at 0x00ACFA52 from AutoArray<MapLocation>::pack. Our MapLocationArchive.cpp writes the same seven members at the same offsets. Name derived.
+0x00B1B640	?get@Archive@@YAXAAVReadIterator@1@AAVMapLocation@@@Z	Called from AutoArray<MapLocation>::unpack 0x00ACFA70; reads id@0, name@8, x@0x14, y@0x18 and three bytes at 0x1C..0x1E. Name derived.
+0x00AD90C0	?put@Archive@@YAXAAVByteStream@1@ABUAIPathInfo_NodeInfo@@@Z	Called from AutoArray<AIPathInfo_NodeInfo>::pack 0x00AD96F0. Name derived.
+0x00AD90F0	?get@Archive@@YAXAAVReadIterator@1@AAUAIPathInfo_NodeInfo@@@Z	Called from AutoArray<AIPathInfo_NodeInfo>::unpack 0x00AD9740. Name derived.
+0x00B1CBC0	?put@Archive@@YAXAAVByteStream@1@ABVCustomerServiceComment@@@Z	Called from AutoArray<CustomerServiceComment>::pack 0x00AF8FD0. Name derived.
+0x00B1CB70	?get@Archive@@YAXAAVReadIterator@1@AAVCustomerServiceComment@@@Z	Called from AutoArray<CustomerServiceComment>::unpack 0x00AF9030. Name derived.
+0x00B1CCE0	?put@Archive@@YAXAAVByteStream@1@ABVCustomerServiceTicket@@@Z	Called from AutoArray<CustomerServiceTicket>::pack 0x00AF9B40. Name derived.
+0x00B1CC60	?get@Archive@@YAXAAVReadIterator@1@AAVCustomerServiceTicket@@@Z	Called from AutoArray<CustomerServiceTicket>::unpack 0x00AF9B90. Name derived.
+0x00B1D050	?put@Archive@@YAXAAVByteStream@1@ABVCustomerServiceCategory@@@Z	Called from AutoArray<CustomerServiceCategory>::pack 0x00AFAD10. Name derived.
+0x00B1CE10	?get@Archive@@YAXAAVReadIterator@1@AAVCustomerServiceCategory@@@Z	Called from AutoArray<CustomerServiceCategory>::unpack 0x00AFAD60. Name derived.
+0x00B1CAE0	?put@Archive@@YAXAAVByteStream@1@ABVCustomerServiceSearchResult@@@Z	Called from AutoArray<CustomerServiceSearchResult>::pack 0x00AF8330. Ours has no definition, so this binds to the original. Name derived.
+0x00B1CAB0	?get@Archive@@YAXAAVReadIterator@1@AAVCustomerServiceSearchResult@@@Z	Called from AutoArray<CustomerServiceSearchResult>::unpack 0x00AF8390. Ours has no definition. Name derived.
+0x00B1BF70	?put@Archive@@YAXAAVByteStream@1@ABUChatAvatarId@@@Z	Called from AutoVariable<ChatAvatarId>::pack 0x00AF10D0. Ours has no definition. Replaces the current pair with the glue template ??$put@UChatAvatarId@@....
+0x00B1BF40	?get@Archive@@YAXAAVReadIterator@1@AAUChatAvatarId@@@Z	Called from AutoVariable<ChatAvatarId>::unpack 0x00AF10F0 and AutoArray<ChatAvatarId>::unpack 0x00AFF750. Ours has no definition.
+0x0124E5C0	?put@Archive@@YAXAAVByteStream@1@ABVSuiPageData@@@Z	Called from AutoDeltaVariable<SuiPageData>::pack 0x00A47200. Ours has no definition.
+0x0124E5A0	?get@Archive@@YAXAAVReadIterator@1@AAVSuiPageData@@@Z	Called at 0x00A4730E from AutoDeltaVariable<SuiPageData>::unpack and from unpackDelta 0x00A47330. Ours has no definition.
+0x00B1DD10	?put@Archive@@YAXAAVByteStream@1@ABUChatRoomData@@@Z	Called from AutoVariable<ChatRoomData>::pack 0x00AFFA40 and AutoArray<ChatRoomData>::pack 0x00B09CF0.
+0x00B1DA10	?get@Archive@@YAXAAVReadIterator@1@AAUChatRoomData@@@Z	Called from AutoVariable<ChatRoomData>::unpack 0x00AFFA60.
+0x01256660	?put@Archive@@YAXAAVByteStream@1@ABVProsePackage@@@Z	Called from AutoVariable<ProsePackage>::pack 0x0119AD80. The get at 0x012565F0 is already paired.
+0x011D0AF0	?put@Archive@@YAXAAVByteStream@1@ABVWaypoint@@@Z	Called from AutoDeltaVariable<Waypoint>::pack 0x006C5660.
+0x011D08B0	?get@Archive@@YAXAAVReadIterator@1@AAVWaypoint@@@Z	Called from AutoDeltaVariable<Waypoint>::unpack 0x006C56E0.
+0x00B2FFF0	??8CachedNetworkId@@QBE_NABVNetworkId@@@Z	Called at 0x0064201E with this = &v[element] of vector<CachedNetworkId> and the result of the conversion operator 0x00B2FFE0; compares [ecx],[ecx+4] with the argument, ret 4. It sits between the conversion operator and o
+0x00432080	?modified@?$DefaultCallback@UMoodChanged@Messages@CreatureObject@@E@Callbacks@CreatureObject@@QBEXAAV3@ABE1_N@Z	Called from AutoDeltaVariableCallback<unsigned char,...MoodChanged...>::set/unpack/unpackDelta 0x0043C5F0, 0x0043C640, 0x0043C690.
+0x00432C30	?modified@?$DefaultCallback@UScaleFactorChanged@Messages@CreatureObject@@M@Callbacks@CreatureObject@@QBEXAAV3@ABM1_N@Z	Called from 0x0043E880, 0x0043E8E0, 0x0043E930.
+0x0053E8D0	?modified@?$DefaultCallback@UShipIdChanged@Messages@ShipObject@@G@Callbacks@ShipObject@@QBEXAAV3@ABG1_N@Z	Called from 0x00542F40, 0x00542FA0, 0x00542FF0.
+0x006C3F30	?modified@?$DefaultCallback@I@Callbacks@ClientMissionObject@@QBEXAAV3@ABI1_N@Z	Called from 0x006C53F0, 0x006C5440, 0x006C5490.
+0x006C3D90	?modified@?$DefaultCallback@VWaypoint@@@Callbacks@ClientMissionObject@@QBEXAAV3@ABVWaypoint@@1_N@Z	Called from 0x006C57A0.
+0x00696760	?modified@?$DefaultCallback@ULookAtTargetSlotChanged@Messages@ShipObject@@H@Callbacks@ShipObject@@QBEXAAV3@ABH1_N@Z	Called from 0x00545500, 0x00545550, 0x005455A0. Undefined in ours, so this binds to the original.
+0x006969F0	?modified@?$DefaultCallback@UTargetableSlotBitfieldChanged@Messages@ShipObject@@VBitArray@@@Callbacks@ShipObject@@QBEXAAV3@ABVBitArray@@1_N@Z	Called from 0x005457B0, 0x00545860, 0x005458F0. Undefined in ours, so this binds to the original.
+0x0113A280	?SelectRow@UIList@@QAEXJ@Z	Original ends with ret 4 and reads one argument at [esp+0x10]; the new one-argument function is the match. ?SelectRow@UIList@@QAEXJ_N@Z stays unpaired.
+0x0113A370	?AddRowSelection@UIList@@QAEXJ@Z	Original ends with ret 4 and reads one argument. ?AddRowSelection@UIList@@QAEXJ_N@Z stays unpaired.
+0x0113A430	?RemoveRowSelection@UIList@@QAEXJ@Z	Original ends with ret 4 and reads one argument. ?RemoveRowSelection@UIList@@QAEXJ_N@Z stays unpaired.
+0x00953060	?Translate@UICanvas@@QAEXJJ@Z	Original ends with ret 8 and loads two integers from [ebp+8] and [ebp+0xC] with fild; UIList::Render pushes scrollLocation.y and .x before calling it at 0x01139857. It is Translate(UIScalar x, UIScalar y), not the UIPoin

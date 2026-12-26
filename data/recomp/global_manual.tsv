@@ -65,3 +65,32 @@ symbol	va	evidence
 ?targetChanged@Transceivers@CuiConversationManagerNamespace@@3V?$Transceiver@AB_NUTargetChanged@Messages@CuiConversationManager@@@MessageDispatch@@A	0x0192AF24	setTarget 0x008E7DCD loads 0x0192AF24 as this for Transceiver<bool const &, TargetChanged>::emitMessage
 ?s_playerSelectedResponseSinceLastMessage@CuiConversationManagerNamespace@@3_NA	0x0192B8FC	onServerStopConversing 0x008E7E9C reads the byte before it sends the last message as spatial chat
 ?conversationEnded@Transceivers@CuiConversationManagerNamespace@@3V?$Transceiver@AB_NUConversationEnded@Messages@CuiConversationManager@@@MessageDispatch@@A	0x0192AEEC	onServerStopConversing 0x008E7F60 runs the inlined emitMessage on the object whose flag byte is 0x0192AEF0 and receiver list 0x0192AEF4; it sits 0x38 bytes before targetChanged 0x0192AF24
+?gSingleton@UIClock@@0PAV1@A	0x01997748	UIClock::gUIClock 0x00A4FAE9 reads 0x01997748 and, when it is null, allocates 0x38 bytes, constructs the clock and stores it there; 19 call-site votes agree
+?ms_api@GraphicsNamespace@@3PBUGl_api@@B	0x01922E6C	Written at 0x00754A06 in Graphics::install with the GetApi result; loaded before every table call in Graphics.cpp. Already mapped to this address in data/recomp/global_map.tsv.
+?ms_effectTokenNameMap@UIManagerNamespace@@3V?$multimap@W4EffectToken@UIManager@@V?$basic_string@_SV?$char_traits@_S@_STL@@V?$allocator@_S@2@@_STL@@U?$less@W4EffectToken@UIManager@@@4@V?$allocator@U?$pair@$$CBW4EffectToken@UIManager@@V?$basic_string@_SV?$char_traits@_S@_STL@@V?$allocator@_S@2@@_STL@@@_STL@@@4@@_STL@@A	0x01996E10	Not in global_map.tsv or global_manual.tsv. Constructor 0x010E6651: `mov ecx, 0x1996E10` before each of the 7 calls to the EffectToken _Rb_tree insert 0x010EB700. getEffectToken 0x010EA9B3: `mov edx, 
+?SelectionAllowedMultiRow@PropertyName@UIList@@2VUILowerString@@B	0x01998010	UIList::SetProperty 0x011393FB compares the name with [0x01998010] and parses a boolean into this+0x129; GetProperty 0x011396ED formats byte [edi+0x129].
+?SelectedRowCount@PropertyName@UIList@@2VUILowerString@@B	0x01998014	UIList::GetProperty 0x011396A7 compares with [0x01998014] and formats the size of the list at [edi+0x124]; SetProperty 0x011393EF returns false for it.
+?PieInnerRadiusType@PropertyName@UIPie@@2VUILowerString@@B	0x01997FC4	UIPie::SetProperty 0x011345EA compares, then FindInnerRadiusType and SetInnerRadiusType.
+?PieSegmentStretchType@PropertyName@UIPie@@2VUILowerString@@B	0x01997FC0	UIPie::SetProperty 0x01134629 compares, then FindSegmentStretchType and SetSegmentStretchType.
+?PieWinding@PropertyName@UIPie@@2VUILowerString@@B	0x01997FBC	UIPie::SetProperty 0x01134667 compares, then FindWinding and SetWinding.
+?PieInnerRadius@PropertyName@UIPie@@2VUILowerString@@B	0x01997FB8	UIPie::SetProperty 0x011346A5 compares, then ParseLong and SetInnerRadius.
+?PieInnerRadiusPackInfo@PropertyName@UIPie@@2VUILowerString@@B	0x01997FB4	UIPie::SetProperty 0x011346E5 compares, then ParsePoint into this+0x11C.
+?PieAngleStart@PropertyName@UIPie@@2VUILowerString@@B	0x01997FB0	UIPie::SetProperty 0x01134718 compares, then ParseFloat and SetAngleStartRadians.
+?PieValue@PropertyName@UIPie@@2VUILowerString@@B	0x01997FAC	UIPie::SetProperty 0x01134752 compares, then ParseFloat and SetValue.
+?PieColor@PropertyName@UIPie@@2VUILowerString@@B	0x01997FA4	UIPie::SetProperty 0x011347CD compares, then ParseColor into this+0x141.
+?PieOpacity@PropertyName@UIPie@@2VUILowerString@@B	0x01997FA0	UIPie::SetProperty 0x011347EF compares, then ParseFloat into this+0x148.
+?ms_compositeMesh@SkeletalAppearance2@@0PAVCompositeMesh@@A	0x01923DB0	stored at 0x007C7692 in install, read at 0x007C9381
+?s_twoOverScreenLength@SkeletalAppearance2Namespace@@3MA	0x01923DC8	fld at 0x007C8BFC in render
+?s_disableBatcher@SkeletalAppearance2Namespace@@3_NA	0x018914E8	stored at 0x007C7807
+?s_batchRendererStartFarFraction@SkeletalAppearance2Namespace@@3MA	0x01923DDC	stored at 0x007C7819, returned at 0x007C77E5
+?s_batchRendererStartNearFraction@SkeletalAppearance2Namespace@@3MA	0x01923DE0	stored at 0x007C7810
+?s_lodInfoArray@SkeletalAppearance2Namespace@@3PAULodInfo@1@A	0x01923DE4	FLT_MAX stored at 0x007C7697; indexed *8 at 0x007CB2E7
+?None@PieSegmentStretchTypeNames@UIPie@@2V?$basic_string@_SV?$char_traits@_S@_STL@@V?$allocator@_S@2@@_STL@@B	0x01997F60	returned by 0x01136110 for 0
+?Stretch@PieSegmentStretchTypeNames@UIPie@@2V?$basic_string@_SV?$char_traits@_S@_STL@@V?$allocator@_S@2@@_STL@@B	0x01997F54	returned by 0x01136110 for 1
+?Shrink@PieSegmentStretchTypeNames@UIPie@@2V?$basic_string@_SV?$char_traits@_S@_STL@@V?$allocator@_S@2@@_STL@@B	0x01997F48	returned by 0x01136110 otherwise
+?ccw@PieWindingNames@UIPie@@2V?$basic_string@_SV?$char_traits@_S@_STL@@V?$allocator@_S@2@@_STL@@B	0x01997F3C	returned by 0x01136130 for 0
+?cw@PieWindingNames@UIPie@@2V?$basic_string@_SV?$char_traits@_S@_STL@@V?$allocator@_S@2@@_STL@@B	0x01997F30	returned by 0x01136130 otherwise
+?Center@PieInnerRadiusTypeNames@UIPie@@2V?$basic_string@_SV?$char_traits@_S@_STL@@V?$allocator@_S@2@@_STL@@B	0x01997F94	returned by 0x011360E0 for 0
+?Fixed@PieInnerRadiusTypeNames@UIPie@@2V?$basic_string@_SV?$char_traits@_S@_STL@@V?$allocator@_S@2@@_STL@@B	0x01997F84	returned by 0x011360E0 for 1
+?Proportional@PieInnerRadiusTypeNames@UIPie@@2V?$basic_string@_SV?$char_traits@_S@_STL@@V?$allocator@_S@2@@_STL@@B	0x01997F78	returned by 0x011360E0 for 2
+?Absolute@PieInnerRadiusTypeNames@UIPie@@2V?$basic_string@_SV?$char_traits@_S@_STL@@V?$allocator@_S@2@@_STL@@B	0x01997F6C	returned by 0x011360E0 otherwise

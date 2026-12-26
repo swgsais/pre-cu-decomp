@@ -99,6 +99,7 @@ def main():
     sec_relocs = {}       # (obj id, section idx) -> list of target decorated names / section refs
     sec_info = {}         # (obj id, section idx) -> (name, characteristics)
     data_defined = set()  # decorated names defined in writable data sections
+    ro_defined = set()    # decorated names defined in read-only data sections
     allobj = 0
     for mname, body in members(lib):
         parsed = parse_obj(body)
@@ -139,6 +140,8 @@ def main():
                     defsec[name] = (oid, sect)
                 elif ch & IMAGE_SCN_MEM_WRITE:
                     data_defined.add(name)
+                else:
+                    ro_defined.add(name)   # a constant in read-only data: its value is fixed at link time
 
     def writable(key):
         nm, ch = sec_info[key]
@@ -163,8 +166,9 @@ def main():
                 break
             if name in boundary or name in bound:
                 continue            # runs the original when not hooked itself / the original's data
-            if name.startswith('??_R0') or '__local_stdio_printf_options' in name:
-                continue            # type descriptors compare by name; printf options are CRT-local
+            if (name.startswith('??_R0') or '__local_stdio_printf_options' in name
+                    or '__local_stdio_scanf_options' in name):
+                continue            # type descriptors compare by name; printf and scanf options are CRT-local
             if kind == 'sec':
                 if sec_info[tgt][1] & IMAGE_SCN_CNT_CODE:
                     if unsafe(tgt, stack):
@@ -185,8 +189,8 @@ def main():
                     if unsafe(d, stack):
                         bad = True
                         break
-                elif is_undefined_data(name):
-                    bad = True
+                elif name not in ro_defined and is_undefined_data(name):
+                    bad = True      # a variable nobody defines: the forced link leaves it at address 0
                     break
                 # other undefined externals are original-image stubs or imports: boundary
         stack.discard(key)

@@ -142,6 +142,29 @@ def main():
         for r in csv.DictReader(f, delimiter='\t'):
             sizes[int(r['entry'], 16)] = int(r['size'])
 
+    # A function shorter than the 5-byte jump can still be hooked when every byte from its end
+    # to va+5 is the linker's filler (0x90 in this image, or 0xCC) and no other function starts
+    # there. Observed 2026-12-26: 1,146 of 1,147 rebuilt functions of one to four bytes have that
+    # room (functions are aligned to 16 bytes). hook_tiny_check.py compares their bytes.
+    room = set()
+    exe = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(inv))), 'inputs',
+                       'SwgClient_r-0.0.119.798.exe')
+    if os.path.exists(exe):
+        import bisect
+        img = open(exe, 'rb').read()
+        pe = struct.unpack_from('<I', img, 0x3C)[0]
+        nsec, optsz = struct.unpack_from('<H', img, pe + 6)[0], struct.unpack_from('<H', img, pe + 20)[0]
+        base = struct.unpack_from('<I', img, pe + 24 + 28)[0]
+        sec = pe + 24 + optsz                       # first section: .text
+        vsz, rva, rawsz, rawptr = struct.unpack_from('<IIII', img, sec + 8)
+        starts = sorted(sizes)
+        for va, sz in sizes.items():
+            if 0 < sz < 5 and base + rva <= va and va + 5 <= base + rva + rawsz:
+                i = bisect.bisect_right(starts, va)
+                o = va - base - rva + rawptr
+                if (i == len(starts) or starts[i] >= va + 5) and all(c in (0x90, 0xCC) for c in img[o + sz:o + 5]):
+                    room.add(va)
+
     syms = [l.split()[1] for l in open(libsyms) if re.match(r'\s+[0-9A-F]{5,8} \?', l)]
     byname = collections.defaultdict(list)
     for s in syms:
@@ -255,23 +278,28 @@ def main():
         return
 
     hooks, skipped = [], collections.Counter()
+    why = []                                    # (va, name, reason) of every row that is not hooked
     for r in reg:
         c = byname.get(nkey(r['name']))
         va = int(r['va'], 16)
+        reason = None
         if not c:
-            skipped['no-symbol'] += 1
+            reason = 'no-symbol'
         elif (len(c) > 1 or rc[nkey(r['name'])] > 1) and va not in ovl:
-            skipped['ambiguous-overload'] += 1
+            reason = 'ambiguous-overload'
         elif va not in sizes:
-            skipped['not-in-inventory'] += 1
+            reason = 'not-in-inventory'
         elif in_denied_lib(r):
-            skipped['denied-library'] += 1
+            reason = 'denied-library'
         elif in_denied_class(r):
-            skipped['denied-class'] += 1
+            reason = 'denied-class'
         elif safe is not None and ovl.get(va, c[0]) not in safe:
-            skipped['unsafe-touches-recompiled-globals'] += 1
-        elif sizes[va] < 5:
-            skipped['smaller-than-5-bytes'] += 1
+            reason = 'unsafe-touches-recompiled-globals'
+        elif sizes[va] < 5 and va not in room:
+            reason = 'smaller-than-5-bytes'
+        if reason:
+            skipped[reason] += 1
+            why.append((r['va'], r['name'], reason, r['unit']))
         else:
             hooks.append((va, ovl.get(va, c[0]), r['name']))
     hooks.sort()
@@ -323,6 +351,10 @@ def main():
     with open(os.path.join(out, 'hooks_symbols.txt'), 'w') as f:
         for va, sym, n in hooks:
             f.write('0x%08X %s' % (va, sym) + chr(10))
+    with open(os.path.join(out, 'hooks_skipped.tsv'), 'w', encoding='utf-8') as f:
+        f.write('va\tname\treason\tunit\n')
+        for row in why:
+            f.write('\t'.join(row) + '\n')
     with open(os.path.join(out, 'hooks_report.txt'), 'w') as f:
         f.write('hooks %d\nskipped %s\nunresolved %s\n' % (len(hooks), dict(skipped), dict(report)))
         for va, _, n in hooks:

@@ -2822,4 +2822,3 @@ symbol	va	evidence
 ??_7_RangedIntCustomizationVariable@SharedTangibleObjectTemplate@@6B@	0x015FF39C	only vtable of SharedTangibleObjectTemplate::_RangedIntCustomizationVariable
 ??_7_SchematicAttribute@SharedDraftSchematicObjectTemplate@@6B@	0x015FEB0C	only vtable of SharedDraftSchematicObjectTemplate::_SchematicAttribute
 ??_7bad_alloc@std@@6B@	0x01600F08	only vtable of std::bad_alloc
-??_7type_info@@6B@	0x016020A0	only vtable of type_info

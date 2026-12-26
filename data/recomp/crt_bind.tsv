@@ -26,3 +26,8 @@ __beginthreadex	_beginthreadex
 __endthreadex	_endthreadex
 _getenv	getenv
 _atexit	atexit
+_sprintf	sprintf
+__snprintf	_snprintf
+_snprintf	_snprintf
+_sscanf	sscanf
+_printf	printf
