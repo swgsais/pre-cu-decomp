@@ -48,7 +48,7 @@ va	name	failed_checks
 0x00A47240	Archive::AutoDeltaVariable<SuiPageData>::set	field
 0x00641D20	Archive::AutoDeltaVector<CachedNetworkId,Archive::DefaultObjectType>::set	field
 0x007041F0	Archive::AutoDeltaVariableCallback<_STL::basic_string<char,_STL::char_traits<char>,_STL::allocator<char>>,ManufactureSchematicObject::Callbacks::AppearanceDataCallback<_STL::basic_string<char,_STL::char_traits<char>,_STL::allocator<char>>>,ManufactureSchematicObject>::unpackDelta	field
-0x006B8AE0	DraftSchematicInfo::setResourceWeights	gate-review
+0x006B8AE0	DraftSchematicInfo::setResourceWeights	gate+slot
 0x0069D210	ResourceTypeManager::setTypeInfo	gate-review
 0x0069D890	ResourceTypeManager::findTypeDisplayName	gate-review
 0x00647CD0	SaddleManager::getSaddleAppearanceNameForMount	gate-review

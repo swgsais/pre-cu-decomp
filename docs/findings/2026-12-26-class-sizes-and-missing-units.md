@@ -115,3 +115,30 @@ failures without a crash, such as 0x004636E0, can have the same cause and are be
 
 The live list of 10,579 passed five login tests out of six; the sixth is the skipped page above. The
 new waiting time itself has not been used in a run yet.
+
+## Third pass: seventeen more classes
+
+Same method. Now at the original size: ClientDataFile::Wearable, ClientLocalWaterManager and its
+LocalShaderPrimitive, ClientProceduralTerrainAppearance::ShaderCache,
+ClientProceduralTerrainAppearanceTemplate::PreloadManager, CuiNotepad, FilterBitmap,
+FireProjectileActionTemplate, FreeCamera, GrenadeLobAction and its template, ObjectWatcherList,
+ShaderImplementation, ShaderImplementationPass, ShadowBlobObject, StaticShader and XmlTreeDocument.
+696 classes have the original size, 63 do not and 24 are unclear.
+
+Ribbon water in the terrain appearance is later-era and was removed with its users.
+
+Four functions fail the callee check that did not fail before: 0x005FDF50, 0x0084AE30, 0x0085C590
+and 0x013BC850. None is live. They call one-line accessors that have no name in the registry yet.
+
+The live list stays at 10,579 functions. A list with 1,375 more was tried and taken back: the client
+logged in and the test reported a pass three times out of three, but the screenshots show black patches
+on the face, hands and trousers and flat lighting on the shirt. The old list on the same build draws the
+figure correctly. At least one of the 1,375 functions is wrong and has to be found.
+
+The picture score did not stop this. It was 2.0 for the old list and 7.5, 10.1 and 10.5 for the new one,
+all below the limit of the test. The score limit has to come down, and the pictures have to be looked at.
+
+| | before | now |
+|---|---|---|
+| functions in the hook table | 24,460 | 24,496 |
+| live | 10,579 | 10,579 |

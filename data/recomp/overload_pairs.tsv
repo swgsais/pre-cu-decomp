@@ -54,8 +54,10 @@ va	symbol	evidence
 0x005CF7E0	??0CustomerServiceCategory@@QAE@ABV0@@Z	only member of its name group with ret 4
 0x005FA080	??0PlaySkeletalAnimationActionTemplate@@QAE@HI_NI@Z	only member of its name group with ret 16
 0x005FA1E0	??0PlaySkeletalAnimationActionTemplate@@AAE@AAVIff@@@Z	only member of its name group with ret 4
+0x005FD240	??0FireProjectileActionTemplate@@QAE@_NHHIIHHHW4TargetMode@0@0@Z	only member of its name group with ret 40
 0x005FD2E0	?createPlaybackAction@FireProjectileActionTemplate@@UBEPAVPlaybackAction@@XZ	only member of its name group with ret 0
 0x005FD340	?createPlaybackAction@FireProjectileActionTemplate@@UBEPAVPlaybackAction@@PAVCallbackAnimationNotification@@PBD@Z	only member of its name group with ret 8
+0x005FD690	??0FireProjectileActionTemplate@@AAE@AAVIff@@@Z	only member of its name group with ret 4
 0x005FE280	??0WaitForBoltActionTemplate@@QAE@HH_N@Z	only member of its name group with ret 12
 0x005FE2F0	??0WaitForBoltActionTemplate@@AAE@AAVIff@@@Z	only member of its name group with ret 4
 0x00605BB0	?applyDamage@ClientDataFile@@QBEXPAVObject@@_NMM@Z	only member of its name group with ret 16
