@@ -2659,6 +2659,7 @@ symbol	va	evidence
 ??_7UIListboxStyle@@6BUINotificationServer@@@	0x015FCE54	vtable of UIListboxStyle at offset 0x1C (base UINotificationServer)
 ??_7UIListboxStyle@@6BUIStyle@@@	0x015FCE5C	vtable of UIListboxStyle at offset 0x0 (base UIStyle)
 ??_7UILoader@@6B@	0x015F9D7C	only vtable of UILoader
+??_7UILoaderExtension@@6B@	0x015E8E14	only vtable of UILoaderExtension
 ??_7UILocalizedStringFactory@@6B@	0x015FABBC	only vtable of UILocalizedStringFactory
 ??_7UILocationEffector@@6BUIEffector@@@	0x015FD604	vtable of UILocationEffector at offset 0x0 (base UIEffector)
 ??_7UILocationEffector@@6BUINotification@@@	0x015FD5F8	vtable of UILocationEffector at offset 0x40 (base UINotification)

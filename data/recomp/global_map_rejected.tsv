@@ -1,4 +1,5 @@
 symbol	va	reason
-?cms_kill@AlterResult@@2MB	0x019459BC	ours starts non-zero, the original as zero, and a single vote
 ?ms_crossFadeEnabled@DetailAppearanceNamespace@@3_NA	0x0188F7B2	ours starts as zero, the original does not
 ?ms_processMessagePump@OsNamespace@@3_NA	0x018AD8C4	ours starts as zero, the original does not
+?ms_showWaypointArrowsOnscreen@?A0xdfa4f252@@3_NA	0x0189EF40	ours starts as zero, the original does not
+?ms_useWaypointMonitor@?A0xdfa4f252@@3_NA	0x0189EF2A	ours starts as zero, the original does not

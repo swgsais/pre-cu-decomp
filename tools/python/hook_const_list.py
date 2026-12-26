@@ -29,8 +29,8 @@ TYPES=(r'V\?\$basic_string@DV\?\$char_traits@D@_STL@@V\?\$allocator@D@2@@_STL@@'
 TYPE_RE=re.compile(r'@@[0-3](?:'+'|'.join(TYPES)+r')B$')
 PURE=re.compile(r'^(\?\?[01]\?\$basic_string@|\?\?[01]\?\$_String_base@|\?\?0\?\$_STLP_alloc_proxy@|\?_M_range_initialize@\?\$basic_string@|\?_M_allocate_block@\?\$_String_base@|\?_M_throw_length_error@|\?_M_allocate@\?\$__node_alloc@|\?_M_deallocate@\?\$__node_alloc@|'
                 r'\?\?[01]StringId@@|\?updateHash@UILowerString@@|\?install@UILowerString@@|\?\?0Vector@@|\?\?0Vector2d@@|\?\?0VectorArgb@@|\?\?0PackedArgb@@|\?\?0UIColor@@|'
-                r'\?narrowToWide@Unicode@@|\?\?2@YAPAXI|\?\?3@YAXPAX|_atexit$|__ftol2|__CI|_memcpy$|_memset$|_strlen$|_wcslen$|__real@|__fltused|\?\?__F|\$T\d|__ehfuncinfo|__unwindfunclet|__ehhandler|___CxxFrameHandler|___security_cookie|@__security_check_cookie)')
-defs=collections.Counter(); good=collections.Counter(); why={}
+                r'\?allocate@\?\$__node_alloc@|\?allocate@\?\$allocator@[D_]S?@_STL@@|\?narrowToWide@Unicode@@|\?\?2@YAPAXI|\?\?3@YAXPAX|_atexit$|__ftol2|__CI|_memcpy$|_memmove$|_memset$|_strlen$|_wcslen$|__real@|__fltused|\?\?__F|\$T\d|__ehfuncinfo|__unwindfunclet|__ehhandler|___CxxFrameHandler|___security_cookie|@__security_check_cookie)')
+defs=collections.Counter(); why={}; copies=collections.defaultdict(list); hasinit=set()
 for mname,body in H.members(LIB):
     p=H.parse_obj(body)
     if not p: continue
@@ -40,11 +40,12 @@ for mname,body in H.members(LIB):
     init={}
     for s in syms:
         if s and s[2]>0 and s[0].startswith('??__E') and s[0].endswith('@@YAXXZ') and raw[s[2]-1][9]&0x20: init[s[0][5:-7]]=s[2]-1
+    hasinit|=set(init)
     for s in syms:
         if not s or s[2]<=0 or s[4] not in (2,3): continue
         name=s[0]; ch=raw[s[2]-1][9]
         if ch&0x20 or not ch&0x80000000 or not name.startswith('?') or not TYPE_RE.search(name): continue
-        defs[name]+=1; ok=True
+        defs[name]+=1; others=set()
         if name in init:
             r=raw[init[name]]
             for k in range(r[7]):
@@ -54,9 +55,19 @@ for mname,body in H.members(LIB):
                 n=t2[0]
                 if n==name or n.startswith('??_C@') or PURE.match(n): continue
                 if t2[2]>0 and (n.startswith(('.','$')) or n=='') and not raw[t2[2]-1][9]&0x80000020: continue   # read-only data of this file
-                ok=False; why.setdefault(name,n); break
-        if ok: good[name]+=1
-keep=sorted(n for n in defs if good[n]==defs[n])
+                others.add(n)
+        copies[name].append(others)
+# A constant may also be initialised from another listed constant, when that one has no dynamic
+# initialiser of its own: it then holds its value before any initialiser runs, so the order of
+# initialisers cannot change the result.
+keep={n for n in defs if not any(copies[n])}
+while True:
+    more={n for n in defs if n not in keep and all(o in keep and o not in hasinit for c in copies[n] for o in c)}
+    if not more: break
+    keep|=more
+for n in defs:
+    if n not in keep: why[n]=sorted(o for c in copies[n] for o in c if not (o in keep and o not in hasinit))[0]
+keep=sorted(keep); good={n:(defs[n] if n in keep else 0) for n in defs}
 open(OUT,'w',newline='\n').write('\n'.join(keep)+'\n')
 if len(sys.argv)>3:
     with open(sys.argv[3],'w',newline='\n',encoding='utf-8') as f:

@@ -40,7 +40,13 @@ def tsize(name):      # size of a variable of a built-in type, from its decorate
     return TSIZE[m.group(1)] if m else 0x4000
 rows=[(G[s],4 if s in VT else min(nxt[a]-a,tsize(s)),a,s) for a,s in A if s in G]
 rows.sort(); drop=set()
+# The flag word of a function's local statics is four bytes in our build and one byte in the
+# original (ClientObject::getDescriptionStringId: flag byte 0x0191346C, the bool ms_viewer at
+# 0x0191346D). Our code reads and writes four bytes there and changes bit 0 to 7 only, so for the
+# overlap test the word counts as one byte.
+GUARD=re.compile(r'^\?\$S\d+@')
 for (v0,z0,_,s0),(v1,_,_,s1) in zip(rows,rows[1:]):
+    if GUARD.match(s0): z0=1
     if v1<v0+z0 and s0 not in VT and s1 not in VT:
         # two symbols on overlapping original bytes: a symbol placed by hand wins, else trust neither
         if (s0 in MAN)!=(s1 in MAN): drop.add(s1 if s0 in MAN else s0)

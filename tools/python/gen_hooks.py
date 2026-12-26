@@ -178,6 +178,7 @@ def main():
 
     # overloads paired by argument bytes (hook_overload_pairs.py): original va -> library symbol
     ovl = {}
+    manual = {}   # pair_manual.tsv rows: symbol -> original va
     # pair_manual.tsv: hand-placed pairs, one evidence note per row. They win over the computed ones.
     # overload_match.tsv (hook_overload_match.py) pairs what argument bytes cannot tell apart, by
     # the texts, functions and data both sides refer to. It comes last, so it never replaces a row.
@@ -190,6 +191,8 @@ def main():
             c = line.split('\t')
             if len(c) >= 2 and c[1] in have:
                 ovl.setdefault(int(c[0], 16), c[1])
+                if op.endswith('pair_manual.tsv'):
+                    manual[c[1]] = int(c[0], 16)
 
     # pairs found by call-site votes (hook_call_pairs.py): kind `hook` resolves a registry row like
     # an overload pair, `reverse` only sends calls to the original, `bind` is for symbols the
@@ -204,11 +207,29 @@ def main():
                 continue
             if c[2] == 'bind':
                 callbind[c[1]] = int(c[0], 16)
+            elif c[1] in manual or int(c[0], 16) in manual.values():
+                continue   # a hand-placed pair wins over call-site votes
             elif c[1] in have:
                 if c[2] == 'hook':
                     ovl.setdefault(int(c[0], 16), c[1])
                 else:
                     callrev[c[1]] = int(c[0], 16)
+
+    # a hand-placed pair for a symbol the library does not define (its source is not in the build)
+    # binds the unresolved reference to the original, like a call-site `bind` row, and wins over it
+    op = os.path.join(REPO, 'data', 'recomp', 'pair_manual.tsv')
+    if os.path.exists(op):
+        have = set(syms)
+        for line in open(op, encoding='utf-8').read().splitlines()[1:]:
+            c = line.split('\t')
+            if len(c) >= 2 and c[1] not in have:
+                callbind[c[1]] = int(c[0], 16)
+
+    # a hand-placed pair on a row that is only named still sends calls to the original
+    regvas = {int(r['va'], 16) for r in reg}
+    for sym, va in manual.items():
+        if va not in regvas:
+            callrev[sym] = va
 
     # every rebuilt function with exactly one registry row and one library symbol; hook_safety.py
     # treats these as boundaries, and the DLL sends the ones that are not hooked back to the original

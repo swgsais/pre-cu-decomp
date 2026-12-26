@@ -20,9 +20,14 @@ not. In every stage the original's addresses that hold text are left out (this c
 string literals in writable data), and a mapping is dropped when the initial values rule it
 out: ours zero and the original not, or two different values on a single vote. Dropped rows go
 to <out>_rejected.tsv.
+A guard stage runs before the third: the flag word that guards a function's local statics
+(`?$S<n>@...`, one bit per static, compiled with /Zc:threadSafeInit- as the original was) maps to
+the original's flag word when both functions hold the same number of such words in the same
+order and test and set the same bits in each. The statics of such a function then map by their
+position in it on a single vote.
 Rows are inferred, not observed: see docs/findings/2026-12-26-data-binding.md.
 """
-import sys,struct,collections,csv,pefile,capstone
+import sys,struct,collections,csv,pefile,capstone,re
 from capstone import x86 as X
 import os; sys.path.insert(0,os.path.dirname(os.path.abspath(__file__))); import hook_safety as H
 EXE,LIB,OUT=sys.argv[1:4]
@@ -93,7 +98,6 @@ def libsig(code,at):
                 if o.type==X.X86_OP_IMM: adduse(out,at[ins.address+e.imm_offset],ins,o); break
     return out
 # library: function section -> ordered data relocations
-import re
 TSIZE={'_N':1,'D':1,'E':1,'C':1,'F':2,'G':2,'H':4,'I':4,'J':4,'K':4,'M':4,'N':8,'_J':8,'_K':8,'W4':4,'P':4,'Q':4}
 def tsize(name):
     """size of a variable of a built-in type, from its decorated name; None for classes"""
@@ -111,7 +115,8 @@ def badvalue(n,v,multi):
     if not lz and not oz and any(lb[i]!=ob[i] for i in idx) and not multi: return 'different initial value and a single vote'
     if not lz and oz and not multi and tsize(n): return 'ours starts non-zero, the original as zero, and a single vote'
     return None
-F={}; ddef=set(); allobj=0; LSIG={}; LINIT={}
+F={}; ddef=set(); allobj=0; LSIG={}; LINIT={}; SDEF=collections.Counter()
+GRE=re.compile(r'^\?\$S\d+@'); LCODE={}   # LCODE: functions that use a local-static guard word
 for mname,body in H.members(LIB):
     p=H.parse_obj(body)
     if not p: continue
@@ -122,10 +127,14 @@ for mname,body in H.members(LIB):
     for s in syms:
         if not s: continue
         name,value,sect,typ,cls=s
-        if sect>0 and cls==2:
+        # File-private data (storage class 3: anonymous namespaces, statics of a function) counts too,
+        # as long as its decorated name is defined in one object only (checked after the loop).
+        priv=sect>0 and cls==3 and name.startswith('?') and not raw[sect-1][9]&0x20 and raw[sect-1][9]&0x80000000
+        if priv: SDEF[name]+=1
+        if sect>0 and (cls==2 or priv):
             ch=raw[sect-1][9]
             if ch&0x20: code[sect]=name
-            elif ch&0x80000000: ddef.add(name)
+            elif ch&0x80000000 and not priv: ddef.add(name)
             if not ch&0x20 and name not in LINIT:
                 _,_,_,rawsz,rawptr,relptr,_,nrel,_,_=raw[sect-1]
                 nxt=min([x[1] for x in syms if x and x[2]==sect and x[1]>value]+[rawsz])
@@ -151,6 +160,10 @@ for mname,body in H.members(LIB):
         if rl:
             start=[v for nm,v,sc,_,cl in (x for x in syms if x) if nm==name and sc==sect][0]
             LSIG[name]=libsig(body[rawptr+start:rawptr+rawsz],{off-start:(n,add) for off,n,_,add in rl})
+            if any(GRE.match(n) for _,n,_,_ in rl):
+                LCODE[name]=(body[rawptr+start:rawptr+rawsz],{off-start:(n,add) for off,n,_,add in rl if GRE.match(n)})
+ddef|={n for n,k in SDEF.items() if k==1 and n not in ddef}
+print('file-private data symbols',sum(1 for k in SDEF.values() if k==1),'ambiguous',sum(1 for k in SDEF.values() if k>1))
 def isdata(n,sect):
     if not n.startswith('?') or n.startswith(('??_C@','??_7','??_R','??_8','??_E','??_G')): return False
     return n in ddef or (sect<=0 and H.is_undefined_data(n))
@@ -211,8 +224,87 @@ for n,sets in use.items():
 d2=collections.Counter(v for v,_,_ in M2.values())
 M2={n:t for n,t in M2.items() if d2[t[0]]==1}
 print('second stage mapped',len(M2))
+# Guard stage: the flag words of local statics.
+HI={X.X86_REG_AH,X.X86_REG_BH,X.X86_REG_CH,X.X86_REG_DH}
+FLOW={capstone.CS_GRP_JUMP,capstone.CS_GRP_CALL,capstone.CS_GRP_RET}
+def bitop(ins,shift=0,consts={}):
+    """the single bit a `test` or `or` works on, else None. The bit is an immediate, or sits in a
+    register loaded with a constant just before (`mov al, 1` / `test al, cl` / `or dl, al`)."""
+    if ins.id not in (X.X86_INS_TEST,X.X86_INS_OR) or len(ins.operands)!=2: return None
+    a,b=ins.operands
+    if b.type==X.X86_OP_IMM: m=b.imm&0xffffffff; r=a
+    elif b.type==X.X86_OP_REG and b.reg in consts: m=consts[b.reg]; r=b
+    elif a.type==X.X86_OP_REG and a.reg in consts and b.type==X.X86_OP_REG and ins.id==X.X86_INS_TEST: m=consts[a.reg]; r=a
+    else: return None
+    if r.type==X.X86_OP_REG and r.reg in HI: m<<=8
+    m<<=shift
+    return (ins.id==X.X86_INS_TEST,m) if m and m&(m-1)==0 else None
+def guards(seq):
+    """seq: [(instruction, key or None)], key names the flag word the instruction refers to (with
+    a byte offset). Ordered {word: (bits tested, bits set)}."""
+    out={}; cs=[]; cur={}
+    for ins,key in seq:           # registers that hold a constant before each instruction
+        cs.append(dict(cur))
+        if FLOW.intersection(ins.groups):
+            if ins.id==X.X86_INS_JMP or not capstone.CS_GRP_JUMP in ins.groups: cur={}   # a conditional jump falls through with the registers as they are
+        elif ins.operands and ins.operands[0].type==X.X86_OP_REG and ins.id not in (X.X86_INS_TEST,X.X86_INS_CMP,X.X86_INS_PUSH):
+            o=ins.operands
+            if ins.id==X.X86_INS_MOV and o[1].type==X.X86_OP_IMM: cur[o[0].reg]=o[1].imm&0xffffffff
+            else: cur.pop(o[0].reg,None)
+    for i,(ins,key) in enumerate(seq):
+        if key is None: continue
+        word,off=key; t=out.setdefault(word,(set(),set()))
+        b=bitop(ins,8*off,cs[i])
+        if b: t[0 if b[0] else 1].add(b[1]); continue
+        if ins.id!=X.X86_INS_MOV or len(ins.operands)!=2: t[0].add(None); continue   # used some other way
+        if ins.operands[0].type==X.X86_OP_REG:      # read: a test follows before the next branch
+            for j in range(i+1,min(i+9,len(seq))):
+                a=seq[j][0]; b=bitop(a,8*off,cs[j])
+                if b and b[0] and a.operands[0].type==X.X86_OP_REG: t[0].add(b[1])
+                if FLOW.intersection(a.groups): break
+        elif ins.operands[0].type==X.X86_OP_MEM:    # write: an or came before it
+            for j in range(i-1,max(-1,i-9),-1):
+                a=seq[j][0]
+                if FLOW.intersection(a.groups): break
+                b=bitop(a,8*off,cs[j])
+                if b and not b[0] and a.operands[0].type==X.X86_OP_REG: t[1].add(b[1]); break
+    return out
+def oguards(va):
+    seq=[]
+    for ins in md.disasm(pe.get_data(va-base,sizes[va]),va):
+        if ins.id==X.X86_INS_INT3: break
+        key=None
+        for o in ins.operands:
+            if o.type==X.X86_OP_MEM and o.mem.base==0 and o.mem.index==0 and inw(o.mem.disp&0xffffffff): key=(o.mem.disp&0xffffffff,0)
+        seq.append((ins,key))
+    g=guards(seq)
+    return [(w,frozenset(t)) for w,(t,r) in g.items() if t and t==r and None not in t]
+def lguards(name):
+    code,at=LCODE[name]; seq=[]
+    for ins in md.disasm(code,0):
+        e=ins.encoding; key=None
+        if e.disp_offset and ins.address+e.disp_offset in at:
+            n,add=at[ins.address+e.disp_offset]
+            if 0<=add<4: key=(n,add)
+        seq.append((ins,key))
+    return [(w,frozenset(t)) for w,(t,r) in guards(seq).items() if t and t==r and None not in t],len({n for n,_ in at.values()})
+gv=collections.defaultdict(collections.Counter); GOK=set(); gseen=0
+for va,name,O,U in PAIRS:
+    if name not in LCODE: continue
+    gseen+=1
+    lg,nwords=lguards(name); og=oguards(va)
+    if os.environ.get('GDBG') and os.environ['GDBG'] in name: print('GDBG',name[:60],hex(va),nwords,[(n[:12],sorted(t)) for n,t in lg],[(hex(v),sorted(t)) for v,t in og])
+    if len(lg)!=nwords or len(lg)!=len(og) or any(a[1]!=b[1] for a,b in zip(lg,og)): continue
+    GOK.add(name)
+    for (n,_),(v,_) in zip(lg,og): gv[n][v]+=1
+MG={}
+for n,c in gv.items():
+    if len(c)==1 and not badvalue(n,next(iter(c)),False): MG[n]=next(iter(c))
+dg=collections.Counter(MG.values()); known=set(M.values())|{t[0] for t in M2.values()}
+MG={n:v for n,v in MG.items() if dg[v]==1 and v not in known}
+print('guard stage: functions with a guard word',gseen,'agreeing',len(GOK),'guard words mapped',len(MG))
 # Third stage: stretches between mapped symbols.
-K=dict(M); K.update({n:t[0] for n,t in M2.items()})
+K=dict(M); K.update({n:t[0] for n,t in M2.items()}); K.update(MG)
 mp=os.path.join(os.path.dirname(OUT) or '.','global_manual.tsv')
 if os.path.exists(mp):
     for l in open(mp,encoding='utf-8').read().splitlines()[1:]:
@@ -233,13 +325,14 @@ def samesig(name,va,n,add,v):
     a=LSIG.get(name,{}).get((n,add)); b=OSIG.get((va,v))
     return a is not None and b is not None and a==b
 for rnd in range(8):
-    v3=collections.defaultdict(collections.Counter); alone=set()
+    v3=collections.defaultdict(collections.Counter); alone=set(); own=set()
     for va,name,O,U in PAIRS:
         for os_,us in stretches(O,U):
             for (n,add),v in zip(us,os_):
                 if samesig(name,va,n,add,v):
                     v3[n][v-add]+=1
                     if len(us)==1: alone.add((n,v-add))
+                    if name in GOK and '??'+name[1:] in n: own.add((n,v-add))
                 else: v3[n][None]+=1
     new={}
     for n,c in v3.items():
@@ -247,6 +340,7 @@ for rnd in range(8):
         if v is None: continue
         if k>=2 and k>=0.8*sum(c.values()): new[n]=(v,'%d of %d stretch votes'%(k,sum(c.values())),True)
         elif k==1 and len(c)==1 and (n,v) in alone: new[n]=(v,'one vote, the only unknown between mapped symbols',False)
+        elif k==1 and len(c)==1 and (n,v) in own: new[n]=(v,'one vote by position in its own function, whose guard bits agree',False)
     d=collections.Counter(t[0] for t in new.values())
     new={n:t for n,t in new.items() if d[t[0]]==1 and t[0] not in taken}
     for n,(v,why,multi) in list(new.items()):
@@ -255,6 +349,24 @@ for rnd in range(8):
     print('third stage round',rnd,'new',len(new))
     if not new: break
     M3.update({n:t[:2] for n,t in new.items()}); K.update({n:t[0] for n,t in new.items()}); taken|={t[0] for t in new.values()}
+# A hand-placed symbol keeps its hand-placed address, and one address goes to one symbol:
+# the bind step drops every symbol of a shared address, so a weak wrong vote would unbind
+# a strong right one. Keep the claimant with at least three times the votes, else none.
+MAN={}
+if os.path.exists(mp):
+    for l in open(mp,encoding='utf-8').read().splitlines()[1:]:
+        c=l.split('\t')
+        if len(c)>1 and c[1].startswith('0x'): MAN[c[0]]=int(c[1],16)
+DROP={n for n,v in M.items() if n in MAN and MAN[n]!=v}
+byaddr=collections.defaultdict(list)
+for n,v in M.items():
+    if n not in DROP: byaddr[v].append(n)
+for v,ns in byaddr.items():
+    if len(ns)>1:
+        ns.sort(key=lambda n:-votes[n][v])
+        DROP.update(ns[1:] if votes[ns[0]][v]>=3*votes[ns[1]][v] else ns)
+print('dropped: hand-placed elsewhere or weaker claimant of a shared address',len(DROP))
+for n in DROP: del M[n]
 one=0
 with open(OUT,'w',newline='\n') as f:
     f.write('symbol\tva\tstrong\tother_strong\tweak_agree\n')
@@ -266,6 +378,8 @@ with open(OUT,'w',newline='\n') as f:
         if k==1 and len(c)==1 and weak[n][v]>=1 and n not in M2 and n not in M3 and v not in taken and not badvalue(n,v,False): f.write('%s\t0x%08X\t1\t0\t%d\n'%(n,v,weak[n][v])); one+=1
     for n,(v,k,t) in sorted(M2.items(),key=lambda x:x[1]):
         f.write('%s\t0x%08X\t%d\t0\tshared by %d of %d users\n'%(n,v,max(k,2),k,t))
+    for n,v in sorted(MG.items(),key=lambda x:x[1]):
+        f.write('%s\t0x%08X\t2\t0\tguard word: same count, order and bits as the original function\n'%(n,v))
     for n,(v,why) in sorted(M3.items(),key=lambda x:x[1]):
         f.write('%s\t0x%08X\t2\t0\t%s\n'%(n,v,why))
 print('mapped strong',len(M),'single vote with weak support',one,'symbols with any vote',len(votes),'distinct data symbols',len({n for _,_,_,U in PAIRS for n,_ in U}))

@@ -16,8 +16,15 @@ calls into one add (a larger N) but never cleans less than one call pushed.
 Inferred per library symbol: the argument bytes of its undecorated signature, plus 4 when it
 returns a class by value. A signature with a class passed by value or `...` is not counted.
 
-The clean-up alone proves a mismatch only one way. A smaller N than the signature is certain
-(nothing cleans less than it pushed). A larger N can be two clean-ups folded together, so then
+The clean-up alone proves a mismatch only one way. A larger N can be two clean-ups folded
+together. A smaller N can be a partial clean-up: when the next call takes an object by value the
+compiler leaves some of the old argument bytes in place and builds the object in them
+(0x00A2C4F8 cleans 4 of the 16 bytes it pushed). So one site that cleans exactly what the
+signature takes can be a true clean-up or a folded one (8 + 4). The original function decides:
+with a standard frame, when it never touches the last argument slot of our signature and two or
+more sites clean less, the pair is `shifted`; when it does touch that slot the pair is `same`.
+Without a standard frame a site that cleans exactly the signature settles it as `same`, and two
+or more sites that agree on less, with none exact, as `shifted`. For a larger N
 the original function itself is read: with a standard frame (push ebp; mov ebp, esp) an access
 to [ebp+8+signature bytes] or beyond is an argument our signature does not have.
 
@@ -53,6 +60,7 @@ def psize(t):
 def argbytes(sym):
     u=und(sym)
     if not u or '__cdecl' not in u: return None
+    if '*__cdecl ' in u or u.count('__cdecl ')>1 and '(__cdecl*' in u.split('__cdecl ')[0]: return None   # returns a function pointer: the last (...) is not its own list
     m=re.search(r'__cdecl [^(]*?(?:operator\(\))?\(',u)
     i=u.rfind('(') if u.endswith(')') else None
     # the parameter list is the last top-level (...) group
@@ -106,6 +114,18 @@ def reads_beyond(va,sig):
         for op in ins.operands:
             if op.type==X.X86_OP_MEM and op.mem.base==X.X86_REG_EBP and op.mem.index==0 and 8+sig<=op.mem.disp<0x400: return True
     return False
+def uses_last(va,sig):
+    """True/False: the original, with a standard frame, touches the last 4-byte argument slot of
+    our signature ([ebp+8+sig-4 .. +3], an address of it included). None when it cannot be told."""
+    if va not in sizes or sig<4: return None
+    code=pe.get_data(va-base,sizes[va])
+    if code[:3]!=b'\x55\x8b\xec': return None
+    for ins in md.disasm(code,va):
+        if ins.id==X.X86_INS_INT3: break
+        if ins.id==X.X86_INS_AND and ins.operands[0].type==X.X86_OP_REG and ins.operands[0].reg==X.X86_REG_ESP: return None
+        for op in ins.operands:
+            if op.type==X.X86_OP_MEM and op.mem.base==X.X86_REG_EBP and op.mem.index==0 and 8+sig-4<=op.mem.disp<8+sig: return True
+    return False
 rows=[]; c=collections.Counter()
 for a,ns in sorted(P.items()):
     for n in ns:
@@ -116,8 +136,11 @@ for a,ns in sorted(P.items()):
         if not obs and not beyond: c['no site']+=1; continue
         lo=min(obs) if obs else -1
         if beyond: v='shifted'
-        elif lo==e or (e==0 and SITES[a].get(-1,0)>0): v='same'   # no arguments: no add of its own, a later add belongs to an earlier call
-        elif lo<e: v='shifted' if obs[lo]>=MINSITES else 'different'
+        elif e==0 and SITES[a].get(-1,0)>0: v='same'
+        elif lo==e: v='same'
+        elif lo<e and obs[lo]>=MINSITES and (uses_last(a,e) is False or (uses_last(a,e) is None and e not in obs)): v='shifted'
+        elif e in obs: v='same'   # no arguments: no add of its own, a later add belongs to an earlier call
+        elif lo<e: v='different'
         else: v='different'
         c[v]+=1
         rows.append((v,a,R.get(a,''),n,e,lo,obs.get(lo,0),sum(obs.values()),'reads beyond the signature' if beyond else ''))

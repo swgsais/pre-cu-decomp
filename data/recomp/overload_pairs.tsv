@@ -600,6 +600,9 @@ va	symbol	evidence
 0x00B85110	?getContents@?$SphereTreeNode@PBVChunk@ProceduralTerrainAppearance@@VChunkSphereExtentAccessor@ServerProceduralTerrainAppearance@@@@AAEXAAV?$vector@PBVChunk@ProceduralTerrainAppearance@@V?$allocator@PBVChunk@ProceduralTerrainAppearance@@@_STL@@@_STL@@@Z	only member of its name group with ret 4
 0x00B8D390	??0Thread@@QAE@XZ	only member of its name group with ret 0
 0x00B8D450	??0Thread@@QAE@ABV?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@@Z	only member of its name group with ret 4
+0x00B948E0	??0WearableEntry@@QAE@ABV?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@HABVNetworkId@@H@Z	only member of its name group with ret 16
+0x00B949D0	??0WearableEntry@@QAE@XZ	only member of its name group with ret 0
+0x00B94AD0	??0WearableEntry@@QAE@ABV0@@Z	only member of its name group with ret 4
 0x00B95000	?stripSpecificPathAndExt@FileName@@QAEXW4Path@1@@Z	only member of its name group with ret 4
 0x00B95160	?stripSpecificPathAndExt@FileName@@SAXW4Path@1@PADH@Z	only member of its name group with ret 0
 0x00B96100	?getNumberOfObjects@InteriorLayoutReaderWriter@@QBEHABVCrcString@@@Z	only member of its name group with ret 4

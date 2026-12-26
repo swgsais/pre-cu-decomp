@@ -18,3 +18,32 @@ va	symbol	evidence
 0x0118C5E0	?localize@StringId@@QBE?AV?$basic_string@_SV?$char_traits@_S@_STL@@V?$allocator@_S@2@@_STL@@ABV?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@3@@Z	ret 8; fills the function static at 0x01998CD0 and returns a copy through the hidden pointer
 0x00ACB270	??0GameNetworkMessage@@QAE@ABV?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@@Z	inserts a copy of its string argument into the name table 0x0194643C; the CrcString and ReadIterator constructors are paired elsewhere
 0x00ACB880	??0GameNetworkMessage@@QAE@ABV0@@Z	copies the byte stream of its argument (ByteStream copy constructor 0x0118AE30); ret 4
+0x007626E0	?fetch@ShaderImplementationPassVertexShader@@SAPBV1@PBD@Z	one argument: pushes 1 and calls 0x00762700 (0x007626E6)
+0x00762700	?fetch@ShaderImplementationPassVertexShader@@CAPBV1@PBD_N@Z	called by 0x007626E0 with (name, true); the call-site vote had put it on 0x007626E0 because our one-argument wrapper is inlined into its callers
+0x0096C600	?setPopup@CuiRadialMenuManager@@CAXPAVUIPopupMenu@@@Z	original takes one argument (argsig); later default argument split off
+0x00895D40	?createMessageBox@CuiMessageBox@@SAPAV1@ABV?$basic_string@_SV?$char_traits@_S@_STL@@V?$allocator@_S@2@@_STL@@W4GenericButtonType@1@P6AXABV1@@Z_N4@Z	original takes five arguments; later default argument split off
+0x008B0AE0	?localizeSkillName@CuiSkillManager@@SA_NABV?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@AAV?$basic_string@_SV?$char_traits@_S@_STL@@V?$allocator@_S@2@@3@@Z	original takes two arguments; later default argument split off
+0x008E7550	?setResponses@CuiConversationManager@@SAXABV?$vector@V?$basic_string@_SV?$char_traits@_S@_STL@@V?$allocator@_S@2@@_STL@@V?$allocator@V?$basic_string@_SV?$char_traits@_S@_STL@@V?$allocator@_S@2@@_STL@@@2@@_STL@@@Z	original takes one argument; later default argument split off
+0x004FAAC0	?formatAttributes@ObjectAttributeManager@@SA_NABVNetworkId@@AAV?$basic_string@_SV?$char_traits@_S@_STL@@V?$allocator@_S@2@@_STL@@_N@Z	original takes three arguments (id, text, minimal)
+0x004FAC50	?formatAttributes@ObjectAttributeManager@@SAXABV?$vector@U?$pair@V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@V?$basic_string@_SV?$char_traits@_S@_STL@@V?$allocator@_S@2@@2@@_STL@@V?$allocator@U?$pair@V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@V?$basic_string@_SV?$char_traits@_S@_STL@@V?$allocator@_S@2@@2@@_STL@@@2@@_STL@@AAV?$basic_string@_SV?$char_traits@_S@_STL@@V?$allocator@_S@2@@3@_N@Z	original takes three arguments (attribute vector, text, minimal)
+0x004FAAF0	?formatAttributesIfNewer@ObjectAttributeManager@@SA_NABVNetworkId@@AAV?$basic_string@_SV?$char_traits@_S@_STL@@V?$allocator@_S@2@@_STL@@_NAAH@Z	original takes four arguments
+0x004FB2F0	?formatDescription@ObjectAttributeManager@@SA_NABVNetworkId@@AAV?$basic_string@_SV?$char_traits@_S@_STL@@V?$allocator@_S@2@@_STL@@11_N@Z	original takes five arguments
+0x004FB320	?formatDescriptionIfNewer@ObjectAttributeManager@@SA_NABVNetworkId@@AAV?$basic_string@_SV?$char_traits@_S@_STL@@V?$allocator@_S@2@@_STL@@11_NAAH@Z	original takes six arguments
+0x00562680	?internalCollideClosestObject@ClientWorld@@CA_NGHABVVector@@0PBVObject@@ABVCollideParameters@@AAVCollisionInfo@@@Z	original takes seven arguments, no exclude function
+0x008C7340	?cycleTargetsForPlayer@CuiCombatManagerNamespace@@YAABVCachedNetworkId@@P6A_NPBVObject@@0@ZP6APAV3@ABUTargetResult@1@@Z@Z	original takes two arguments
+0x00B53BC0	?setRegionOfInfluenceEnabled@ObjectWatcherListNamespace@@YAXQBVObject@@_N@Z	original takes two arguments, no skip-cell flag
+0x00647FE0	?getSaddleObjectFromMount@SaddleManager@@SAPAVObject@@AAV2@@Z	first of the two overloads in source order; the unit is not in the build
+0x00648080	?getSaddleObjectFromMount@SaddleManager@@SAPBVObject@@ABV2@@Z	called from the const CreatureObject::getMaximumTurnRate at 0x004317B2
+0x00B949D0	??0WearableEntry@@QAE@XZ	default constructor, called by AutoDeltaVector<WearableEntry>::unpack at 0x004417B3
+0x00B94AD0	??0WearableEntry@@QAE@ABV0@@Z	copy constructor, called at 0x00441831
+0x00B94BC0	??4WearableEntry@@QAEAAV0@ABV0@@Z	assignment, third in source order
+0x00445C20	??1WearableEntry@@QAE@XZ	destructor
+0x00B94C60	?get@Archive@@YAXAAVReadIterator@1@AAVWearableEntry@@@Z	reads four fields, called at 0x0044180D
+0x00B94CA0	?put@Archive@@YAXAAVByteStream@1@ABVWearableEntry@@@Z	writes four fields
+0x008E7CA0	?setTarget@CuiConversationManager@@SAXABVNetworkId@@I@Z	original takes two arguments (cdecl, no sound effect); reads [ebp+8] and [ebp+0xC] only
+0x008E7E30	?onServerStopConversing@CuiConversationManager@@SAXABVNetworkId@@@Z	original takes one argument; calls setTarget with two at 0x008E7F5B
+0x008C9910	?getConMessage@CuiCombatManager@@SA_NABVCreatureObject@@AAV?$basic_string@_SV?$char_traits@_S@_STL@@V?$allocator@_S@2@@_STL@@@Z	two arguments; forwards to 0x008C9940
+0x008C9940	?getConMessage@CuiCombatManager@@SA_NABVCreatureObject@@AAUUIColor@@PAV?$basic_string@_SV?$char_traits@_S@_STL@@V?$allocator@_S@2@@_STL@@@Z	three arguments: reads [ebp+8], [ebp+0xC] (colour) and [ebp+0x10] (message pointer)
+0x0110CA70	?Center@UIWidget@@QAEXXZ	no arguments: plain ret, reads only this
+0x00655170	?getContainedByObject@ContainerInterface@@SAPAVObject@@AAV2@@Z	first of the two overloads in header order; both bodies are the same; the unit is not in the build
+0x00655190	?getContainedByObject@ContainerInterface@@SAPBVObject@@ABV2@@Z	second overload
