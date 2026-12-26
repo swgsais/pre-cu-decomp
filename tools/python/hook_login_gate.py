@@ -25,13 +25,14 @@ def main():
     ap.add_argument('--wait', type=float, default=70); ap.add_argument('--no-hooks', action='store_true'); ap.add_argument('--crash-oracle', action='store_true'); ap.add_argument('--advance', action='store_true', help='press Enter on the galaxy list, then wait 15 s')
     ap.add_argument('--no-focus', action='store_true', help='do not touch the keyboard, mouse or foreground window')
     ap.add_argument('--launcher', default=LAUNCHER, help='launcher built next to the DLL to test')
+    ap.add_argument('--allow-file', default=os.path.join(REPO, 'data', 'recomp', 'hook_allow.txt'), help='hooks to enable (default: the committed allow list)')
     ap.add_argument('--shots', default='', help='with --no-focus: folder that receives a capture at each step')
     ap.add_argument('--control', default='', help='capture of an unhooked run at the same step; the figure on the creation screen must look alike')
     ap.add_argument('--control-max', type=float, default=15, help='largest mean grey-level difference that passes (idle pose about 9, missing figure about 36)')
     a = ap.parse_args()
     if a.no_focus and hv.client_pid('SWGEmu.exe'):
         raise SystemExit('SWGEmu.exe is already running; not touching it')
-    allow = [x for x in open(os.path.join(REPO, 'data', 'recomp', 'hook_allow.txt')).read().split()]
+    allow = [x for x in open(a.allow_file).read().split() if not x.startswith('#')]
     areas = {x for x in a.exclude_areas.split(',') if x}
     ex = {x.strip().upper().removeprefix('0X') for x in open(a.exclude_file).read().split()} if a.exclude_file else set()
     area = {}

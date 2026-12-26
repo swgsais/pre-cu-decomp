@@ -1,0 +1,29 @@
+#!/usr/bin/env python3
+"""List the rebuilt functions in the hook DLL that have a known original (reverse detours).
+
+usage: hook_rev_list.py <swgrecomp.map> <out> [all]   (run from the repository root)
+  <out>     lines "dll-rva original-va symbol"
+  <out>.rt  lines "dll-rva original-va": the file to name in SWGRECOMP_REV
+Needs build/hooks/pairs.txt (gen_hooks.py --pairs-only). Without `all`, pairs listed in
+data/recomp/pair_bad.txt are left out. See docs/findings/2026-12-26-reverse-detours.md.
+"""
+import sys,re,os
+mp,out=sys.argv[1],sys.argv[2]
+P={l.split()[1]:l.split()[0] for l in open('build/hooks/pairs.txt')}
+bad=set(open('data/recomp/pair_bad.txt').read().split()) if os.path.exists('data/recomp/pair_bad.txt') and 'all' not in sys.argv else set()
+A={}; base=None
+for l in open(mp,errors='replace'):
+    m=re.match(r' Preferred load address is ([0-9a-f]+)',l)
+    if m: base=int(m[1],16)
+    m=re.match(r' (\d{4}):[0-9a-f]{8}\s+(\S+)\s+([0-9a-f]{8}) ',l)
+    if m and m[1]=='0001': A.setdefault(int(m[3],16),[]).append(m[2])
+n=0; shared=0
+with open(out,'w') as f, open(out+'.rt','w') as g:
+    for a,ss in sorted(A.items()):
+        vs={P[s] for s in ss if s in P}
+        if not vs: continue
+        if len(vs)>1 or any(s not in P for s in ss if not s.startswith('_swg')) and len(ss)>1: shared+=1; continue
+        s=[s for s in ss if s in P][0]
+        if s in bad: continue
+        v=vs.pop()[2:]; f.write('%x %s %s\n'%(a-base,v,s)); g.write('%x %s\n'%(a-base,v)); n+=1
+print('reverse pairs',n,'shared address skipped',shared)

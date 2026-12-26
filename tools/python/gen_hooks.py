@@ -116,7 +116,7 @@ def main():
     safe_file = arg('--safe')
     safe = set(open(safe_file).read().split()) if safe_file else None
     pos = [a for i, a in enumerate(sys.argv[1:], 1)
-           if not a.startswith('--') and sys.argv[i - 1] not in ('--out', '--log')]
+           if not a.startswith('--') and sys.argv[i - 1] not in ('--out', '--log', '--safe')]
     libsyms, inv = pos[0], pos[1]
     os.makedirs(out, exist_ok=True)
 
@@ -155,6 +155,16 @@ def main():
     def in_denied_lib(row):
         parts = (row['unit'] or '').split('/')
         return 'library' in parts and parts[parts.index('library') + 1] in deny_libs
+
+    # every rebuilt function with exactly one registry row and one library symbol; hook_safety.py
+    # treats these as boundaries, and the DLL sends the ones that are not hooked back to the original
+    with open(os.path.join(out, 'pairs.txt'), 'w') as f:
+        for r in reg:
+            c = byname.get(r['name'])
+            if c and len(c) == 1 and rc[r['name']] == 1 and int(r['va'], 16) in sizes:
+                f.write('%s %s\n' % (r['va'], c[0]))
+    if '--pairs-only' in sys.argv:
+        return
 
     hooks, skipped = [], collections.Counter()
     for r in reg:

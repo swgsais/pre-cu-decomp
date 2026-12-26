@@ -37,6 +37,9 @@ runnable artifact so progress is measurable against the real client.
 1. **Global state split.** A detoured function that touches a static/global reads the
    recompiled copy, not the original. Hook only functions without global access first;
    bind globals to original VAs for the rest.
+   2026-12-26: rebuilt functions that are not hooked now jump to the original
+   (`docs/findings/2026-12-26-reverse-detours.md`), so only the hooked function itself must be
+   free of globals. Binding data symbols is still open.
 2. **Layout drift.** Seeded lineage headers differ from target layouts (see
    `lineage_headers.csv` `seed` rows). S2 layout asserts are needed before hooking D4-D7.
 3. **Compiler gap.** Target is an older MSVC with STLport; we build with v143. Behavior

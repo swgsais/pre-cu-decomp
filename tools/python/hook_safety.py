@@ -9,7 +9,12 @@ not define go to the original image (stubs) and end the walk.
 
 Reads the static library directly (needs /Gy: one COMDAT section per function).
 
-usage: hook_safety.py <lib> <out.txt>
+A rebuilt function that has a known original (a "pair", gen_hooks.py --pairs-only) is a
+boundary too: when it is not hooked itself, the DLL makes the rebuilt copy jump to the
+original (SWGRECOMP_REV), so a caller's walk ends there. Pairs listed in the optional
+bad file (different argument bytes) are not boundaries.
+
+usage: hook_safety.py <lib> <out.txt> [pairs.txt [bad-pairs.txt]]
   out.txt: one decorated symbol per line, `safe` functions only
 """
 import ctypes, struct, sys, collections
@@ -81,6 +86,11 @@ def parse_obj(b):
 
 def main():
     lib, out = sys.argv[1], sys.argv[2]
+    boundary = set()
+    if len(sys.argv) > 3:
+        boundary = {l.split()[1] for l in open(sys.argv[3]) if len(l.split()) > 1}
+        if len(sys.argv) > 4:
+            boundary -= set(open(sys.argv[4]).read().split())
     defsec = {}           # decorated name -> (obj id, section index)  (functions)
     sec_relocs = {}       # (obj id, section idx) -> list of target decorated names / section refs
     sec_info = {}         # (obj id, section idx) -> (name, characteristics)
@@ -147,6 +157,8 @@ def main():
             if STD_MARK in name and not name.startswith('??_C'):
                 bad = True
                 break
+            if name in boundary:
+                continue            # runs the original when not hooked itself
             if kind == 'sec':
                 if sec_info[tgt][1] & IMAGE_SCN_CNT_CODE:
                     if unsafe(tgt, stack):

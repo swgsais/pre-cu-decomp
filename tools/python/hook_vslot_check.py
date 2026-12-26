@@ -63,6 +63,7 @@ def run(doc, extract, columns):
     ap.add_argument('target'); ap.add_argument('dll'); ap.add_argument('map')
     ap.add_argument('--allow', help='only check the VAs in this file')
     ap.add_argument('--out', help='write every compared row as TSV')
+    ap.add_argument('--rev', help='check the pairs "dll-rva original-va" of this file, not the hook table')
     a = ap.parse_args()
 
     raw = open(a.target, 'rb').read()
@@ -79,11 +80,18 @@ def run(doc, extract, columns):
             syms.append(int(m.group(2), 16))
             if m.group(1) == '_swg_hook_table':
                 table = int(m.group(2), 16)
-    if table is None:
+    if table is None and not a.rev:
         raise SystemExit('_swg_hook_table not found in map')
     syms = sorted(set(syms))
-    count = struct.unpack('<I', dll.get_data(table - dbase, 4))[0]
-    pairs = struct.unpack('<%dI' % (2 * count), dll.get_data(table - dbase + 4, 8 * count))
+    if a.rev:
+        pairs = []
+        for l in open(a.rev):
+            c = l.split()
+            if len(c) >= 2:
+                pairs += [int(c[1], 16), dbase + int(c[0], 16)]
+    else:
+        count = struct.unpack('<I', dll.get_data(table - dbase, 4))[0]
+        pairs = struct.unpack('<%dI' % (2 * count), dll.get_data(table - dbase + 4, 8 * count))
 
     sizes = {int(r['va'], 16): int(r['size']) for r in
              csv.DictReader(open(os.path.join(REPO, 'data/target/functions.csv'), encoding='utf-8'))}

@@ -98,6 +98,66 @@ static bool contains(const VaList &l, unsigned va)
 	return false;
 }
 
+// SWGRECOMP_REV=<file>: pairs "dll-rva original-va" (hexadecimal) of rebuilt functions in this
+// DLL that have a known original. Every pair whose original is NOT hooked in this run gets the
+// opposite detour: the rebuilt copy jumps to the original. A live hook that calls such a function
+// then runs the original code on the original's globals, so only the hooked function itself has
+// to be free of global state (tools/python/hook_safety.py treats these pairs as boundaries).
+static unsigned g_revBuf[131072];
+static VaList g_rev = { g_revBuf, 0, false };
+static unsigned g_doneBuf[32768];
+static VaList g_done = { g_doneBuf, 0, false };
+
+static void loadPairs(const char *var, VaList &list, unsigned cap)
+{
+	char path[MAX_PATH];
+	path[0] = 0;
+	if (!GetEnvironmentVariableA(var, path, sizeof path) || !path[0]) return;
+	HANDLE f = CreateFileA(path, GENERIC_READ, FILE_SHARE_READ, 0, OPEN_EXISTING, 0, 0);
+	if (f == INVALID_HANDLE_VALUE) return;
+	list.active = true;
+	static char buf[1 << 21];
+	DWORD n = 0;
+	ReadFile(f, buf, sizeof buf - 1, &n, 0);
+	CloseHandle(f);
+	buf[n] = 0;
+	unsigned v = 0;
+	bool any = false;
+	for (const char *c = buf;; ++c)
+	{
+		char ch = *c;
+		int d = (ch >= '0' && ch <= '9') ? ch - '0' : (ch >= 'a' && ch <= 'f') ? ch - 'a' + 10 : (ch >= 'A' && ch <= 'F') ? ch - 'A' + 10 : -1;
+		if (d >= 0) { v = v * 16 + (unsigned)d; any = true; continue; }
+		if (any && list.n < cap) list.v[list.n++] = v;
+		v = 0; any = false;
+		if (!ch) break;
+	}
+}
+
+extern "C" IMAGE_DOS_HEADER __ImageBase;
+
+static void installReverse()
+{
+	loadPairs("SWGRECOMP_REV", g_rev, 131072);
+	if (!g_rev.active) return;
+	unsigned char *base = (unsigned char *)&__ImageBase;
+	unsigned done = 0, kept = 0;
+	for (unsigned i = 0; i + 1 < g_rev.n; i += 2)
+	{
+		unsigned va = g_rev.v[i + 1];
+		if (contains(g_done, va)) { ++kept; continue; }
+		unsigned char *p = base + g_rev.v[i];
+		DWORD old;
+		if (!VirtualProtect(p, 5, PAGE_EXECUTE_READWRITE, &old)) continue;
+		p[0] = 0xE9;
+		*(unsigned *)(p + 1) = va - (unsigned)(p + 5);
+		VirtualProtect(p, 5, old, &old);
+		++done;
+	}
+	FlushInstructionCache(GetCurrentProcess(), NULL, 0);
+	logf_("reverse: %u rebuilt functions jump to the original, %u stay live\n", done, kept);
+}
+
 // SWGRECOMP_SKIP=<file>: those functions stay original.
 // SWGRECOMP_ALLOW=<file>: when set, ONLY those functions are hooked.
 static bool skipped(unsigned va)
@@ -499,10 +559,12 @@ static void install()
 		p[0] = 0xE9;
 		*(unsigned *)(p + 1) = target - (unsigned)(p + 5);
 		VirtualProtect(p, 5, old, &old);
+		if (g_done.n < 32768) g_done.v[g_done.n++] = (unsigned)p;
 		++done;
 	}
 	FlushInstructionCache(GetCurrentProcess(), NULL, 0);
 	logf_("installed %u of %u hooks (range %u-%u)\n", done, swg_hook_count, lo, hi);
+	installReverse();
 }
 
 // Entry point replaces the CRT startup (/ENTRY:DllMain): the recompiled units carry
