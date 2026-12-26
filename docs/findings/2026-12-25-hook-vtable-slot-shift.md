@@ -214,6 +214,41 @@ Twenty more hooks pass (2,918 live, gate PASS twice, figure difference 2.0 and 2
 - `SwgCuiGroup`: a composite pointer comes first (0x88); the target adds member pages to it, ours still adds them to the page. `SwgCuiChatWindow`: a window index and a settings flag sit before the scene type; the target constructor takes (page, scene type, flag, index). `SwgCuiAuctionFilter`: a constructor flag and one more word follow the item type list version; no attribute filters. These three still need their bodies rebuilt.
 - One gate run reported a figure difference of 17.6 with the same final picture; two reruns passed. The picture check can sample a frame before the figure settles, so rerun before reading a single high value as a fault.
 
+## Overloaded virtuals and unresolved calls (2026-12-26)
+
+**Overload order.** MSVC places overloaded virtual functions of one name in the vtable in the
+reverse of their declaration order. Four headers had been "corrected" to declare overloads in
+vtable order, which swapped the slots: `CrcString::set`, `Archive::AutoDeltaVector::set`,
+`SpatialSubdivision::findInRange` and the `SphereTree` find groups. They now declare each group in
+the lineage order. Observed: target `CrcLowerString::setString` 0x00AA32C0 calls slot 0x10 with
+`(string, true)`, `CrcLowerString::operator=` 0x00AA3370 calls slot 0x0C with `(string, crc)`, and
+`ClientManufactureSchematicSynchronizedUi::setCustomizationInfo` 0x00715320 calls slot 0x38 of the
+`AutoDeltaVector<int>` at 0x318 with `(index, value)`. After the change the rebuilt bodies use the
+same slots.
+
+**PvP faction.** Target `TangibleObject` vtable 0x015E0504 slot 0xA0 (0x006404A0) returns the
+field at 0x3A0 and slot 0xA4 (0x006404B0) returns the field at 0x3A4. `GroundScene::receiveMessage`
+0x0051BD10 stores the flags of `UpdatePvpStatusMessage` at 0x3A0 and its faction id at 0x3A4, and
+`TangibleObject::isSameFaction` 0x00640270 calls slot 0xA4. So the target has no virtual
+`getPvpType`; slot 0xA4 is `getPvpFaction`. Registry row 0x00437F00 is renamed to
+`CreatureObject::getPvpFaction`. `getPvpType` stays as a non-virtual that returns 0 (inferred: the
+target has no PvP type field).
+
+**Workspace glow.** Target `CuiWorkspace::updateGlowRect` 0x009C5CB0 tests only the focused
+mediator's flag; the workspace-wide `m_showGlow` switch is later-era and moved to the side table.
+
+**Unresolved calls.** One test run stopped when a server message with a `StringId` arrived:
+`Archive::AutoVariable<StringId>::unpack` 0x00AE6C30 was live and its rebuilt body called
+`Archive::get(ReadIterator *, StringId &)`, which the source defined only in the reference form, so
+the call went to a trap stub. The pointer forms are now defined (target 0x012B31A0, 0x012B33C0).
+A new static check lists every live hook whose rebuilt body calls a trap stub directly. It found
+50 hooks reaching 42 unresolved symbols, mostly `Archive::get<T>` / `put<T>` template instances
+that a unit used without seeing the type's own archive header, plus a few engine statics. Those 50
+are parked with the reason `unresolved call` until the symbols resolve.
+
+Result: all seven wrong-slot hooks pass the slot check and are live; 2,875 hooks live, 61 parked.
+Login gate passed (figure difference 2.3).
+
 ## Next
 
 1. The window classes that `vtable_compare.py` and the field check still list: the container and

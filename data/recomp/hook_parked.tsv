@@ -1,19 +1,62 @@
 va	name	failed_checks
-0x00640270	TangibleObject::isSameFaction	slot
 0x0067C900	GroupObject::getShipFormationSlotFromMember	field
-0x00715320	ClientManufactureSchematicSynchronizedUi::setCustomizationInfo	slot
 0x00845C70	GroundEnvironment::setReferenceCamera	arguments
 0x00845C80	GroundEnvironment::setReferenceObject	arguments
 0x00845C90	GroundEnvironment::setWeatherIndex	arguments
 0x00845CA0	GroundEnvironment::setEnableFog	arguments
-0x009C5CB0	CuiWorkspace::updateGlowRect	slot
-0x00AA32C0	CrcLowerString::setString	slot
-0x00AA3370	CrcLowerString::operator=	slot
 0x00B5D4A0	ProceduralTerrainAppearance::Chunk::findSurface	field
 0x00B63D20	TerrainGenerator::Layer::affect	slot
-0x0119FAD0	ShipComponentDescriptor::setCompatibility	slot
 0x01261680	CollisionProperty::blocksInteraction	field
 0x012616B0	CollisionProperty::blocksMovement	field+arguments
 0x0127A380	FloorTri::getEdgeType	arguments
 0x012A4DA0	BarrierCollisionProperty::blocksMovement	arguments
-0x0139D5E0	Intro::setCameraHardpointName	slot
+0x00ADE500	MessageQueueNetworkId::pack	unresolved call
+0x00AF5190	MessageQueueMissionGenericRequest::pack	unresolved call
+0x00B15380	MessageQueueNetworkIdPair::pack	unresolved call
+0x00B15BE0	MessageQueueMissionListResponse::pack	unresolved call
+0x00B165B0	MessageQueueMissionGenericResponse::pack	unresolved call
+0x00799120	ComponentAppearanceTemplate::fetchDpvsTestShape	unresolved call
+0x00799140	ComponentAppearanceTemplate::setDpvsTestShape	unresolved call
+0x00799900	DetailAppearanceTemplate::setDpvsTestShape	unresolved call
+0x0084B900	ClientProceduralTerrainAppearance::getHighLevelOfDetailThreshold	unresolved call
+0x0084B9B0	ClientProceduralTerrainAppearance::getLevelOfDetailThreshold	unresolved call
+0x00440290	Archive::AutoDeltaVariable<NetworkId>::pack	unresolved call
+0x0051FFC0	Archive::AutoVariable<NetworkId>::pack	unresolved call
+0x00520470	Archive::AutoVariable<NebulaLightningData>::pack	unresolved call
+0x00520490	Archive::AutoVariable<NebulaLightningData>::unpack	unresolved call
+0x005205F0	Archive::AutoVariable<PackedTransform>::pack	unresolved call
+0x00520660	Archive::AutoVariable<PackedTransform>::unpack	unresolved call
+0x00520770	Archive::AutoVariable<PackedRotationRate>::unpack	unresolved call
+0x00545670	Archive::AutoDeltaVariable<BitArray>::pack	unresolved call
+0x005456F0	Archive::AutoDeltaVariable<BitArray>::unpack	unresolved call
+0x00664B70	Archive::AutoDeltaVariable<MatchMakingId>::pack	unresolved call
+0x00664BF0	Archive::AutoDeltaVariable<MatchMakingId>::unpack	unresolved call
+0x006C5220	Archive::AutoDeltaVariable<Location>::pack	unresolved call
+0x006C52A0	Archive::AutoDeltaVariable<Location>::unpack	unresolved call
+0x006C5660	Archive::AutoDeltaVariable<Waypoint>::pack	unresolved call
+0x006C56E0	Archive::AutoDeltaVariable<Waypoint>::unpack	unresolved call
+0x00A47200	Archive::AutoDeltaVariable<SuiPageData>::pack	unresolved call
+0x00A47300	Archive::AutoDeltaVariable<SuiPageData>::unpack	unresolved call
+0x00AE8120	Archive::AutoVariable<Auction::ItemDataDetails>::pack	unresolved call
+0x00AE8140	Archive::AutoVariable<Auction::ItemDataDetails>::unpack	unresolved call
+0x00AF04E0	Archive::AutoVariable<ChatPersistentMessageToClientData>::pack	unresolved call
+0x00AF0500	Archive::AutoVariable<ChatPersistentMessageToClientData>::unpack	unresolved call
+0x00AF10D0	Archive::AutoVariable<ChatAvatarId>::pack	unresolved call
+0x00AF10F0	Archive::AutoVariable<ChatAvatarId>::unpack	unresolved call
+0x00AFFA40	Archive::AutoVariable<ChatRoomData>::pack	unresolved call
+0x00AFFA60	Archive::AutoVariable<ChatRoomData>::unpack	unresolved call
+0x0119AD80	Archive::AutoVariable<ProsePackage>::pack	unresolved call
+0x0119ADA0	Archive::AutoVariable<ProsePackage>::unpack	unresolved call
+0x00EAA900	SwgCuiAttachmentList::Renderable::~Renderable	unresolved call
+0x00EAADC0	SwgCuiAttachmentList::clear	unresolved call
+0x00EAAEB0	SwgCuiAttachmentList::erase	unresolved call
+0x008DA1F0	CuiInventoryManager::isNestedInContainer	unresolved call
+0x00435830	CreatureObject::updateRidingMountStatus	unresolved call
+0x00438840	CreatureObject::doScaleChangeFixupsForMount	unresolved call
+0x0056C970	FadingTextAppearance::setUnBounded	unresolved call
+0x00574D60	HyperspaceIoWin::draw	unresolved call
+0x0064EE00	LightsaberAppearance::getWielderObject	unresolved call
+0x0070E240	ClientShipObjectInterface::getSpeedAcceleration	unresolved call
+0x0084B640	ClientProceduralTerrainAppearance::createRadarShader	unresolved call
+0x00E86760	SwgCuiContainerProviderDefault::getTotalVolume	unresolved call
+0x00E86790	SwgCuiContainerProviderDefault::getCurrentVolume	unresolved call
