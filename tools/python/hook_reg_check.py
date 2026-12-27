@@ -12,7 +12,8 @@ the call before it is written? If so, and the original callee (with the function
 directly) never writes that register, and the replacement does, the hook is reported.
 
   shifted  a caller relies on a register the replacement destroys: must not be hooked
-  same     no such caller
+  same     no such caller, or the loader wraps the hook so that both registers survive
+           (g_keepRegisters in recomp/hooks/hook_main.cpp)
 
 usage: hook_reg_check.py <target.exe> <swgrecomp.dll> <swgrecomp.map> [--out report.tsv]
        (run from the repository root; reads build/hooks/hooks_symbols.txt and data/target/functions.csv)
@@ -178,6 +179,8 @@ def main():
                     gone.add(name)
         return gone
 
+    kept = {int(x, 16) for x in re.findall(r'^\t\{ (0x[0-9A-F]{8}),', open('recomp/hooks/hook_main.cpp').read(), re.M)}
+
     rows = []
     count = collections.Counter()
     for va in sorted(hooks):
@@ -186,7 +189,7 @@ def main():
         for s in sites.get(va, []):
             for reg in relied(s):
                 need[reg].append(s)
-        if need:
+        if need and va not in kept:
             gone = ours_destroys(hooks[va])
             for reg, ss in sorted(need.items()):
                 if reg in gone and orig_keeps(va, reg):

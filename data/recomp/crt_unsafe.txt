@@ -23,7 +23,6 @@ _fputc
 _fputs
 _fgets
 _getc
-___stdio_common_vfprintf
 ___stdio_common_vfscanf
 __beginthreadex
 __endthreadex

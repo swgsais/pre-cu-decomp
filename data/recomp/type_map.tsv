@@ -88,6 +88,7 @@ symbol	va	evidence
 ??_R0?AV?$AutoDeltaVariable@_K@Archive@@@8	0x0186A2F4	type descriptor with the same name text
 ??_R0?AV?$AutoDeltaVariable@_N@Archive@@@8	0x0186ABC8	type descriptor with the same name text
 ??_R0?AV?$AutoDeltaVariableCallback@CU?$DefaultCallback@UCondition@Messages@ClientInstallationSynchronizedUi@@C@Callbacks@ClientInstallationSynchronizedUi@@V3@@Archive@@@8	0x0188CAF0	type descriptor with the same name text
+??_R0?AV?$AutoDeltaVariableCallback@CU?$DefaultCallback@UDummyMessagesPrivledgedSkillTitle@Callbacks@PlayerObject@@C@Callbacks@PlayerObject@@V3@@Archive@@@8	0x01885198	type descriptor with the same name text
 ??_R0?AV?$AutoDeltaVariableCallback@CU?$DefaultCallback@UServerPostureChanged@Messages@CreatureObject@@C@Callbacks@CreatureObject@@V3@@Archive@@@8	0x01869E10	type descriptor with the same name text
 ??_R0?AV?$AutoDeltaVariableCallback@CU?$DefaultCallback@UVisualPostureChanged@Messages@CreatureObject@@C@Callbacks@CreatureObject@@V3@@Archive@@@8	0x01869D48	type descriptor with the same name text
 ??_R0?AV?$AutoDeltaVariableCallback@EU?$DefaultCallback@E@Callbacks@ManufactureSchematicObject@@V3@@Archive@@@8	0x0188B3E0	type descriptor with the same name text
@@ -127,6 +128,7 @@ symbol	va	evidence
 ??_R0?AV?$AutoDeltaVariableCallback@V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@U?$DefaultCallback@UAnimatingSkillData@Messages@CreatureObject@@V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@@Callbacks@CreatureObject@@V5@@Archive@@@8	0x0186A810	type descriptor with the same name text
 ??_R0?AV?$AutoDeltaVariableCallback@V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@U?$DefaultCallback@UAnimationMoodChanged@Messages@CreatureObject@@V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@@Callbacks@CreatureObject@@V5@@Archive@@@8	0x01869FC0	type descriptor with the same name text
 ??_R0?AV?$AutoDeltaVariableCallback@V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@U?$DefaultCallback@UAppearanceData@Messages@TangibleObject@@V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@@Callbacks@TangibleObject@@V5@@Archive@@@8	0x01883820	type descriptor with the same name text
+??_R0?AV?$AutoDeltaVariableCallback@V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@U?$DefaultCallback@UDummyMessagesSkillTitle@Callbacks@PlayerObject@@V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@@Callbacks@PlayerObject@@V5@@Archive@@@8	0x01884FC8	type descriptor with the same name text
 ??_R0?AV?$AutoDeltaVariableCallback@V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@U?$DefaultCallback@V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@UColorChangeDummy@Callbacks@ClientWaypointObject@@@Callbacks@ClientWaypointObject@@V5@@Archive@@@8	0x01876960	type descriptor with the same name text
 ??_R0?AV?$AutoDeltaVariableCallback@V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@U?$DefaultCallback@V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@UDummy@Callbacks@ClientWaypointObject@@@Callbacks@ClientWaypointObject@@V5@@Archive@@@8	0x018767D8	type descriptor with the same name text
 ??_R0?AV?$AutoDeltaVariableCallback@VBitArray@@U?$DefaultCallback@UActiveQuestsChanged@Messages@PlayerObject@@VBitArray@@@Callbacks@PlayerObject@@V4@@Archive@@@8	0x018853E0	type descriptor with the same name text
@@ -331,6 +333,7 @@ symbol	va	evidence
 ??_R0?AV?$MessageQueueGenericValueType@U?$pair@VNetworkId@@_N@_STL@@@@@8	0x01884770	type descriptor with the same name text
 ??_R0?AV?$MessageQueueGenericValueType@V?$vector@U?$pair@VNetworkId@@V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@@_STL@@V?$allocator@U?$pair@VNetworkId@@V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@@_STL@@@2@@_STL@@@@@8	0x018DD540	type descriptor with the same name text
 ??_R0?AV?$MessageQueueGenericValueType@V?$vector@U?$pair@VStartingLocationData@@_N@_STL@@V?$allocator@U?$pair@VStartingLocationData@@_N@_STL@@@2@@_STL@@@@@8	0x018DD4A0	type descriptor with the same name text
+??_R0?AV?$MessageQueueGenericValueType@V?$vector@VMatchMakingCharacterResult@@V?$allocator@VMatchMakingCharacterResult@@@_STL@@@_STL@@@@@8	0x018DD390	type descriptor with the same name text
 ??_R0?AV?$MessageQueueGenericValueType@V?$vector@VSphere@@V?$allocator@VSphere@@@_STL@@@_STL@@@@@8	0x018824F8	type descriptor with the same name text
 ??_R0?AV?$MessageQueueGenericValueType@VEnvironmentalHitData@@@@@8	0x01881B08	type descriptor with the same name text
 ??_R0?AV?$MessageQueueGenericValueType@VNebulaLightningHitData@@@@@8	0x01881AC0	type descriptor with the same name text
@@ -448,6 +451,8 @@ symbol	va	evidence
 ??_R0?AV?$OwnedTransceiver@ABV?$vector@U?$pair@VStartingLocationData@@_N@_STL@@V?$allocator@U?$pair@VStartingLocationData@@_N@_STL@@@2@@_STL@@VSwgCuiAvatarLocation2@@UStartingLocationsReceived@Messages@PlayerCreatureController@@@MessageDispatch@@@8	0x018BECE8	type descriptor with the same name text
 ??_R0?AV?$OwnedTransceiver@ABV?$vector@U?$pair@VStartingLocationData@@_N@_STL@@V?$allocator@U?$pair@VStartingLocationData@@_N@_STL@@@2@@_STL@@VSwgCuiHudWindowManager@@UStartingLocationsReceived@Messages@PlayerCreatureController@@@MessageDispatch@@@8	0x018CA040	type descriptor with the same name text
 ??_R0?AV?$OwnedTransceiver@ABV?$vector@UMessageQueueDraftSchematicsData@@V?$allocator@UMessageQueueDraftSchematicsData@@@_STL@@@_STL@@VSwgCuiCraftDraft@@UDraftSchematicsReceived@Messages@CuiCraftManager@@@MessageDispatch@@@8	0x018C2790	type descriptor with the same name text
+??_R0?AV?$OwnedTransceiver@ABV?$vector@VMatchMakingCharacterResult@@V?$allocator@VMatchMakingCharacterResult@@@_STL@@@_STL@@VSearch@SwgCuiCommunity@@UCharacterMatchRetrieved@Messages@PlayerCreatureController@@@MessageDispatch@@@8	0x018D5C90	type descriptor with the same name text
+??_R0?AV?$OwnedTransceiver@ABV?$vector@VMatchMakingCharacterResult@@V?$allocator@VMatchMakingCharacterResult@@@_STL@@@_STL@@VSwgCuiChatWindow@@UCharacterMatchRetrieved@Messages@PlayerCreatureController@@@MessageDispatch@@@8	0x018D0C90	type descriptor with the same name text
 ??_R0?AV?$OwnedTransceiver@ABV?$vector@VMessageQueueDraftSlotsData@@V?$allocator@VMessageQueueDraftSlotsData@@@_STL@@@_STL@@VSwgCuiCraftDraft@@UDraftSlotsReceived@Messages@CuiCraftManager@@@MessageDispatch@@@8	0x018C2878	type descriptor with the same name text
 ??_R0?AV?$OwnedTransceiver@ABVAuctionManagerClientData@@VSwgCuiAuctionDetails@@UDetailsReceived@Messages@AuctionManagerClient@@@MessageDispatch@@@8	0x018BE4E0	type descriptor with the same name text
 ??_R0?AV?$OwnedTransceiver@ABVAuctionManagerClientData@@VSwgCuiAuctionSell@@UDetailsReceived@Messages@AuctionManagerClient@@@MessageDispatch@@@8	0x018BEB18	type descriptor with the same name text
@@ -762,6 +767,7 @@ symbol	va	evidence
 ??_R0?AV?$Transceiver@ABV?$vector@U?$pair@VStartingLocationData@@_N@_STL@@V?$allocator@U?$pair@VStartingLocationData@@_N@_STL@@@2@@_STL@@UStartingLocationsReceived@Messages@PlayerCreatureController@@@MessageDispatch@@@8	0x01882DF0	type descriptor with the same name text
 ??_R0?AV?$Transceiver@ABV?$vector@UMessageQueueDraftSchematicsData@@V?$allocator@UMessageQueueDraftSchematicsData@@@_STL@@@_STL@@UDraftSchematicsReceived@Messages@CuiCraftManager@@@MessageDispatch@@@8	0x018A3798	type descriptor with the same name text
 ??_R0?AV?$Transceiver@ABV?$vector@VCustomerServiceCategory@@V?$allocator@VCustomerServiceCategory@@@_STL@@@_STL@@URequestCategoriesResponse@Messages@CuiCSManagerListener@@@MessageDispatch@@@8	0x018A8AF0	type descriptor with the same name text
+??_R0?AV?$Transceiver@ABV?$vector@VMatchMakingCharacterResult@@V?$allocator@VMatchMakingCharacterResult@@@_STL@@@_STL@@UCharacterMatchRetrieved@Messages@PlayerCreatureController@@@MessageDispatch@@@8	0x01882D20	type descriptor with the same name text
 ??_R0?AV?$Transceiver@ABV?$vector@VMessageQueueDraftSlotsData@@V?$allocator@VMessageQueueDraftSlotsData@@@_STL@@@_STL@@UDraftSlotsReceived@Messages@CuiCraftManager@@@MessageDispatch@@@8	0x018A3868	type descriptor with the same name text
 ??_R0?AV?$Transceiver@ABVAuctionManagerClientData@@UDetailsReceived@Messages@AuctionManagerClient@@@MessageDispatch@@@8	0x01872610	type descriptor with the same name text
 ??_R0?AV?$Transceiver@ABVClientInstallationSynchronizedUi@@UActive@Messages@1@@MessageDispatch@@@8	0x0188D180	type descriptor with the same name text
@@ -1405,6 +1411,7 @@ symbol	va	evidence
 ??_R0?AVDoorObject@@@8	0x018E4348	type descriptor with the same name text
 ??_R0?AVDrawPrimitive@SkeletalMeshGeneratorTemplateNamespace@@@8	0x018944B0	type descriptor with the same name text
 ??_R0?AVDroidCommandProgrammingMessage@@@8	0x018B33B0	type descriptor with the same name text
+??_R0?AVDummyPage@SwgCuiSkills2ProfessionGraphNamespace@@@8	0x018D3480	type descriptor with the same name text
 ??_R0?AVDustAppearance@@@8	0x0187A508	type descriptor with the same name text
 ??_R0?AVDynamicColorPolyPrimitive@@@8	0x0188F788	type descriptor with the same name text
 ??_R0?AVDynamicDebrisObject@@@8	0x018816DC	type descriptor with the same name text
@@ -1851,6 +1858,7 @@ symbol	va	evidence
 ??_R0?AVReceiver@MessageDispatch@@@8	0x0186CCC8	type descriptor with the same name text
 ??_R0?AVRefreshCharacterList@@@8	0x018B1524	type descriptor with the same name text
 ??_R0?AVRemoteCreatureController@@@8	0x0186B498	type descriptor with the same name text
+??_R0?AVRemoteDebug@@@8	0x019066B4	type descriptor with the same name text
 ??_R0?AVRemoteDirectory@CustomizationData@@@8	0x018B4E20	type descriptor with the same name text
 ??_R0?AVRemoteShipController@@@8	0x01877E00	type descriptor with the same name text
 ??_R0?AVRemoveItemMessage@@@8	0x018B1030	type descriptor with the same name text
@@ -2098,6 +2106,7 @@ symbol	va	evidence
 ??_R0?AVSwgCuiChatWindowAction@SwgCuiChatWindow@@@8	0x018CF4F0	type descriptor with the same name text
 ??_R0?AVSwgCuiClusterSelection@@@8	0x018BCD0C	type descriptor with the same name text
 ??_R0?AVSwgCuiCombatQueue@@@8	0x018D0F8C	type descriptor with the same name text
+??_R0?AVSwgCuiCombatQueueAction@SwgCuiCombatQueue@@@8	0x018D0FAC	type descriptor with the same name text
 ??_R0?AVSwgCuiCommandBrowser@@@8	0x018BCF68	type descriptor with the same name text
 ??_R0?AVSwgCuiCommandParserChatRoom@@@8	0x018D56C8	type descriptor with the same name text
 ??_R0?AVSwgCuiCommandParserDefault@@@8	0x018D46FC	type descriptor with the same name text
@@ -2567,6 +2576,7 @@ symbol	va	evidence
 ??_R0PAV?$Transceiver@ABV?$vector@U?$pair@VStartingLocationData@@_N@_STL@@V?$allocator@U?$pair@VStartingLocationData@@_N@_STL@@@2@@_STL@@UStartingLocationsReceived@Messages@PlayerCreatureController@@@MessageDispatch@@@8	0x018826E8	type descriptor with the same name text
 ??_R0PAV?$Transceiver@ABV?$vector@UMessageQueueDraftSchematicsData@@V?$allocator@UMessageQueueDraftSchematicsData@@@_STL@@@_STL@@UDraftSchematicsReceived@Messages@CuiCraftManager@@@MessageDispatch@@@8	0x018A3468	type descriptor with the same name text
 ??_R0PAV?$Transceiver@ABV?$vector@VCustomerServiceCategory@@V?$allocator@VCustomerServiceCategory@@@_STL@@@_STL@@URequestCategoriesResponse@Messages@CuiCSManagerListener@@@MessageDispatch@@@8	0x018A8800	type descriptor with the same name text
+??_R0PAV?$Transceiver@ABV?$vector@VMatchMakingCharacterResult@@V?$allocator@VMatchMakingCharacterResult@@@_STL@@@_STL@@UCharacterMatchRetrieved@Messages@PlayerCreatureController@@@MessageDispatch@@@8	0x018827C8	type descriptor with the same name text
 ??_R0PAV?$Transceiver@ABV?$vector@VMessageQueueDraftSlotsData@@V?$allocator@VMessageQueueDraftSlotsData@@@_STL@@@_STL@@UDraftSlotsReceived@Messages@CuiCraftManager@@@MessageDispatch@@@8	0x018A3030	type descriptor with the same name text
 ??_R0PAV?$Transceiver@ABVAuctionManagerClientData@@UDetailsReceived@Messages@AuctionManagerClient@@@MessageDispatch@@@8	0x01872690	type descriptor with the same name text
 ??_R0PAV?$Transceiver@ABVClientInstallationSynchronizedUi@@UActive@Messages@1@@MessageDispatch@@@8	0x0188CC40	type descriptor with the same name text

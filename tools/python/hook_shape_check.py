@@ -67,7 +67,7 @@ def closure(S):
     return r
 SPECIAL=re.compile(r'::~|operator=$|deleting_destructor|(?:^|::)(\w+)(?:<.*>)?::\1$')
 # small steps of templates and inline headers, seen inlined at one call and called at the next
-HELPERS={'WatchedByList::add','Archive::ByteStream::put','Archive::ReadIterator::get','Archive::AutoByteStream::unpack'}
+HELPERS={'WatchedByList::add','Archive::ByteStream::put','Archive::ReadIterator::get','Archive::AutoByteStream::unpack','Unicode::narrowToWide'}
 def template(r): return r['name'][:r['name'].rfind('>')+1] if r and '>::' in r['name'] else None
 def excused(e,va,other):
     size=sizes.get(e,0); r=R.get(e)

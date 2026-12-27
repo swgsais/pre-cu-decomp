@@ -58,13 +58,17 @@ def main():
         env['SWGRECOMP_NOFOCUS'] = '1'
         keys = nofocus.Keys()
         env.setdefault('SWGRECOMP_RANGE', '0-0')      # --no-hooks still needs the DLL's input
+    guard = nofocus.WindowGuard(a.exe) if a.no_focus else None
+    if guard: guard.start()
     advanced = False
     pw = open(a.pw_file).read().strip()
     p = subprocess.Popen([os.path.abspath(a.launcher), a.exe, '--', '-s', 'ClientGame', 'skipSplash=1', 'skipIntro=1',
                           'autoConnectToLoginServer=1', 'loginClientID=' + a.user, 'loginClientPassword=' + pw],
                          env=env, stdout=subprocess.DEVNULL)
-    time.sleep(a.wait)
+    end = time.time() + a.wait
+    while time.time() < end and not (guard and guard.seen): time.sleep(0.2)
     pid = hv.client_pid('SWGEmu.exe')
+    if guard and guard.seen: raise SystemExit('STOP window on screen: ' + guard.seen)
     if a.advance and pid and hv._find_window(pid):
         import ctypes
         if not a.no_focus: hv.grab(pid)
@@ -95,7 +99,9 @@ def main():
                 if advanced: break
                 time.sleep(4)
             if advanced: break
+            if guard and guard.seen: break
         pid = hv.client_pid('SWGEmu.exe')
+    if guard and guard.seen: raise SystemExit('STOP window on screen: ' + guard.seen)
     figure = None
     if a.control and pid and hv._find_window(pid):
         from PIL import Image, ImageChops

@@ -23,6 +23,10 @@
 	__pragma(comment(linker, "/alternatename:__imp_" decorated "=_" #name)) \
 	__pragma(comment(linker, "/include:_" #name))
 
+// libpcre is linked into the original: the two pointers are bound to its variables.
+extern "C" __declspec(selectany) void *pcre_malloc = 0;
+extern "C" __declspec(selectany) void *pcre_free = 0;
+
 IMPORT_SLOT("_AIL_3D_room_type@4", swg_iat_AIL_3D_room_type_4)
 IMPORT_SLOT("_AIL_3D_sample_effects_level@4", swg_iat_AIL_3D_sample_effects_level_4)
 IMPORT_SLOT("_AIL_3D_sample_offset@4", swg_iat_AIL_3D_sample_offset_4)
@@ -62,6 +66,7 @@ IMPORT_SLOT("_AIL_sample_playback_rate@4", swg_iat_AIL_sample_playback_rate_4)
 IMPORT_SLOT("_AIL_sample_status@4", swg_iat_AIL_sample_status_4)
 IMPORT_SLOT("_AIL_sample_volume_levels@12", swg_iat_AIL_sample_volume_levels_12)
 IMPORT_SLOT("_AIL_serve@0", swg_iat_AIL_serve_0)
+IMPORT_SLOT("_AIL_set_3D_orientation@28", swg_iat_AIL_set_3D_orientation_28)
 IMPORT_SLOT("_AIL_set_3D_position@16", swg_iat_AIL_set_3D_position_16)
 IMPORT_SLOT("_AIL_set_3D_rolloff_factor@8", swg_iat_AIL_set_3D_rolloff_factor_8)
 IMPORT_SLOT("_AIL_set_3D_room_type@8", swg_iat_AIL_set_3D_room_type_8)
@@ -124,5 +129,44 @@ ORIGINAL_FUNCTION(xmlNewNode)
 ORIGINAL_FUNCTION(xmlNewProp)
 ORIGINAL_FUNCTION(xmlNewText)
 ORIGINAL_FUNCTION(xmlParseMemory)
+
+// ======================================================================
+// The headers of our runtime turn every printf to a stream into a call of __stdio_common_vfprintf.
+// The streams belong to the original's runtime (fopen and the rest jump there), so the call goes to
+// the original vfprintf 0x01322487. stdin, stdout and stderr of our runtime become entries of the
+// original stream table 0x018F0EE8 (printf 0x01322383 uses the second one, 0x018F0F08).
+
+extern "C" void *__cdecl __acrt_iob_func(unsigned);
+
+namespace
+{
+	void *originalStream(void *stream)
+	{
+		for (unsigned i = 0; i < 3; ++i)
+			if (stream == __acrt_iob_func(i))
+				return reinterpret_cast<char *>(0x018F0EE8) + i * 32;
+		return stream;
+	}
+
+	int originalVfprintf(void *stream, char const *format, char *arguments)
+	{
+		return reinterpret_cast<int (__cdecl *)(void *, char const *, char *)>(0x01322487)(originalStream(stream), format, arguments);
+	}
+}
+
+extern "C" int __cdecl __stdio_common_vfprintf(unsigned __int64, void *stream, char const *format, void *, char *arguments)
+{
+	return originalVfprintf(stream, format, arguments);
+}
+
+extern "C" int __cdecl __stdio_common_vfprintf_s(unsigned __int64, void *stream, char const *format, void *, char *arguments)
+{
+	return originalVfprintf(stream, format, arguments);
+}
+
+extern "C" int __cdecl __stdio_common_vfprintf_p(unsigned __int64, void *stream, char const *format, void *, char *arguments)
+{
+	return originalVfprintf(stream, format, arguments);
+}
 
 // ======================================================================

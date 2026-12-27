@@ -5,6 +5,9 @@
 ??$getCodeDataObject@VUIOpacityEffector@@@CuiMediator@@QBEXW4UITypeID@@AAPAVUIOpacityEffector@@PBD@Z
 ??$getCodeDataObject@VUIRunner@@@CuiMediator@@QBEXW4UITypeID@@AAPAVUIRunner@@PBD@Z
 ??$getCodeDataObject@VUITextbox@@@CuiMediator@@QBEXW4UITypeID@@AAPAVUITextbox@@PBD@Z
+??0?$OwnedTransceiver@ABU?$pair@PAVClientObject@@PAV1@@_STL@@VMyCallback@?A0x1b642fb1@@UAddedToContainer@Messages@ClientObject@@@MessageDispatch@@QAE@PAV?$Transceiver@ABU?$pair@PAVClientObject@@PAV1@@_STL@@UAddedToContainer@Messages@ClientObject@@@1@AAVMyCallback@?A0x1b642fb1@@@Z
+??0?$OwnedTransceiver@ABVCreatureObject@@VMyCallback@?A0x1b642fb1@@UPlayerSetup@Messages@1@@MessageDispatch@@QAE@PAV?$Transceiver@ABVCreatureObject@@UPlayerSetup@Messages@1@@1@AAVMyCallback@?A0x1b642fb1@@@Z
+??0?$Transceiver@ABU?$pair@VNetworkId@@U?$pair@U?$pair@HH@_STL@@V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@2@@_STL@@@_STL@@UVendorOwnerResponse@Messages@AuctionManagerClient@@@MessageDispatch@@QAE@XZ
 ??0?$map@HVStringId@@U?$less@H@_STL@@V?$allocator@U?$pair@$$CBHVStringId@@@_STL@@@3@@_STL@@QAE@ABV01@@Z
 ??0?$map@KKU?$less@K@_STL@@V?$allocator@U?$pair@$$CBKK@_STL@@@2@@_STL@@QAE@ABV01@@Z
 ??0?$map@V?$basic_string@_SV?$char_traits@_S@_STL@@V?$allocator@_S@2@@_STL@@VFriendData@CommunityManager@@U?$less@V?$basic_string@_SV?$char_traits@_S@_STL@@V?$allocator@_S@2@@_STL@@@2@V?$allocator@U?$pair@$$CBV?$basic_string@_SV?$char_traits@_S@_STL@@V?$allocator@_S@2@@_STL@@VFriendData@CommunityManager@@@_STL@@@2@@_STL@@QAE@ABV01@@Z
@@ -32,6 +35,7 @@
 ??0ParticleDead@@QAE@XZ
 ??0PlayParticleSystemActionTemplate@@AAE@AAVIff@@_N@Z
 ??0ScriptSelector@ClientCombatPlaybackManager@@IAE@XZ
+??0SortableRadialNode@FloraRenderBucket@ClientDynamicRadialFloraManager@@QAE@MABVDynamicRadialNode@2@@Z
 ??0SoundBucketData@AudioNamespace@@QAE@QAVSound2@@M_N@Z
 ??0SubscribedProperty@CuiDataDrivenPage@@QAE@V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@0@Z
 ??0SwgCuiAuctionFilter@@QAE@AAVUIPage@@QBD@Z
@@ -132,6 +136,7 @@
 ?internalCollideClosestObject@ClientWorld@@CA_NGHABVVector@@0PBVObject@@P6A_N1@ZABVCollideParameters@@AAVCollisionInfo@@@Z
 ?isInList@?A0xb2df1fa7@@YA_NABV?$vector@HV?$allocator@H@_STL@@@_STL@@H@Z
 ?isNonBufferedMusic@AudioNamespace@@YA_NW4SoundCategory@Audio@@@Z
+?listFiles@MyOs@?A0x01ed23cb@@YAHPBDAAPAPAD@Z
 ?loadQuests@QuestManager@@CAXXZ
 ?localizeSkillName@CuiSkillManager@@SA_NABV?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@AAV?$basic_string@_SV?$char_traits@_S@_STL@@V?$allocator@_S@2@@3@_N@Z
 ?lookupAddress@DebugHelp@@SA_N_KPAD1HAAH@Z
@@ -170,6 +175,7 @@
 ?setTarget@FreeChaseCamera@@QAEXPBVObject@@_N1@Z
 ?setToolbarItem@SwgCuiToolbar@@AAEXHHABVCuiDragInfo@@_N@Z
 ?setupMarkersForType@SwgCuiPlanetMap@@AAEXEEABVNetworkId@@_N1V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@@Z
+?skipWhitespace@Unicode@@YAIABV?$basic_string@_SV?$char_traits@_S@_STL@@V?$allocator@_S@2@@_STL@@IPB_S@Z
 ?stopAllPlaybackScriptsForObject@ClientCombatPlaybackManager@@SAXABVObject@@D@Z
 ?testFindObject@SwgCuiHudNamespace@@YAPAVObject@@PAV2@@Z
 ?triggerDamageFeedback@ShipProjectileMissHitData@@SAXQBVObject@@PAVShipObject@@ABVVector@@@Z

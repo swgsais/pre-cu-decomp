@@ -29,6 +29,17 @@
 #include "sharedMessageDispatch/Message.h"
 #include "sharedObject/Object.h"
 
+#include "UIUtils.h"
+#include "UICanvas.h"
+#include "sharedNetworkMessages/ObjectMenuRequestData.h"
+#include "sharedMath/OrientedBox.h"
+#include "clientGame/ClientMacroManager.h"
+#include "clientUserInterface/CuiDataDrivenPage.h"
+#include "sharedGame/HyperspaceManager.h"
+#include "sharedGame/SuiEventSubscription.h"
+
+#include <new>
+
 template class Archive::AutoDeltaVariable<Crafting::CraftingStage>; // 0x006649E0..0x00664AB0
 template void ArrayList<Plane>::preallocate(int, bool); // 0x00B827A0
 
@@ -95,6 +106,33 @@ namespace InlineInstances
 	KEEP(multiply2d, &Vector2d::operator*);                                           // 0x00B72110
 	KEEP(lineSet, static_cast<void (Line2d::*)(Vector2d const &, Vector2d const &)>(&Line2d::set)); // 0x00B7EAC0
 	KEEP(phi, &Vector::phi);                                                          // 0x0125C320
+	KEEP(vectorEquals, &Vector::operator==);                                          // 0x007A67C0
+	KEEP(clipRect, static_cast<bool (*)(UIRect &, UIScalar, UIScalar, UIScalar, UIScalar)>(&UIUtils::ClipRect)); // 0x00A4EEA0
+	KEEP(negate, static_cast<Vector const (Vector::*)() const>(&Vector::operator-)); // 0x00507040
+	KEEP(rotate_p2l, static_cast<Vector const (Transform::*)(Vector const &) const>(&Transform::rotate_p2l)); // 0x00571CB0
+	KEEP(setColor0Argb, static_cast<void (VertexBufferWriteIterator::*)(PackedArgb const &)>(&VertexBufferWriteIterator::setColor0)); // 0x00756BC0
+	KEEP(setPositionXyz, static_cast<void (VertexBufferWriteIterator::*)(float, float, float)>(&VertexBufferWriteIterator::setPosition)); // 0x00756FE0
+	KEEP(setTextureCoordinates4, static_cast<void (VertexBufferWriteIterator::*)(int, float, float, float, float)>(&VertexBufferWriteIterator::setTextureCoordinates)); // 0x00790800
+	KEEP(setPosition_p2dXy, static_cast<void (Transform2d::*)(real, real)>(&Transform2d::setPosition_p)); // 0x00ABB270
+	KEEP(canvasClip, static_cast<bool (UICanvas::*)(UIRect const &)>(&UICanvas::Clip)); // 0x01167F50
 
 #undef KEEP
+
+	// Constructors have no address, so call them with inlining switched off.
+#pragma inline_depth(0)
+	void keepConstructors(void * const p, Vector const & v, UIRect const & r, ObjectMenuRequestData const & o, ClientMacroManager::Data const & m, CuiDataDrivenPage::SubscribedProperty const & s, HyperspaceManager::HyperspaceLocation const & h, SuiEventSubscription const & e);
+
+	void keepConstructors(void * const p, Vector const & v, UIRect const & r, ObjectMenuRequestData const & o, ClientMacroManager::Data const & m, CuiDataDrivenPage::SubscribedProperty const & s, HyperspaceManager::HyperspaceLocation const & h, SuiEventSubscription const & e)
+	{
+		new (p) UIColor(static_cast<unsigned char>(1), static_cast<unsigned char>(2), static_cast<unsigned char>(3)); // 0x004295A0
+		new (p) UIRect(1, 2, 3, 4);                                      // 0x009C67F0
+		new (p) UIRect(r);                                               // 0x00FB67D0
+		new (p) OrientedBox(v, v, v, v, 1.0f, 2.0f, 3.0f);               // 0x013E9B70
+		new (p) ObjectMenuRequestData(o);                                // 0x0096F1C0
+		new (p) ClientMacroManager::Data(m);                             // 0x006A42B0
+		new (p) CuiDataDrivenPage::SubscribedProperty(s);                // 0x00A7E570
+		new (p) HyperspaceManager::HyperspaceLocation(h);                // 0x011F2D20
+		new (p) SuiEventSubscription(e);                                 // 0x00A80A90
+	}
+#pragma inline_depth()
 }

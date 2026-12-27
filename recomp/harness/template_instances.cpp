@@ -24,6 +24,7 @@
 #include "UIList.h"
 #include "UIListbox.h"
 #include "UIOpacityEffector.h"
+#include "UIPie.h"
 #include "UIPopupMenu.h"
 #include "UIRunner.h"
 #include "UISliderbar.h"
@@ -41,6 +42,8 @@ template UICheckbox *CuiMediator::getCodeDataObject<UICheckbox>(UITypeID, UIChec
 template UICheckbox *CuiMediator::getCodeDataObject<UICheckbox>(const UIData *, UITypeID, UICheckbox *&, const char *, bool) const; // 0x009C2EA0
 template UIColorEffector *CuiMediator::getCodeDataObject<UIColorEffector>(UITypeID, UIColorEffector *&, const char *, bool) const; // 0x00D77280
 template UIColorEffector *CuiMediator::getCodeDataObject<UIColorEffector>(const UIData *, UITypeID, UIColorEffector *&, const char *, bool) const; // 0x00D78D70
+template UIImage *CuiMediator::getCodeDataObject<UIImage>(const UIData *, UITypeID, UIImage *&, const char *, bool) const; // 0x00BA91B0
+template UIPie *CuiMediator::getCodeDataObject<UIPie>(const UIData *, UITypeID, UIPie *&, const char *, bool) const; // 0x00BA9D60
 template UIComboBox *CuiMediator::getCodeDataObject<UIComboBox>(UITypeID, UIComboBox *&, const char *, bool) const; // 0x00FACB40
 template UIComboBox *CuiMediator::getCodeDataObject<UIComboBox>(const UIData *, UITypeID, UIComboBox *&, const char *, bool) const; // 0x00C67B50
 template UIComposite *CuiMediator::getCodeDataObject<UIComposite>(UITypeID, UIComposite *&, const char *, bool) const; // 0x00D582A0

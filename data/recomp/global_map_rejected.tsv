@@ -1,4 +1,3 @@
 symbol	va	reason
 ?cms_kill@AlterResult@@2MB	0x019459BC	ours starts non-zero, the original as zero, and a single vote
 ?ms_repeatChar@CuiConsoleHelper@@0_SA	0x0189F732	different initial value and a single vote
-?s_cleanerTimer@MatchMakingManagerNamespace@@3MA	0x01915830	ours starts non-zero, the original as zero, and a single vote

@@ -1221,3 +1221,160 @@ va	symbol	evidence
 0x01289B40	?findOnSegment@?$SphereTreeNode@PAVFloor@@VFloorSphereAccessor@@@@QBEXABVVector@@0AAV?$vector@PAVFloor@@V?$allocator@PAVFloor@@@_STL@@@_STL@@@Z	same argument bytes and calls among the overloads
 0x005A1CE0	?findOnSegment@?$SphereTreeNode@PBVNode@WorldSnapshotReaderWriter@@VNodeSphereExtentAccessor@WorldSnapshotNamespace@@@@QBEXABVVector@@0AAV?$vector@PBVNode@WorldSnapshotReaderWriter@@V?$allocator@PBVNode@WorldSnapshotReaderWriter@@@_STL@@@_STL@@@Z	same argument bytes and calls among the overloads
 0x0057ECD0	?setPosition@VertexBufferWriteIterator@@QAEXABVVector@@@Z	same argument bytes and calls among the overloads
+0x00A4EEA0	?ClipRect@UIUtils@@YA_NAAUUIRect@@JJJJ@Z	Five cdecl arguments read in 0x00A4EEA0; the two-argument overload calls it.
+0x012DD1D0	_gensock_connect@12	C name with stdcall size; the ret of the original matches.
+0x012DD260	_gensock_getchar@12	C name with stdcall size; the ret of the original matches.
+0x012DD290	_gensock_put_data@12	C name with stdcall size; the ret of the original matches.
+0x012DD2C0	_gensock_put_data_buffered@12	C name with stdcall size; the ret of the original matches.
+0x012DD2F0	_gensock_put_data_flush@4	C name with stdcall size; the ret of the original matches.
+0x012DD310	_gensock_gethostname@8	C name with stdcall size; the ret of the original matches.
+0x012DD330	_gensock_close@4	C name with stdcall size; the ret of the original matches.
+0x0058B610	??0?$Transceiver@ABU?$pair@W4GroupType@ShipWeaponGroupManager@@H@_STL@@UWeaponGroupChanged@Messages@ShipWeaponGroupManager@@@MessageDispatch@@QAE@XZ	same class and function; the registry spells the unnamed namespace or template arguments differently
+0x0058B6D0	??1?$Transceiver@ABU?$pair@W4GroupType@ShipWeaponGroupManager@@H@_STL@@UWeaponGroupChanged@Messages@ShipWeaponGroupManager@@@MessageDispatch@@UAE@XZ	same class and function; the registry spells the unnamed namespace or template arguments differently
+0x0058C3D0	?listenForAny@?$Transceiver@ABU?$pair@W4GroupType@ShipWeaponGroupManager@@H@_STL@@UWeaponGroupChanged@Messages@ShipWeaponGroupManager@@@MessageDispatch@@IAEXXZ	same class and function; the registry spells the unnamed namespace or template arguments differently
+0x0058C5D0	?removeReceiver@?$Transceiver@ABU?$pair@W4GroupType@ShipWeaponGroupManager@@H@_STL@@UWeaponGroupChanged@Messages@ShipWeaponGroupManager@@@MessageDispatch@@AAEXPAV12@@Z	same class and function; the registry spells the unnamed namespace or template arguments differently
+0x006649E0	??1?$AutoDeltaVariable@W4CraftingStage@Crafting@@@Archive@@UAE@XZ	same class and function; the registry spells the unnamed namespace or template arguments differently
+0x0066A810	??_G?$AutoDeltaVariable@W4CraftingStage@Crafting@@@Archive@@UAEPAXI@Z	same class and function; the registry spells the unnamed namespace or template arguments differently
+0x00839990	??1PerTextureRendererData@MeshConstructionHelper@@QAE@XZ	same class and function; the registry spells the unnamed namespace or template arguments differently
+0x0083D780	??_GTrackTemplate@TrackAnimationController@@UAEPAXI@Z	same class and function; the registry spells the unnamed namespace or template arguments differently
+0x0083D860	??_GAddAnimation@TrackAnimationController@@EAEPAXI@Z	same class and function; the registry spells the unnamed namespace or template arguments differently
+0x0083F0C0	??_GPhysicalTrackTemplate@TrackAnimationController@@UAEPAXI@Z	same class and function; the registry spells the unnamed namespace or template arguments differently
+0x00857570	??0SortableRadialNode@FloraRenderBucket@ClientDynamicRadialFloraManager@@QAE@MABVDynamicRadialNode@2@@Z	same class and function; the registry spells the unnamed namespace or template arguments differently
+0x0092C1D0	?receiveMessage@?$OwnedTransceiver@ABU?$pair@VNetworkId@@U?$pair@HV?$basic_string@_SV?$char_traits@_S@_STL@@V?$allocator@_S@2@@_STL@@@_STL@@@_STL@@VMyCallback@?A0x90d0d65b@@URetrieved@Messages@AuctionManagerClient@@@MessageDispatch@@UAEXABU?$pair@VNetworkId@@U?$pair@HV?$basic_string@_SV?$char_traits@_S@_STL@@V?$allocator@_S@2@@_STL@@@_STL@@@_STL@@@Z	same class and function; the registry spells the unnamed namespace or template arguments differently
+0x0092C1F0	?receiveMessage@?$OwnedTransceiver@ABU?$pair@VNetworkId@@U?$pair@HV?$basic_string@_SV?$char_traits@_S@_STL@@V?$allocator@_S@2@@_STL@@@_STL@@@_STL@@VMyCallback@?A0x90d0d65b@@UAcceptBidResponse@Messages@AuctionManagerClient@@@MessageDispatch@@UAEXABU?$pair@VNetworkId@@U?$pair@HV?$basic_string@_SV?$char_traits@_S@_STL@@V?$allocator@_S@2@@_STL@@@_STL@@@_STL@@@Z	same class and function; the registry spells the unnamed namespace or template arguments differently
+0x0092C210	?receiveMessage@?$OwnedTransceiver@ABU?$pair@VNetworkId@@U?$pair@HV?$basic_string@_SV?$char_traits@_S@_STL@@V?$allocator@_S@2@@_STL@@@_STL@@@_STL@@VMyCallback@?A0x90d0d65b@@UCancelLiveAuctionResponse@Messages@AuctionManagerClient@@@MessageDispatch@@UAEXABU?$pair@VNetworkId@@U?$pair@HV?$basic_string@_SV?$char_traits@_S@_STL@@V?$allocator@_S@2@@_STL@@@_STL@@@_STL@@@Z	same class and function; the registry spells the unnamed namespace or template arguments differently
+0x0092C230	?receiveMessage@?$OwnedTransceiver@ABU?$pair@VNetworkId@@U?$pair@HV?$basic_string@_SV?$char_traits@_S@_STL@@V?$allocator@_S@2@@_STL@@@_STL@@@_STL@@VMyCallback@?A0x90d0d65b@@UCreateAuctionResponse@Messages@AuctionManagerClient@@@MessageDispatch@@UAEXABU?$pair@VNetworkId@@U?$pair@HV?$basic_string@_SV?$char_traits@_S@_STL@@V?$allocator@_S@2@@_STL@@@_STL@@@_STL@@@Z	same class and function; the registry spells the unnamed namespace or template arguments differently
+0x0092D120	??_G?$OwnedTransceiver@ABU?$pair@VNetworkId@@U?$pair@HV?$basic_string@_SV?$char_traits@_S@_STL@@V?$allocator@_S@2@@_STL@@@_STL@@@_STL@@VMyCallback@?A0x90d0d65b@@URetrieved@Messages@AuctionManagerClient@@@MessageDispatch@@UAEPAXI@Z	same class and function; the registry spells the unnamed namespace or template arguments differently
+0x0092D150	??1?$OwnedTransceiver@ABU?$pair@VNetworkId@@U?$pair@HV?$basic_string@_SV?$char_traits@_S@_STL@@V?$allocator@_S@2@@_STL@@@_STL@@@_STL@@VMyCallback@?A0x90d0d65b@@URetrieved@Messages@AuctionManagerClient@@@MessageDispatch@@UAE@XZ	same class and function; the registry spells the unnamed namespace or template arguments differently
+0x00941940	??0?$OwnedTransceiver@ABU?$pair@PAVClientObject@@PAV1@@_STL@@VMyCallback@?A0x1b642fb1@@UAddedToContainer@Messages@ClientObject@@@MessageDispatch@@QAE@PAV?$Transceiver@ABU?$pair@PAVClientObject@@PAV1@@_STL@@UAddedToContainer@Messages@ClientObject@@@1@AAVMyCallback@?A0x1b642fb1@@@Z	same class and function; the registry spells the unnamed namespace or template arguments differently
+0x00941BC0	?receiveMessage@?$OwnedTransceiver@ABU?$pair@PAVClientObject@@PAV1@@_STL@@VMyCallback@?A0x1b642fb1@@UAddedToContainer@Messages@ClientObject@@@MessageDispatch@@UAEXABU?$pair@PAVClientObject@@PAV1@@_STL@@@Z	same class and function; the registry spells the unnamed namespace or template arguments differently
+0x00942210	??_G?$OwnedTransceiver@ABU?$pair@PAVClientObject@@PAV1@@_STL@@VMyCallback@?A0x1b642fb1@@UAddedToContainer@Messages@ClientObject@@@MessageDispatch@@UAEPAXI@Z	same class and function; the registry spells the unnamed namespace or template arguments differently
+0x00942240	??1?$OwnedTransceiver@ABU?$pair@PAVClientObject@@PAV1@@_STL@@VMyCallback@?A0x1b642fb1@@UAddedToContainer@Messages@ClientObject@@@MessageDispatch@@UAE@XZ	same class and function; the registry spells the unnamed namespace or template arguments differently
+0x00AB4B20	??RCommandComparator@?A0xfac35809@@QBE_NPBVCommand@InputMap@@0@Z	same class and function; the registry spells the unnamed namespace or template arguments differently
+0x00BA54A0	??BPooledString@@QBEABV?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@XZ	same class and function; the registry spells the unnamed namespace or template arguments differently
+0x00BB7570	?emitMessage@?$Transceiver@_NUCreationFinished@Messages@SwgCuiAvatarCreationHelper@@@MessageDispatch@@QBEX_N@Z	same class and function; the registry spells the unnamed namespace or template arguments differently
+0x00BB7B80	?emitMessage@?$Transceiver@ABV?$basic_string@_SV?$char_traits@_S@_STL@@V?$allocator@_S@2@@_STL@@URandomNameChanged@Messages@SwgCuiAvatarCreationHelper@@@MessageDispatch@@QBEXABV?$basic_string@_SV?$char_traits@_S@_STL@@V?$allocator@_S@2@@_STL@@@Z	same class and function; the registry spells the unnamed namespace or template arguments differently
+0x00BB8EA0	?listenForAny@?$Transceiver@_NUAborted@Messages@SwgCuiAvatarCreationHelper@@@MessageDispatch@@IAEXXZ	same class and function; the registry spells the unnamed namespace or template arguments differently
+0x00D6E630	?receiveMessage@?$OwnedTransceiver@ABVClientObject@@VMyCallback@?A0xfe2d983a@@UAttachObject@Messages@CuiPersistentMessageManager@@@MessageDispatch@@UAEXABVClientObject@@@Z	same class and function; the registry spells the unnamed namespace or template arguments differently
+0x00D6E650	??_G?$OwnedTransceiver@ABVClientObject@@VMyCallback@?A0xfe2d983a@@UAttachObject@Messages@CuiPersistentMessageManager@@@MessageDispatch@@UAEPAXI@Z	same class and function; the registry spells the unnamed namespace or template arguments differently
+0x00D6E680	??1?$OwnedTransceiver@ABVClientObject@@VMyCallback@?A0xfe2d983a@@UAttachObject@Messages@CuiPersistentMessageManager@@@MessageDispatch@@UAE@XZ	same class and function; the registry spells the unnamed namespace or template arguments differently
+0x00EE65F0	??$connect@ABU?$pair@W4GroupType@ShipWeaponGroupManager@@H@_STL@@VSwgCuiSpaceFlyOutPage@@UWeaponGroupChanged@Messages@ShipWeaponGroupManager@@@Callback@MessageDispatch@@QAEXAAVSwgCuiSpaceFlyOutPage@@P82@AEXABU?$pair@W4GroupType@ShipWeaponGroupManager@@H@_STL@@@ZPAUWeaponGroupChanged@Messages@ShipWeaponGroupManager@@@Z	same class and function; the registry spells the unnamed namespace or template arguments differently
+0x012DF730	??1?$ConnectionAllocator@VSharedRemoteDebugServerConnection@@@@UAE@XZ	same class and function; the registry spells the unnamed namespace or template arguments differently
+0x00839A40	??1PerShaderData@MeshConstructionHelper@@QAE@XZ	same class and function; the registry spells the unnamed namespace or template arguments differently
+0x0092C250	?receiveMessage@?$OwnedTransceiver@ABVCuiMessageBox@@VMyCallback@?A0x90d0d65b@@UClosed@Messages@1@@MessageDispatch@@UAEXABVCuiMessageBox@@@Z	same class and function; the registry spells the unnamed namespace or template arguments differently
+0x00941780	??0?$OwnedTransceiver@ABVCreatureObject@@VMyCallback@?A0x1b642fb1@@UPlayerSetup@Messages@1@@MessageDispatch@@QAE@PAV?$Transceiver@ABVCreatureObject@@UPlayerSetup@Messages@1@@1@AAVMyCallback@?A0x1b642fb1@@@Z	same class and function; the registry spells the unnamed namespace or template arguments differently
+0x00941BA0	?receiveMessage@?$OwnedTransceiver@ABVCreatureObject@@VMyCallback@?A0x1b642fb1@@UPlayerSetup@Messages@1@@MessageDispatch@@UAEXABVCreatureObject@@@Z	same class and function; the registry spells the unnamed namespace or template arguments differently
+0x00941FE0	??_G?$OwnedTransceiver@ABVCreatureObject@@VMyCallback@?A0x1b642fb1@@UPlayerSetup@Messages@1@@MessageDispatch@@UAEPAXI@Z	same class and function; the registry spells the unnamed namespace or template arguments differently
+0x00942010	??1?$OwnedTransceiver@ABVCreatureObject@@VMyCallback@?A0x1b642fb1@@UPlayerSetup@Messages@1@@MessageDispatch@@UAE@XZ	same class and function; the registry spells the unnamed namespace or template arguments differently
+0x00B9DE00	??2Node@LocationManagerNamespace@@SAPAXI@Z	same class and function; the registry spells the unnamed namespace or template arguments differently
+0x004295A0	??0UIColor@@QAE@EEE@Z	three bytes, alpha 0xFF
+0x0044C520	??0?$AutoDeltaVariable@V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@@Archive@@QAE@ABV?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@@Z	the argument is read as a string from offset 0
+0x00507040	??GVector@@QBE?BV0@XZ	negates three floats
+0x0051A4D0	?getCurrentCamera@GroundScene@@QAEPAVGameCamera@@XZ	same body as the next one; first in the source
+0x0051A4E0	?getCurrentCamera@GroundScene@@QBEPBVGameCamera@@XZ	same body; second in the source
+0x00558500	??8@YA_NABVStringId@@0@Z	compares table text then text
+0x0060AF80	??1?$pair@$$CBV?$ConstWatcher@VObject@@@@VSoundId@@@_STL@@QAE@XZ	called by the pair deleting destructor 0x0060DD10; destroys +0x0C, then the watcher
+0x0064CFD0	??1?$ConstWatcher@VObject@@@@UAE@XZ	only ConstWatcher<Object> destructor left
+0x00664DC0	??1?$AutoDeltaVariable@V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@@Archive@@UAE@XZ	frees both strings, vtable 0x015DD144
+0x006883A0	??$caseInsensitiveCompare@V?$basic_string@_SV?$char_traits@_S@_STL@@V?$allocator@_S@2@@_STL@@@Unicode@@YA_NABV?$basic_string@_SV?$char_traits@_S@_STL@@V?$allocator@_S@2@@_STL@@0II@Z	four arguments
+0x00703F10	??4?$AutoDeltaVariableCallback@V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@U?$AppearanceDataCallback@V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@@Callbacks@ManufactureSchematicObject@@V5@@Archive@@QAEAAV01@ABV?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@@Z	compares the argument with the current value
+0x00720FE0	??$get@VNetworkId@@@Archive@@YAXPAVReadIterator@0@AAV?$vector@VNetworkId@@V?$allocator@VNetworkId@@@_STL@@@_STL@@@Z	reads a count, then the elements
+0x00756BC0	?setColor0@VertexBufferWriteIterator@@QAEXABVPackedArgb@@@Z	reads the colour through a pointer
+0x00756FE0	?setPosition@VertexBufferWriteIterator@@QAEXMMM@Z	three floats
+0x00790800	?setTextureCoordinates@VertexBufferWriteIterator@@QAEXHMMMM@Z	four coordinates
+0x0092CFB0	??0?$Transceiver@ABU?$pair@VNetworkId@@U?$pair@U?$pair@HH@_STL@@V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@2@@_STL@@@_STL@@UVendorOwnerResponse@Messages@AuctionManagerClient@@@MessageDispatch@@QAE@XZ	stores zero in both callback members
+0x00968F20	??0ObjectMenuRequestData@@QAE@EEEABV?$basic_string@_SV?$char_traits@_S@_STL@@V?$allocator@_S@2@@_STL@@_N1@Z	three bytes and a string
+0x0096F1C0	??0ObjectMenuRequestData@@QAE@ABU0@@Z	copy
+0x009C67F0	??0UIRect@@QAE@JJJJ@Z	four coordinates
+0x009D32B0	??$caseInsensitiveCompare@V?$basic_string@_SV?$char_traits@_S@_STL@@V?$allocator@_S@2@@_STL@@@Unicode@@YA_NABV?$basic_string@_SV?$char_traits@_S@_STL@@V?$allocator@_S@2@@_STL@@0@Z	two arguments
+0x00A4DD00	??_GCuiWidget3dObjectListViewer@@UAEPAXI@Z	calls 0x00A4DD30
+0x00AA31F0	??_GCrcLowerString@@UAEPAXI@Z	calls 0x00AA32B0
+0x00ABB270	?setPosition_p@Transform2d@@QAEXMM@Z	two floats
+0x00B66580	?getData@?$Array2d@VVector@@@@QAEAAVVector@@HH@Z	index arithmetic with two arguments
+0x00BA5DB0	??0DataTableCellString@@QAE@ABV?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@@Z	the argument is a string object
+0x00FB67D0	??0UIRect@@QAE@ABV0@@Z	copy
+0x00FFD430	??1?$ConstWatcher@VClientObject@@@@UAE@XZ	own vtable 0x015F7DCC
+0x010EE710	?narrowToWide@Unicode@@YAAAV?$basic_string@_SV?$char_traits@_S@_STL@@V?$allocator@_S@2@@_STL@@QBDAAV23@@Z	assigns to the string passed as second argument
+0x010F0F70	?PerformShearing@UICanvas@@SAXAAM0ABUUIFloatPoint@@@Z	float arguments
+0x01143BE0	?GetColumnDataSource@UITableModelDefault@@QAEPAVUIDataSource@@PBD@Z	looks the child up by name (slot 0x4C)
+0x01167F50	?Clip@UICanvas@@QAE_NABVUIRect@@@Z	one rectangle
+0x01182A20	??$caseInsensitiveCompare@V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@@Unicode@@YA_NABV?$basic_string@_SV?$char_traits@_S@_STL@@V?$allocator@_S@2@@_STL@@ABV?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@2@II@Z	four arguments
+0x011948B0	?get@Archive@@YAXAAVReadIterator@1@AAV?$basic_string@_SV?$char_traits@_S@_STL@@V?$allocator@_S@2@@_STL@@@Z	reads or writes the members in order
+0x011949D0	?put@Archive@@YAXAAVByteStream@1@ABV?$basic_string@_SV?$char_traits@_S@_STL@@V?$allocator@_S@2@@_STL@@@Z	reads or writes the members in order
+0x012B6150	??0Connection@@QAE@ABV?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@GABVNetworkSetupData@@@Z	address, port and setup
+0x013E9B70	??0OrientedBox@@QAE@ABVVector@@000MMM@Z	centre, axes, extents
+0x01250C60	??$get@V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@@Archive@@YAXPAVReadIterator@0@AAV?$vector@V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@V?$allocator@V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@@2@@_STL@@@Z	body review against the callers
+0x01250AC0	??$get@V?$basic_string@_SV?$char_traits@_S@_STL@@V?$allocator@_S@2@@_STL@@@Archive@@YAXPAVReadIterator@0@AAV?$vector@V?$basic_string@_SV?$char_traits@_S@_STL@@V?$allocator@_S@2@@_STL@@V?$allocator@V?$basic_string@_SV?$char_traits@_S@_STL@@V?$allocator@_S@2@@_STL@@@2@@_STL@@@Z	body review against the callers
+0x00B1ED00	?get@Archive@@YAXAAVReadIterator@1@AAUTokenData@MessageQueueMissionDetailsResponseData@@@Z	body review against the callers
+0x00B1EC10	??0TokenData@MessageQueueMissionDetailsResponseData@@QAE@XZ	body review against the callers
+0x00B1C290	?get@Archive@@YAXAAVReadIterator@1@AAVMessageQueueMissionGenericRequest@@@Z	body review against the callers
+0x00B1E8A0	?get@Archive@@YAXAAVReadIterator@1@AAVMessageQueueMissionGenericResponse@@@Z	body review against the callers
+0x00B1F1C0	?get@Archive@@YAXAAVReadIterator@1@AAVMessageQueueMissionCreateRequestData@@@Z	body review against the callers
+0x0125ECD0	?get@Archive@@YAXAAVReadIterator@1@AAVAuctionToken@@@Z	body review against the callers
+0x01256340	?packString@MatchMakingCharacterPreferenceId@@QBE?AV?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@XZ	body review against the callers
+0x00BA91B0	??$getCodeDataObject@VUIImage@@@CuiMediator@@QBEPAVUIImage@@PBVUIData@@W4UITypeID@@AAPAV1@PBD_N@Z	body review against the callers
+0x00BA9D60	??$getCodeDataObject@VUIPie@@@CuiMediator@@QBEPAVUIPie@@PBVUIData@@W4UITypeID@@AAPAV1@PBD_N@Z	body review against the callers
+0x0081B030	??_G?$KeyframeTranslationOperation@VStaticEvaluator@?A0x2887c9eb@@VKeyframeEvaluator@2@V12@@?A0x2887c9eb@@UAEPAXI@Z	body review against the callers
+0x0081B060	??_G?$KeyframeTranslationOperation@VKeyframeEvaluator@?A0x2887c9eb@@V12@VStaticEvaluator@2@@?A0x2887c9eb@@UAEPAXI@Z	body review against the callers
+0x0081B090	??_G?$KeyframeTranslationOperation@VStaticEvaluator@?A0x2887c9eb@@V12@VKeyframeEvaluator@2@@?A0x2887c9eb@@UAEPAXI@Z	body review against the callers
+0x0086B470	?drawScene@BlueprintTextureRendererCamera@?A0x662af6a3@@MBEXXZ	body review against the callers
+0x0086C940	?evaluate@TrueAlwaysCondition@?A0x662af6a3@@UBE_NABV?$vector@HV?$allocator@H@_STL@@@_STL@@@Z	body review against the callers
+0x0086C9D0	?evaluate@FalseAlwaysCondition@?A0x662af6a3@@UBE_NABV?$vector@HV?$allocator@H@_STL@@@_STL@@@Z	body review against the callers
+0x0086CA00	??_GOrCondition@?A0x662af6a3@@UAEPAXI@Z	body review against the callers
+0x0086CD70	??_GAndCondition@?A0x662af6a3@@UAEPAXI@Z	body review against the callers
+0x0086D450	??_GSetShaderTexture1dOperation@?A0x662af6a3@@UAEPAXI@Z	body review against the callers
+0x0086D670	??_GSetShaderTexture2dOperation@?A0x662af6a3@@UAEPAXI@Z	body review against the callers
+0x0086D950	??_GSetShaderTextureFactorOperation@?A0x662af6a3@@UAEPAXI@Z	body review against the callers
+0x00880050	??_GNetworkStatusManager@?A0xe4b28f41@@UAEPAXI@Z	body review against the callers
+0x008D8FE0	??_GListener@?A0x04ccb6d8@@UAEPAXI@Z	body review against the callers
+0x009008F0	??_GListener@?A0xba72e1e9@@UAEPAXI@Z	body review against the callers
+0x00929930	??_GMyCallback@?A0x7aef1c9d@@UAEPAXI@Z	body review against the callers
+0x0092D350	??_G?$OwnedTransceiver@ABU?$pair@VNetworkId@@U?$pair@HV?$basic_string@_SV?$char_traits@_S@_STL@@V?$allocator@_S@2@@_STL@@@_STL@@@_STL@@VMyCallback@?A0x90d0d65b@@UAcceptBidResponse@Messages@AuctionManagerClient@@@MessageDispatch@@UAEPAXI@Z	body review against the callers
+0x0092D380	??1?$OwnedTransceiver@ABU?$pair@VNetworkId@@U?$pair@HV?$basic_string@_SV?$char_traits@_S@_STL@@V?$allocator@_S@2@@_STL@@@_STL@@@_STL@@VMyCallback@?A0x90d0d65b@@UAcceptBidResponse@Messages@AuctionManagerClient@@@MessageDispatch@@UAE@XZ	body review against the callers
+0x0092D580	??_G?$OwnedTransceiver@ABU?$pair@VNetworkId@@U?$pair@HV?$basic_string@_SV?$char_traits@_S@_STL@@V?$allocator@_S@2@@_STL@@@_STL@@@_STL@@VMyCallback@?A0x90d0d65b@@UCancelLiveAuctionResponse@Messages@AuctionManagerClient@@@MessageDispatch@@UAEPAXI@Z	body review against the callers
+0x0092D5B0	??1?$OwnedTransceiver@ABU?$pair@VNetworkId@@U?$pair@HV?$basic_string@_SV?$char_traits@_S@_STL@@V?$allocator@_S@2@@_STL@@@_STL@@@_STL@@VMyCallback@?A0x90d0d65b@@UCancelLiveAuctionResponse@Messages@AuctionManagerClient@@@MessageDispatch@@UAE@XZ	body review against the callers
+0x0092D7B0	??_G?$OwnedTransceiver@ABU?$pair@VNetworkId@@U?$pair@HV?$basic_string@_SV?$char_traits@_S@_STL@@V?$allocator@_S@2@@_STL@@@_STL@@@_STL@@VMyCallback@?A0x90d0d65b@@UCreateAuctionResponse@Messages@AuctionManagerClient@@@MessageDispatch@@UAEPAXI@Z	body review against the callers
+0x0092D7E0	??1?$OwnedTransceiver@ABU?$pair@VNetworkId@@U?$pair@HV?$basic_string@_SV?$char_traits@_S@_STL@@V?$allocator@_S@2@@_STL@@@_STL@@@_STL@@VMyCallback@?A0x90d0d65b@@UCreateAuctionResponse@Messages@AuctionManagerClient@@@MessageDispatch@@UAE@XZ	body review against the callers
+0x0092D9E0	??_G?$OwnedTransceiver@ABU?$pair@VNetworkId@@U?$pair@U?$pair@HH@_STL@@V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@2@@_STL@@@_STL@@VMyCallback@?A0x90d0d65b@@UVendorOwnerResponse@Messages@AuctionManagerClient@@@MessageDispatch@@UAEPAXI@Z	body review against the callers
+0x0092DA10	??1?$OwnedTransceiver@ABU?$pair@VNetworkId@@U?$pair@U?$pair@HH@_STL@@V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@2@@_STL@@@_STL@@VMyCallback@?A0x90d0d65b@@UVendorOwnerResponse@Messages@AuctionManagerClient@@@MessageDispatch@@UAE@XZ	body review against the callers
+0x0092DC10	??_G?$OwnedTransceiver@ABVCuiMessageBox@@VMyCallback@?A0x90d0d65b@@UClosed@Messages@1@@MessageDispatch@@UAEPAXI@Z	body review against the callers
+0x0092DC40	??1?$OwnedTransceiver@ABVCuiMessageBox@@VMyCallback@?A0x90d0d65b@@UClosed@Messages@1@@MessageDispatch@@UAE@XZ	body review against the callers
+0x00989130	??_GMyCallback@?A0x7aef1c9d@@UAEPAXI@Z	body review against the callers
+0x009943E0	?receiveMessage@?$OwnedTransceiver@ABVManufactureSchematicObject@@VMyCallback@?A0x32a81e1c@@UReady@Messages@1@@MessageDispatch@@UAEXABVManufactureSchematicObject@@@Z	body review against the callers
+0x00997F60	??_G?$OwnedTransceiver@ABVManufactureSchematicObject@@VMyCallback@?A0x32a81e1c@@UReady@Messages@1@@MessageDispatch@@UAEPAXI@Z	body review against the callers
+0x00997F90	??1?$OwnedTransceiver@ABVManufactureSchematicObject@@VMyCallback@?A0x32a81e1c@@UReady@Messages@1@@MessageDispatch@@UAE@XZ	body review against the callers
+0x0099D050	??_GMyCallback@?A0x7aef1c9d@@UAEPAXI@Z	body review against the callers
+0x0099F390	?receiveMessage@?$OwnedTransceiver@ABVMessageQueueHarvesterResourceData@@VMyCallback@?A0x7aef1c9d@@VPlayerCreatureController@@@MessageDispatch@@UAEXABVMessageQueueHarvesterResourceData@@@Z	body review against the callers
+0x0099FA00	??_G?$OwnedTransceiver@ABVMessageQueueHarvesterResourceData@@VMyCallback@?A0x7aef1c9d@@VPlayerCreatureController@@@MessageDispatch@@UAEPAXI@Z	body review against the callers
+0x0099FA30	??1?$OwnedTransceiver@ABVMessageQueueHarvesterResourceData@@VMyCallback@?A0x7aef1c9d@@VPlayerCreatureController@@@MessageDispatch@@UAE@XZ	body review against the callers
+0x00A0A4F0	??_GSocialCommandParserNode@?A0x87352bd3@@UAEPAXI@Z	body review against the callers
+0x013E0810	??_GCommandTableParserNode@?A0x3dfe9be5@@UAEPAXI@Z	body review against the callers
+0x006A42B0	??0Data@ClientMacroManager@@QAE@ABU01@@Z	body review against the callers
+0x00A7E570	??0SubscribedProperty@CuiDataDrivenPage@@QAE@ABU01@@Z	body review against the callers
+0x011F2D20	??0HyperspaceLocation@HyperspaceManager@@QAE@ABU01@@Z	body review against the callers
+0x00A80A90	??0SuiEventSubscription@@QAE@ABU0@@Z	body review against the callers
+0x00A027D0	??0TypeInfo@?A0x76fbcf42@@QAE@XZ	body review
+0x00A027F0	??0TypeInfo@?A0x76fbcf42@@QAE@ABVStringId@@QBD@Z	body review
+0x00A02B10	??0TypeInfo@?A0x76fbcf42@@QAE@ABU01@@Z	body review
+0x00A48ED0	?convert@?A0xc90319f3@@YAXABV?$vector@V?$Watcher@VClientObject@@@@V?$allocator@V?$Watcher@VClientObject@@@@@_STL@@@_STL@@AAV?$vector@VCachedNetworkId@@V?$allocator@VCachedNetworkId@@@_STL@@@3@@Z	body review
+0x00A491E0	?convert@?A0xc90319f3@@YAXABV?$vector@VCachedNetworkId@@V?$allocator@VCachedNetworkId@@@_STL@@@_STL@@AAV?$vector@V?$Watcher@VClientObject@@@@V?$allocator@V?$Watcher@VClientObject@@@@@_STL@@@3@@Z	body review
+0x013BCD00	?convert@?A0x9cdef14d@@YAMJMM@Z	body review
+0x013BCD20	?convert@?A0x9cdef14d@@YAJMMM@Z	body review
+0x009A06D0	?clipPoint@?A0xfa96ecba@@YAXABUUIRect@@AAUUIFloatPoint@@@Z	body review
+0x00C744C0	?cutString@?A0xe1412eff@@YAHABV?$basic_string@_SV?$char_traits@_S@_STL@@V?$allocator@_S@2@@_STL@@AAV23@1@Z	body review
+0x010DDA90	??0ColumnData@ColumnInfo@?A0x5fba4a78@@QAE@XZ	body review
+0x010DDF50	??0ColumnData@ColumnInfo@?A0x5fba4a78@@QAE@ABU012@@Z	body review
+0x0093F170	??0MyCallback@?A0x1b642fb1@@QAE@XZ	body review
+0x00FEFA00	?convertToRaw@?$Value@HP6AHXZP6AXH@ZP6AXABVSwgCuiOptBase@@ABVUISliderbar@@H@Z@SliderData@SwgCuiOptBase@@QAEJH@Z	body review
+0x00FEFA10	?convertFromRaw@?$Value@HP6AHXZP6AXH@ZP6AXABVSwgCuiOptBase@@ABVUISliderbar@@H@Z@SliderData@SwgCuiOptBase@@QAEHJ@Z	body review
+0x00FF1330	??0?$Value@HP6AHXZP6AXH@ZP6AXABVSwgCuiOptBase@@ABVUISliderbar@@H@Z@SliderData@SwgCuiOptBase@@QAE@XZ	body review
+0x00CA6810	??0UILowerString@@QAE@QBD@Z	body review
+0x010EDD00	??0UILowerString@@QAE@ABV?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@@Z	body review
+0x009D7AA0	??0UILowerString@@QAE@ABV0@@Z	body review
+0x0046E0F0	?skipWhitespace@Unicode@@YAIABV?$basic_string@_SV?$char_traits@_S@_STL@@V?$allocator@_S@2@@_STL@@IPB_S@Z	body review
+0x004AF640	??$clamp@M@@YA?BMABM00@Z	body review
+0x00860BB0	??$clamp@I@@YA?BIABI00@Z	body review
+0x006C8000	??0VertexBufferBaseIterator@@IAE@ABV0@@Z	body review
+0x00854910	??0VertexBufferWriteIterator@@QAE@ABV0@@Z	body review
+0x006E2830	??0Data@?A0xf14f6205@@QAE@ABU01@@Z	body review
+0x004248A0	?narrowToWide@Unicode@@YA?AV?$basic_string@_SV?$char_traits@_S@_STL@@V?$allocator@_S@2@@_STL@@QBD@Z	returns the string by value; strlen of the argument

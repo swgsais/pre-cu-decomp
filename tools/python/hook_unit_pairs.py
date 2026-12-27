@@ -43,6 +43,7 @@ for member, body in H.members(sys.argv[1]):
             if n.endswith("::`scalar deleting destructor'") and s[0].startswith('??_G'):
                 n = n[:-len("`scalar deleting destructor'")] + 'deleting_destructor'
             n = nkey(plain_ctor(n))
+            n = re.sub('A0x[0-9a-f]{8}::', ANON, n)   # dbghelp writes back-referenced ones like this
             if ANON in n:
                 sym[n.replace(ANON, ''), obj].add(s[0])
 rows = collections.defaultdict(list)

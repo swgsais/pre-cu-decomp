@@ -1,6 +1,5 @@
 va	name	failed_checks
 0x0127A380	FloorTri::getEdgeType	arguments
-0x011F2D20	HyperspaceManager::HyperspaceLocation::HyperspaceLocation	arguments
 0x0089A400	CuiLoginManager::connectToCluster	gate
 0x0089A430	CuiLoginManager::disconnectFromCluster	gate
 0x0089A480	CuiLoginManager::pingServer	gate
@@ -12,7 +11,6 @@ va	name	failed_checks
 0x012C1990	UdpManager::EstablishConnection	gate
 0x01193020	Unicode::toLowerWide	gate+register
 0x01193040	Unicode::toUpperWide	gate+register
-0x0125FF00	CollisionProperty::attachList	register
 0x00AECDB0	Archive::AutoArray<LoginClusterStatus_ClusterData>::unpack	gate
 0x00AF1110	Archive::AutoVariable<ChatAvatarId>::deleting_destructor	gate
 0x0041F340	DirectInputNamespace::JoystickDevice::JoystickDevice	gate+past the class

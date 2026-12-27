@@ -108,7 +108,6 @@ va	symbol	evidence
 0x0063F900	?fetchCustomizationData@TangibleObject@@QBEPBVCustomizationData@@XZ	source order in tangibleobject.cpp
 0x006404A0	?getPvpFlags@TangibleObject@@UBEKXZ	source order in tangibleobject.cpp
 0x006404B0	?getPvpFaction@TangibleObject@@UBEKXZ	source order in tangibleobject.cpp
-0x00650B10	??2ClientCollisionProperty@@SAPAXIPAX@Z	source order in clientcollisionproperty.cpp
 0x00655030	?getCell@ContainerInterface@@SAPAVCellProperty@@AAVObject@@@Z	source order in containerinterface.cpp
 0x00655040	?getPortalProperty@ContainerInterface@@SAPAVPortalProperty@@AAVObject@@@Z	source order in containerinterface.cpp
 0x006550B0	?getCell@ContainerInterface@@SAPBVCellProperty@@ABVObject@@@Z	source order in containerinterface.cpp
@@ -195,7 +194,6 @@ va	symbol	evidence
 0x007860F0	?getStaticShader@SwitchShader@@UAEPAVStaticShader@@XZ	source order in switchshader.cpp
 0x00788470	?asDetailAppearance@DetailAppearance@@UAEPAV1@XZ	source order in detailappearance.cpp
 0x00788480	?asDetailAppearance@DetailAppearance@@UBEPBV1@XZ	source order in detailappearance.cpp
-0x007891F0	??2TimerObject@@SAPAXIPAX@Z	source order in timerobject.cpp
 0x00789D10	?getShader@SpriteAppearance@@QAEPAVShader@@XZ	source order in spriteappearance.cpp
 0x00789D20	?getColor@SpriteAppearance@@QAEAAVVectorArgb@@XZ	source order in spriteappearance.cpp
 0x00789D30	?getColor@SpriteAppearance@@QBEABVVectorArgb@@XZ	source order in spriteappearance.cpp
@@ -244,7 +242,6 @@ va	symbol	evidence
 0x007EC990	?getStaticShader@OwnerProxyShader@@UAEPAVStaticShader@@XZ	source order in ownerproxyshader.cpp
 0x007ED600	??0EditableAnimationStateHierarchyTemplate@@QAE@XZ	source order in editableanimationstatehierarchytemplate.cpp
 0x007EDFA0	??0EditableAnimationStateHierarchyTemplate@@AAE@ABVCrcString@@AAVIff@@@Z	source order in editableanimationstatehierarchytemplate.cpp
-0x007EFC50	??2EditableAnimationState@@SAPAXIPAX@Z	source order in editableanimationstate.cpp
 0x007EFD40	??RLessNameComparator@EditableAnimationState@@QBE_NPBV1@0@Z	source order in editableanimationstate.cpp
 0x007EFD60	??RLessNameComparator@EditableAnimationState@@QBE_NABVCrcLowerString@@PBV1@@Z	source order in editableanimationstate.cpp
 0x007EFD80	??RLessNameComparator@EditableAnimationState@@QBE_NPBV1@ABVCrcLowerString@@@Z	source order in editableanimationstate.cpp
@@ -499,6 +496,8 @@ va	symbol	evidence
 0x00B05EA0	??0ChatOnInviteToRoom@@QAE@AAVReadIterator@Archive@@@Z	source order in chatoninvitetoroom.cpp
 0x00B096C0	??0ChatRoomList@@QAE@ABV?$vector@UChatRoomData@@V?$allocator@UChatRoomData@@@_STL@@@_STL@@@Z	source order in chatroomlist.cpp
 0x00B10700	??0MessageQueueShipHit@@QAE@XZ	source order in messagequeueshiphit.cpp
+0x00B1ED70	?put@Archive@@YAXAAVByteStream@1@ABUTokenData@MessageQueueMissionDetailsResponseData@@@Z	source order in messagequeuemissiondetailsresponsedataarchive.cpp
+0x00B1EE80	?get@Archive@@YAXAAVReadIterator@1@AAUMessageQueueMissionDetailsResponseData@@@Z	source order in messagequeuemissiondetailsresponsedataarchive.cpp
 0x00B21D90	??0Object@@QAE@PBVObjectTemplate@@W4InitializeFlag@0@@Z	source order in object.cpp
 0x00B23300	?getAttachedObject@Object@@QAEPAV1@H@Z	source order in object.cpp
 0x00B23320	?getAttachedObject@Object@@QBEPBV1@H@Z	source order in object.cpp
@@ -511,6 +510,7 @@ va	symbol	evidence
 0x00B24640	?asServerObject@Object@@UAEPAVServerObject@@XZ	source order in object.cpp
 0x00B24650	?asServerObject@Object@@UBEPBVServerObject@@XZ	source order in object.cpp
 0x00B26140	?fetch@AppearanceTemplateList@@SAPBVAppearanceTemplate@@PAVIff@@@Z	source order in appearancetemplatelist.cpp
+0x00B28720	?fetch@ObjectTemplateList@@SAPBVObjectTemplate@@AAVIff@@@Z	source order in objecttemplatelist.cpp
 0x00B28740	?fetch@ObjectTemplateList@@SAPBVObjectTemplate@@ABVCrcString@@@Z	source order in objecttemplatelist.cpp
 0x00B2A840	?remove@CellProperty@@CAXXZ	source order in cellproperty.cpp
 0x00B2AFF0	?remove@CellProperty@@UAE_NAAVObject@@AAW4ContainerErrorCode@Container@@@Z	source order in cellproperty.cpp
@@ -564,10 +564,7 @@ va	symbol	evidence
 0x00B41F00	?checkVolume@VolumeContainer@@QBE_NH@Z	source order in volumecontainer.cpp
 0x00B42370	?remove@VolumeContainer@@UAE_NAAVObject@@AAW4ContainerErrorCode@Container@@@Z	source order in volumecontainer.cpp
 0x00B424F0	?remove@VolumeContainer@@UAE_NAAVContainerIterator@@AAW4ContainerErrorCode@Container@@@Z	source order in volumecontainer.cpp
-0x00B42D60	??2MemoryBlockManagedObject@@SAPAXIPAX@Z	source order in memoryblockmanagedobject.cpp
-0x00B4AD40	??2BasicRangedIntCustomizationVariable@@SAPAXIPAX@Z	source order in basicrangedintcustomizationvariable.cpp
 0x00B4B350	?load@StructureFootprint@@AAEXAAVIff@@@Z	source order in structurefootprint.cpp
-0x00B4B7A0	??2PaletteColorCustomizationVariable@@SAPAXIPAX@Z	source order in palettecolorcustomizationvariable.cpp
 0x00B4C5B0	?canPlace@LotManager@@QBE_NABVRectangle2d@@@Z	source order in lotmanager.cpp
 0x00B546B0	??AObjectWatcherList@@QAEPAVObject@@H@Z	source order in objectwatcherlist.cpp
 0x00B546D0	??AObjectWatcherList@@QBEPBVObject@@H@Z	source order in objectwatcherlist.cpp
@@ -793,6 +790,7 @@ va	symbol	evidence
 0x01130DD0	?GetRectangleStyles@UIWidgetStyle@@QBEABVUIWidgetRectangleStyles@@XZ	source order in uiwidgetstyle.cpp
 0x01143000	?GetCellDataLogical@UITableModelDefault@@QBEPBVUIData@@HH@Z	source order in uitablemodeldefault.cpp
 0x01143B70	?ClearData@UITableModelDefault@@SAXAAVUIDataSourceContainer@@@Z	source order in uitablemodeldefault.cpp
+0x01143C10	?GetColumnDataSource@UITableModelDefault@@QBEPBVUIDataSource@@PBD@Z	source order in uitablemodeldefault.cpp
 0x01150360	?GetDataAtIndex@UIComboBox@@QBEPBVUIData@@J@Z	source order in uicombobox.cpp
 0x01152620	?SetActiveTab@UITabbedPane@@QAEXABV?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@@Z	source order in uitabbedpane.cpp
 0x01175CB0	?GetDefaultImage@UITreeViewStyle@@QAEAAVUIImage@@PAVUIImageStyle@@@Z	source order in uitreeviewstyle.cpp
@@ -869,6 +867,7 @@ va	symbol	evidence
 0x01252930	?getPositionOffset@PlayerFormationManager@@SA_NKHAAVVector2d@@@Z	source order in playerformationmanager.cpp
 0x01255540	?get@Archive@@YAXAAVReadIterator@1@AAVMatchMakingCharacterPreferenceId@@@Z	source order in matchmakingcharacterpreferenceid.cpp
 0x012557C0	?put@Archive@@YAXAAVByteStream@1@ABVMatchMakingCharacterPreferenceId@@@Z	source order in matchmakingcharacterpreferenceid.cpp
+0x01255D90	?packString@MatchMakingCharacterPreferenceId@@QBEXAAV?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@@Z	source order in matchmakingcharacterpreferenceid.cpp
 0x012566D0	?get@Archive@@YAXAAVReadIterator@1@AAVMatchMakingCharacterProfileId@@@Z	source order in matchmakingcharacterprofileid.cpp
 0x01256C60	??0MatchMakingCharacterProfileId@@QAE@XZ	source order in matchmakingcharacterprofileid.cpp
 0x0125FB10	?rangedIntersect@BoxExtent@@UBE?AVRange@@ABVLine3d@@@Z	source order in boxextent.cpp
@@ -1005,6 +1004,8 @@ va	symbol	evidence
 0x01295D00	?rangedIntersect@CylinderExtent@@UBE?AVRange@@ABVSegment3d@@@Z	source order in cylinderextent.cpp
 0x01297220	?rightTangent@Collision3d@@YAXABVVector@@ABV?$vector@VVector@@V?$allocator@VVector@@@_STL@@@_STL@@AAH@Z	source order in collisionutils.cpp
 0x012972E0	?rightTangent@Collision3d@@YAXABV?$vector@VVector@@V?$allocator@VVector@@@_STL@@@_STL@@0AAH1@Z	source order in collisionutils.cpp
+0x01298390	?BuildConvexHull@Collision3d@@YAXPBVVector@@HAAV?$vector@VVector@@V?$allocator@VVector@@@_STL@@@_STL@@@Z	source order in collisionutils.cpp
+0x012985C0	?BuildConvexHull@Collision3d@@YAXABV?$vector@VVector@@V?$allocator@VVector@@@_STL@@@_STL@@AAV23@@Z	source order in collisionutils.cpp
 0x01298C10	?CalcAvoidanceThetas_Point@Collision3d@@YA?AVRangeLoop@@ABVVector@@0@Z	source order in collisionutils.cpp
 0x01298D40	?CalcAvoidanceThetas_Point@Collision3d@@YA?AVRangeLoop@@ABVSphere@@ABVVector@@@Z	source order in collisionutils.cpp
 0x01298DA0	?CalcAvoidanceThetas@Collision3d@@YA?AVRangeLoop@@ABVSphere@@PBVSimpleExtent@@@Z	source order in collisionutils.cpp
@@ -1100,6 +1101,7 @@ va	symbol	evidence
 0x012B3E40	?flushAndConfirmAll@NetworkHandler@@SAXXZ	source order in networkhandler.cpp
 0x012B4120	?onReceive@NetworkHandler@@KAXPAVConnection@@PBEH@Z	source order in networkhandler.cpp
 0x012B4410	?onTerminate@NetworkHandler@@SAXPAVConnection@@@Z	source order in networkhandler.cpp
+0x012B6810	??0Connection@@QAE@PAVUdpConnectionMT@@PAVTcpClient@@@Z	source order in connection.cpp
 0x012B7490	?getUdpConnection@Connection@@QBEPBVUdpConnectionMT@@XZ	source order in connection.cpp
 0x012B74A0	?getUdpConnection@Connection@@QAEPAVUdpConnectionMT@@XZ	source order in connection.cpp
 0x012B7C50	?reportSend@Connection@@UAEXABVByteStream@Archive@@@Z	source order in connection.cpp
@@ -1170,6 +1172,7 @@ va	symbol	evidence
 0x013EA510	??0MultiShape@@QAE@ABVYawedBox@@@Z	source order in multishape.cpp
 0x013EA5B0	??0MultiShape@@QAE@ABVOrientedBox@@@Z	source order in multishape.cpp
 0x013EBC80	??0Ribbon3d@@QAE@ABVLine3d@@ABVVector@@@Z	source order in ribbon3d.cpp
+0x013EC850	??0OrientedBox@@QAE@ABVAxialBox@@ABVTransform@@@Z	source order in orientedbox.cpp
 0x013EE5F0	?enclose@RangeLoop@@SA?AV1@MM@Z	source order in rangeloop.cpp
 0x013EE640	?enclose@RangeLoop@@SA?AV1@ABV1@M@Z	source order in rangeloop.cpp
 0x013EE710	?enclose@RangeLoop@@SA?AV1@ABV1@0@Z	source order in rangeloop.cpp

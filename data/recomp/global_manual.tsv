@@ -265,3 +265,360 @@ _swg_iat_AIL_unlock_0	0x015DC544	import slot of mss32.dll _AIL_unlock@0 in the o
 ?nameDeclinedTooFast@NameErrors@@3VStringId@@A	0x019BB54C	its initialiser 0x013F0320 copies the text name_declined_too_fast
 ?nameDeclinedNotAuthorizedForSpecies@NameErrors@@3VStringId@@A	0x019BB530	its initialiser 0x013F0410 copies the text name_declined_not_authorized_for_species
 ?localizationFile@NameErrors@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@A	0x019BB70C	the table text of every NameErrors initialiser, first argument of StringId::StringId
+?ms_clear@CallStackCollectorNamespace@@3_NA	0x0193C0B0	read from the disassembly of CallStackCollector::install 0x00A90820 and sample 0x00A90880
+?ms_enabled@CallStackCollectorNamespace@@3_NA	0x0193C0B1	read from the disassembly of CallStackCollector::install 0x00A90820 and sample 0x00A90880
+?ms_debugReport@CallStackCollectorNamespace@@3_NA	0x0193C0B2	read from the disassembly of CallStackCollector::install 0x00A90820 and sample 0x00A90880
+?ms_nodeMap@CallStackCollectorNamespace@@3V?$map@PBVCrcString@@PAVNode@CallStackCollectorNamespace@@VLessPointerComparator@@V?$allocator@U?$pair@QBVCrcString@@PAVNode@CallStackCollectorNamespace@@@_STL@@@_STL@@@_STL@@A	0x0193C0B4	read from the disassembly of CallStackCollector::install 0x00A90820 and sample 0x00A90880
+_swg_iat_AIL_set_3D_orientation_28	0x015DC538	import slot of mss32.dll _AIL_set_3D_orientation@28 in the original
+?s_occlusion@ConfigClientAudioNamespace@@3MA	0x01867EF8	fit of offsets and access kinds over 2 users, first 0x0041B640
+?ms_quadGenerationRadius@Config@NebulaManagerClient@@0MA	0x01876F2C	fit of offsets and access kinds over 2 users, first 0x00531280
+?s_hideTimePostDestruction@ShipObjectNamespace@@3MA	0x01877208	fit of order of use over 2 users, first 0x0053E000
+?s_sampleFinished@PlayerMusicManagerNamespace@@3_NA	0x0187E3A0	fit of offsets and access kinds over 4 users, first 0x005DCAE0
+?TAG_DOT3@@3KA	0x0188E440	fit of offsets and access kinds over 1 users, first 0x0076A770
+?s_waitingType@CuiMissionManagerNamespace@@3W4WaitingType@1@A	0x018A243C	fit of offsets and access kinds over 6 users, first 0x00979340
+?s_timeOut@CuiMissionManagerNamespace@@3MA	0x018A2440	fit of offsets and access kinds over 6 users, first 0x00979340
+?ms_version@ApplicationVersionNamespace@@3PADA	0x018ADAC4	fit of offsets and access kinds over 5 users, first 0x00AA1B20
+?chunkIndirectionArray@ServerProceduralTerrainAppearanceNamespace@@3PAHA	0x018B8B78	fit of offsets and access kinds over 1 users, first 0x00B7F110
+?s_toggleDebounceMsBooster@SwgCuiHudActionSpaceNamespace@@3HA	0x018C9D74	fit of order of use over 1 users, first 0x00E211D0
+?s_toggleDebounceMsTargetLock@SwgCuiHudActionSpaceNamespace@@3HA	0x018C9D78	fit of order of use over 1 users, first 0x00E211D0
+?ms_ignoreTriId@CollisionResolveNamespace@@3HA	0x018E5818	fit of order of use over 2 users, first 0x0129FB00
+?ms_ignoreEdge@CollisionResolveNamespace@@3HA	0x018E581C	fit of order of use over 2 users, first 0x0129FB00
+_globaltimeout	0x018EB95C	fit of offsets and access kinds over 6 users, first 0x012D70B0
+?ms_clientOnlyQueue@ClientCommandQueue@@0V?$queue@VClientCommandQueueEntry@@V?$deque@VClientCommandQueueEntry@@V?$allocator@VClientCommandQueueEntry@@@_STL@@@_STL@@@_STL@@A	0x0190A360	fit of order of use over 2 users, first 0x0046D7A0
+?ms_playingAlarmSound@QuestJournalManagerNamespace@@3_NA	0x0190DB24	fit of offsets and access kinds over 4 users, first 0x0049D760
+?wv@?4??getMapLocations@PlanetMapManagerClient@@SAXEAAV?$vector@VMapLocation@@V?$allocator@VMapLocation@@@_STL@@@_STL@@@Z@4V?$vector@V?$Watcher@VClientWaypointObject@@@@V?$allocator@V?$Watcher@VClientWaypointObject@@@@@_STL@@@4@A	0x0190EA70	fit of order of use over 1 users, first 0x004B8DE0
+?auctionToSetPriceOnChanged@Transceivers@?A0x8e13b459@@3V?$Transceiver@ABVNetworkId@@UAuctionToSetPriceOnChanged@Messages@AuctionManagerClient@@@MessageDispatch@@A	0x0190ED00	fit of offsets and access kinds over 1 users, first 0x004D1DF0
+?auctionToViewChanged@Transceivers@?A0x8e13b459@@3V?$Transceiver@ABVNetworkId@@UAuctionToViewChanged@Messages@AuctionManagerClient@@@MessageDispatch@@A	0x0190EE88	fit of order of use over 2 users, first 0x004CDED0
+?s_sequence@?1??requestSales@AuctionManagerClient@@SAEH@Z@4EA	0x01910319	fit of offsets and access kinds over 1 users, first 0x004CFDF0
+?s_sequence@?1??requestBids@AuctionManagerClient@@SAEH@Z@4EA	0x0191031A	fit of offsets and access kinds over 1 users, first 0x004CFFD0
+?s_sequence@?1??requestAvailable@AuctionManagerClient@@SAEH@Z@4EA	0x0191031B	fit of offsets and access kinds over 1 users, first 0x004D01B0
+?ms_requestResourceWeightsBatch@DraftSchematicManager@@0V?$vector@PBVDraftSchematicInfo@@V?$allocator@PBVDraftSchematicInfo@@@_STL@@@_STL@@A	0x0191032C	fit of order of use over 2 users, first 0x004ED3E0
+?ms_requestDraftSlotsBatch@DraftSchematicManager@@0V?$vector@PBVDraftSchematicInfo@@V?$allocator@PBVDraftSchematicInfo@@@_STL@@@_STL@@A	0x0191033C	fit of offsets and access kinds over 2 users, first 0x004ED3E0
+?s_oldActiveWaypoints@ClientWaypointObjectNamespace@@3V?$vector@V?$Watcher@VClientWaypointObject@@@@V?$allocator@V?$Watcher@VClientWaypointObject@@@@@_STL@@@_STL@@A	0x01912D74	fit of order of use over 2 users, first 0x00527B90
+?s_shaderGroupListShellMap@NebulaManagerClientNamespace@@3V?$map@MVShaderGroupList@NebulaManagerClientNamespace@@U?$less@M@_STL@@V?$allocator@U?$pair@$$CBMVShaderGroupList@NebulaManagerClientNamespace@@@_STL@@@4@@_STL@@A	0x01912EE8	fit of offsets and access kinds over 3 users, first 0x0052EE80
+?s_nebulaObjectMap@NebulaManagerClientNamespace@@3V?$map@HV?$Watcher@VObject@@@@U?$less@H@_STL@@V?$allocator@U?$pair@$$CBHV?$Watcher@VObject@@@@@_STL@@@3@@_STL@@A	0x01912F28	fit of offsets and access kinds over 2 users, first 0x0052EE80
+?ms_objectVectorList@ClientWorldNamespace@@3V?$vector@PAV?$vector@PAVObject@@V?$allocator@PAVObject@@@_STL@@@_STL@@V?$allocator@PAV?$vector@PAVObject@@V?$allocator@PAVObject@@@_STL@@@_STL@@@2@@_STL@@A	0x019135DC	fit of offsets and access kinds over 4 users, first 0x005614E0
+?s_callback@SpaceDeathNamespace@@3VCallback@MessageDispatch@@A	0x019139D4	fit of order of use over 2 users, first 0x005866A0
+?ms_timeCutSceneAsPassenger@SpaceDeathNamespace@@3MA	0x019139E4	fit of order of use over 3 users, first 0x00586CF0
+?ms_timeCutSceneInCockpit@SpaceDeathNamespace@@3MA	0x019139E8	fit of order of use over 3 users, first 0x00586CF0
+?cs_weaponHardpointInfo@StartTrailsActionNamespace@@3PAUWeaponHardpointInfo@1@A	0x01913EB0	fit of order of use over 1 users, first 0x005A6AB0
+?cs_trailHardpointNames@StartTrailsActionNamespace@@3QBVConstCharCrcString@@B	0x01913EE0	fit of order of use over 1 users, first 0x005A6AB0
+?requestVerifyPlayerNameResponse@Transceivers@?A0xd2111b7c@@3V?$Transceiver@ABU?$pair@_NV?$basic_string@_SV?$char_traits@_S@_STL@@V?$allocator@_S@2@@_STL@@@_STL@@URequestVerifyPlayerNameResponse@Messages@CommunityManager@@@MessageDispatch@@A	0x019140C0	fit of order of use over 2 users, first 0x005ACED0
+?requestTicketsResponse@Transceivers@?A0x6f91aa58@@3V?$Transceiver@AB_NURequestTicketsResponse@Messages@CustomerServiceManager@@@MessageDispatch@@A	0x019152D8	fit of offsets and access kinds over 4 users, first 0x005CB210
+?s_categories@MatchMakingManagerNamespace@@3V?$map@V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@V?$map@V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@HU?$less@V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@@2@V?$allocator@U?$pair@$$CBV?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@H@_STL@@@2@@2@U?$less@V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@@2@V?$allocator@U?$pair@$$CBV?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@V?$map@V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@HU?$less@V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@@2@V?$allocator@U?$pair@$$CBV?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@H@_STL@@@2@@2@@_STL@@@2@@_STL@@A	0x01915804	fit of offsets and access kinds over 2 users, first 0x005D5340
+?s_cleanerTimer@MatchMakingManagerNamespace@@3MA	0x01915830	fit of order of use over 1 users, first 0x005D5BD0
+?s_matchDisplayTimer@MatchMakingManagerNamespace@@3MA	0x01915834	fit of order of use over 1 users, first 0x005D5BD0
+?accept@Transceivers@?A0x07746276@@3V?$Transceiver@AB_NUAccept@Messages@ClientSecureTradeManager@@@MessageDispatch@@A	0x01915E68	fit of offsets and access kinds over 12 users, first 0x005E17F0
+?giveMoney@Transceivers@?A0x07746276@@3V?$Transceiver@ABHUGiveMoney@Messages@ClientSecureTradeManager@@@MessageDispatch@@A	0x01915EA0	fit of offsets and access kinds over 3 users, first 0x005E1B20
+?addItem@Transceivers@?A0x07746276@@3V?$Transceiver@ABU?$pair@_NVNetworkId@@@_STL@@UAddItem@Messages@ClientSecureTradeManager@@@MessageDispatch@@A	0x01915F10	fit of offsets and access kinds over 4 users, first 0x005E17F0
+?objectVector@?1??alterFindFallTowardTarget@DynamicDebrisObject@@AAEXXZ@4V?$vector@PAVObject@@V?$allocator@PAVObject@@@_STL@@@_STL@@A	0x01916794	fit of offsets and access kinds over 1 users, first 0x0061F4C0
+?m_lastTurnRate@?CM@??realAlter@PlayerCreatureController@@MAEMM@Z@4MA	0x01917DE8	fit of offsets and access kinds over 1 users, first 0x00629750
+?timer@?1??checkPlayerMusic@PlayerCreatureController@@AAEXM@Z@4MA	0x01917DEC	fit of order of use over 2 users, first 0x00629750
+?cs_clashHeavyEventName@LightsaberCollisionManagerNamespace@@3VConstCharCrcLowerString@@B	0x019185B4	fit of order of use over 2 users, first 0x0064C6F0
+?cs_clashMediumEventName@LightsaberCollisionManagerNamespace@@3VConstCharCrcLowerString@@B	0x019185C4	fit of order of use over 2 users, first 0x0064C6F0
+?cs_clashLightEventName@LightsaberCollisionManagerNamespace@@3VConstCharCrcLowerString@@B	0x019185D4	fit of order of use over 2 users, first 0x0064C6F0
+?$S1@?4??transferItemToWorld@ContainerInterface@@SA_NAAVClientObject@@ABVTransform@@@Z@4IA	0x0191892C	fit of offsets and access kinds over 1 users, first 0x00654A10
+?sv@?1??setHeader@AuctionManagerClientData@@QAEXABUItemDataHeader@Auction@@@Z@4V?$vector@V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@V?$allocator@V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@@2@@_STL@@A	0x01919A80	fit of offsets and access kinds over 1 users, first 0x006A7C50
+?$S3@?1??createSlotDescription@DraftSchematicInfo@@SAXABVMessageQueueDraftSlotsData@@PBVManufactureSchematicObject@@AAV?$basic_string@_SV?$char_traits@_S@_STL@@V?$allocator@_S@2@@_STL@@22@Z@4IA	0x01919B40	fit of order of use over 1 users, first 0x006B79D0
+?_d_suffix@?1??convertNameStringIdToDescription@DraftSchematicInfo@@SA?AVStringId@@ABV3@@Z@4V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x01919B44	fit of order of use over 1 users, first 0x006B76F0
+?_n_suffix@?1??convertNameStringIdToDescription@DraftSchematicInfo@@SA?AVStringId@@ABV3@@Z@4V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x01919B50	fit of order of use over 1 users, first 0x006B76F0
+?buf2@?CC@??formatDraftAttribWeights@DraftSchematicInfo@@QBE_NAAV?$basic_string@_SV?$char_traits@_S@_STL@@V?$allocator@_S@2@@_STL@@ABV34@_NPAVResourceContainerObject@@@Z@4PADA	0x01919B60	fit of offsets and access kinds over 1 users, first 0x006B6B80
+?buf@?M@??formatDraftAttribWeights@DraftSchematicInfo@@QBE_NAAV?$basic_string@_SV?$char_traits@_S@_STL@@V?$allocator@_S@2@@_STL@@ABV34@_NPAVResourceContainerObject@@@Z@4PADA	0x01919C60	fit of offsets and access kinds over 1 users, first 0x006B6B80
+?ms_spinYawPerSecond@?A0x96c4f6ca@@3MA	0x0191BFD8	fit of offsets and access kinds over 2 users, first 0x006D5EF0
+?ov@?BF@??updateComponentAttachment@ShipObjectAttachments@@QAEXH@Z@4V?$vector@PAVObject@@V?$allocator@PAVObject@@@_STL@@@_STL@@A	0x0191D290	fit of offsets and access kinds over 1 users, first 0x006EAC60
+?ms_fogColor@GraphicsNamespace@@3VPackedArgb@@A	0x01922DAC	fit of order of use over 2 users, first 0x00755CD0
+?ms_fogDensity@GraphicsNamespace@@3MA	0x01922DB0	fit of order of use over 2 users, first 0x00755CD0
+?ms_fogEnabled@GraphicsNamespace@@3_NA	0x01922DB4	fit of order of use over 2 users, first 0x00755CD0
+?ms_cameraToWorld@RenderWorldNamespace@@3VTransform@@A	0x019230CC	fit of offsets and access kinds over 2 users, first 0x00766DE0
+?skewedUnitY@?4??prepareToDraw@ProxyLocalShaderPrimitive@@UBEXXZ@4VVector@@A	0x01923758	fit of offsets and access kinds over 1 users, first 0x0078CD50
+?ms_particleListList@ParticleEmitterNamespace@@3V?$vector@PAV?$vector@PAVParticle@@V?$allocator@PAVParticle@@@_STL@@@_STL@@V?$allocator@PAV?$vector@PAVParticle@@V?$allocator@PAVParticle@@@_STL@@@_STL@@@2@@_STL@@A	0x01923C90	fit of offsets and access kinds over 6 users, first 0x007A19B0
+?ms_particleEmitterGroupListList@ParticleEffectAppearanceNamespace@@3V?$vector@PAV?$vector@PAVParticleEmitterGroup@@V?$allocator@PAVParticleEmitterGroup@@@_STL@@@_STL@@V?$allocator@PAV?$vector@PAVParticleEmitterGroup@@V?$allocator@PAVParticleEmitterGroup@@@_STL@@@_STL@@@2@@_STL@@A	0x01923CB0	fit of offsets and access kinds over 6 users, first 0x007A85A0
+?s_hardSkinningCharacterCount@CharacterLodManagerNamespace@@3HA	0x01923E58	fit of order of use over 4 users, first 0x007D0010
+?s_everyOtherFrameSkinningCharacterCount@CharacterLodManagerNamespace@@3HA	0x01923E5C	fit of order of use over 4 users, first 0x007D0010
+?s_firstAssignableLodIndex@CharacterLodManagerNamespace@@3HA	0x01923E60	fit of order of use over 4 users, first 0x007D0010
+?s_characterLodSumTable@CharacterLodManagerNamespace@@3PAMA	0x01923E8C	fit of order of use over 4 users, first 0x007D0010
+?s_yawClampMax@LookAtTransformModifierNamespace@@3MA	0x01923EAC	fit of order of use over 2 users, first 0x007D0700
+?s_yawClampMin@LookAtTransformModifierNamespace@@3MA	0x01923EB0	fit of order of use over 2 users, first 0x007D0700
+?cms_mountedCreature@AnimationEnvironmentNames@@2VConstCharCrcLowerString@@B	0x01923F2C	fit of offsets and access kinds over 4 users, first 0x004387F0
+?s_pitchClampMax@TargetPitchTransformModifierNamespace@@3MA	0x01923FD4	fit of order of use over 2 users, first 0x007D8ED0
+?s_pitchClampMin@TargetPitchTransformModifierNamespace@@3MA	0x01923FD8	fit of order of use over 2 users, first 0x007D8ED0
+?ms_dynamicHardpointRotations@SkeletalMeshGeneratorTemplate@@0V?$vector@VQuaternion@@V?$allocator@VQuaternion@@@_STL@@@_STL@@A	0x0192462C	fit of offsets and access kinds over 2 users, first 0x008029D0
+?ms_normalizedWindVelocity_w@WeatherManagerNamespace@@3VVector@@A	0x01924B0C	fit of offsets and access kinds over 4 users, first 0x00844860
+?clearFloraEntries_w@ClientRadialFloraManagerNamespace@@3V?$vector@UTestClearFloraEntry@ClientRadialFloraManagerNamespace@@V?$allocator@UTestClearFloraEntry@ClientRadialFloraManagerNamespace@@@_STL@@@_STL@@A	0x01924BF0	fit of offsets and access kinds over 5 users, first 0x0085A690
+?ms_clearFloraEntryMap@ClientRadialFloraManagerNamespace@@3V?$map@PBVObject@@PAVClearFloraEntry@ClientRadialFloraManager@@U?$less@PBVObject@@@_STL@@V?$allocator@U?$pair@QBVObject@@PAVClearFloraEntry@ClientRadialFloraManager@@@_STL@@@5@@_STL@@A	0x01924BFC	fit of offsets and access kinds over 4 users, first 0x0085A690
+?godinfo@?4??render@CuiTextManager@@SAXAAVUICanvas@@@Z@4UTextInfo@2@A	0x01927888	fit of offsets and access kinds over 1 users, first 0x008A1C50
+?vs@?1??transformBox@CuiObjectTextManager@@SAXAAVBoxExtent@@ABVTransform@@@Z@4PAVVector@@A	0x01927948	fit of offsets and access kinds over 1 users, first 0x008A8B50
+?drafts@?1??testSchematicGroup@CuiSkillManagerNamespace@@YAXABV?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@00_N@Z@4V?$vector@U?$pair@KK@_STL@@V?$allocator@U?$pair@KK@_STL@@@2@@4@A	0x01928234	fit of offsets and access kinds over 1 users, first 0x008AF460
+?modifiedDraftName@?1??testSchematicGroup@CuiSkillManagerNamespace@@YAXABV?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@00_N@Z@4V34@A	0x01928264	fit of order of use over 1 users, first 0x008AF460
+?$S1@?1??testSchematicGroup@CuiSkillManagerNamespace@@YAXABV?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@00_N@Z@4IA	0x01928270	fit of order of use over 1 users, first 0x008AF460
+?hash_req@?L@??stop@CuiConversationManager@@SA_NXZ@4KB	0x0192AE90	fit of order of use over 2 users, first 0x008E8200
+?$S3@?L@??start@CuiConversationManager@@SAXABVNetworkId@@@Z@4IA	0x0192AE9C	fit of offsets and access kinds over 1 users, first 0x008E8200
+?transformed@?CA@??composeTooltipForObject@CuiMessageQueueManager@@SA_NABVUIBaseObject@@AAV?$basic_string@_SV?$char_traits@_S@_STL@@V?$allocator@_S@2@@_STL@@@Z@4V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@5@A	0x0192C3CC	fit of order of use over 1 users, first 0x009055B0
+?macroPrefix@?BC@??composeTooltipForObject@CuiMessageQueueManager@@SA_NABVUIBaseObject@@AAV?$basic_string@_SV?$char_traits@_S@_STL@@V?$allocator@_S@2@@_STL@@@Z@4V45@B	0x0192C3D8	fit of order of use over 1 users, first 0x009055B0
+?transformed@?1??executeCommandByString@CuiMessageQueueManager@@SA_NABV?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@_N@Z@4V34@A	0x0192C3E8	fit of order of use over 2 users, first 0x00905B20
+?commandParserRequest@Transceivers@?A0x7a93d002@@3V?$Transceiver@AAU?$pair@$$CBV?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@_N@_STL@@UCommandParserRequest@Messages@CuiMessageQueueManager@@@MessageDispatch@@A	0x0192C3FC	fit of order of use over 2 users, first 0x00905B20
+?ms_flashDeadZoneColor@CuiIoWinNamespace@@3VVectorArgb@@A	0x0192E720	fit of offsets and access kinds over 4 users, first 0x0093B2B0
+?$S4@?4??setObjectMenuDirty@CuiRadialMenuManager@@SAXABVNetworkId@@@Z@4IA	0x019304D8	fit of offsets and access kinds over 1 users, first 0x0096CAE0
+?s_sequenceWaitingAccept@CuiMissionManagerNamespace@@3EA	0x01931E9A	fit of offsets and access kinds over 5 users, first 0x00978B70
+?m_nextId@CuiConsentManager@@0HA	0x01932648	fit of offsets and access kinds over 1 users, first 0x0097FD80
+?$S1@?1??getCraftingStationHopperInput@CuiCraftManager@@SAPAVClientObject@@PBV3@@Z@4IA	0x019327E4	fit of offsets and access kinds over 1 users, first 0x0098D940
+?s_uvVector@?A0xfa96ecba@@3V?$vector@UUILine@@V?$allocator@UUILine@@@_STL@@@_STL@@A	0x019337F0	fit of order of use over 2 users, first 0x009A09C0
+?s_lineVector@?A0xfa96ecba@@3V?$vector@UUILine@@V?$allocator@UUILine@@@_STL@@@_STL@@A	0x019337FC	fit of order of use over 2 users, first 0x009A09C0
+?result@?1??update@CuiMediator@@UAEXM@Z@4V?$basic_string@_SV?$char_traits@_S@_STL@@V?$allocator@_S@2@@_STL@@A	0x019345D4	fit of offsets and access kinds over 1 users, first 0x009C1040
+?$S4@?1??createFilename@CuiSettingsNamespace@@YA_NAAV?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@@Z@4IA	0x01935448	fit of offsets and access kinds over 1 users, first 0x009CB820
+?ms_colorTextMagic@CuiIconManager@@0UUIColor@@A	0x019356A8	fit of offsets and access kinds over 3 users, first 0x00A54810
+?sv@?N@??findObjectFromFirstParam@CuiAction@@SAPAVObject@@ABV?$basic_string@_SV?$char_traits@_S@_STL@@V?$allocator@_S@2@@_STL@@_N1ABV?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@5@@Z@4V?$vector@V?$basic_string@_SV?$char_traits@_S@_STL@@V?$allocator@_S@2@@_STL@@V?$allocator@V?$basic_string@_SV?$char_traits@_S@_STL@@V?$allocator@_S@2@@_STL@@@2@@5@A	0x019356D8	fit of order of use over 1 users, first 0x009E8790
+?empty@?1??performParsing@CuiSocialsParser@@UAE_NABVNetworkId@@ABV?$vector@V?$basic_string@_SV?$char_traits@_S@_STL@@V?$allocator@_S@2@@_STL@@V?$allocator@V?$basic_string@_SV?$char_traits@_S@_STL@@V?$allocator@_S@2@@_STL@@@2@@_STL@@ABV?$basic_string@_SV?$char_traits@_S@_STL@@V?$allocator@_S@2@@5@AAV65@PBVCommandParser@@@Z@4V65@B	0x019384F4	fit of offsets and access kinds over 1 users, first 0x00A0AA10
+?dot@?1??getRoomShortPath@CuiChatRoomManager@@SAXABVCuiChatRoomDataNode@@AAV?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@@Z@4V45@B	0x01938EB8	fit of offsets and access kinds over 1 users, first 0x00A2A990
+?sequence@?1??createRoom@CuiChatRoomManager@@SAXABV?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@_N1ABV?$basic_string@_SV?$char_traits@_S@_STL@@V?$allocator@_S@2@@4@@Z@4KA	0x01939FC4	fit of order of use over 2 users, first 0x00A27DB0
+?vs@?1??transformBox@CuiWidget3dObjectListViewerNamespace@@YAXAAVBoxExtent@@ABVTransform@@@Z@4PAVVector@@A	0x0193A188	fit of offsets and access kinds over 1 users, first 0x00A4C2F0
+?ms_frequencyFloat@ProfilerTimer@@0MA	0x0193C0D8	fit of offsets and access kinds over 2 users, first 0x00A92510
+?cachedFilesMap@TreeFileNamespace@@3V?$map@PBDPAVAbstractFile@@VCachedFilesComparator@TreeFileNamespace@@V?$allocator@U?$pair@QBDPAVAbstractFile@@@_STL@@@_STL@@@_STL@@A	0x0193C0E8	fit of offsets and access kinds over 5 users, first 0x00A92800
+?lastEvent@IoWinManager@@2PAUIoEvent@@A	0x01945824	fit of order of use over 4 users, first 0x00AB5670
+?firstEvent@IoWinManager@@2PAUIoEvent@@A	0x01945828	fit of order of use over 4 users, first 0x00AB5670
+?s_lastJoystickSlider@IoWinManagerNamespace@@3PAY09MA	0x01945840	fit of order of use over 2 users, first 0x00AB5670
+?s_lastJoystickAxis@IoWinManagerNamespace@@3PAY09MA	0x019458B8	fit of order of use over 2 users, first 0x00AB5670
+?ms_namedTimedTemplates@AppearanceTemplateListNamespace@@3V?$map@PBVCrcString@@U?$pair@MPAVAppearanceTemplate@@@_STL@@VLessPointerComparator@@V?$allocator@U?$pair@QBVCrcString@@U?$pair@MPAVAppearanceTemplate@@@_STL@@@_STL@@@3@@_STL@@A	0x01946810	fit of offsets and access kinds over 5 users, first 0x00B26020
+?ms_keepEpsilon@AppearanceTemplateListNamespace@@3MA	0x01946850	fit of order of use over 4 users, first 0x00B25D50
+?ms_keepTime@AppearanceTemplateListNamespace@@3MA	0x01946854	fit of order of use over 4 users, first 0x00B25D50
+?s_slotsSortedByBone@SlotIdManagerNamespace@@3V?$multimap@KPAVSlot@SlotIdManagerNamespace@@U?$less@K@_STL@@V?$allocator@U?$pair@$$CBKPAVSlot@SlotIdManagerNamespace@@@_STL@@@4@@_STL@@A	0x01946F14	fit of offsets and access kinds over 3 users, first 0x00B305D0
+?s_showingMotd@SwgCuiManagerNamespace@@3_NA	0x019473C0	fit of offsets and access kinds over 3 users, first 0x00BA6100
+?isDisplayed@?CD@??manageTargetBoxes@SwgCuiHud@@QAEXPBVObject@@ABVCamera@@ABVTerrainObject@@@Z@4V?$set@PBVShipObject@@U?$less@PBVShipObject@@@_STL@@V?$allocator@PBVShipObject@@@3@@_STL@@A	0x019488B8	fit of offsets and access kinds over 1 users, first 0x00BD5B00
+?$S1@?1??performActivate@SwgCuiAuctionList@@MAEXXZ@4IA	0x0194E5C4	fit of offsets and access kinds over 1 users, first 0x00C2D5E0
+?$S2@?1??updateServerStatus@SwgCuiClusterSelection@@AAEXXZ@4IA	0x019547CC	fit of order of use over 1 users, first 0x00C7A730
+?s_rangeChecked@SwgCuiInventoryNamespace@@3_NA	0x01955AC8	fit of order of use over 2 users, first 0x00C874E0
+?s_containerRange@SwgCuiInventoryNamespace@@3MA	0x01955ACC	fit of offsets and access kinds over 3 users, first 0x00C874E0
+?$S2@?1??addMood@SwgCuiCommandBrowser@@AAEXABV?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@ABV?$basic_string@_SV?$char_traits@_S@_STL@@V?$allocator@_S@2@@4@K@Z@4IA	0x01959F8C	fit of offsets and access kinds over 1 users, first 0x00CDB830
+?validOptions@?1??objectCanGoInSlot@SwgCuiCraftAssembly@@AAE_NABVClientObject@@HAAH11@Z@4V?$vector@HV?$allocator@H@_STL@@@_STL@@A	0x0195C620	fit of order of use over 1 users, first 0x00D02090
+?previousReceivedCompressedBytesPerSecond@?1??updateBandwidth@SwgCuiNetStatus@@AAEXXZ@4HA	0x01962F80	fit of order of use over 2 users, first 0x00D586C0
+?previousSentCompressedBytesPerSecond@?1??updateBandwidth@SwgCuiNetStatus@@AAEXXZ@4HA	0x01962F84	fit of order of use over 2 users, first 0x00D586C0
+?emptyString@?4??getSelectedQuest@SwgCuiQuestJournal@@ABE?BV?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@XZ@4V34@A	0x01967368	fit of order of use over 2 users, first 0x00DB4410
+?s_textBuffer@SwgCuiSpaceAssignPlayerFormationNamespace@@3PADA	0x01968724	fit of offsets and access kinds over 4 users, first 0x00DCD450
+?cms_newbieShips@SwgCuiShipComponentManagementNamespace@@3PAV?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@A	0x01968B74	fit of offsets and access kinds over 1 users, first 0x00DE0530
+?ms_shipCompPages@SwgCuiShipChooseNamespace@@3V?$map@VNetworkId@@PAVUIComposite@@U?$less@VNetworkId@@@_STL@@V?$allocator@U?$pair@$$CBVNetworkId@@PAVUIComposite@@@_STL@@@4@@_STL@@A	0x01968F70	fit of offsets and access kinds over 7 users, first 0x00DEA8D0
+?$S1@?4??requestSplit@SwgCuiResourceSplitter@@AAEXXZ@4IA	0x0196AE9C	fit of offsets and access kinds over 1 users, first 0x00E113A0
+?$S2@?CD@??setupHairStyles@SwgCuiAvatarCustomizationBase@@AAEXABV?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@H@Z@4IA	0x0196F310	fit of offsets and access kinds over 1 users, first 0x00E54400
+?localizedSkillName@?1??updateSkillText@SwgCuiExpMonitor@@AAEXXZ@4V?$basic_string@_SV?$char_traits@_S@_STL@@V?$allocator@_S@2@@_STL@@A	0x01974C64	fit of offsets and access kinds over 1 users, first 0x00EA0940
+?buf@?BA@??refresh@SwgCuiWaypointMonitor@@QAEXM@Z@4PADA	0x01974C88	fit of offsets and access kinds over 1 users, first 0x00EA2BF0
+?localizedProfessionName@?1??onSelectedProfessionChanged@SwgCuiSkills2Profession@@QAEXABV?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@@Z@4V?$basic_string@_SV?$char_traits@_S@_STL@@V?$allocator@_S@2@@4@A	0x01976D50	fit of offsets and access kinds over 1 users, first 0x00EC15F0
+?buf@?1??updateRadar@SwgCuiSpaceRadar@@QAEXABVVector@@_N@Z@4PADA	0x01979068	fit of order of use over 2 users, first 0x00EEF9B0
+?$S2@?8??OnPopupMenuSelection@SwgCuiGroup@@UAEXPAVUIWidget@@@Z@4IA	0x01979450	fit of offsets and access kinds over 1 users, first 0x00EF2CD0
+?emptyName@?6??saveSettings@SwgCuiChatWindow@@UBEXXZ@4V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x0197B680	fit of offsets and access kinds over 1 users, first 0x00F3E9B0
+?buffer@?3??updateFactionTable@SwgCuiCharacterSheet@@AAEXXZ@4PADA	0x01983888	fit of offsets and access kinds over 1 users, first 0x00FA16A0
+?distanceMap@?1??update@SwgCuiAllTargets@@AAEXABVCamera@@@Z@4V?$multimap@MPAVSwgCuiMfdStatus@@U?$less@M@_STL@@V?$allocator@U?$pair@$$CBMPAVSwgCuiMfdStatus@@@_STL@@@3@@_STL@@A	0x019875BC	fit of offsets and access kinds over 1 users, first 0x00FD5F80
+?uvVector@?4??renderLineSegments@BlipPane@SwgCuiGroundRadar@@QBEXABUUIPoint@@AAVUICanvas@@ABV?$vector@UUILine@@V?$allocator@UUILine@@@_STL@@@_STL@@ABUUIColor@@@Z@4V67@A	0x01988CBC	fit of order of use over 1 users, first 0x00FFDAE0
+?lineVector@?4??renderLineSegments@BlipPane@SwgCuiGroundRadar@@QBEXABUUIPoint@@AAVUICanvas@@ABV?$vector@UUILine@@V?$allocator@UUILine@@@_STL@@@_STL@@ABUUIColor@@@Z@4V67@A	0x01988CC8	fit of order of use over 1 users, first 0x00FFDAE0
+?Buffer@?1??FormatLong@UIUtils@@YA_NAAV?$basic_string@_SV?$char_traits@_S@_STL@@V?$allocator@_S@2@@_STL@@J@Z@4PADA	0x01997590	fit of order of use over 2 users, first 0x010EE6E0
+?s@?1??ParseRect@UIUtils@@YA_NABV?$basic_string@_SV?$char_traits@_S@_STL@@V?$allocator@_S@2@@_STL@@AAUUIRect@@@Z@4V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@4@A	0x01997610	fit of order of use over 1 users, first 0x010EDAA0
+?tmp@?1??ParsePoint@UIUtils@@YA_NABV?$basic_string@_SV?$char_traits@_S@_STL@@V?$allocator@_S@2@@_STL@@AAUUIPoint@@@Z@4V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@4@A	0x01997620	fit of offsets and access kinds over 1 users, first 0x010ED970
+?s_theUVs@?A0x794a1930@@3PAUUIFloatPoint@@A	0x0199766C	fit of order of use over 2 users, first 0x010F0C30
+?s_theVertices@?A0x794a1930@@3PAUUIFloatPoint@@A	0x0199768C	fit of order of use over 2 users, first 0x010F0C30
+?ms_ActiveScriptMap@UIScriptEngineNamespace@@3V?$multimap@PAVUIBaseObject@@V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@U?$less@PAVUIBaseObject@@@3@V?$allocator@U?$pair@QAVUIBaseObject@@V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@@_STL@@@3@@_STL@@A	0x019976E0	fit of offsets and access kinds over 1 users, first 0x010F7230
+?ColorString@?1??ParseColorEscapeSequence@UITextStyle@@ABEPB_SABQB_S0ABUUIColor@@AAU3@@Z@4V?$basic_string@_SV?$char_traits@_S@_STL@@V?$allocator@_S@2@@_STL@@A	0x0199774C	fit of offsets and access kinds over 1 users, first 0x01103640
+?objectStack@?1??Reset@UIPalette@@QAEXXZ@4V?$vector@PAVUIBaseObject@@V?$allocator@PAVUIBaseObject@@@_STL@@@_STL@@A	0x01997C10	fit of offsets and access kinds over 1 users, first 0x0111D070
+?CellTypeNames@UITableTypes@@3QBV?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x01998160	fit of offsets and access kinds over 1 users, first 0x011438C0
+?current@?1??handleColorChange@UIColorEffector@@AAE?AW4EffectResult@UIEffector@@QAVUIWidget@@ABUUIColor@@@Z@4PAHA	0x01998374	fit of offsets and access kinds over 1 users, first 0x011589A0
+?s_UIEllipseNullUVs@UIEllipseNamespace@@3PAUUIFloatPoint@@A	0x0199842C	fit of order of use over 1 users, first 0x0115AD30
+?s_pathStringWithEnglishLocale@LocalizationManagerNamespace@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@A	0x01998D44	fit of order of use over 2 users, first 0x0118D060
+?s_pathStringWithLocale@LocalizationManagerNamespace@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@A	0x01998D50	fit of order of use over 2 users, first 0x0118D060
+?s_powerupGotMapInstalled@?1??doesPowerupApply@GameObjectTypes@@SA_NHH@Z@4_NA	0x01999119	fit of offsets and access kinds over 1 users, first 0x011B5AD0
+?$S1@?1??getStringIdForErrorCode@Command@@SAABVStringId@@W4ErrorCode@2@@Z@4IA	0x019995A0	fit of offsets and access kinds over 1 users, first 0x011BB8E0
+?s_nameTypeMap@PlanetMapManagerNamespace@@3V?$map@V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@EU?$less@V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@@2@V?$allocator@U?$pair@$$CBV?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@E@_STL@@@2@@_STL@@A	0x01999680	fit of offsets and access kinds over 2 users, first 0x011BF330
+?s_waypointMapById@WaypointNamespace@@3V?$hash_map@VNetworkId@@PAVWaypointData@@U?$hash@VNetworkId@@@_STL@@U?$equal_to@VNetworkId@@@4@V?$allocator@U?$pair@$$CBVNetworkId@@PAVWaypointData@@@_STL@@@4@@_STL@@A	0x01999F38	fit of offsets and access kinds over 5 users, first 0x011D1780
+?s_slotNameTypeMap@ShipChassisSlotTypeNamespace@@3V?$hash_map@V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@W4Type@ShipChassisSlotType@@U?$hash@V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@@2@U?$equal_to@V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@@2@V?$allocator@U?$pair@$$CBV?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@W4Type@ShipChassisSlotType@@@_STL@@@2@@_STL@@A	0x01999FC4	fit of offsets and access kinds over 2 users, first 0x011E4290
+?shared@?1??convertServerHairTemplateNameToSharedHairTemplateName@CustomizationManager@@SA?AV?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@ABV34@@Z@4V34@B	0x0199B2C8	fit of offsets and access kinds over 1 users, first 0x01218FB0
+?shared@?1??convertSharedHairTemplateNameToServerHairTemplateName@CustomizationManager@@SA?AV?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@ABV34@@Z@4V34@B	0x0199B2D8	fit of offsets and access kinds over 1 users, first 0x01218DD0
+?sids@?1??getResourceAttributeNameStringId@Crafting@@YAABVStringId@@H@Z@4V?$map@HVStringId@@U?$less@H@_STL@@V?$allocator@U?$pair@$$CBHVStringId@@@_STL@@@3@@_STL@@A	0x0199B808	fit of offsets and access kinds over 1 users, first 0x0123FDC0
+?$S3@?1??getResourceAttributeName@Crafting@@YAABV?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@H@Z@4IA	0x0199B8B4	fit of offsets and access kinds over 1 users, first 0x0123F9F0
+?s_resultName_internal_failure@?1??getCraftingResultName@Crafting@@YAXW4CraftingResult@2@AAV?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@@Z@4V45@B	0x0199B8B8	fit of offsets and access kinds over 1 users, first 0x0123F670
+?$S2@?1??getCraftingResultName@Crafting@@YAXW4CraftingResult@2@AAV?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@@Z@4IA	0x0199B930	fit of offsets and access kinds over 1 users, first 0x0123F670
+?s_names@?A0xf27cd266@@3V?$map@V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@HU?$less@V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@@2@V?$allocator@U?$pair@$$CBV?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@H@_STL@@@2@@_STL@@A	0x0199C724	fit of offsets and access kinds over 2 users, first 0x0124C4B0
+?s_componentNameTypeMap@ShipComponentTypeNamespace@@3V?$hash_map@V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@W4Type@ShipComponentType@@U?$hash@V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@@2@U?$equal_to@V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@@2@V?$allocator@U?$pair@$$CBV?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@W4Type@ShipComponentType@@@_STL@@@2@@_STL@@A	0x0199C7A8	fit of offsets and access kinds over 2 users, first 0x01254A30
+?creatures@?1??findFirstObstacle@CollisionWorld@@SA_NABVSphere@@ABVVector@@_N2AAPBVObject@@@Z@4V?$vector@PAVObject@@V?$allocator@PAVObject@@@_STL@@@_STL@@A	0x0199CA2C	fit of order of use over 1 users, first 0x01267FC0
+?statics@?1??findFirstObstacle@CollisionWorld@@SA_NABVSphere@@ABVVector@@_N2AAPBVObject@@@Z@4V?$vector@PAVObject@@V?$allocator@PAVObject@@@_STL@@@_STL@@A	0x0199CA38	fit of order of use over 1 users, first 0x01267FC0
+?creatures@?1??findFirstObstacle@CollisionWorld@@SA_NPBVObject@@MABVVector@@1_N2AAPBV3@@Z@4V?$vector@PAVObject@@V?$allocator@PAVObject@@@_STL@@@_STL@@A	0x0199CA48	fit of order of use over 1 users, first 0x01267A90
+?statics@?1??findFirstObstacle@CollisionWorld@@SA_NPBVObject@@MABVVector@@1_N2AAPBV3@@Z@4V?$vector@PAVObject@@V?$allocator@PAVObject@@@_STL@@@_STL@@A	0x0199CA54	fit of order of use over 1 users, first 0x01267A90
+?tempList@?7???1Floor@@UAE@XZ@4V?$vector@PAVFootprint@@V?$allocator@PAVFootprint@@@_STL@@@_STL@@A	0x0199CBE8	fit of offsets and access kinds over 1 users, first 0x01269CF0
+?cs_boxPlaneNormals@Intersect3dNamespace@@3QBVVector@@B	0x0199CBF8	fit of offsets and access kinds over 3 users, first 0x0126C270
+?results@?1??queryMaterial@SpatialDatabase@@QBE_NPBVCellProperty@@ABVSphere@@ABVVector@@W4MaterialType@@_N4PBVObject@@AAM@Z@4V?$vector@PAVCollisionProperty@@V?$allocator@PAVCollisionProperty@@@_STL@@@_STL@@A	0x0199CCF4	fit of offsets and access kinds over 1 users, first 0x01281C30
+?tempResults@?1??queryObjects@SpatialDatabase@@QBE_NPBVCellProperty@@ABVMultiShape@@ABVVector@@PAV?$vector@PAVObject@@V?$allocator@PAVObject@@@_STL@@@_STL@@3@Z@4V?$vector@PAVCollisionProperty@@V?$allocator@PAVCollisionProperty@@@_STL@@@7@A	0x0199CD50	fit of offsets and access kinds over 1 users, first 0x01280C30
+?ms_ignoreTime@CollisionResolveNamespace@@3MA	0x0199CEE4	fit of offsets and access kinds over 2 users, first 0x0129FB00
+?logAllNetworkTraffic@?9??send@Connection@@UAEXABVByteStream@Archive@@_N@Z@4_NB	0x0199D310	fit of order of use over 1 users, first 0x012B7F60
+?reportMessages@?1??send@Connection@@UAEXABVByteStream@Archive@@_N@Z@4_NB	0x0199D311	fit of order of use over 1 users, first 0x012B7F60
+?emitter@?1???1Connection@@MAE@XZ@4V?$Transceiver@PAVConnection@@PAX@MessageDispatch@@A	0x0199D334	fit of offsets and access kinds over 1 users, first 0x012B6CA0
+?$S2@?1???0TcpClient@@QAE@ABV?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@G@Z@4IA	0x0199D4D8	fit of offsets and access kinds over 1 users, first 0x012BE1C0
+?$S1@?1???0TcpClient@@QAE@PAX@Z@4IA	0x0199D4E4	fit of offsets and access kinds over 1 users, first 0x012BE000
+?overlappedFreeList@@3UOverlappedFreeList@@A	0x0199D620	fit of offsets and access kinds over 2 users, first 0x012CA100
+?$S1@?1???0TcpServer@@QAE@PAVService@@ABV?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@G@Z@4IA	0x0199D640	fit of offsets and access kinds over 1 users, first 0x012CA3F0
+?subject@@3PADA	0x019A6B10	fit of offsets and access kinds over 2 users, first 0x012D70B0
+?cs_stateStringIds@?A0x8fc16ea2@@3PAVStringId@@A	0x019A8340	fit of order of use over 2 users, first 0x012DE3A0
+?cs_locomotionStringIds@?A0x170b564c@@3PAVStringId@@A	0x019A8738	fit of order of use over 2 users, first 0x012DE6A0
+?cs_postureStringIds@?A0x9b10bc49@@3PAVStringId@@A	0x019A89E0	fit of order of use over 2 users, first 0x012DEA20
+?s_oldFree@SetupSharedRegexNamespace@@3P6AXPAX@ZA	0x019A8ED4	fit of order of use over 2 users, first 0x012E5E60
+?s_oldMalloc@SetupSharedRegexNamespace@@3P6APAXI@ZA	0x019A8ED8	fit of order of use over 2 users, first 0x012E5E60
+?s_startingLocationVector@StartingLocationManagerNamespace@@3V?$vector@VStartingLocationData@@V?$allocator@VStartingLocationData@@@_STL@@@_STL@@A	0x019BB718	fit of offsets and access kinds over 2 users, first 0x013F88E0
+??_B?1??getNodeFreeList@?$SphereTreeNode@PBVNode@WorldSnapshotReaderWriter@@VNodeSphereExtentAccessor@WorldSnapshotNamespace@@@@CAAAV?$vector@PAV?$SphereTreeNode@PBVNode@WorldSnapshotReaderWriter@@VNodeSphereExtentAccessor@WorldSnapshotNamespace@@@@V?$allocator@PAV?$SphereTreeNode@PBVNode@WorldSnapshotReaderWriter@@VNodeSphereExtentAccessor@WorldSnapshotNamespace@@@@@_STL@@@_STL@@XZ@51	0x019BB7D4	fit of order of use over 2 users, first 0x005A3E90
+?freeList@?1??getNodeFreeList@?$SphereTreeNode@PBVNode@WorldSnapshotReaderWriter@@VNodeSphereExtentAccessor@WorldSnapshotNamespace@@@@CAAAV?$vector@PAV?$SphereTreeNode@PBVNode@WorldSnapshotReaderWriter@@VNodeSphereExtentAccessor@WorldSnapshotNamespace@@@@V?$allocator@PAV?$SphereTreeNode@PBVNode@WorldSnapshotReaderWriter@@VNodeSphereExtentAccessor@WorldSnapshotNamespace@@@@@_STL@@@_STL@@XZ@4V?$VectorPointerPool@V?$SphereTreeNode@PBVNode@WorldSnapshotReaderWriter@@VNodeSphereExtentAccessor@WorldSnapshotNamespace@@@@@@A	0x019BB7D8	fit of order of use over 2 users, first 0x005A3E90
+??_B?1??getNodeFreeList@?$SphereTreeNode@PAVObject@@VObjectSphereExtentAccessor@ClientWorldNamespace@@@@CAAAV?$vector@PAV?$SphereTreeNode@PAVObject@@VObjectSphereExtentAccessor@ClientWorldNamespace@@@@V?$allocator@PAV?$SphereTreeNode@PAVObject@@VObjectSphereExtentAccessor@ClientWorldNamespace@@@@@_STL@@@_STL@@XZ@51	0x019BB7E4	fit of order of use over 2 users, first 0x005693F0
+?freeList@?1??getNodeFreeList@?$SphereTreeNode@PAVObject@@VObjectSphereExtentAccessor@ClientWorldNamespace@@@@CAAAV?$vector@PAV?$SphereTreeNode@PAVObject@@VObjectSphereExtentAccessor@ClientWorldNamespace@@@@V?$allocator@PAV?$SphereTreeNode@PAVObject@@VObjectSphereExtentAccessor@ClientWorldNamespace@@@@@_STL@@@_STL@@XZ@4V?$VectorPointerPool@V?$SphereTreeNode@PAVObject@@VObjectSphereExtentAccessor@ClientWorldNamespace@@@@@@A	0x019BB7E8	fit of order of use over 2 users, first 0x005693F0
+??_B?1??getNodeFreeList@?$SphereTreeNode@PAVClientRegionSphere@ClientRegionManager@@VClientRegionSphereExtentAccessor@2@@@CAAAV?$vector@PAV?$SphereTreeNode@PAVClientRegionSphere@ClientRegionManager@@VClientRegionSphereExtentAccessor@2@@@V?$allocator@PAV?$SphereTreeNode@PAVClientRegionSphere@ClientRegionManager@@VClientRegionSphereExtentAccessor@2@@@@_STL@@@_STL@@XZ@51	0x019BB7F4	fit of order of use over 2 users, first 0x004B4CC0
+?freeList@?1??getNodeFreeList@?$SphereTreeNode@PAVClientRegionSphere@ClientRegionManager@@VClientRegionSphereExtentAccessor@2@@@CAAAV?$vector@PAV?$SphereTreeNode@PAVClientRegionSphere@ClientRegionManager@@VClientRegionSphereExtentAccessor@2@@@V?$allocator@PAV?$SphereTreeNode@PAVClientRegionSphere@ClientRegionManager@@VClientRegionSphereExtentAccessor@2@@@@_STL@@@_STL@@XZ@4V?$VectorPointerPool@V?$SphereTreeNode@PAVClientRegionSphere@ClientRegionManager@@VClientRegionSphereExtentAccessor@2@@@@@A	0x019BB7F8	fit of order of use over 2 users, first 0x004B4CC0
+??_B?1??getFilename@PlayerId@?A0xc90319f3@@QBE_NAAV?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@@Z@51	0x019BB804	fit of offsets and access kinds over 1 users, first 0x00A49B50
+??_B?1??Render@CuiWorkspaceGlassPane@@UBEXAAVUICanvas@@@Z@51	0x019BB83C	fit of order of use over 1 users, first 0x009C5040
+??_B?1??getNodeFreeList@?$SphereTreeNode@PBVNoBuildEntry@LotManager@@VNoBuildEntrySphereExtentAccessor@2@@@CAAAV?$vector@PAV?$SphereTreeNode@PBVNoBuildEntry@LotManager@@VNoBuildEntrySphereExtentAccessor@2@@@V?$allocator@PAV?$SphereTreeNode@PBVNoBuildEntry@LotManager@@VNoBuildEntrySphereExtentAccessor@2@@@@_STL@@@_STL@@XZ@51	0x019BB8BC	fit of order of use over 2 users, first 0x00B52590
+?freeList@?1??getNodeFreeList@?$SphereTreeNode@PBVNoBuildEntry@LotManager@@VNoBuildEntrySphereExtentAccessor@2@@@CAAAV?$vector@PAV?$SphereTreeNode@PBVNoBuildEntry@LotManager@@VNoBuildEntrySphereExtentAccessor@2@@@V?$allocator@PAV?$SphereTreeNode@PBVNoBuildEntry@LotManager@@VNoBuildEntrySphereExtentAccessor@2@@@@_STL@@@_STL@@XZ@4V?$VectorPointerPool@V?$SphereTreeNode@PBVNoBuildEntry@LotManager@@VNoBuildEntrySphereExtentAccessor@2@@@@@A	0x019BB8C0	fit of order of use over 2 users, first 0x00B52590
+??_B?1??getNodeFreeList@?$SphereTreeNode@PBVChunk@ProceduralTerrainAppearance@@VChunkSphereExtentAccessor@ServerProceduralTerrainAppearance@@@@CAAAV?$vector@PAV?$SphereTreeNode@PBVChunk@ProceduralTerrainAppearance@@VChunkSphereExtentAccessor@ServerProceduralTerrainAppearance@@@@V?$allocator@PAV?$SphereTreeNode@PBVChunk@ProceduralTerrainAppearance@@VChunkSphereExtentAccessor@ServerProceduralTerrainAppearance@@@@@_STL@@@_STL@@XZ@51	0x019BB8CC	fit of order of use over 2 users, first 0x00B85FD0
+?freeList@?1??getNodeFreeList@?$SphereTreeNode@PBVChunk@ProceduralTerrainAppearance@@VChunkSphereExtentAccessor@ServerProceduralTerrainAppearance@@@@CAAAV?$vector@PAV?$SphereTreeNode@PBVChunk@ProceduralTerrainAppearance@@VChunkSphereExtentAccessor@ServerProceduralTerrainAppearance@@@@V?$allocator@PAV?$SphereTreeNode@PBVChunk@ProceduralTerrainAppearance@@VChunkSphereExtentAccessor@ServerProceduralTerrainAppearance@@@@@_STL@@@_STL@@XZ@4V?$VectorPointerPool@V?$SphereTreeNode@PBVChunk@ProceduralTerrainAppearance@@VChunkSphereExtentAccessor@ServerProceduralTerrainAppearance@@@@@@A	0x019BB8D0	fit of order of use over 2 users, first 0x00B85FD0
+??_B?1??getDieRoll@?$TemplateBase@VDynamicVariableParamData@@ABV1@@@MBEABVDynamicVariableParamData@@XZ@51	0x019BB8DC	fit of offsets and access kinds over 1 users, first 0x013FFAD0
+??_B?1??getRange@?$TemplateBase@VDynamicVariableParamData@@ABV1@@@MBEABVDynamicVariableParamData@@XZ@51	0x019BB8F8	fit of offsets and access kinds over 1 users, first 0x013FFA20
+??_B?1??getDieRoll@?$TemplateBase@UTriggerVolumeParamData@@U1@@@MBE?AUTriggerVolumeParamData@@XZ@51	0x019BB918	fit of offsets and access kinds over 1 users, first 0x013FF6F0
+??_B?1??getRange@?$TemplateBase@UTriggerVolumeParamData@@U1@@@MBE?AUTriggerVolumeParamData@@XZ@51	0x019BB954	fit of offsets and access kinds over 1 users, first 0x013FF4A0
+??_B?1??getDieRoll@?$TemplateBase@UStringIdParamData@@U1@@@MBE?AUStringIdParamData@@XZ@51	0x019BB994	fit of offsets and access kinds over 1 users, first 0x013FEF50
+??_B?1??getRange@?$TemplateBase@UStringIdParamData@@U1@@@MBE?AUStringIdParamData@@XZ@51	0x019BB9D8	fit of offsets and access kinds over 1 users, first 0x013FED00
+??_B?1??getNodeFreeList@?$SphereTreeNode@PAVNode@LocationManagerNamespace@@VNodeSphereExtentAccessor@2@@@CAAAV?$vector@PAV?$SphereTreeNode@PAVNode@LocationManagerNamespace@@VNodeSphereExtentAccessor@2@@@V?$allocator@PAV?$SphereTreeNode@PAVNode@LocationManagerNamespace@@VNodeSphereExtentAccessor@2@@@@_STL@@@_STL@@XZ@51	0x019BBB40	fit of order of use over 2 users, first 0x00BA4920
+?freeList@?1??getNodeFreeList@?$SphereTreeNode@PAVNode@LocationManagerNamespace@@VNodeSphereExtentAccessor@2@@@CAAAV?$vector@PAV?$SphereTreeNode@PAVNode@LocationManagerNamespace@@VNodeSphereExtentAccessor@2@@@V?$allocator@PAV?$SphereTreeNode@PAVNode@LocationManagerNamespace@@VNodeSphereExtentAccessor@2@@@@_STL@@@_STL@@XZ@4V?$VectorPointerPool@V?$SphereTreeNode@PAVNode@LocationManagerNamespace@@VNodeSphereExtentAccessor@2@@@@@A	0x019BBB44	fit of order of use over 2 users, first 0x00BA4920
+??_B?4??showObject@ProviderFilter@SwgCuiCraftAssembly@@UBE_NABVClientObject@@@Z@54	0x019BBB50	fit of offsets and access kinds over 1 users, first 0x00CFF2A0
+??_B?1??getNodeFreeList@?$SphereTreeNode@PAVSphere@@VAsteroidDataSphereExtentAccessor@AsteroidGenerationManager@@@@CAAAV?$vector@PAV?$SphereTreeNode@PAVSphere@@VAsteroidDataSphereExtentAccessor@AsteroidGenerationManager@@@@V?$allocator@PAV?$SphereTreeNode@PAVSphere@@VAsteroidDataSphereExtentAccessor@AsteroidGenerationManager@@@@@_STL@@@_STL@@XZ@51	0x019BBB6C	fit of order of use over 2 users, first 0x011F06B0
+?freeList@?1??getNodeFreeList@?$SphereTreeNode@PAVSphere@@VAsteroidDataSphereExtentAccessor@AsteroidGenerationManager@@@@CAAAV?$vector@PAV?$SphereTreeNode@PAVSphere@@VAsteroidDataSphereExtentAccessor@AsteroidGenerationManager@@@@V?$allocator@PAV?$SphereTreeNode@PAVSphere@@VAsteroidDataSphereExtentAccessor@AsteroidGenerationManager@@@@@_STL@@@_STL@@XZ@4V?$VectorPointerPool@V?$SphereTreeNode@PAVSphere@@VAsteroidDataSphereExtentAccessor@AsteroidGenerationManager@@@@@@A	0x019BBB70	fit of order of use over 2 users, first 0x011F06B0
+??_B?1??getNodeFreeList@?$SphereTreeNode@PBVNebula@@VNebulaSphereAccessor@NebulaManagerNamespace@@@@CAAAV?$vector@PAV?$SphereTreeNode@PBVNebula@@VNebulaSphereAccessor@NebulaManagerNamespace@@@@V?$allocator@PAV?$SphereTreeNode@PBVNebula@@VNebulaSphereAccessor@NebulaManagerNamespace@@@@@_STL@@@_STL@@XZ@51	0x019BBB7C	fit of order of use over 2 users, first 0x011DC670
+?freeList@?1??getNodeFreeList@?$SphereTreeNode@PBVNebula@@VNebulaSphereAccessor@NebulaManagerNamespace@@@@CAAAV?$vector@PAV?$SphereTreeNode@PBVNebula@@VNebulaSphereAccessor@NebulaManagerNamespace@@@@V?$allocator@PAV?$SphereTreeNode@PBVNebula@@VNebulaSphereAccessor@NebulaManagerNamespace@@@@@_STL@@@_STL@@XZ@4V?$VectorPointerPool@V?$SphereTreeNode@PBVNebula@@VNebulaSphereAccessor@NebulaManagerNamespace@@@@@@A	0x019BBB80	fit of order of use over 2 users, first 0x011DC670
+??_B?1??getNodeFreeList@?$SphereTreeNode@PAVFloor@@VFloorSphereAccessor@@@@CAAAV?$vector@PAV?$SphereTreeNode@PAVFloor@@VFloorSphereAccessor@@@@V?$allocator@PAV?$SphereTreeNode@PAVFloor@@VFloorSphereAccessor@@@@@_STL@@@_STL@@XZ@51	0x019BBBC0	fit of order of use over 2 users, first 0x0128C080
+?freeList@?1??getNodeFreeList@?$SphereTreeNode@PAVFloor@@VFloorSphereAccessor@@@@CAAAV?$vector@PAV?$SphereTreeNode@PAVFloor@@VFloorSphereAccessor@@@@V?$allocator@PAV?$SphereTreeNode@PAVFloor@@VFloorSphereAccessor@@@@@_STL@@@_STL@@XZ@4V?$VectorPointerPool@V?$SphereTreeNode@PAVFloor@@VFloorSphereAccessor@@@@@@A	0x019BBBC4	fit of order of use over 2 users, first 0x0128C080
+?ms_memoryBlockManager@MessageQueueWeaponRanges@@0PAVMemoryBlockManager@@A	0x019466E0	read by its install, remove, operator new and operator delete
+_pcre_malloc	0x018F20F8	read by SetupSharedRegex::install 0x012E5E60
+_pcre_free	0x018F20FC	read by SetupSharedRegex::install 0x012E5E60
+?gNamespaceLoader@?A0x31d853c7@@3V?$UIStandardLoader@VUINamespace@@@@B	0x01998640	start-up code sets the class of this type here
+?gCursorLoader@?A0x31d853c7@@3V?$UIStandardLoader@VUICursor@@@@B	0x0199863C	start-up code sets the class of this type here
+?gClockLoader@?A0x31d853c7@@3V?$UIStandardLoader@VUIClock@@@@B	0x01998638	start-up code sets the class of this type here
+?gImageFragmentLoader@?A0x31d853c7@@3V?$UIStandardLoader@VUIImageFragment@@@@B	0x01998634	start-up code sets the class of this type here
+?gImageFrameLoader@?A0x31d853c7@@3V?$UIStandardLoader@VUIImageFrame@@@@B	0x01998630	start-up code sets the class of this type here
+?gStaticDataSourceLoader@?A0x31d853c7@@3V?$UIStandardLoader@VUIDataSource@@@@B	0x0199862C	start-up code sets the class of this type here
+?gDataItemLoader@?A0x31d853c7@@3V?$UIStandardLoader@VUIData@@@@B	0x01998628	start-up code sets the class of this type here
+?gTemplateLoader@?A0x31d853c7@@3V?$UIStandardLoader@VUITemplate@@@@B	0x01998624	start-up code sets the class of this type here
+?gImageStyleLoader@?A0x31d853c7@@3V?$UIStandardLoader@VUIImageStyle@@@@B	0x01998620	start-up code sets the class of this type here
+?gFontCharacterLoader@?A0x31d853c7@@3V?$UIStandardLoader@VUIFontCharacter@@@@B	0x0199861C	start-up code sets the class of this type here
+?gTextStyleLoader@?A0x31d853c7@@3V?$UIStandardLoader@VUITextStyle@@@@B	0x01998618	start-up code sets the class of this type here
+?gButtonStyleLoader@?A0x31d853c7@@3V?$UIStandardLoader@VUIButtonStyle@@@@B	0x01998614	start-up code sets the class of this type here
+?gTextboxStyleLoader@?A0x31d853c7@@3V?$UIStandardLoader@VUITextboxStyle@@@@B	0x01998610	start-up code sets the class of this type here
+?gCheckboxStyleLoader@?A0x31d853c7@@3V?$UIStandardLoader@VUICheckboxStyle@@@@B	0x0199860C	start-up code sets the class of this type here
+?gListboxStyleLoader@?A0x31d853c7@@3V?$UIStandardLoader@VUIListboxStyle@@@@B	0x01998608	start-up code sets the class of this type here
+?gDropdownboxStyleLoader@?A0x31d853c7@@3V?$UIStandardLoader@VUIDropdownboxStyle@@@@B	0x01998604	start-up code sets the class of this type here
+?gProgressbarStyleLoader@?A0x31d853c7@@3V?$UIStandardLoader@VUIProgressbarStyle@@@@B	0x01998600	start-up code sets the class of this type here
+?gSliderbarStyleLoader@?A0x31d853c7@@3V?$UIStandardLoader@VUISliderbarStyle@@@@B	0x019985FC	start-up code sets the class of this type here
+?gGridStyleLoader@?A0x31d853c7@@3V?$UIStandardLoader@VUIGridStyle@@@@B	0x019985F8	start-up code sets the class of this type here
+?gTabSetStyleLoader@?A0x31d853c7@@3V?$UIStandardLoader@VUITabSetStyle@@@@B	0x019985F4	start-up code sets the class of this type here
+?gTooltipStyleLoader@?A0x31d853c7@@3V?$UIStandardLoader@VUITooltipStyle@@@@B	0x019985F0	start-up code sets the class of this type here
+?gRectangleStyleLoader@?A0x31d853c7@@3V?$UIStandardLoader@VUIRectangleStyle@@@@B	0x019985EC	start-up code sets the class of this type here
+?gPopupMenuStyleLoader@?A0x31d853c7@@3V?$UIStandardLoader@VUIPopupMenuStyle@@@@B	0x019985E8	start-up code sets the class of this type here
+?gRadialMenuStyleLoader@?A0x31d853c7@@3V?$UIStandardLoader@VUIRadialMenuStyle@@@@B	0x019985E4	start-up code sets the class of this type here
+?gPageLoader@?A0x31d853c7@@3V?$UIStandardLoader@VUIPage@@@@B	0x019985E0	start-up code sets the class of this type here
+?gTextLoader@?A0x31d853c7@@3V?$UIStandardLoader@VUIText@@@@B	0x019985DC	start-up code sets the class of this type here
+?gImageLoader@?A0x31d853c7@@3V?$UIStandardLoader@VUIImage@@@@B	0x019985D8	start-up code sets the class of this type here
+?gTextboxLoader@?A0x31d853c7@@3V?$UIStandardLoader@VUITextbox@@@@B	0x019985D4	start-up code sets the class of this type here
+?gButtonLoader@?A0x31d853c7@@3V?$UIStandardLoader@VUIButton@@@@B	0x019985D0	start-up code sets the class of this type here
+?gCheckboxLoader@?A0x31d853c7@@3V?$UIStandardLoader@VUICheckbox@@@@B	0x019985CC	start-up code sets the class of this type here
+?gScrollbarLoader@?A0x31d853c7@@3V?$UIStandardLoader@VUIScrollbar@@@@B	0x019985C8	start-up code sets the class of this type here
+?gListboxLoader@?A0x31d853c7@@3V?$UIStandardLoader@VUIListbox@@@@B	0x019985C4	start-up code sets the class of this type here
+?gDropdownboxLoader@?A0x31d853c7@@3V?$UIStandardLoader@VUIDropdownbox@@@@B	0x019985C0	start-up code sets the class of this type here
+?gProgressbarLoader@?A0x31d853c7@@3V?$UIStandardLoader@VUIProgressbar@@@@B	0x019985BC	start-up code sets the class of this type here
+?gSliderbarLoader@?A0x31d853c7@@3V?$UIStandardLoader@VUISliderbar@@@@B	0x019985B8	start-up code sets the class of this type here
+?gSliderplaneLoader@?A0x31d853c7@@3V?$UIStandardLoader@VUISliderplane@@@@B	0x019985B4	start-up code sets the class of this type here
+?gGridLoader@?A0x31d853c7@@3V?$UIStandardLoader@VUIGrid@@@@B	0x019985B0	start-up code sets the class of this type here
+?gTabSetLoader@?A0x31d853c7@@3V?$UIStandardLoader@VUITabSet@@@@B	0x019985AC	start-up code sets the class of this type here
+?gEllipseLoader@?A0x31d853c7@@3V?$UIStandardLoader@VUIEllipse@@@@B	0x019985A8	start-up code sets the class of this type here
+?gPopupMenuLoader@?A0x31d853c7@@3V?$UIStandardLoader@VUIPopupMenu@@@@B	0x019985A4	start-up code sets the class of this type here
+?gRadialMenuLoader@?A0x31d853c7@@3V?$UIStandardLoader@VUIRadialMenu@@@@B	0x019985A0	start-up code sets the class of this type here
+?gVolumePageLoader@?A0x31d853c7@@3V?$UIStandardLoader@VUIVolumePage@@@@B	0x0199859C	start-up code sets the class of this type here
+?gPieLoader@?A0x31d853c7@@3V?$UIStandardLoader@VUIPie@@@@B	0x01998598	start-up code sets the class of this type here
+?gRunnerLoader@?A0x31d853c7@@3V?$UIStandardLoader@VUIRunner@@@@B	0x01998594	start-up code sets the class of this type here
+?gPaletteLoader@?A0x31d853c7@@3V?$UIStandardLoader@VUIPalette@@@@B	0x01998590	start-up code sets the class of this type here
+?gLocationEffectorLoader@?A0x31d853c7@@3V?$UIStandardLoader@VUILocationEffector@@@@B	0x0199858C	start-up code sets the class of this type here
+?gScrollLocationEffectorLoader@?A0x31d853c7@@3V?$UIStandardLoader@VUIScrollLocationEffector@@@@B	0x01998588	start-up code sets the class of this type here
+?gSizeEffectorLoader@?A0x31d853c7@@3V?$UIStandardLoader@VUISizeEffector@@@@B	0x01998584	start-up code sets the class of this type here
+?gOpacityEffectorLoader@?A0x31d853c7@@3V?$UIStandardLoader@VUIOpacityEffector@@@@B	0x01998580	start-up code sets the class of this type here
+?gColorEffectorLoader@?A0x31d853c7@@3V?$UIStandardLoader@VUIColorEffector@@@@B	0x0199857C	start-up code sets the class of this type here
+?gRotationEffectorLoader@?A0x31d853c7@@3V?$UIStandardLoader@VUIRotationEffector@@@@B	0x01998578	start-up code sets the class of this type here
+?gDeformerHud@?A0x31d853c7@@3V?$UIStandardLoader@VUIDeformerHUD@@@@B	0x01998574	start-up code sets the class of this type here
+?gDeformerRotate@?A0x31d853c7@@3V?$UIStandardLoader@VUIDeformerRotate@@@@B	0x01998570	start-up code sets the class of this type here
+?gDeformerWave@?A0x31d853c7@@3V?$UIStandardLoader@VUIDeformerWave@@@@B	0x0199856C	start-up code sets the class of this type here
+?gTabbedPaneLoader@?A0x31d853c7@@3V?$UIStandardLoader@VUITabbedPane@@@@B	0x01998568	start-up code sets the class of this type here
+?gTabbedPaneStyleLoader@?A0x31d853c7@@3V?$UIStandardLoader@VUITabbedPaneStyle@@@@B	0x01998564	start-up code sets the class of this type here
+?gCursorSetLoader@?A0x31d853c7@@3V?$UIStandardLoader@VUICursorSet@@@@B	0x01998560	start-up code sets the class of this type here
+?gTableLoader@?A0x31d853c7@@3V?$UIStandardLoader@VUITable@@@@B	0x0199855C	start-up code sets the class of this type here
+?gTableModelDefaultLoader@?A0x31d853c7@@3V?$UIStandardLoader@VUITableModelDefault@@@@B	0x01998558	start-up code sets the class of this type here
+?gDataSourceContainerLoader@?A0x31d853c7@@3V?$UIStandardLoader@VUIDataSourceContainer@@@@B	0x01998554	start-up code sets the class of this type here
+?gTableHeaderLoader@?A0x31d853c7@@3V?$UIStandardLoader@VUITableHeader@@@@B	0x01998550	start-up code sets the class of this type here
+?gCompositeLoader@?A0x31d853c7@@3V?$UIStandardLoader@VUIComposite@@@@B	0x0199854C	start-up code sets the class of this type here
+?gComboBoxLoader@?A0x31d853c7@@3V?$UIStandardLoader@VUIComboBox@@@@B	0x01998548	start-up code sets the class of this type here
+?gListLoader@?A0x31d853c7@@3V?$UIStandardLoader@VUIList@@@@B	0x01998544	start-up code sets the class of this type here
+?gListStyleLoader@?A0x31d853c7@@3V?$UIStandardLoader@VUIListStyle@@@@B	0x01998540	start-up code sets the class of this type here
+?gTreeViewLoader@?A0x31d853c7@@3V?$UIStandardLoader@VUITreeView@@@@B	0x0199853C	start-up code sets the class of this type here
+?gTreeViewStyleLoader@?A0x31d853c7@@3V?$UIStandardLoader@VUITreeViewStyle@@@@B	0x01998538	start-up code sets the class of this type here
+?gPieStyleLoader@?A0x31d853c7@@3V?$UIStandardLoader@VUIPieStyle@@@@B	0x01998534	start-up code sets the class of this type here
+?gTextStyleManager@?A0x31d853c7@@3VTextStyleManagerLoader@UITextStyleManager@@B	0x01998530	start-up code sets the class of this type here
+?componentChanged@Transceivers@ShipComponentDescriptorWritableNamespace@@3V?$Transceiver@ABVShipComponentDescriptorWritable@@UComponentChanged@Messages@1@@MessageDispatch@@A	0x0199C8F0	start-up code sets the class of this type here
+?receiveList@Transceivers@CuiMissionManagerNamespace@@3V?$Transceiver@ABVPopulateMissionBrowserMessage@@UReceiveList@Messages@CuiMissionManager@@@MessageDispatch@@A	0x01931FA0	start-up code sets the class of this type here
+?closed@Transceivers@?A0x46d6b977@@3V?$Transceiver@ABVCuiMessageBox@@UClosed@Messages@1@@MessageDispatch@@A	0x01926234	start-up code sets the class of this type here
+?s_messageReceived@Transceivers@?A0xba72e1e9@@3V?$Transceiver@ABVCuiInstantMessageManagerElement@@UMessageReceived@Messages@CuiInstantMessageManager@@@MessageDispatch@@A	0x0192BEF4	start-up code sets the class of this type here
+?roomMembersChanged@Transceivers@?A0x74aaf14b@@3V?$Transceiver@ABVCuiChatRoomDataNode@@URoomMembersChanged@Messages@CuiChatRoomManager@@@MessageDispatch@@A	0x0193928C	start-up code sets the class of this type here
+?moderatorAdded@Transceivers@?A0x74aaf14b@@3V?$Transceiver@ABU?$pair@PBVCuiChatRoomDataNode@@PBVCuiChatAvatarId@@@_STL@@UModeratorAdded@Messages@CuiChatRoomManager@@@MessageDispatch@@A	0x0193921C	start-up code sets the class of this type here
+?moderatorRemoved@Transceivers@?A0x74aaf14b@@3V?$Transceiver@ABU?$pair@PBVCuiChatRoomDataNode@@PBVCuiChatAvatarId@@@_STL@@UModeratorRemoved@Messages@CuiChatRoomManager@@@MessageDispatch@@A	0x019391E4	start-up code sets the class of this type here
+?planetRoomIdChanged@Transceivers@?A0x74aaf14b@@3V?$Transceiver@ABKUPlanetRoomIdChanged@Messages@CuiChatRoomManager@@@MessageDispatch@@A	0x019391AC	start-up code sets the class of this type here
+?groupRoomIdChanged@Transceivers@?A0x74aaf14b@@3V?$Transceiver@ABKUGroupRoomIdChanged@Messages@CuiChatRoomManager@@@MessageDispatch@@A	0x01939174	start-up code sets the class of this type here
+?guildRoomIdChanged@Transceivers@?A0x74aaf14b@@3V?$Transceiver@ABKUGuildRoomIdChanged@Messages@CuiChatRoomManager@@@MessageDispatch@@A	0x0193913C	start-up code sets the class of this type here
+?disconnectPlayerResponse@Transceivers@?A0xdf67b6ae@@3V?$Transceiver@AB_NUDisconnectPlayerResponse@Messages@CuiCSManagerListener@@@MessageDispatch@@A	0x0193893C	start-up code sets the class of this type here
+?lookAtTargetLost@Transceivers@ShipObjectNamespace@@3V?$Transceiver@AAVShipObject@@ULookAtTargetLost@Messages@1@@MessageDispatch@@A	0x01913128	start-up code sets the class of this type here
+?customization@Transceivers@?A0xcc6252ce@@3V?$Transceiver@ABVManufactureSchematicObject@@UCustomization@Messages@1@@MessageDispatch@@A	0x0191D724	start-up code sets the class of this type here
+?sceneChanged@Transceivers@GameNamespace@@3V?$Transceiver@AB_NUSceneChanged@Messages@Game@@@MessageDispatch@@A	0x01908788	start-up code sets the class of this type here
+?auctionToBidOnChanged@Transceivers@?A0x8e13b459@@3V?$Transceiver@ABVNetworkId@@UAuctionToBidOnChanged@Messages@AuctionManagerClient@@@MessageDispatch@@A	0x0190EE50	start-up code sets the class of this type here
+?s_installationResourceData@Transceivers@PlayerCreatureControllerNamespace@@3V?$Transceiver@ABVMessageQueueHarvesterResourceData@@VPlayerCreatureController@@@MessageDispatch@@A	0x019172D0	start-up code sets the class of this type here
+?biographyRetrieved@Transceivers@PlayerCreatureControllerNamespace@@3V?$Transceiver@ABU?$pair@VNetworkId@@QBVPlayerObject@@@_STL@@UBiographyRetrieved@Messages@PlayerCreatureController@@@MessageDispatch@@A	0x01917298	start-up code sets the class of this type here
+?startingLocationSelectionResult@Transceivers@PlayerCreatureControllerNamespace@@3V?$Transceiver@ABU?$pair@V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@_N@_STL@@UStartingLocationSelectionResult@Messages@PlayerCreatureController@@@MessageDispatch@@A	0x019171F0	start-up code sets the class of this type here
+?imageDesignerChangeReceived@Transceivers@PlayerCreatureControllerNamespace@@3V?$Transceiver@ABVSharedImageDesignerManagerSession@@UImageDesignerChangeReceived@Messages@PlayerCreatureController@@@MessageDispatch@@A	0x019171B8	start-up code sets the class of this type here
+?imageDesignerCancelReceived@Transceivers@PlayerCreatureControllerNamespace@@3V?$Transceiver@ABVSharedImageDesignerManagerSession@@UImageDesignerCancelReceived@Messages@PlayerCreatureController@@@MessageDispatch@@A	0x01917180	start-up code sets the class of this type here
+?GroupMemberInvitationToLaunchReceived@Transceivers@PlayerCreatureControllerNamespace@@3V?$Transceiver@ABU?$pair@VNetworkId@@_N@_STL@@UGroupMemberInvitationToLaunchReceived@Messages@PlayerCreatureController@@@MessageDispatch@@A	0x01917110	start-up code sets the class of this type here
+?s_itemTypeList@?A0x8e13b459@@3V?$map@HV?$set@U?$pair@V?$basic_string@_SV?$char_traits@_S@_STL@@V?$allocator@_S@2@@_STL@@U?$pair@HV?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@@2@@_STL@@UItemTypeNameListLessCompare@AuctionManagerClient@@V?$allocator@U?$pair@V?$basic_string@_SV?$char_traits@_S@_STL@@V?$allocator@_S@2@@_STL@@U?$pair@HV?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@@2@@_STL@@@2@@_STL@@U?$less@H@2@V?$allocator@U?$pair@$$CBHV?$set@U?$pair@V?$basic_string@_SV?$char_traits@_S@_STL@@V?$allocator@_S@2@@_STL@@U?$pair@HV?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@@2@@_STL@@UItemTypeNameListLessCompare@AuctionManagerClient@@V?$allocator@U?$pair@V?$basic_string@_SV?$char_traits@_S@_STL@@V?$allocator@_S@2@@_STL@@U?$pair@HV?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@@2@@_STL@@@2@@_STL@@@_STL@@@2@@_STL@@A	0x0190EC6C	start-up order: between two placed variables of the same file; 2 of 3 users use this address
+?yellowColor@?A0x7f065f58@@3V?$basic_string@_SV?$char_traits@_S@_STL@@V?$allocator@_S@2@@_STL@@B	0x01919DB8	start-up order: between two placed variables of the same file; 2 of 2 users use this address
+?greenColor@?A0x7f065f58@@3V?$basic_string@_SV?$char_traits@_S@_STL@@V?$allocator@_S@2@@_STL@@B	0x01919DC4	start-up order: between two placed variables of the same file; 2 of 2 users use this address
+?redColor@?A0x7f065f58@@3V?$basic_string@_SV?$char_traits@_S@_STL@@V?$allocator@_S@2@@_STL@@B	0x01919DD0	start-up order: between two placed variables of the same file; 2 of 2 users use this address
+?ms_spaceCombatEnterList@GameMusicManagerNamespace@@3V?$vector@PAVPersistentCrcString@@V?$allocator@PAVPersistentCrcString@@@_STL@@@_STL@@A	0x0191B504	start-up order: between two placed variables of the same file; 7 of 7 users use this address
+?ms_combatIncapacitationList@GameMusicManagerNamespace@@3V?$vector@PAVPersistentCrcString@@V?$allocator@PAVPersistentCrcString@@@_STL@@@_STL@@A	0x0191B510	start-up order: between two placed variables of the same file; 7 of 7 users use this address
+?ms_combatExitList@GameMusicManagerNamespace@@3V?$vector@PAVPersistentCrcString@@V?$allocator@PAVPersistentCrcString@@@_STL@@@_STL@@A	0x0191B51C	start-up order: between two placed variables of the same file; 5 of 5 users use this address
+?ms_combatEnterList@GameMusicManagerNamespace@@3V?$vector@PAVPersistentCrcString@@V?$allocator@PAVPersistentCrcString@@@_STL@@@_STL@@A	0x0191B528	start-up order: between two placed variables of the same file; 5 of 5 users use this address
+?ms_combatDeathList@GameMusicManagerNamespace@@3V?$vector@PAVPersistentCrcString@@V?$allocator@PAVPersistentCrcString@@@_STL@@@_STL@@A	0x0191B534	start-up order: between two placed variables of the same file; 5 of 5 users use this address
+?ms_interiorEnvironmentBlockFirstPlayedList@GameMusicManagerNamespace@@3V?$vector@PBVInteriorEnvironmentBlock@@V?$allocator@PBVInteriorEnvironmentBlock@@@_STL@@@_STL@@A	0x0191B540	start-up order: between two placed variables of the same file; 5 of 5 users use this address
+?ms_environmentBlockFirstPlayedList@GameMusicManagerNamespace@@3V?$vector@PBVEnvironmentBlock@@V?$allocator@PBVEnvironmentBlock@@@_STL@@@_STL@@A	0x0191B54C	start-up order: between two placed variables of the same file; 5 of 5 users use this address
+?s_currentScene@ZoneMapSpaceStationTableNamespace@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@A	0x0191D2EC	start-up order: between two placed variables of the same file; 1 of 2 users use this address
+?s_requestMessageBodyList@CuiPersistentMessageManagerNamespace@@3V?$vector@KV?$allocator@K@_STL@@@_STL@@A	0x0192B910	start-up order: between two placed variables of the same file; 3 of 5 users use this address
+?s_bubbleStackDepthMap@?A0x0066cf4f@@3V?$multimap@MU?$pair@PBVBubbleStack@CuiChatBubbleManager@@VVector@@@_STL@@U?$less@M@2@V?$allocator@U?$pair@$$CBMU?$pair@PBVBubbleStack@CuiChatBubbleManager@@VVector@@@_STL@@@_STL@@@2@@_STL@@A	0x01930424	start-up order: between two placed variables of the same file; 1 of 2 users use this address
+?s_palColorDisabled@CuiIconManagerNamespace@@3VUILowerString@@B	0x019355FC	start-up order: between two placed variables of the same file; 1 of 2 users use this address
+?s_palColorEquipped@CuiIconManagerNamespace@@3VUILowerString@@B	0x01935600	start-up order: between two placed variables of the same file; 1 of 2 users use this address
+?s_palColorTextInsured@CuiIconManagerNamespace@@3VUILowerString@@B	0x01935604	start-up order: between two placed variables of the same file; 1 of 2 users use this address
+?s_palColorTextMagic@CuiIconManagerNamespace@@3VUILowerString@@B	0x01935608	start-up order: between two placed variables of the same file; 1 of 2 users use this address
+?s_palColorTextNormal@CuiIconManagerNamespace@@3VUILowerString@@B	0x0193560C	start-up order: between two placed variables of the same file; 1 of 2 users use this address
+?jedi@DisplayGroups@CuiIconManagerNamespace@@3KB	0x0193567C	start-up order: between two placed variables of the same file; 1 of 1 users use this address
+?marginValue@Properties@?A0x2a12e8ef@@3VUILowerString@@B	0x0195FE48	start-up order: between two placed variables of the same file; 1 of 1 users use this address
+?QuestCrcProperty@SwgCuiQuestJournalNamespace@@3VUILowerString@@B	0x019673C8	start-up order: between two placed variables of the same file; 2 of 3 users use this address
+?QuestNameProperty@SwgCuiQuestJournalNamespace@@3VUILowerString@@B	0x019673CC	start-up order: between two placed variables of the same file; 2 of 3 users use this address
+?cms_noncombatShips@SwgCuiShipComponentManagementNamespace@@3PAV?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@A	0x01968B68	start-up order: between two placed variables of the same file; 2 of 2 users use this address
+?cms_textPre@SwgCuiAvatarCustomizationBaseNamespace@@3V?$basic_string@_SV?$char_traits@_S@_STL@@V?$allocator@_S@2@@_STL@@B	0x0196F340	start-up order: between two placed variables of the same file; 4 of 6 users use this address
+?s_buttonVisibleSet@SwgCuiSpaceFlyOutPageNamespace@@3V?$multiset@PBVUIButton@@U?$less@PBVUIButton@@@_STL@@V?$allocator@PBVUIButton@@@3@@_STL@@A	0x01978900	start-up order: between two placed variables of the same file; 3 of 5 users use this address
+?autoLevel@CdVariables@?A0x8bdac9a8@@3VCdVariableData@2@B	0x01998F80	start-up order: between two placed variables of the same file; 1 of 2 users use this address
+?hoverHeight@CdVariables@?A0x8bdac9a8@@3VCdVariableData@2@B	0x01998F90	start-up order: between two placed variables of the same file; 1 of 2 users use this address
+?banking@CdVariables@?A0x8bdac9a8@@3VCdVariableData@2@B	0x01998FA0	start-up order: between two placed variables of the same file; 1 of 2 users use this address
+?glide@CdVariables@?A0x8bdac9a8@@3VCdVariableData@2@B	0x01998FB0	start-up order: between two placed variables of the same file; 1 of 2 users use this address
+?dampHeight@CdVariables@?A0x8bdac9a8@@3VCdVariableData@2@B	0x01998FC0	start-up order: between two placed variables of the same file; 1 of 2 users use this address
+?dampPitch@CdVariables@?A0x8bdac9a8@@3VCdVariableData@2@B	0x01998FD0	start-up order: between two placed variables of the same file; 1 of 2 users use this address
+?dampRoll@CdVariables@?A0x8bdac9a8@@3VCdVariableData@2@B	0x01998FE0	start-up order: between two placed variables of the same file; 1 of 2 users use this address
+?slopeMod@CdVariables@?A0x8bdac9a8@@3VCdVariableData@2@B	0x01998FF0	start-up order: between two placed variables of the same file; 1 of 2 users use this address
+?decel@CdVariables@?A0x8bdac9a8@@3VCdVariableData@2@B	0x01999000	start-up order: between two placed variables of the same file; 1 of 2 users use this address
+?accelMax@CdVariables@?A0x8bdac9a8@@3VCdVariableData@2@B	0x01999010	start-up order: between two placed variables of the same file; 2 of 4 users use this address
+?accelMin@CdVariables@?A0x8bdac9a8@@3VCdVariableData@2@B	0x01999020	start-up order: between two placed variables of the same file; 3 of 4 users use this address
+?turnRateMax@CdVariables@?A0x8bdac9a8@@3VCdVariableData@2@B	0x01999030	start-up order: between two placed variables of the same file; 3 of 4 users use this address
+?turnRateMin@CdVariables@?A0x8bdac9a8@@3VCdVariableData@2@B	0x01999040	start-up order: between two placed variables of the same file; 0 of 4 users use this address
+?speedMax@CdVariables@?A0x8bdac9a8@@3VCdVariableData@2@B	0x01999054	start-up order: between two placed variables of the same file; 3 of 4 users use this address
+?s_stopParsingChar@?A0xa3a1222e@@3_SA	0x01937300	start-up order: next to two placed variables of the same file; 1 of 1 users use this address
+?s_targetChar@?A0xa3a1222e@@3_SA	0x01937302	start-up order: next to two placed variables of the same file; 1 of 1 users use this address
+?s_spatialChatCache@SwgCuiChatWindowNamespace@@3V?$deque@V?$basic_string@_SV?$char_traits@_S@_STL@@V?$allocator@_S@2@@_STL@@V?$allocator@V?$basic_string@_SV?$char_traits@_S@_STL@@V?$allocator@_S@2@@_STL@@@2@@_STL@@A	0x0197B788	start-up order: between two placed variables of the same file; 19 of 22 users use this address
+?cs_comma@FormManagerNamespace@@3V?$basic_string@_SV?$char_traits@_S@_STL@@V?$allocator@_S@2@@_STL@@B	0x0199B0F8	start-up order: between two placed variables of the same file; 2 of 2 users use this address
+?cs_space@FormManagerNamespace@@3V?$basic_string@_SV?$char_traits@_S@_STL@@V?$allocator@_S@2@@_STL@@B	0x0199B104	start-up order: between two placed variables of the same file; 2 of 2 users use this address

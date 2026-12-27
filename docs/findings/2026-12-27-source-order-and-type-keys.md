@@ -154,3 +154,92 @@ About 1,500 rebuilt functions had nothing to pair with, for three reasons:
   library helper that builds an object in place.
 - Once a function gets a pair, the `ret` and member checks run on it for the first time. Most of
   the new failures in round 33 were wrong catalogue names, not wrong source.
+
+## Finding original functions that were never catalogued (rounds 35 to 37)
+
+A function can have source and still never go live, because nothing in the registry names its address.
+These searches found several hundred of them:
+
+- **Votes without a row.** `tools/python/` call matching gives address and symbol for callees of paired
+  functions. A pair whose address has no registry row (kind `reverse` in `data/recomp/call_pairs.tsv`)
+  is a function we already have.
+- **Same slot of a matched vtable.** Compare our vtables, read from the object files, with
+  `data/rtti/vtable_slots.csv`. When most slots of a class agree, an unnamed slot has our name. This
+  named the deleting destructors of about 40 nested classes.
+- **Between two matched neighbours.** Functions keep their source order, so an unnamed function between
+  two named ones is usually the source function between them.
+- **Pointers and jump thunks.** Functions reached only through a pointer or a `jmp` are missing from the
+  function inventory. `tools/python/unlisted_functions.py` lists them.
+- **Undefined externals.** Listing every C++ symbol our library uses but does not define shows missing
+  source files and calls that only later versions make. `/FORCE:UNRESOLVED` hides them and leaves the
+  address 0 behind.
+
+A function of the original without any caller is kept by the linker, so a zero-caller function of ours
+that has no gap in the original is a later addition.
+
+## Class names as a check list
+
+The type names in the data section (`.?AV...@@`) are the original's class list. Comparing them with the
+names in our library, with file hashes removed, gave 2,541 equal of 2,683. The rest were standard library
+classes and a short list of real differences: a `struct` that was a `class`, a helper class in a
+namespace instead of nested, a message type under an older name, and later-era classes to remove. A
+handler declared with a typedef where the original names a forward-declared class gives a different
+message type, although the code is the same.
+
+## Callers that rely on ECX or EDX
+
+The original compiler saw that some small functions leave ECX and EDX alone, and their callers keep a
+value there across the call. A rebuilt function may destroy both. `hook_reg_check.py` finds these
+(13 so far). The loader now saves both registers around them (`g_keepRegisters` in
+`recomp/hooks/hook_main.cpp`), so they can go live.
+
+## Smaller lessons
+
+- A loader table that is full must stop the program with a message. One that dropped entries silently
+  caused crashes far from the cause.
+- `dbghelp` writes a repeated unnamed namespace as `A0x<hash>::`, not as `anonymous namespace`.
+- Replacing one function of the C runtime whose object file is still needed for others gives LNK2005.
+  `/FORCE:MULTIPLE` accepts it; check that only the intended names are listed.
+- When an accepted list crashes with a new build, look first at newly paired helpers with a wrong name.
+- "The same value either way" was wrong twice as a reason to keep a difference.
+- Several reads from a stream as arguments of one call depend on the compiler's evaluation order. Read
+  into variables first.
+- An allocation size in the original against our class size finds later-era members. Equal sizes do not
+  prove equal layouts, because a member can live in another class of the hierarchy.
+
+## Start-up order places variables with a constructor (round 36)
+
+The original's table of static initialisers (`.CRT$XCU`, copied to 0x0184D004, 26,339 entries) is in
+link order, and inside one source file it is in the order of the declarations. Our objects have the
+same table as relocations. The method:
+
+1. Read for every entry of the original the object that its initialiser constructs.
+2. Read for every object file the list of initialisers and the variable that each one belongs to.
+3. Use the variables that are already placed as fixed points, and align the entries between two of them.
+4. Compare the texts that both initialisers use, so that a missing or extra variable does not shift
+   the rest.
+5. Accept a placement only when a paired function uses the address where ours uses the variable.
+
+With known variables hidden, 495 of 497 placements were right.
+
+- **A list of similar loaders can be shifted by one.** Texts do not help when the objects have none, and
+  each step of the shift agrees with its neighbours. The class name in the vtable that the initialiser
+  sets settles it. It moved 60 UI loader objects by one entry, 16 of which had been bound wrongly
+  through call sites.
+- The table also shows the true order of declarations. It differs from later source in several files.
+
+## Forcing a function to exist in the library (round 36)
+
+- An implicit copy constructor, assignment or destructor stays a real function when it is declared
+  `__declspec(noinline) T(T const &) = default;`.
+- A private or protected inline member can be taken from outside the class through an explicit
+  instantiation: `template struct Keep<type, &Class::member>;` ignores access rules.
+- An explicit instantiation with a nested class that is still incomplete gives member pointers of
+  16 bytes. Instantiate after the full definition.
+- MSVC 7.1 does not fold equal file-local functions, so each file has its own copy to pair.
+
+## Variables of a statically linked library (round 36)
+
+A header that defaults to `__declspec(dllimport)` makes the rebuilt code read through an import slot
+that the original does not have. Define the library's static switch (`PCRE_STATIC`,
+`GENSOCK_STATIC_LINK`) and bind the plain variable to its address in the original.

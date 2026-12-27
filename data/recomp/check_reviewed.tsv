@@ -229,3 +229,12 @@ va	name	evidence
 0x00D7C090	SwgCuiResourceExtraction::updateResourceList	side by side: same result; only the instruction form of the small body differs
 0x012BE530	TcpClient::getRemotePort	side by side: same result; only the instruction form of the small body differs
 0x0051BD10	GroundScene::receiveMessage	side by side: every message block has the same calls; handleEndBaselines is inlined in the rebuilt copy
+0x00DB1850	SwgCuiImageDesignerRecipient::update	side by side: same steps; the terminal id is compared in place in the original
+0x00D73780	SwgCuiPlanetMap::setupMarkersForType	side by side: same calls; only the place of one block differs
+0x00A671F0	CuiPopupHelpData::loadFromData	slot 0x30 is the virtual call GetProperty, not a member; all members written match
+0x00B7D820	ServerProceduralTerrainAppearance::ServerChunk::getHeightAt	0x98 and 0x8C are read with 8-byte moves in ours; same members
+0x00B7EE10	ServerProceduralTerrainAppearance::ServerChunk::writeChunkData	the vfprintf name now resolves to the shim that calls the original
+0x00767530	Camera::Camera	every member store has the same offset up to 0x1F0
+0x00FFD490	SwgCuiGroundRadar::BlipPane::BlipPane	every member store has the same offset up to 0x130
+0x00A00150	CuiChatBubbleManager::BubbleStack::BubbleStack	members 0, 4, 8 and 0xC (16 bits) match
+0x00A001C0	CuiChatBubbleManager::BubbleStack::~BubbleStack	clears the list at 0 only, as ours does

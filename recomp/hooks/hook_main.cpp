@@ -416,6 +416,11 @@ static void *nfPatch(DWORD slot, void *fn)
 	return (void *)prev;
 }
 
+// The real functions. This module's own import slots are replaced as well, so the wrappers must not use them.
+static BOOL (WINAPI *g_nfSetWindowPos)(HWND, HWND, int, int, int, int, UINT) = 0;
+static LONG (WINAPI *g_nfSetWindowLong)(HWND, int, LONG) = 0;
+static BOOL (WINAPI *g_nfGetParameters)(UINT, UINT, PVOID, UINT) = 0;
+
 static int nfOffscreen() { return GetSystemMetrics(SM_XVIRTUALSCREEN) + GetSystemMetrics(SM_CXVIRTUALSCREEN) + 64; }
 
 typedef HWND (WINAPI *NfCreateWindow)(DWORD, LPCSTR, LPCSTR, DWORD, int, int, int, int, HWND, HMENU, HINSTANCE, LPVOID);
@@ -428,7 +433,7 @@ static HWND WINAPI nfCreateWindow(DWORD ex, LPCSTR cls, LPCSTR name, DWORD style
 	if (wnd)
 	{
 		if (style & WS_VISIBLE)
-			SetWindowPos(wnd, HWND_BOTTOM, 0, 0, 0, 0, SWP_NOMOVE | SWP_NOSIZE | SWP_NOACTIVATE | SWP_SHOWWINDOW);
+			g_nfSetWindowPos(wnd, HWND_BOTTOM, 0, 0, 0, 0, SWP_NOMOVE | SWP_NOSIZE | SWP_NOACTIVATE | SWP_SHOWWINDOW);
 		PostMessageA(wnd, WM_ACTIVATEAPP, TRUE, 0);   // the client's own focus flag, not the real focus
 		PostMessageA(wnd, WM_ACTIVATE, WA_ACTIVE, 0);
 		g_nfWindow = wnd;
@@ -457,7 +462,7 @@ static BOOL WINAPI nfSystemParameters(UINT action, UINT a, PVOID p, UINT flags)
 	{
 		case SPI_GETMOUSE: case SPI_GETSTICKYKEYS: case SPI_GETTOGGLEKEYS: case SPI_GETFILTERKEYS: case SPI_GETWORKAREA:
 		case SPI_GETSCREENSAVEACTIVE: case SPI_GETKEYBOARDDELAY: case SPI_GETKEYBOARDSPEED: case SPI_GETWHEELSCROLLLINES:
-			return SystemParametersInfoA(action, a, p, 0);
+			return g_nfGetParameters(action, a, p, 0);
 	}
 	logf_("NOFOCUS ignored SystemParametersInfo action %u\n", action);
 	(void)flags;
@@ -512,13 +517,13 @@ static HRESULT WINAPI nfDirectInputCreate(HINSTANCE inst, DWORD ver, const GUID 
 // Replacements for modules loaded later (the graphics plugin).
 static BOOL WINAPI nfSetWindowPos(HWND wnd, HWND after, int x, int y, int w, int h, UINT flags)
 {
-	if (wnd != g_nfWindow) return SetWindowPos(wnd, after, x, y, w, h, flags);
-	return SetWindowPos(wnd, HWND_BOTTOM, nfOffscreen(), 0, w, h, (flags | SWP_NOACTIVATE) & ~(SWP_NOMOVE | SWP_NOZORDER));
+	if (wnd != g_nfWindow) return g_nfSetWindowPos(wnd, after, x, y, w, h, flags);
+	return g_nfSetWindowPos(wnd, HWND_BOTTOM, nfOffscreen(), 0, w, h, (flags | SWP_NOACTIVATE) & ~(SWP_NOMOVE | SWP_NOZORDER));
 }
 static LONG WINAPI nfSetWindowLong(HWND wnd, int index, LONG value)
 {
 	if (wnd == g_nfWindow && index == GWL_EXSTYLE) value |= WS_EX_NOACTIVATE | WS_EX_TOOLWINDOW;
-	return SetWindowLongA(wnd, index, value);
+	return g_nfSetWindowLong(wnd, index, value);
 }
 
 static void nfPatchImports(HMODULE mod)
@@ -556,8 +561,45 @@ static HMODULE WINAPI nfLoadLibrary(LPCSTR name)
 	return mod;
 }
 
+// Rebuilt functions are part of this module and call through its import slots, not through those of
+// the exe. Without this a rebuilt function that is live shows the window and reads the real input.
+static void nfPatchOwnImports()
+{
+	static struct { const char *name; void *fn; } const wrap[] =
+	{
+		{ "CreateWindowExA", (void *)nfCreateWindow }, { "SetWindowPos", (void *)nfSetWindowPos },
+		{ "SetWindowLongA", (void *)nfSetWindowLong }, { "GetForegroundWindow", (void *)nfGetActiveWindow },
+		{ "GetActiveWindow", (void *)nfGetActiveWindow }, { "SetCursorPos", (void *)nfSetCursorPos },
+		{ "ClipCursor", (void *)nfClipCursor }, { "GetAsyncKeyState", (void *)nfKeyState },
+		{ "GetKeyState", (void *)nfKeyState }, { "GetKeyboardState", (void *)nfKeyboardState },
+		{ "keybd_event", (void *)nfKeybdEvent }, { "MessageBoxA", (void *)nfMessageBox },
+		{ "SystemParametersInfoA", (void *)nfSystemParameters }, { "LoadLibraryA", (void *)nfLoadLibrary },
+		{ "DirectInput8Create", (void *)nfDirectInputCreate }
+	};
+	BYTE *const base = (BYTE *)&__ImageBase;
+	IMAGE_NT_HEADERS *nt = (IMAGE_NT_HEADERS *)(base + ((IMAGE_DOS_HEADER *)base)->e_lfanew);
+	IMAGE_DATA_DIRECTORY const dir = nt->OptionalHeader.DataDirectory[IMAGE_DIRECTORY_ENTRY_IMPORT];
+	unsigned n = 0;
+	for (IMAGE_IMPORT_DESCRIPTOR *d = (IMAGE_IMPORT_DESCRIPTOR *)(base + dir.VirtualAddress); dir.VirtualAddress && d->Name; ++d)
+	{
+		DWORD const *names = (DWORD const *)(base + d->OriginalFirstThunk);
+		for (DWORD i = 0; d->OriginalFirstThunk && names[i]; ++i)
+		{
+			if (names[i] & IMAGE_ORDINAL_FLAG32) continue;
+			const char *name = (const char *)((IMAGE_IMPORT_BY_NAME *)(base + names[i]))->Name;
+			for (unsigned w = 0; w < sizeof wrap / sizeof wrap[0]; ++w)
+				if (!lstrcmpA(name, wrap[w].name) && nfPatch((DWORD)(base + d->FirstThunk) + i * 4, wrap[w].fn)) ++n;
+		}
+	}
+	logf_("NOFOCUS own import slots patched: %u\n", n);
+}
+
 static void nfInstall()
 {
+	HMODULE const user = GetModuleHandleA("user32.dll");
+	g_nfSetWindowPos = (BOOL (WINAPI *)(HWND, HWND, int, int, int, int, UINT))GetProcAddress(user, "SetWindowPos");
+	g_nfSetWindowLong = (LONG (WINAPI *)(HWND, int, LONG))GetProcAddress(user, "SetWindowLongA");
+	g_nfGetParameters = (BOOL (WINAPI *)(UINT, UINT, PVOID, UINT))GetProcAddress(user, "SystemParametersInfoA");
 	HANDLE map = CreateFileMappingA(INVALID_HANDLE_VALUE, 0, PAGE_READWRITE, 0, sizeof(NfKeys), "Local\\swgrecomp_keys");
 	if (map) g_nfKeys = (NfKeys *)MapViewOfFile(map, FILE_MAP_ALL_ACCESS, 0, 0, sizeof(NfKeys));
 	if (g_nfKeys) g_nfTail = g_nfKeys->head;
@@ -574,6 +616,7 @@ static void nfInstall()
 	nfPatch(0x015DC2A0, (void *)nfKeybdEvent);
 	nfPatch(0x015DC2F4, (void *)nfSystemParameters);
 	g_nfLoadLibrary = (NfLoadLibrary)nfPatch(0x015DC26C, (void *)nfLoadLibrary);
+	nfPatchOwnImports();
 	logf_("NOFOCUS on, keys=%s\n", g_nfKeys ? "ok" : "FAILED");
 }
 
@@ -640,6 +683,59 @@ static void installInit()
 	FlushInstructionCache(GetCurrentProcess(), p, 5);
 }
 
+// Functions whose original callers keep a live value in ECX or EDX across the call. The original
+// compiler saw that these small functions leave the registers alone; a rebuilt function may
+// destroy both, as the calling convention allows. Found by tools/python/hook_reg_check.py, which
+// reads this table. Columns: address, bytes of stack arguments, callee removes them.
+struct KeepRegisters { unsigned va; unsigned char bytes; bool calleeCleans; };
+static const KeepRegisters g_keepRegisters[] =
+{
+	{ 0x0041F6E0,  0, false }, // JoystickDevice::getNumberOfAxis
+	{ 0x00423750,  0, false }, // Game::isOver
+	{ 0x004361F0,  8, true  }, // Transform::rotate_l2p
+	{ 0x0064C300,  0, false }, // BladeInfo::getLeastRecentBladeSegment
+	{ 0x007D6950,  4, true  }, // SkeletonTemplateData::setFirstGlobalTransformIndex
+	{ 0x00AC0BA0,  4, false }, // CompressedQuaternionNamespace::calculateRange
+	{ 0x011778B0, 12, false }, // UIDeformerWaveNamespace::Offset
+	{ 0x0118AA60,  0, false }, // AutoDeltaVariableBase::AutoDeltaVariableBase
+	{ 0x01193020,  4, false }, // Unicode::toLowerWide
+	{ 0x01193040,  4, false }, // Unicode::toUpperWide
+	{ 0x0125FF00,  4, true  }, // CollisionProperty::attachList
+	{ 0x0128C5E0,  8, false }, // Distance3d::DistancePointPoint
+	{ 0x012A1CA0,  8, false }, // Distance2d::DistancePointPoint
+};
+
+// Small piece of code that saves both registers, repeats the stack arguments, calls the rebuilt
+// function and restores the registers.
+static unsigned keepRegisters(unsigned va, unsigned target)
+{
+	static unsigned char *page = 0;
+	static unsigned used = 0;
+	const KeepRegisters *k = 0;
+	for (unsigned i = 0; i < sizeof g_keepRegisters / sizeof g_keepRegisters[0]; ++i)
+		if (g_keepRegisters[i].va == va) k = &g_keepRegisters[i];
+	if (!k) return target;
+	if (!page) page = (unsigned char *)VirtualAlloc(0, 0x1000, MEM_COMMIT | MEM_RESERVE, PAGE_EXECUTE_READWRITE);
+	if (!page) { logf_("keep registers: no memory\n"); ExitProcess(3); }
+
+	unsigned char *const start = page + used;
+	unsigned char *p = start;
+	*p++ = 0x51;                                                        // push ecx
+	*p++ = 0x52;                                                        // push edx
+	for (unsigned n = 0; n < k->bytes; n += 4)
+	{
+		*p++ = 0xFF; *p++ = 0x74; *p++ = 0x24; *p++ = (unsigned char)(8 + k->bytes); // push [esp + 8 + bytes]
+	}
+	*p++ = 0xE8; *(unsigned *)p = target - (unsigned)(p + 4); p += 4;   // call target
+	if (k->bytes && !k->calleeCleans) { *p++ = 0x83; *p++ = 0xC4; *p++ = k->bytes; } // add esp, bytes
+	*p++ = 0x5A;                                                        // pop edx
+	*p++ = 0x59;                                                        // pop ecx
+	if (k->calleeCleans) { *p++ = 0xC2; *p++ = k->bytes; *p++ = 0; }    // ret bytes
+	else *p++ = 0xC3;                                                   // ret
+	used += ((unsigned)(p - start) + 15) & ~15u;
+	return (unsigned)start;
+}
+
 static void install()
 {
 	AddVectoredExceptionHandler(1, crashLogger);
@@ -684,6 +780,7 @@ static void install()
 		unsigned char *p = (unsigned char *)swg_hook_entry(i)[0];
 		unsigned target = swg_hook_entry(i)[1];
 		if (skipped((unsigned)p)) continue;
+		target = keepRegisters((unsigned)p, target);
 		DWORD old;
 		if (!VirtualProtect(p, 5, PAGE_EXECUTE_READWRITE, &old)) continue;
 		p[0] = 0xE9;

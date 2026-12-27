@@ -32,6 +32,9 @@ _snprintf	_snprintf
 _sscanf	sscanf
 _snprintf	snprintf
 _printf	printf
+__open	_open
+__close	_close
+__write	_write
 # libxml2 and zlib, linked into the original: recomp/hooks/external_symbols.cpp
 _deflate	deflate
 _deflateEnd	deflateEnd
