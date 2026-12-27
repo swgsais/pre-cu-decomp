@@ -113,3 +113,12 @@ va	symbol	evidence
 0x00571CB0	?rotate_p2l@Transform@@QBE?BVVector@@ABV2@@Z	callers pass the result of Object::getTransform_o2w in ecx; one source and one result vector
 0x00AB9640	?rotate_p2l@Transform@@QBEXPBVVector@@PAV2@H@Z	array form: loops over a count in the third argument, ret 0xc
 0x00AB96B0	?rotateTranslate_p2l@Transform@@QBEXPBVVector@@PAV2@H@Z	array form: loops over a count in the third argument
+0x00762700	?fetch@ShaderImplementationPassVertexShader@@CAPBV1@PBD_N@Z	two arguments; looks the name up, creates when the second is true
+0x00762AD0	?fetch@ShaderImplementationPassVertexShader@@QBEXXZ	inc dword ptr [ecx]; ret
+0x00763720	?fetch@ShaderImplementationPassPixelShaderProgram@@SAPBV1@PBD@Z	one argument; calls 0x00763740 with true
+0x00763740	?fetch@ShaderImplementationPassPixelShaderProgram@@CAPBV1@PBD_N@Z	two arguments; looks the name up, creates when the second is true
+0x00763B40	?fetch@ShaderImplementationPassPixelShaderProgram@@QBEXXZ	inc dword ptr [ecx]; ret
+0x01233270	??0PlayerQuestData@@QAE@XZ	no argument
+0x012332A0	??0PlayerQuestData@@QAE@_N@Z	one byte argument stored at +8
+0x012332E0	??0PlayerQuestData@@QAE@ABVNetworkId@@@Z	one NetworkId reference
+0x01233320	??0PlayerQuestData@@QAE@ABVNetworkId@@GG@Z	NetworkId reference and two 16-bit values
