@@ -15,6 +15,9 @@ Only facts about the binary are written (addresses, sizes, counts and a
 non-reversible normalized-instruction hash), not names or code. Names come
 from symbols/functions.csv. The table is regenerated after every Ghidra pass
 that creates functions (CreateVtableSlotFunctions, ApplyRepoSymbols).
+
+Rows of kind `unlisted` are functions the Ghidra inventory does not have. They are known only from
+a call, a jump or a pushed address in another function. They are kept when the table is rebuilt.
 """
 
 from __future__ import annotations
@@ -44,8 +47,12 @@ def main(argv: list[str]) -> int:
             rows.append({"va": r["entry"], "size": size, "kind": kind, "callers": r["callers"],
                          "callees": r["callees"], "instructions": h.get("instructions", ""),
                          "code_hash": h.get("hash", "")})
-    rows.sort(key=lambda r: r["va"])
     out = REPO_ROOT / "data/target/functions.csv"
+    known = {r["va"] for r in rows}
+    if out.exists():
+        with open(out, encoding="utf-8") as f:
+            rows += [r for r in csv.DictReader(f) if r["kind"] == "unlisted" and r["va"] not in known]
+    rows.sort(key=lambda r: r["va"])
     with open(out, "w", newline="", encoding="utf-8") as f:
         w = csv.DictWriter(f, fieldnames=list(rows[0]), lineterminator="\n")
         w.writeheader()

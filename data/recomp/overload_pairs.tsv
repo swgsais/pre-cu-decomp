@@ -633,6 +633,8 @@ va	symbol	evidence
 0x00B60730	?getQuadrant@Node@TerrainQuadTree@@QBEHABVVector@@@Z	only member of its name group with ret 4
 0x00B60790	?getHalfQuadrant@Node@TerrainQuadTree@@QBEHHH@Z	only member of its name group with ret 8
 0x00B60800	?getHalfQuadrant@Node@TerrainQuadTree@@QBEHABVVector@@@Z	only member of its name group with ret 4
+0x00B63360	?rotate@Boundary@TerrainGenerator@@UAEXM@Z	only member of its name group with ret 4
+0x00B63370	?rotate@Boundary@TerrainGenerator@@UAEXMABVVector2d@@@Z	only member of its name group with ret 8
 0x00B638C0	?removeBoundary@Layer@TerrainGenerator@@QAEXH@Z	only member of its name group with ret 4
 0x00B63910	?removeBoundary@Layer@TerrainGenerator@@QAEXPBVBoundary@2@_N@Z	only member of its name group with ret 8
 0x00B63A20	?removeFilter@Layer@TerrainGenerator@@QAEXH@Z	only member of its name group with ret 4
@@ -643,6 +645,14 @@ va	symbol	evidence
 0x00B64630	?removeLayer@Layer@TerrainGenerator@@QAEXPBV12@_N@Z	only member of its name group with ret 8
 0x00B651C0	?removeLayer@TerrainGenerator@@QAEXH@Z	only member of its name group with ret 4
 0x00B65210	?removeLayer@TerrainGenerator@@QAEXPAVLayer@1@_N@Z	only member of its name group with ret 8
+0x00B6F510	?getTime@TerrainAppearance@@UBEXAAH0@Z	only member of its name group with ret 8
+0x00B6F520	?getTime@TerrainAppearance@@UBEMXZ	only member of its name group with ret 0
+0x00B6F550	?getHeight@TerrainAppearance@@UBE_NABVVector@@AAM@Z	only member of its name group with ret 8
+0x00B6F560	?getHeight@TerrainAppearance@@UBE_NABVVector@@AAMAAV2@@Z	only member of its name group with ret 12
+0x00B6F5B0	?getWater@TerrainAppearance@@UBE_NABVRectangle2d@@@Z	only member of its name group with ret 4
+0x00B6F5C0	?getSlope@TerrainAppearance@@UBE_NABVRectangle2d@@@Z	only member of its name group with ret 4
+0x00B6F5F0	?getWater@TerrainAppearance@@UBE_NHH@Z	only member of its name group with ret 8
+0x00B6F600	?getSlope@TerrainAppearance@@UBE_NHH@Z	only member of its name group with ret 8
 0x00B73930	?rotate@BoundaryPoly@@UAEXM@Z	only member of its name group with ret 4
 0x00B739A0	?rotate@BoundaryPoly@@UAEXMABVVector2d@@@Z	only member of its name group with ret 8
 0x00B7BCD0	?rotate@AffectorBoundaryPoly@@QAEXM@Z	only member of its name group with ret 4

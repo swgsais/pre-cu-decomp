@@ -200,6 +200,7 @@ symbol	va	evidence
 ??_7?$Constructor@VSwgCuiChatRooms@@@CuiMediatorFactory@@6B@	0x015EE764	only vtable of CuiMediatorFactory::Constructor<class SwgCuiChatRooms>
 ??_7?$Constructor@VSwgCuiClusterSelection@@@CuiMediatorFactory@@6B@	0x015EE978	only vtable of CuiMediatorFactory::Constructor<class SwgCuiClusterSelection>
 ??_7?$Constructor@VSwgCuiCommandBrowser@@@CuiMediatorFactory@@6B@	0x015EE748	only vtable of CuiMediatorFactory::Constructor<class SwgCuiCommandBrowser>
+??_7?$Constructor@VSwgCuiControlsMenu@@@CuiMediatorFactory@@6B@	0x015EE72C	only vtable of CuiMediatorFactory::Constructor<class SwgCuiControlsMenu>
 ??_7?$Constructor@VSwgCuiCraftAssembly@@@CuiMediatorFactory@@6B@	0x015EE710	only vtable of CuiMediatorFactory::Constructor<class SwgCuiCraftAssembly>
 ??_7?$Constructor@VSwgCuiCraftCustomize@@@CuiMediatorFactory@@6B@	0x015EE6F4	only vtable of CuiMediatorFactory::Constructor<class SwgCuiCraftCustomize>
 ??_7?$Constructor@VSwgCuiCraftDraft@@@CuiMediatorFactory@@6B@	0x015EE6D8	only vtable of CuiMediatorFactory::Constructor<class SwgCuiCraftDraft>
@@ -325,6 +326,7 @@ symbol	va	evidence
 ??_7?$OwnedTransceiver@ABEVSwgCuiAuctionListView@@UListVendorOffersChanged@Messages@AuctionManagerClient@@@MessageDispatch@@6B@	0x015F8F9C	only vtable of MessageDispatch::OwnedTransceiver<unsigned char const &,class SwgCuiAuctionListView,struct AuctionManagerClient::Messages::ListVendorOffersChanged>
 ??_7?$OwnedTransceiver@ABEVSwgCuiAuctionListView@@UListVendorSellingChanged@Messages@AuctionManagerClient@@@MessageDispatch@@6B@	0x015F8F90	only vtable of MessageDispatch::OwnedTransceiver<unsigned char const &,class SwgCuiAuctionListView,struct AuctionManagerClient::Messages::ListVendorSellingChanged>
 ??_7?$OwnedTransceiver@ABEVSwgCuiAuctionListView@@UListVendorStockroomChanged@Messages@AuctionManagerClient@@@MessageDispatch@@6B@	0x015F8FA8	only vtable of MessageDispatch::OwnedTransceiver<unsigned char const &,class SwgCuiAuctionListView,struct AuctionManagerClient::Messages::ListVendorStockroomChanged>
+??_7?$OwnedTransceiver@ABHVCharacter@SwgCuiCommunity@@USpokenLangaugeChanged@Messages@PlayerObject@@@MessageDispatch@@6B@	0x015F85FC	only vtable of MessageDispatch::OwnedTransceiver<int const &,class SwgCuiCommunity::Character,struct PlayerObject::Messages::SpokenLangaugeChanged>
 ??_7?$OwnedTransceiver@ABHVSwgCuiCraftAssembly@@UAssembling@Messages@CuiCraftManager@@@MessageDispatch@@6B@	0x015F1150	only vtable of MessageDispatch::OwnedTransceiver<int const &,class SwgCuiCraftAssembly,struct CuiCraftManager::Messages::Assembling>
 ??_7?$OwnedTransceiver@ABHVSwgCuiCraftAssembly@@UDoneAssembling@Messages@CuiCraftManager@@@MessageDispatch@@6B@	0x015F115C	only vtable of MessageDispatch::OwnedTransceiver<int const &,class SwgCuiCraftAssembly,struct CuiCraftManager::Messages::DoneAssembling>
 ??_7?$OwnedTransceiver@ABHVSwgCuiCraftAssembly@@UStageChange@Messages@CuiCraftManager@@@MessageDispatch@@6B@	0x015F110C	only vtable of MessageDispatch::OwnedTransceiver<int const &,class SwgCuiCraftAssembly,struct CuiCraftManager::Messages::StageChange>
@@ -376,6 +378,7 @@ symbol	va	evidence
 ??_7?$OwnedTransceiver@ABU?$pair@V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@_N@_STL@@VSwgCuiAvatarLocation2@@UStartingLocationSelectionResult@Messages@PlayerCreatureController@@@MessageDispatch@@6B@	0x015EFCDC	only vtable of MessageDispatch::OwnedTransceiver<struct _STL::pair<class _STL::basic_string<char,class _STL::char_traits<char>,class _STL::allocator<char>>,bool> const &,class SwgCuiAvatarLocation2,struct PlayerCreatureController::Messages::StartingLocationSelectionResult>
 ??_7?$OwnedTransceiver@ABU?$pair@V?$basic_string@_SV?$char_traits@_S@_STL@@V?$allocator@_S@2@@_STL@@H@_STL@@VSwgCuiChatWindow@@UCombatSpamReceived@Messages@CuiCombatManager@@@MessageDispatch@@6B@	0x015F61B0	only vtable of MessageDispatch::OwnedTransceiver<struct _STL::pair<class _STL::basic_string<unsigned short,class _STL::char_traits<unsigned short>,class _STL::allocator<unsigned short>>,int> const &,class SwgCuiChatWindow,struct CuiCombatManager::Messages::CombatSpamReceived>
 ??_7?$OwnedTransceiver@ABU?$pair@VNetworkId@@M@_STL@@VMyCallback@ClientImageDesignerManagerNamespace@@UScaleFactorChanged@Messages@MorphParameter@CustomizationManager@@@MessageDispatch@@6B@	0x015DEE30	only vtable of MessageDispatch::OwnedTransceiver<struct _STL::pair<class NetworkId,float> const &,class ClientImageDesignerManagerNamespace::MyCallback,struct CustomizationManager::MorphParameter::Messages::ScaleFactorChanged>
+??_7?$OwnedTransceiver@ABU?$pair@VNetworkId@@QBVPlayerObject@@@_STL@@VCharacter@SwgCuiCommunity@@UBiographyRetrieved@Messages@PlayerCreatureController@@@MessageDispatch@@6B@	0x015F8528	only vtable of MessageDispatch::OwnedTransceiver<struct _STL::pair<class NetworkId,class PlayerObject const * const> const &,class SwgCuiCommunity::Character,struct PlayerCreatureController::Messages::BiographyRetrieved>
 ??_7?$OwnedTransceiver@ABU?$pair@VNetworkId@@QBVPlayerObject@@@_STL@@VSwgCuiBiographyEdit@@UBiographyRetrieved@Messages@PlayerCreatureController@@@MessageDispatch@@6B@	0x015EF3C4	only vtable of MessageDispatch::OwnedTransceiver<struct _STL::pair<class NetworkId,class PlayerObject const * const> const &,class SwgCuiBiographyEdit,struct PlayerCreatureController::Messages::BiographyRetrieved>
 ??_7?$OwnedTransceiver@ABU?$pair@VNetworkId@@QBVPlayerObject@@@_STL@@VSwgCuiCharacterSheet@@UBiographyRetrieved@Messages@PlayerCreatureController@@@MessageDispatch@@6B@	0x015F6D2C	only vtable of MessageDispatch::OwnedTransceiver<struct _STL::pair<class NetworkId,class PlayerObject const * const> const &,class SwgCuiCharacterSheet,struct PlayerCreatureController::Messages::BiographyRetrieved>
 ??_7?$OwnedTransceiver@ABU?$pair@VNetworkId@@QBVPlayerObject@@@_STL@@VSwgCuiInventoryInfo@@UBiographyRetrieved@Messages@PlayerCreatureController@@@MessageDispatch@@6B@	0x015F3D8C	only vtable of MessageDispatch::OwnedTransceiver<struct _STL::pair<class NetworkId,class PlayerObject const * const> const &,class SwgCuiInventoryInfo,struct PlayerCreatureController::Messages::BiographyRetrieved>
@@ -403,6 +406,7 @@ symbol	va	evidence
 ??_7?$OwnedTransceiver@ABV?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@VSwgCuiCommandBrowser@@UAdded@Messages@ClientMacroManager@@@MessageDispatch@@6B@	0x015F0ED0	only vtable of MessageDispatch::OwnedTransceiver<class _STL::basic_string<char,class _STL::char_traits<char>,class _STL::allocator<char>> const &,class SwgCuiCommandBrowser,struct ClientMacroManager::Messages::Added>
 ??_7?$OwnedTransceiver@ABV?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@VSwgCuiCommandBrowser@@UModified@Messages@ClientMacroManager@@@MessageDispatch@@6B@	0x015F0EE8	only vtable of MessageDispatch::OwnedTransceiver<class _STL::basic_string<char,class _STL::char_traits<char>,class _STL::allocator<char>> const &,class SwgCuiCommandBrowser,struct ClientMacroManager::Messages::Modified>
 ??_7?$OwnedTransceiver@ABV?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@VSwgCuiCommandBrowser@@URemoved@Messages@ClientMacroManager@@@MessageDispatch@@6B@	0x015F0EDC	only vtable of MessageDispatch::OwnedTransceiver<class _STL::basic_string<char,class _STL::char_traits<char>,class _STL::allocator<char>> const &,class SwgCuiCommandBrowser,struct ClientMacroManager::Messages::Removed>
+??_7?$OwnedTransceiver@ABV?$basic_string@_SV?$char_traits@_S@_STL@@V?$allocator@_S@2@@_STL@@VFriend@SwgCuiCommunity@@UFriendOnlineStatusChanged@Messages@CommunityManager@@@MessageDispatch@@6B@	0x015F8350	only vtable of MessageDispatch::OwnedTransceiver<class _STL::basic_string<unsigned short,class _STL::char_traits<unsigned short>,class _STL::allocator<unsigned short>> const &,class SwgCuiCommunity::Friend,struct CommunityManager::Messages::FriendOnlineStatusChanged>
 ??_7?$OwnedTransceiver@ABV?$basic_string@_SV?$char_traits@_S@_STL@@V?$allocator@_S@2@@_STL@@VSwgCuiAvatarSummary@@URandomNameChanged@Messages@SwgCuiAvatarCreationHelper@@@MessageDispatch@@6B@	0x015F0024	only vtable of MessageDispatch::OwnedTransceiver<class _STL::basic_string<unsigned short,class _STL::char_traits<unsigned short>,class _STL::allocator<unsigned short>> const &,class SwgCuiAvatarSummary,struct SwgCuiAvatarCreationHelper::Messages::RandomNameChanged>
 ??_7?$OwnedTransceiver@ABV?$basic_string@_SV?$char_traits@_S@_STL@@V?$allocator@_S@2@@_STL@@VSwgCuiChatWindow@@UChatStartInput@Messages@Game@@@MessageDispatch@@6B@	0x015F61BC	only vtable of MessageDispatch::OwnedTransceiver<class _STL::basic_string<unsigned short,class _STL::char_traits<unsigned short>,class _STL::allocator<unsigned short>> const &,class SwgCuiChatWindow,struct Game::Messages::ChatStartInput>
 ??_7?$OwnedTransceiver@ABV?$basic_string@_SV?$char_traits@_S@_STL@@V?$allocator@_S@2@@_STL@@VSwgCuiChatWindow@@UCreateFailed@Messages@CuiChatRoomManager@@@MessageDispatch@@6B@	0x015F6258	only vtable of MessageDispatch::OwnedTransceiver<class _STL::basic_string<unsigned short,class _STL::char_traits<unsigned short>,class _STL::allocator<unsigned short>> const &,class SwgCuiChatWindow,struct CuiChatRoomManager::Messages::CreateFailed>
@@ -470,12 +474,15 @@ symbol	va	evidence
 ??_7?$OwnedTransceiver@ABVCuiInstantMessageManagerElement@@VSwgCuiChatWindow@@UMessageReceived@Messages@CuiInstantMessageManager@@@MessageDispatch@@6B@	0x015F6180	only vtable of MessageDispatch::OwnedTransceiver<class CuiInstantMessageManagerElement const &,class SwgCuiChatWindow,struct CuiInstantMessageManager::Messages::MessageReceived>
 ??_7?$OwnedTransceiver@ABVCuiInstantMessageManagerElement@@VSwgCuiSystemMessage@@UMessageReceived@Messages@CuiInstantMessageManager@@@MessageDispatch@@6B@	0x015F68EC	only vtable of MessageDispatch::OwnedTransceiver<class CuiInstantMessageManagerElement const &,class SwgCuiSystemMessage,struct CuiInstantMessageManager::Messages::MessageReceived>
 ??_7?$OwnedTransceiver@ABVCuiLoginManagerAvatarInfo@@VSwgCuiAvatarSelection@@UDeleteAvatarConfirmation@Message@SwgCuiDeleteAvatarConfirmation@@@MessageDispatch@@6B@	0x015EFDE4	only vtable of MessageDispatch::OwnedTransceiver<class CuiLoginManagerAvatarInfo const &,class SwgCuiAvatarSelection,struct SwgCuiDeleteAvatarConfirmation::Message::DeleteAvatarConfirmation>
+??_7?$OwnedTransceiver@ABVCuiMessageBox@@VFriend@SwgCuiCommunity@@UClosed@Messages@1@@MessageDispatch@@6B@	0x015F8424	only vtable of MessageDispatch::OwnedTransceiver<class CuiMessageBox const &,class SwgCuiCommunity::Friend,struct CuiMessageBox::Messages::Closed>
 ??_7?$OwnedTransceiver@ABVCuiMessageBox@@VMyCallback@CuiPersistentMessageManagerNamespace@@UClosed@Messages@1@@MessageDispatch@@6B@	0x015E838C	only vtable of MessageDispatch::OwnedTransceiver<class CuiMessageBox const &,class CuiPersistentMessageManagerNamespace::MyCallback,struct CuiMessageBox::Messages::Closed>
+??_7?$OwnedTransceiver@ABVCuiMessageBox@@VPersonal@SwgCuiCommunity@@UClosed@Messages@1@@MessageDispatch@@6B@	0x015F87BC	only vtable of MessageDispatch::OwnedTransceiver<class CuiMessageBox const &,class SwgCuiCommunity::Personal,struct CuiMessageBox::Messages::Closed>
 ??_7?$OwnedTransceiver@ABVCuiMessageBox@@VSwgCuiAuctionBid@@UClosed@Messages@1@@MessageDispatch@@6B@	0x015EF804	only vtable of MessageDispatch::OwnedTransceiver<class CuiMessageBox const &,class SwgCuiAuctionBid,struct CuiMessageBox::Messages::Closed>
 ??_7?$OwnedTransceiver@ABVCuiMessageBox@@VSwgCuiAuctionBuy@@UClosed@Messages@1@@MessageDispatch@@6B@	0x015EF8E4	only vtable of MessageDispatch::OwnedTransceiver<class CuiMessageBox const &,class SwgCuiAuctionBuy,struct CuiMessageBox::Messages::Closed>
 ??_7?$OwnedTransceiver@ABVCuiMessageBox@@VSwgCuiAvatarLocation2@@UClosed@Messages@1@@MessageDispatch@@6B@	0x015EFCC4	only vtable of MessageDispatch::OwnedTransceiver<class CuiMessageBox const &,class SwgCuiAvatarLocation2,struct CuiMessageBox::Messages::Closed>
 ??_7?$OwnedTransceiver@ABVCuiMessageBox@@VSwgCuiChatRooms@@UClosed@Messages@1@@MessageDispatch@@6B@	0x015F0DAC	only vtable of MessageDispatch::OwnedTransceiver<class CuiMessageBox const &,class SwgCuiChatRooms,struct CuiMessageBox::Messages::Closed>
 ??_7?$OwnedTransceiver@ABVCuiMessageBox@@VSwgCuiChatWindow@@UClosed@Messages@1@@MessageDispatch@@6B@	0x015F63F4	only vtable of MessageDispatch::OwnedTransceiver<class CuiMessageBox const &,class SwgCuiChatWindow,struct CuiMessageBox::Messages::Closed>
+??_7?$OwnedTransceiver@ABVCuiMessageBox@@VSwgCuiControlsMenu@@UClosed@Messages@1@@MessageDispatch@@6B@	0x015F0FC8	only vtable of MessageDispatch::OwnedTransceiver<class CuiMessageBox const &,class SwgCuiControlsMenu,struct CuiMessageBox::Messages::Closed>
 ??_7?$OwnedTransceiver@ABVCuiMessageBox@@VSwgCuiCraftExperiment@@UClosed@Messages@1@@MessageDispatch@@6B@	0x015F141C	only vtable of MessageDispatch::OwnedTransceiver<class CuiMessageBox const &,class SwgCuiCraftExperiment,struct CuiMessageBox::Messages::Closed>
 ??_7?$OwnedTransceiver@ABVCuiMessageBox@@VSwgCuiDroidCommand@@UClosed@Messages@1@@MessageDispatch@@6B@	0x015F32B8	only vtable of MessageDispatch::OwnedTransceiver<class CuiMessageBox const &,class SwgCuiDroidCommand,struct CuiMessageBox::Messages::Closed>
 ??_7?$OwnedTransceiver@ABVCuiMessageBox@@VSwgCuiOptBase@@UClosed@Messages@1@@MessageDispatch@@6B@	0x015F74D8	only vtable of MessageDispatch::OwnedTransceiver<class CuiMessageBox const &,class SwgCuiOptBase,struct CuiMessageBox::Messages::Closed>
@@ -491,6 +498,8 @@ symbol	va	evidence
 ??_7?$OwnedTransceiver@ABVGroupObject@@VSwgCuiSpaceGroup@@UMembersChanged@Messages@1@@MessageDispatch@@6B@	0x015F5844	only vtable of MessageDispatch::OwnedTransceiver<class GroupObject const &,class SwgCuiSpaceGroup,struct GroupObject::Messages::MembersChanged>
 ??_7?$OwnedTransceiver@ABVGroupObject@@VSwgCuiSpaceGroupLaunch@@UMembersChanged@Messages@1@@MessageDispatch@@6B@	0x015F33B0	only vtable of MessageDispatch::OwnedTransceiver<class GroupObject const &,class SwgCuiSpaceGroupLaunch,struct GroupObject::Messages::MembersChanged>
 ??_7?$OwnedTransceiver@ABVManufactureSchematicObject@@VSwgCuiCraftAssembly@@UChangeSignal@Messages@1@@MessageDispatch@@6B@	0x015F1100	only vtable of MessageDispatch::OwnedTransceiver<class ManufactureSchematicObject const &,class SwgCuiCraftAssembly,struct ManufactureSchematicObject::Messages::ChangeSignal>
+??_7?$OwnedTransceiver@ABVMatchMakingId@@VCharacter@SwgCuiCommunity@@UWhoStatusChanged@Messages@PlayerObject@@@MessageDispatch@@6B@	0x015F851C	only vtable of MessageDispatch::OwnedTransceiver<class MatchMakingId const &,class SwgCuiCommunity::Character,struct PlayerObject::Messages::WhoStatusChanged>
+??_7?$OwnedTransceiver@ABVMatchMakingResult@@VHistory@SwgCuiCommunity@@UMatchFoundResult@Messages@MatchMakingManager@@@MessageDispatch@@6B@	0x015F8608	only vtable of MessageDispatch::OwnedTransceiver<class MatchMakingResult const &,class SwgCuiCommunity::History,struct MatchMakingManager::Messages::MatchFoundResult>
 ??_7?$OwnedTransceiver@ABVMessageQueueMissionDetailsResponse@@VSwgCuiMissionBrowser@@UReceiveDetails@Messages@CuiMissionManager@@@MessageDispatch@@6B@	0x015F06EC	only vtable of MessageDispatch::OwnedTransceiver<class MessageQueueMissionDetailsResponse const &,class SwgCuiMissionBrowser,struct CuiMissionManager::Messages::ReceiveDetails>
 ??_7?$OwnedTransceiver@ABVMessageQueueMissionGenericResponse@@VSwgCuiMissionBrowser@@UResponseAccept@Messages@CuiMissionManager@@@MessageDispatch@@6B@	0x015F06E0	only vtable of MessageDispatch::OwnedTransceiver<class MessageQueueMissionGenericResponse const &,class SwgCuiMissionBrowser,struct CuiMissionManager::Messages::ResponseAccept>
 ??_7?$OwnedTransceiver@ABVMessageQueueMissionGenericResponse@@VSwgCuiMissionDetails@@UResponseAccept@Messages@CuiMissionManager@@@MessageDispatch@@6B@	0x015F0804	only vtable of MessageDispatch::OwnedTransceiver<class MessageQueueMissionGenericResponse const &,class SwgCuiMissionDetails,struct CuiMissionManager::Messages::ResponseAccept>
@@ -530,7 +539,9 @@ symbol	va	evidence
 ??_7?$OwnedTransceiver@AB_NVCuiBugSubmissionPage@@URequestTicketCategoriesResponse@Messages@CustomerServiceManager@@@MessageDispatch@@6B@	0x01608B2C	only vtable of MessageDispatch::OwnedTransceiver<bool const &,class CuiBugSubmissionPage,struct CustomerServiceManager::Messages::RequestTicketCategoriesResponse>
 ??_7?$OwnedTransceiver@AB_NVCuiConversationMenu@@UResponsesChanged@Messages@CuiConversationManager@@@MessageDispatch@@6B@	0x01608FE0	only vtable of MessageDispatch::OwnedTransceiver<bool const &,class CuiConversationMenu,struct CuiConversationManager::Messages::ResponsesChanged>
 ??_7?$OwnedTransceiver@AB_NVCuiConversationMenu@@UTargetChanged@Messages@CuiConversationManager@@@MessageDispatch@@6B@	0x01608FD4	only vtable of MessageDispatch::OwnedTransceiver<bool const &,class CuiConversationMenu,struct CuiConversationManager::Messages::TargetChanged>
+??_7?$OwnedTransceiver@AB_NVFriend@SwgCuiCommunity@@UFriendListChanged@Messages@CommunityManager@@@MessageDispatch@@6B@	0x015F835C	only vtable of MessageDispatch::OwnedTransceiver<bool const &,class SwgCuiCommunity::Friend,struct CommunityManager::Messages::FriendListChanged>
 ??_7?$OwnedTransceiver@AB_NVHyperspaceIoWin@@USceneChanged@Messages@Game@@@MessageDispatch@@6B@	0x015DE7EC	only vtable of MessageDispatch::OwnedTransceiver<bool const &,class HyperspaceIoWin,struct Game::Messages::SceneChanged>
+??_7?$OwnedTransceiver@AB_NVIgnore@SwgCuiCommunity@@UIgnoreListChanged@Messages@CommunityManager@@@MessageDispatch@@6B@	0x015F8264	only vtable of MessageDispatch::OwnedTransceiver<bool const &,class SwgCuiCommunity::Ignore,struct CommunityManager::Messages::IgnoreListChanged>
 ??_7?$OwnedTransceiver@AB_NVMyCallback@CuiLoginManagerNamespace@@UConnectionServerConnectionChanged@Messages@GameNetwork@@@MessageDispatch@@6B@	0x015E7FEC	only vtable of MessageDispatch::OwnedTransceiver<bool const &,class CuiLoginManagerNamespace::MyCallback,struct GameNetwork::Messages::ConnectionServerConnectionChanged>
 ??_7?$OwnedTransceiver@AB_NVSpaceDeath@@USceneChanged@Messages@Game@@@MessageDispatch@@6B@	0x015DEB6C	only vtable of MessageDispatch::OwnedTransceiver<bool const &,class SpaceDeath,struct Game::Messages::SceneChanged>
 ??_7?$OwnedTransceiver@AB_NVSwgCuiAuctionListPane@@UTraverseAuctionToView@Messages@AuctionManagerClient@@@MessageDispatch@@6B@	0x015F71F4	only vtable of MessageDispatch::OwnedTransceiver<bool const &,class SwgCuiAuctionListPane,struct AuctionManagerClient::Messages::TraverseAuctionToView>
@@ -548,6 +559,7 @@ symbol	va	evidence
 ??_7?$OwnedTransceiver@AB_NVSwgCuiInventoryContainerDetails@@UListReset@Messages@SwgCuiInventoryContainer@@@MessageDispatch@@6B@	0x015F730C	only vtable of MessageDispatch::OwnedTransceiver<bool const &,class SwgCuiInventoryContainerDetails,struct SwgCuiInventoryContainer::Messages::ListReset>
 ??_7?$OwnedTransceiver@AB_NVSwgCuiInventoryContainerIcons@@UListReset@Messages@SwgCuiInventoryContainer@@@MessageDispatch@@6B@	0x015F73EC	only vtable of MessageDispatch::OwnedTransceiver<bool const &,class SwgCuiInventoryContainerIcons,struct SwgCuiInventoryContainer::Messages::ListReset>
 ??_7?$OwnedTransceiver@AB_NVSwgCuiPersistentMessageBrowser@@UEmailListChanged@Messages@CuiPersistentMessageManager@@@MessageDispatch@@6B@	0x015F1B54	only vtable of MessageDispatch::OwnedTransceiver<bool const &,class SwgCuiPersistentMessageBrowser,struct CuiPersistentMessageManager::Messages::EmailListChanged>
+??_7?$OwnedTransceiver@AB_NVSwgCuiPlanetMap@@ULocationsReceived@Messages@PlanetMapManagerClient@@@MessageDispatch@@6B@	0x015F1D44	only vtable of MessageDispatch::OwnedTransceiver<bool const &,class SwgCuiPlanetMap,struct PlanetMapManagerClient::Messages::LocationsReceived>
 ??_7?$OwnedTransceiver@AB_NVSwgCuiPlanetMap@@ULocationsRequested@Messages@PlanetMapManagerClient@@@MessageDispatch@@6B@	0x015F1D38	only vtable of MessageDispatch::OwnedTransceiver<bool const &,class SwgCuiPlanetMap,struct PlanetMapManagerClient::Messages::LocationsRequested>
 ??_7?$OwnedTransceiver@AB_NVSwgCuiQuestJournal@@UCountersChanged@Messages@QuestJournalManager@@@MessageDispatch@@6B@	0x015F25FC	only vtable of MessageDispatch::OwnedTransceiver<bool const &,class SwgCuiQuestJournal,struct QuestJournalManager::Messages::CountersChanged>
 ??_7?$OwnedTransceiver@AB_NVSwgCuiQuestJournal@@UTimersChanged@Messages@QuestJournalManager@@@MessageDispatch@@6B@	0x015F26F4	only vtable of MessageDispatch::OwnedTransceiver<bool const &,class SwgCuiQuestJournal,struct QuestJournalManager::Messages::TimersChanged>
@@ -823,6 +835,7 @@ symbol	va	evidence
 ??_7?$Transceiver@AB_NUFriendListChanged@Messages@CommunityManager@@@MessageDispatch@@6B@	0x015DEED0	only vtable of MessageDispatch::Transceiver<bool const &,struct CommunityManager::Messages::FriendListChanged>
 ??_7?$Transceiver@AB_NUIgnoreListChanged@Messages@CommunityManager@@@MessageDispatch@@6B@	0x015DEEF4	only vtable of MessageDispatch::Transceiver<bool const &,struct CommunityManager::Messages::IgnoreListChanged>
 ??_7?$Transceiver@AB_NUListReset@Messages@SwgCuiInventoryContainer@@@MessageDispatch@@6B@	0x015F3E84	only vtable of MessageDispatch::Transceiver<bool const &,struct SwgCuiInventoryContainer::Messages::ListReset>
+??_7?$Transceiver@AB_NULocationsReceived@Messages@PlanetMapManagerClient@@@MessageDispatch@@6B@	0x015DD594	only vtable of MessageDispatch::Transceiver<bool const &,struct PlanetMapManagerClient::Messages::LocationsReceived>
 ??_7?$Transceiver@AB_NULocationsRequested@Messages@PlanetMapManagerClient@@@MessageDispatch@@6B@	0x015DD5A0	only vtable of MessageDispatch::Transceiver<bool const &,struct PlanetMapManagerClient::Messages::LocationsRequested>
 ??_7?$Transceiver@AB_NULoginServerConnectionChanged@Messages@GameNetwork@@@MessageDispatch@@6B@	0x015DD288	only vtable of MessageDispatch::Transceiver<bool const &,struct GameNetwork::Messages::LoginServerConnectionChanged>
 ??_7?$Transceiver@AB_NURequestTicketCategoriesResponse@Messages@CustomerServiceManager@@@MessageDispatch@@6B@	0x015DEF40	only vtable of MessageDispatch::Transceiver<bool const &,struct CustomerServiceManager::Messages::RequestTicketCategoriesResponse>
@@ -1086,6 +1099,9 @@ symbol	va	evidence
 ??_7ChangePostureActionTemplate@@6B@	0x015DF428	only vtable of ChangePostureActionTemplate
 ??_7ChangeScaleAction@@6B@	0x015E1FA8	only vtable of ChangeScaleAction
 ??_7ChangeScaleActionTemplate@@6B@	0x015DF3EC	only vtable of ChangeScaleActionTemplate
+??_7Character@SwgCuiCommunity@@6BCuiMediator@@@	0x015F85C8	vtable of SwgCuiCommunity::Character at offset 0x0 (base CuiMediator)
+??_7Character@SwgCuiCommunity@@6BReceiver@MessageDispatch@@@	0x015F8534	vtable of SwgCuiCommunity::Character at offset 0x88 (base MessageDispatch::Receiver)
+??_7Character@SwgCuiCommunity@@6BUIEventCallback@@@	0x015F8544	vtable of SwgCuiCommunity::Character at offset 0x84 (base UIEventCallback)
 ??_7CharacterSheetResponseMessage@@6B?$Message@VByteStream@Archive@@@MessageDispatch@@@	0x01609940	vtable of CharacterSheetResponseMessage at offset 0x10 (base MessageDispatch::Message<class Archive::ByteStream>)
 ??_7CharacterSheetResponseMessage@@6BAutoByteStream@Archive@@@	0x01609948	vtable of CharacterSheetResponseMessage at offset 0x0 (base Archive::AutoByteStream)
 ??_7ChatAddFriend@@6B?$Message@VByteStream@Archive@@@MessageDispatch@@@	0x015EBE38	vtable of ChatAddFriend at offset 0x10 (base MessageDispatch::Message<class Archive::ByteStream>)
@@ -1421,6 +1437,9 @@ symbol	va	evidence
 ??_7DataResource@@6B@	0x015EAA14	only vtable of DataResource
 ??_7DataTable@@6B@	0x015EDF68	only vtable of DataTable
 ??_7DataTableCell@@6B@	0x015EE010	only vtable of DataTableCell
+??_7DataTableCellFloat@@6B@	0x015EE020	only vtable of DataTableCellFloat
+??_7DataTableCellInt@@6B@	0x015EE018	only vtable of DataTableCellInt
+??_7DataTableCellString@@6B@	0x015EE028	only vtable of DataTableCellString
 ??_7DeadReckoningModel@@6B@	0x015E2B38	only vtable of DeadReckoningModel
 ??_7DeadReckoningModelOmniDirectional@@6B@	0x015E2B2C	only vtable of DeadReckoningModelOmniDirectional
 ??_7DebugNotification@@6B@	0x015EC61C	only vtable of DebugNotification
@@ -1557,6 +1576,8 @@ symbol	va	evidence
 ??_7Form@FormManager@@6B@	0x015FF0CC	only vtable of FormManager::Form
 ??_7FreeCamera@@6B@	0x015E18B4	only vtable of FreeCamera
 ??_7FreeChaseCamera@@6B@	0x015E16A4	only vtable of FreeChaseCamera
+??_7Friend@SwgCuiCommunity@@6BCuiMediator@@@	0x015F83F0	vtable of SwgCuiCommunity::Friend at offset 0x0 (base CuiMediator)
+??_7Friend@SwgCuiCommunity@@6BUIEventCallback@@@	0x015F836C	vtable of SwgCuiCommunity::Friend at offset 0x84 (base UIEventCallback)
 ??_7FullGeometrySkeletalAppearanceBatchRenderer@@6B@	0x015E55BC	only vtable of FullGeometrySkeletalAppearanceBatchRenderer
 ??_7FuncPtrThreadZero@@6B@	0x015EDF54	only vtable of FuncPtrThreadZero
 ??_7GalaxyLoopTimesResponse@@6B?$Message@VByteStream@Archive@@@MessageDispatch@@@	0x01609714	vtable of GalaxyLoopTimesResponse at offset 0x10 (base MessageDispatch::Message<class Archive::ByteStream>)
@@ -1608,6 +1629,8 @@ symbol	va	evidence
 ??_7HardpointTargetActionTemplate@@6B@	0x015DF2BC	only vtable of HardpointTargetActionTemplate
 ??_7HardwareIndexBuffer@@6B@	0x015E3B20	only vtable of HardwareIndexBuffer
 ??_7HardwareVertexBuffer@@6B@	0x015E3AE4	only vtable of HardwareVertexBuffer
+??_7History@SwgCuiCommunity@@6BCuiMediator@@@	0x015F8698	vtable of SwgCuiCommunity::History at offset 0x0 (base CuiMediator)
+??_7History@SwgCuiCommunity@@6BUIEventCallback@@@	0x015F8614	vtable of SwgCuiCommunity::History at offset 0x84 (base UIEventCallback)
 ??_7HomingTargetAction@@6B@	0x015E1ECC	only vtable of HomingTargetAction
 ??_7HomingTargetActionTemplate@@6B@	0x015DF284	only vtable of HomingTargetActionTemplate
 ??_7HyperspaceIoWin@@6B@	0x015DE7DC	only vtable of HyperspaceIoWin
@@ -1616,11 +1639,14 @@ symbol	va	evidence
 ??_7IconCallback@ContainerFilter@SwgCuiCraftAssembly@@6B@	0x015F10D4	only vtable of SwgCuiCraftAssembly::ContainerFilter::IconCallback
 ??_7IconCallback@SwgCuiAuctionSellNamespace@@6B@	0x015EFAC8	only vtable of SwgCuiAuctionSellNamespace::IconCallback
 ??_7IconCallback@SwgCuiGroupLootLotteryNamespace@@6B@	0x015F5FBC	only vtable of SwgCuiGroupLootLotteryNamespace::IconCallback
+??_7Ignore@SwgCuiCommunity@@6BCuiMediator@@@	0x015F82F8	vtable of SwgCuiCommunity::Ignore at offset 0x0 (base CuiMediator)
+??_7Ignore@SwgCuiCommunity@@6BUIEventCallback@@@	0x015F8274	vtable of SwgCuiCommunity::Ignore at offset 0x84 (base UIEventCallback)
 ??_7ImageDesignChangeMessage@@6B@	0x015EC15C	only vtable of ImageDesignChangeMessage
 ??_7ImageDesignStartMessage@@6B@	0x015EC18C	only vtable of ImageDesignStartMessage
 ??_7ImageFormat@@6B@	0x015EAA94	only vtable of ImageFormat
 ??_7ImageKBNode@CuiKnowledgeBaseManager@@6B@	0x015E9508	only vtable of CuiKnowledgeBaseManager::ImageKBNode
 ??_7IndexedTriListPrimitive@SkeletalMeshGeneratorTemplateNamespace@@6B@	0x015E57FC	only vtable of SkeletalMeshGeneratorTemplateNamespace::IndexedTriListPrimitive
+??_7InputSchemeCallbackReceiver@SwgCuiControlsMenu@@6B@	0x015F0FBC	only vtable of SwgCuiControlsMenu::InputSchemeCallbackReceiver
 ??_7InstallationObject@@6BCallbackReceiver@@@	0x015E2628	vtable of InstallationObject at offset 0x288 (base CallbackReceiver)
 ??_7InstallationObject@@6BClientObject@@@	0x015E2634	vtable of InstallationObject at offset 0x0 (base ClientObject)
 ??_7Instructions@SwgCuiTicketSubmission@@6BCuiMediator@@@	0x015F8C58	vtable of SwgCuiTicketSubmission::Instructions at offset 0x0 (base CuiMediator)
@@ -1907,6 +1933,8 @@ symbol	va	evidence
 ??_7PermissionListCreateMessage@@6BAutoByteStream@Archive@@@	0x015FE954	vtable of PermissionListCreateMessage at offset 0x0 (base Archive::AutoByteStream)
 ??_7PersistentCrcString@@6B@	0x015EA5B8	only vtable of PersistentCrcString
 ??_7PersistentMapEntry@WearableAppearanceMapNamespace@@6B@	0x015FEC9C	only vtable of WearableAppearanceMapNamespace::PersistentMapEntry
+??_7Personal@SwgCuiCommunity@@6BCuiMediator@@@	0x015F8788	vtable of SwgCuiCommunity::Personal at offset 0x0 (base CuiMediator)
+??_7Personal@SwgCuiCommunity@@6BUIEventCallback@@@	0x015F8704	vtable of SwgCuiCommunity::Personal at offset 0x84 (base UIEventCallback)
 ??_7PlanetAppearance@@6B@	0x015E780C	only vtable of PlanetAppearance
 ??_7PlanetAppearanceTemplate@@6B@	0x015E6BF4	only vtable of PlanetAppearanceTemplate
 ??_7PlanetTravelPointListRequest@@6B?$Message@VByteStream@Archive@@@MessageDispatch@@@	0x01609764	vtable of PlanetTravelPointListRequest at offset 0x10 (base MessageDispatch::Message<class Archive::ByteStream>)
@@ -2026,6 +2054,8 @@ symbol	va	evidence
 ??_7SceneRenderer@CuiBackdrop@@6BUIWidget@@@	0x016086A4	vtable of CuiBackdrop::SceneRenderer at offset 0x0 (base UIWidget)
 ??_7ScriptMessageButtonKBNode@CuiKnowledgeBaseManager@@6B@	0x015E9520	only vtable of CuiKnowledgeBaseManager::ScriptMessageButtonKBNode
 ??_7ScriptSelector@ClientCombatPlaybackManager@@6B@	0x015DD32C	only vtable of ClientCombatPlaybackManager::ScriptSelector
+??_7Search@SwgCuiCommunity@@6BCuiMediator@@@	0x015F84B8	vtable of SwgCuiCommunity::Search at offset 0x0 (base CuiMediator)
+??_7Search@SwgCuiCommunity@@6BUIEventCallback@@@	0x015F8434	vtable of SwgCuiCommunity::Search at offset 0x84 (base UIEventCallback)
 ??_7SearchAbsolute@TreeFile@@6B@	0x015EA438	only vtable of TreeFile::SearchAbsolute
 ??_7SearchCache@TreeFile@@6B@	0x015EA48C	only vtable of TreeFile::SearchCache
 ??_7SearchKnowledgeBaseMessage@@6B?$Message@VByteStream@Archive@@@MessageDispatch@@@	0x01609A20	vtable of SearchKnowledgeBaseMessage at offset 0x10 (base MessageDispatch::Message<class Archive::ByteStream>)
@@ -2416,7 +2446,7 @@ symbol	va	evidence
 ??_7SwgCuiMissionDetails@@6BCuiMediator@@@	0x015F07D0	vtable of SwgCuiMissionDetails at offset 0x0 (base CuiMediator)
 ??_7SwgCuiMissionDetails@@6BReceiver@MessageDispatch@@@	0x015F0740	vtable of SwgCuiMissionDetails at offset 0x88 (base MessageDispatch::Receiver)
 ??_7SwgCuiMissionDetails@@6BUIEventCallback@@@	0x015F074C	vtable of SwgCuiMissionDetails at offset 0x84 (base UIEventCallback)
-??_7SwgCuiNetStatus@@6BCuiMediator@@@	0x015F1990	vtable of SwgCuiNetStatus at offset 0x0 (base CuiMediator)
+??_7SwgCuiNetStatus@@6B@	0x015F1990	only vtable of SwgCuiNetStatus
 ??_7SwgCuiNewMacro@@6BCuiMediator@@@	0x015F6EA0	vtable of SwgCuiNewMacro at offset 0x0 (base CuiMediator)
 ??_7SwgCuiNewMacro@@6BUIEventCallback@@@	0x015F6E1C	vtable of SwgCuiNewMacro at offset 0x84 (base UIEventCallback)
 ??_7SwgCuiNews@@6BCuiMediator@@@	0x015F08B0	vtable of SwgCuiNews at offset 0x0 (base CuiMediator)
@@ -2861,3 +2891,4 @@ symbol	va	evidence
 ??_7_RangedIntCustomizationVariable@SharedTangibleObjectTemplate@@6B@	0x015FF39C	only vtable of SharedTangibleObjectTemplate::_RangedIntCustomizationVariable
 ??_7_SchematicAttribute@SharedDraftSchematicObjectTemplate@@6B@	0x015FEB0C	only vtable of SharedDraftSchematicObjectTemplate::_SchematicAttribute
 ??_7bad_alloc@std@@6B@	0x01600F08	only vtable of std::bad_alloc
+??_7type_info@@6B@	0x016020A0	only vtable of type_info
