@@ -30,4 +30,5 @@ _sprintf	sprintf
 __snprintf	_snprintf
 _snprintf	_snprintf
 _sscanf	sscanf
+_snprintf	snprintf
 _printf	printf

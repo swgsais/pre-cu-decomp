@@ -79,6 +79,8 @@ symbol	va	text	how	same_text
 ?Text@CategoryName@UIButton@@2VUILowerString@@B	0x01955EE8	Text	text	11
 ?Orientation@Properties@SwgCuiMfdStatusBar@@2VUILowerString@@B	0x0196C164	Orientation	vote	2
 ?ColorIndex@DataProperties@UITreeView@@2VUILowerString@@B	0x0197A758	ColorIndex	text	2
+?Selectable@DataProperties@UITreeView@@2VUILowerString@@B	0x0197A75C	Selectable	text	3
+?Text@DataProperties@UITreeView@@2VUILowerString@@B	0x0197A760	Text	text	11
 ?FontLocale@PropertyName@UITextStyleManager@@2VUILowerString@@B	0x01996D94	FontLocale	text	1
 ?FontFaces@PropertyName@UITextStyleManager@@2VUILowerString@@B	0x01996D98	FontFaces	vote	1
 ?SourceFile@PropertyName@UIBaseObject@@2VUILowerString@@B	0x019976AC	ObjectLoadedFrom	text	1
@@ -463,11 +465,9 @@ symbol	va	text	how	same_text
 ?SelectedRow@PropertyName@UITreeView@@2VUILowerString@@B	0x01998318	SelectedRow	vote	3
 ?ScrollWheelSelection@PropertyName@UITreeView@@2VUILowerString@@B	0x0199831C	ScrollWheelSelection	vote	3
 ?DataSourceContainer@PropertyName@UITreeView@@2VUILowerString@@B	0x01998320	DataSourceContainer	vote	2
-?Selectable@DataProperties@UITreeView@@2VUILowerString@@B	0x01998324	Selectable	vote	3
-?Expanded@DataProperties@UITreeView@@2VUILowerString@@B	0x0199832C	Expanded	text	1
-?Icon@CategoryName@UIButton@@2VUILowerString@@B	0x01998330	Icon	text	4
+?Expanded@DataProperties@UITreeView@@2VUILowerString@@B	0x0199832C	Expanded	vote	1
+?Icon@DataProperties@UITreeView@@2VUILowerString@@B	0x01998330	Icon	vote	4
 ?Underline@DataProperties@UITreeView@@2VUILowerString@@B	0x01998334	Underline	text	1
-?Text@DataProperties@UITreeView@@2VUILowerString@@B	0x01998338	Text	vote	11
 ?LocalText@DataProperties@UITreeView@@2VUILowerString@@B	0x0199833C	LocalText	vote	7
 ?Value@PropertyName@UISliderbar@@2VUILowerString@@B	0x01998340	Value	vote	3
 ?UpperLimitAllowedEnabled@PropertyName@UISliderbar@@2VUILowerString@@B	0x01998344	UpperLimitAllowedEnabled	vote	1

@@ -3,8 +3,6 @@ va	name	failed_checks
 0x00B5D4A0	ProceduralTerrainAppearance::Chunk::findSurface	field
 0x01261680	CollisionProperty::blocksInteraction	field
 0x0127A380	FloorTri::getEdgeType	arguments
-0x0084B900	ClientProceduralTerrainAppearance::getHighLevelOfDetailThreshold	unresolved call
-0x0084B9B0	ClientProceduralTerrainAppearance::getLevelOfDetailThreshold	unresolved call
 0x00520770	Archive::AutoVariable<PackedRotationRate>::unpack	unresolved call
 0x00574D60	HyperspaceIoWin::draw	unresolved call
 0x005205F0	Archive::AutoVariable<PackedTransform>::pack	unresolved call
