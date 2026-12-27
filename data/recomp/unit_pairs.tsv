@@ -258,6 +258,7 @@ va	symbol	evidence
 0x00D6DA30	??_GMyCallback@?A0xfe2d983a@@UAEPAXI@Z	name and source file
 0x00D935A0	?checkRange@?A0x371ec3a3@@YAXXZ	name and source file
 0x00E8D560	??0ColumnData@ColumnInfo@?A0xd92f624f@@QAE@XZ	name and source file
+0x00E8D660	?install@ColumnInfo@?A0xd92f624f@@YAXXZ	name and source file
 0x00E8D830	?findColumnId@ColumnInfo@?A0xd92f624f@@YA?AW4Id@12@W4Type@TableModel@SwgCuiMissionBrowser@@H@Z	name and source file
 0x00F02430	?loadRadarMinMaxRangeList@?A0x44eed7a4@@YAXXZ	name and source file
 0x00F026F0	?updateRadarMinMaxRange@?A0x44eed7a4@@YAXXZ	name and source file
@@ -274,6 +275,7 @@ va	symbol	evidence
 0x010CAEE0	??1ColumnData@ColumnInfo@?A0x5ff4897d@@QAE@XZ	name and source file
 0x010CAF80	?install@ColumnInfo@?A0x5ff4897d@@YAXXZ	name and source file
 0x010CB1D0	?findColumnId@ColumnInfo@?A0x5ff4897d@@YA?AW4Id@12@HH@Z	name and source file
+0x010CB240	?findNameColumn@ColumnInfo@?A0x5ff4897d@@YAHQBW4Id@12@H@Z	name and source file
 0x010DDAE0	??1ColumnData@ColumnInfo@?A0x5fba4a78@@QAE@XZ	name and source file
 0x010DDB80	?install@ColumnInfo@?A0x5fba4a78@@YAXXZ	name and source file
 0x010DE050	??4ColumnData@ColumnInfo@?A0x5fba4a78@@QAEAAU012@ABU012@@Z	name and source file

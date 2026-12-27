@@ -9,6 +9,7 @@ by the pointer that typeid(...).name() returns: with two descriptors for one typ
 connected by our code never hears a message that original code emits.
 
 The original spells the wide character type `unsigned short` (G), our library `char16_t` (_S).
+The namespace `_STL` begins with the same two letters and must stay as it is.
 """
 import re, struct, sys
 import pefile
@@ -36,7 +37,7 @@ desc = {n: [a for a, vt in v if vt == vtable] for n, v in found.items()}
 syms = sorted({x for l in open(SYMS) for x in re.findall(r'\?\?_R0\S+@8(?!\S)', l)})
 rows, absent, repeated = [], 0, 0
 for s in syms:
-    a = desc.get('.' + s[5:-2].replace('_S', 'G')) or desc.get('.' + s[5:-2])
+    a = desc.get('.' + re.sub('_S(?!TL@)', 'G', s[5:-2])) or desc.get('.' + s[5:-2])
     if not a:
         absent += 1
     elif len(a) > 1:

@@ -284,6 +284,10 @@ symbol	va	evidence
 ??_7?$Constructor@VSwgCuiVendorSetPrice@@@CuiMediatorFactory@@6B@	0x015EE780	only vtable of CuiMediatorFactory::Constructor<class SwgCuiVendorSetPrice>
 ??_7?$Constructor@VSwgCuiWaypointMonitorBox@@@CuiMediatorFactory@@6B@	0x015EE614	only vtable of CuiMediatorFactory::Constructor<class SwgCuiWaypointMonitorBox>
 ??_7?$Constructor@VSwgCuiWeaponGroupAssignment@@@CuiMediatorFactory@@6B@	0x015EED68	only vtable of CuiMediatorFactory::Constructor<class SwgCuiWeaponGroupAssignment>
+??_7?$FixedLogicalPacket@$0BAA@@@6B@	0x01600880	holds 0x012C9190 to 0x012C91C0, the functions of FixedLogicalPacket<256>
+??_7?$FixedLogicalPacket@$0CAA@@@6B@	0x0160085C	holds 0x012C91D0 to 0x012C9200, the functions of FixedLogicalPacket<512>
+??_7?$FixedLogicalPacket@$0EAA@@@6B@	0x01600838	holds 0x012C9210 to 0x012C9240, the functions of FixedLogicalPacket<1024>
+??_7?$FixedLogicalPacket@$0IA@@@6B@	0x016008A4	holds 0x012C9150 to 0x012C9180, the functions of FixedLogicalPacket<128>
 ??_7?$GenericValueTypeMessage@U?$pair@HH@_STL@@@@6B?$Message@VByteStream@Archive@@@MessageDispatch@@@	0x015E1184	vtable of GenericValueTypeMessage<struct _STL::pair<int,int>> at offset 0x10 (base MessageDispatch::Message<class Archive::ByteStream>)
 ??_7?$GenericValueTypeMessage@U?$pair@HH@_STL@@@@6BAutoByteStream@Archive@@@	0x015E118C	vtable of GenericValueTypeMessage<struct _STL::pair<int,int>> at offset 0x0 (base Archive::AutoByteStream)
 ??_7?$GenericValueTypeMessage@U?$pair@HU?$pair@VNetworkId@@V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@@_STL@@@_STL@@@@6B?$Message@VByteStream@Archive@@@MessageDispatch@@@	0x015E8284	vtable of GenericValueTypeMessage<struct _STL::pair<int,struct _STL::pair<class NetworkId,class _STL::basic_string<char,class _STL::char_traits<char>,class _STL::allocator<char>>>>> at offset 0x10 (base MessageDispatch::Message<class Archive::ByteStream>)
@@ -298,10 +302,18 @@ symbol	va	evidence
 ??_7?$GenericValueTypeMessage@V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@@@6BAutoByteStream@Archive@@@	0x015DD5B8	vtable of GenericValueTypeMessage<class _STL::basic_string<char,class _STL::char_traits<char>,class _STL::allocator<char>>> at offset 0x0 (base Archive::AutoByteStream)
 ??_7?$GenericValueTypeMessage@_N@@6B?$Message@VByteStream@Archive@@@MessageDispatch@@@	0x015DE430	vtable of GenericValueTypeMessage<bool> at offset 0x10 (base MessageDispatch::Message<class Archive::ByteStream>)
 ??_7?$GenericValueTypeMessage@_N@@6BAutoByteStream@Archive@@@	0x015DE438	vtable of GenericValueTypeMessage<bool> at offset 0x0 (base Archive::AutoByteStream)
+??_7?$KeyframeTranslationOperation@VKeyframeEvaluator@?A0x2887c9eb@@V12@V12@@?A0x2887c9eb@@6B@	0x015E5D58	type descriptor of the same class in an unnamed namespace
+??_7?$KeyframeTranslationOperation@VKeyframeEvaluator@?A0x2887c9eb@@V12@VStaticEvaluator@2@@?A0x2887c9eb@@6B@	0x015E5D28	type descriptor of the same class in an unnamed namespace
+??_7?$KeyframeTranslationOperation@VKeyframeEvaluator@?A0x2887c9eb@@VStaticEvaluator@2@V12@@?A0x2887c9eb@@6B@	0x015E5D40	type descriptor of the same class in an unnamed namespace
+??_7?$KeyframeTranslationOperation@VKeyframeEvaluator@?A0x2887c9eb@@VStaticEvaluator@2@V32@@?A0x2887c9eb@@6B@	0x015E5D10	type descriptor of the same class in an unnamed namespace
 ??_7?$KeyframeTranslationOperation@VKeyframeEvaluator@CompressedKeyframeAnimationNamespace@@V12@V12@@CompressedKeyframeAnimationNamespace@@6B@	0x015E5E60	only vtable of CompressedKeyframeAnimationNamespace::KeyframeTranslationOperation<class CompressedKeyframeAnimationNamespace::KeyframeEvaluator,class CompressedKeyframeAnimationNamespace::KeyframeEvaluator,class CompressedKeyframeAnimationNamespace::KeyframeEvaluator>
 ??_7?$KeyframeTranslationOperation@VKeyframeEvaluator@CompressedKeyframeAnimationNamespace@@V12@VStaticEvaluator@2@@CompressedKeyframeAnimationNamespace@@6B@	0x015E5E30	only vtable of CompressedKeyframeAnimationNamespace::KeyframeTranslationOperation<class CompressedKeyframeAnimationNamespace::KeyframeEvaluator,class CompressedKeyframeAnimationNamespace::KeyframeEvaluator,class CompressedKeyframeAnimationNamespace::StaticEvaluator>
 ??_7?$KeyframeTranslationOperation@VKeyframeEvaluator@CompressedKeyframeAnimationNamespace@@VStaticEvaluator@2@V12@@CompressedKeyframeAnimationNamespace@@6B@	0x015E5E48	only vtable of CompressedKeyframeAnimationNamespace::KeyframeTranslationOperation<class CompressedKeyframeAnimationNamespace::KeyframeEvaluator,class CompressedKeyframeAnimationNamespace::StaticEvaluator,class CompressedKeyframeAnimationNamespace::KeyframeEvaluator>
 ??_7?$KeyframeTranslationOperation@VKeyframeEvaluator@CompressedKeyframeAnimationNamespace@@VStaticEvaluator@2@V32@@CompressedKeyframeAnimationNamespace@@6B@	0x015E5E18	only vtable of CompressedKeyframeAnimationNamespace::KeyframeTranslationOperation<class CompressedKeyframeAnimationNamespace::KeyframeEvaluator,class CompressedKeyframeAnimationNamespace::StaticEvaluator,class CompressedKeyframeAnimationNamespace::StaticEvaluator>
+??_7?$KeyframeTranslationOperation@VStaticEvaluator@?A0x2887c9eb@@V12@V12@@?A0x2887c9eb@@6B@	0x015E5D04	type descriptor of the same class in an unnamed namespace
+??_7?$KeyframeTranslationOperation@VStaticEvaluator@?A0x2887c9eb@@V12@VKeyframeEvaluator@2@@?A0x2887c9eb@@6B@	0x015E5D34	type descriptor of the same class in an unnamed namespace
+??_7?$KeyframeTranslationOperation@VStaticEvaluator@?A0x2887c9eb@@VKeyframeEvaluator@2@V12@@?A0x2887c9eb@@6B@	0x015E5D1C	type descriptor of the same class in an unnamed namespace
+??_7?$KeyframeTranslationOperation@VStaticEvaluator@?A0x2887c9eb@@VKeyframeEvaluator@2@V32@@?A0x2887c9eb@@6B@	0x015E5D4C	type descriptor of the same class in an unnamed namespace
 ??_7?$KeyframeTranslationOperation@VStaticEvaluator@CompressedKeyframeAnimationNamespace@@V12@V12@@CompressedKeyframeAnimationNamespace@@6B@	0x015E5E0C	only vtable of CompressedKeyframeAnimationNamespace::KeyframeTranslationOperation<class CompressedKeyframeAnimationNamespace::StaticEvaluator,class CompressedKeyframeAnimationNamespace::StaticEvaluator,class CompressedKeyframeAnimationNamespace::StaticEvaluator>
 ??_7?$KeyframeTranslationOperation@VStaticEvaluator@CompressedKeyframeAnimationNamespace@@V12@VKeyframeEvaluator@2@@CompressedKeyframeAnimationNamespace@@6B@	0x015E5E3C	only vtable of CompressedKeyframeAnimationNamespace::KeyframeTranslationOperation<class CompressedKeyframeAnimationNamespace::StaticEvaluator,class CompressedKeyframeAnimationNamespace::StaticEvaluator,class CompressedKeyframeAnimationNamespace::KeyframeEvaluator>
 ??_7?$KeyframeTranslationOperation@VStaticEvaluator@CompressedKeyframeAnimationNamespace@@VKeyframeEvaluator@2@V12@@CompressedKeyframeAnimationNamespace@@6B@	0x015E5E24	only vtable of CompressedKeyframeAnimationNamespace::KeyframeTranslationOperation<class CompressedKeyframeAnimationNamespace::StaticEvaluator,class CompressedKeyframeAnimationNamespace::KeyframeEvaluator,class CompressedKeyframeAnimationNamespace::StaticEvaluator>
@@ -383,6 +395,7 @@ symbol	va	evidence
 ??_7?$OwnedTransceiver@ABU?$pair@HPAVClientObject@@@_STL@@VSwgCuiInventoryInfo@@UType@CuiContainerSelectionChanged@@@MessageDispatch@@6B@	0x015F3D98	only vtable of MessageDispatch::OwnedTransceiver<struct _STL::pair<int,class ClientObject *> const &,class SwgCuiInventoryInfo,struct CuiContainerSelectionChanged::Type>
 ??_7?$OwnedTransceiver@ABU?$pair@HV?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@@_STL@@VSwgCuiExpMonitor@@UExpMonitorSkillChanged@Messages@CuiSkillManager@@@MessageDispatch@@6B@	0x015F4690	only vtable of MessageDispatch::OwnedTransceiver<struct _STL::pair<int,class _STL::basic_string<char,class _STL::char_traits<char>,class _STL::allocator<char>>> const &,class SwgCuiExpMonitor,struct CuiSkillManager::Messages::ExpMonitorSkillChanged>
 ??_7?$OwnedTransceiver@ABU?$pair@KPBVClientCommandQueueEntry@@@_STL@@VSwgCuiCombatQueue@@UAdded@Messages@ClientCommandQueue@@@MessageDispatch@@6B@	0x015F6488	only vtable of MessageDispatch::OwnedTransceiver<struct _STL::pair<unsigned long,class ClientCommandQueueEntry const *> const &,class SwgCuiCombatQueue,struct ClientCommandQueue::Messages::Added>
+??_7?$OwnedTransceiver@ABU?$pair@PAVClientObject@@PAV1@@_STL@@VMyCallback@?A0x1b642fb1@@UAddedToContainer@Messages@ClientObject@@@MessageDispatch@@6B@	0x015E8674	type descriptor of the same class in an unnamed namespace
 ??_7?$OwnedTransceiver@ABU?$pair@PAVClientObject@@PAV1@@_STL@@VSwgCuiContainerProviderDefault@@UAddedToContainer@Messages@ClientObject@@@MessageDispatch@@6B@	0x015F3EC8	only vtable of MessageDispatch::OwnedTransceiver<struct _STL::pair<class ClientObject *,class ClientObject *> const &,class SwgCuiContainerProviderDefault,struct ClientObject::Messages::AddedToContainer>
 ??_7?$OwnedTransceiver@ABU?$pair@PAVClientObject@@PAV1@@_STL@@VSwgCuiContainerProviderDefault@@URemovedFromContainer@Messages@ClientObject@@@MessageDispatch@@6B@	0x015F3EBC	only vtable of MessageDispatch::OwnedTransceiver<struct _STL::pair<class ClientObject *,class ClientObject *> const &,class SwgCuiContainerProviderDefault,struct ClientObject::Messages::RemovedFromContainer>
 ??_7?$OwnedTransceiver@ABU?$pair@PAVClientObject@@PAV1@@_STL@@VSwgCuiDataStorage@@UAddedToContainer@Messages@ClientObject@@@MessageDispatch@@6B@	0x015F16D4	only vtable of MessageDispatch::OwnedTransceiver<struct _STL::pair<class ClientObject *,class ClientObject *> const &,class SwgCuiDataStorage,struct ClientObject::Messages::AddedToContainer>
@@ -431,6 +444,10 @@ symbol	va	evidence
 ??_7?$OwnedTransceiver@ABU?$pair@VNetworkId@@QBVPlayerObject@@@_STL@@VSwgCuiBiographyEdit@@UBiographyRetrieved@Messages@PlayerCreatureController@@@MessageDispatch@@6B@	0x015EF3C4	only vtable of MessageDispatch::OwnedTransceiver<struct _STL::pair<class NetworkId,class PlayerObject const * const> const &,class SwgCuiBiographyEdit,struct PlayerCreatureController::Messages::BiographyRetrieved>
 ??_7?$OwnedTransceiver@ABU?$pair@VNetworkId@@QBVPlayerObject@@@_STL@@VSwgCuiCharacterSheet@@UBiographyRetrieved@Messages@PlayerCreatureController@@@MessageDispatch@@6B@	0x015F6D2C	only vtable of MessageDispatch::OwnedTransceiver<struct _STL::pair<class NetworkId,class PlayerObject const * const> const &,class SwgCuiCharacterSheet,struct PlayerCreatureController::Messages::BiographyRetrieved>
 ??_7?$OwnedTransceiver@ABU?$pair@VNetworkId@@QBVPlayerObject@@@_STL@@VSwgCuiInventoryInfo@@UBiographyRetrieved@Messages@PlayerCreatureController@@@MessageDispatch@@6B@	0x015F3D8C	only vtable of MessageDispatch::OwnedTransceiver<struct _STL::pair<class NetworkId,class PlayerObject const * const> const &,class SwgCuiInventoryInfo,struct PlayerCreatureController::Messages::BiographyRetrieved>
+??_7?$OwnedTransceiver@ABU?$pair@VNetworkId@@U?$pair@HV?$basic_string@_SV?$char_traits@_S@_STL@@V?$allocator@_S@2@@_STL@@@_STL@@@_STL@@VMyCallback@?A0x90d0d65b@@UAcceptBidResponse@Messages@AuctionManagerClient@@@MessageDispatch@@6B@	0x015E85AC	type descriptor of the same class in an unnamed namespace
+??_7?$OwnedTransceiver@ABU?$pair@VNetworkId@@U?$pair@HV?$basic_string@_SV?$char_traits@_S@_STL@@V?$allocator@_S@2@@_STL@@@_STL@@@_STL@@VMyCallback@?A0x90d0d65b@@UCancelLiveAuctionResponse@Messages@AuctionManagerClient@@@MessageDispatch@@6B@	0x015E85A0	type descriptor of the same class in an unnamed namespace
+??_7?$OwnedTransceiver@ABU?$pair@VNetworkId@@U?$pair@HV?$basic_string@_SV?$char_traits@_S@_STL@@V?$allocator@_S@2@@_STL@@@_STL@@@_STL@@VMyCallback@?A0x90d0d65b@@UCreateAuctionResponse@Messages@AuctionManagerClient@@@MessageDispatch@@6B@	0x015E8594	type descriptor of the same class in an unnamed namespace
+??_7?$OwnedTransceiver@ABU?$pair@VNetworkId@@U?$pair@HV?$basic_string@_SV?$char_traits@_S@_STL@@V?$allocator@_S@2@@_STL@@@_STL@@@_STL@@VMyCallback@?A0x90d0d65b@@URetrieved@Messages@AuctionManagerClient@@@MessageDispatch@@6B@	0x015E85B8	type descriptor of the same class in an unnamed namespace
 ??_7?$OwnedTransceiver@ABU?$pair@VNetworkId@@U?$pair@HV?$basic_string@_SV?$char_traits@_S@_STL@@V?$allocator@_S@2@@_STL@@@_STL@@@_STL@@VSwgCuiAuctionBid@@UBidResponse@Messages@AuctionManagerClient@@@MessageDispatch@@6B@	0x015EF81C	only vtable of MessageDispatch::OwnedTransceiver<struct _STL::pair<class NetworkId,struct _STL::pair<int,class _STL::basic_string<unsigned short,class _STL::char_traits<unsigned short>,class _STL::allocator<unsigned short>>>> const &,class SwgCuiAuctionBid,struct AuctionManagerClient::Messages::BidResponse>
 ??_7?$OwnedTransceiver@ABU?$pair@VNetworkId@@U?$pair@HV?$basic_string@_SV?$char_traits@_S@_STL@@V?$allocator@_S@2@@_STL@@@_STL@@@_STL@@VSwgCuiAuctionBuy@@UBidResponse@Messages@AuctionManagerClient@@@MessageDispatch@@6B@	0x015EF8FC	only vtable of MessageDispatch::OwnedTransceiver<struct _STL::pair<class NetworkId,struct _STL::pair<int,class _STL::basic_string<unsigned short,class _STL::char_traits<unsigned short>,class _STL::allocator<unsigned short>>>> const &,class SwgCuiAuctionBuy,struct AuctionManagerClient::Messages::BidResponse>
 ??_7?$OwnedTransceiver@ABU?$pair@VNetworkId@@U?$pair@HV?$basic_string@_SV?$char_traits@_S@_STL@@V?$allocator@_S@2@@_STL@@@_STL@@@_STL@@VSwgCuiAuctionListBase@@URetrieved@Messages@CuiAuctionManager@@@MessageDispatch@@6B@	0x015F3C68	only vtable of MessageDispatch::OwnedTransceiver<struct _STL::pair<class NetworkId,struct _STL::pair<int,class _STL::basic_string<unsigned short,class _STL::char_traits<unsigned short>,class _STL::allocator<unsigned short>>>> const &,class SwgCuiAuctionListBase,struct CuiAuctionManager::Messages::Retrieved>
@@ -440,6 +457,7 @@ symbol	va	evidence
 ??_7?$OwnedTransceiver@ABU?$pair@VNetworkId@@U?$pair@HV?$basic_string@_SV?$char_traits@_S@_STL@@V?$allocator@_S@2@@_STL@@@_STL@@@_STL@@VSwgCuiAuctionListView@@UCreateAuctionResponse@Messages@AuctionManagerClient@@@MessageDispatch@@6B@	0x015F8F3C	only vtable of MessageDispatch::OwnedTransceiver<struct _STL::pair<class NetworkId,struct _STL::pair<int,class _STL::basic_string<unsigned short,class _STL::char_traits<unsigned short>,class _STL::allocator<unsigned short>>>> const &,class SwgCuiAuctionListView,struct AuctionManagerClient::Messages::CreateAuctionResponse>
 ??_7?$OwnedTransceiver@ABU?$pair@VNetworkId@@U?$pair@HV?$basic_string@_SV?$char_traits@_S@_STL@@V?$allocator@_S@2@@_STL@@@_STL@@@_STL@@VSwgCuiAuctionListView@@URetrieved@Messages@AuctionManagerClient@@@MessageDispatch@@6B@	0x015F8F84	only vtable of MessageDispatch::OwnedTransceiver<struct _STL::pair<class NetworkId,struct _STL::pair<int,class _STL::basic_string<unsigned short,class _STL::char_traits<unsigned short>,class _STL::allocator<unsigned short>>>> const &,class SwgCuiAuctionListView,struct AuctionManagerClient::Messages::Retrieved>
 ??_7?$OwnedTransceiver@ABU?$pair@VNetworkId@@U?$pair@HV?$basic_string@_SV?$char_traits@_S@_STL@@V?$allocator@_S@2@@_STL@@@_STL@@@_STL@@VSwgCuiAuctionSell@@UCreateAuctionResponse@Messages@AuctionManagerClient@@@MessageDispatch@@6B@	0x015EFBD0	only vtable of MessageDispatch::OwnedTransceiver<struct _STL::pair<class NetworkId,struct _STL::pair<int,class _STL::basic_string<unsigned short,class _STL::char_traits<unsigned short>,class _STL::allocator<unsigned short>>>> const &,class SwgCuiAuctionSell,struct AuctionManagerClient::Messages::CreateAuctionResponse>
+??_7?$OwnedTransceiver@ABU?$pair@VNetworkId@@U?$pair@U?$pair@HH@_STL@@V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@2@@_STL@@@_STL@@VMyCallback@?A0x90d0d65b@@UVendorOwnerResponse@Messages@AuctionManagerClient@@@MessageDispatch@@6B@	0x015E85F0	type descriptor of the same class in an unnamed namespace
 ??_7?$OwnedTransceiver@ABU?$pair@VNetworkId@@V1@@_STL@@VSwgCuiResourceSplitter@@USplitContainer@Messages@CuiInventoryManager@@@MessageDispatch@@6B@	0x015F34C0	only vtable of MessageDispatch::OwnedTransceiver<struct _STL::pair<class NetworkId,class NetworkId> const &,class SwgCuiResourceSplitter,struct CuiInventoryManager::Messages::SplitContainer>
 ??_7?$OwnedTransceiver@ABU?$pair@VNetworkId@@_N@_STL@@VSwgCuiSpaceGroupLaunch@@UGroupMemberInvitationToLaunchReceived@Messages@PlayerCreatureController@@@MessageDispatch@@6B@	0x015F33E0	only vtable of MessageDispatch::OwnedTransceiver<struct _STL::pair<class NetworkId,bool> const &,class SwgCuiSpaceGroupLaunch,struct PlayerCreatureController::Messages::GroupMemberInvitationToLaunchReceived>
 ??_7?$OwnedTransceiver@ABU?$pair@W4GroupType@ShipWeaponGroupManager@@H@_STL@@VSwgCuiSpaceFlyOutPage@@UWeaponGroupChanged@Messages@ShipWeaponGroupManager@@@MessageDispatch@@6B@	0x015F5990	only vtable of MessageDispatch::OwnedTransceiver<struct _STL::pair<enum ShipWeaponGroupManager::GroupType,int> const &,class SwgCuiSpaceFlyOutPage,struct ShipWeaponGroupManager::Messages::WeaponGroupChanged>
@@ -495,6 +513,7 @@ symbol	va	evidence
 ??_7?$OwnedTransceiver@ABVClientMissionObject@@VSwgCuiMissionBrowser@@ULeftMissionBag@Messages@1@@MessageDispatch@@6B@	0x015F0704	only vtable of MessageDispatch::OwnedTransceiver<class ClientMissionObject const &,class SwgCuiMissionBrowser,struct ClientMissionObject::Messages::LeftMissionBag>
 ??_7?$OwnedTransceiver@ABVClientObject@@VCuiMoney@@UBankBalance@Messages@1@@MessageDispatch@@6B@	0x01609398	only vtable of MessageDispatch::OwnedTransceiver<class ClientObject const &,class CuiMoney,struct ClientObject::Messages::BankBalance>
 ??_7?$OwnedTransceiver@ABVClientObject@@VCuiMoney@@UCashBalance@Messages@1@@MessageDispatch@@6B@	0x016093A4	only vtable of MessageDispatch::OwnedTransceiver<class ClientObject const &,class CuiMoney,struct ClientObject::Messages::CashBalance>
+??_7?$OwnedTransceiver@ABVClientObject@@VMyCallback@?A0xfe2d983a@@UAttachObject@Messages@CuiPersistentMessageManager@@@MessageDispatch@@6B@	0x015F1C1C	type descriptor of the same class in an unnamed namespace
 ??_7?$OwnedTransceiver@ABVClientObject@@VPanel@SwgCuiTrade@@UCashBalance@Messages@1@@MessageDispatch@@6B@	0x015F564C	only vtable of MessageDispatch::OwnedTransceiver<class ClientObject const &,class SwgCuiTrade::Panel,struct ClientObject::Messages::CashBalance>
 ??_7?$OwnedTransceiver@ABVClientObject@@VSwgCuiCraftAssembly@@UComplexityChange@Messages@1@@MessageDispatch@@6B@	0x015F1138	only vtable of MessageDispatch::OwnedTransceiver<class ClientObject const &,class SwgCuiCraftAssembly,struct ClientObject::Messages::ComplexityChange>
 ??_7?$OwnedTransceiver@ABVClientObject@@VSwgCuiCraftExperiment@@UComplexityChange@Messages@1@@MessageDispatch@@6B@	0x015F1410	only vtable of MessageDispatch::OwnedTransceiver<class ClientObject const &,class SwgCuiCraftExperiment,struct ClientObject::Messages::ComplexityChange>
@@ -505,6 +524,7 @@ symbol	va	evidence
 ??_7?$OwnedTransceiver@ABVClientWaypointObject@@VSwgCuiWaypointMonitorBox@@UActivatedChanged@Messages@1@@MessageDispatch@@6B@	0x015F18C8	only vtable of MessageDispatch::OwnedTransceiver<class ClientWaypointObject const &,class SwgCuiWaypointMonitorBox,struct ClientWaypointObject::Messages::ActivatedChanged>
 ??_7?$OwnedTransceiver@ABVCreateMissileMessage@@VSwgCuiHudSpace@@PAX@MessageDispatch@@6B@	0x015EF0FC	only vtable of MessageDispatch::OwnedTransceiver<class CreateMissileMessage const &,class SwgCuiHudSpace,void *>
 ??_7?$OwnedTransceiver@ABVCreatureObject@@VCuiCommandTableParser@@UPlayerSetup@Messages@1@@MessageDispatch@@6B@	0x016095D0	only vtable of MessageDispatch::OwnedTransceiver<class CreatureObject const &,class CuiCommandTableParser,struct CreatureObject::Messages::PlayerSetup>
+??_7?$OwnedTransceiver@ABVCreatureObject@@VMyCallback@?A0x1b642fb1@@UPlayerSetup@Messages@1@@MessageDispatch@@6B@	0x015E8668	type descriptor of the same class in an unnamed namespace
 ??_7?$OwnedTransceiver@ABVCreatureObject@@VMyCallback@CuiCombatManagerNamespace@@UIncapacityChanged@Messages@1@@MessageDispatch@@6B@	0x015E8208	only vtable of MessageDispatch::OwnedTransceiver<class CreatureObject const &,class CuiCombatManagerNamespace::MyCallback,struct CreatureObject::Messages::IncapacityChanged>
 ??_7?$OwnedTransceiver@ABVCreatureObject@@VMyCallback@CuiCombatManagerNamespace@@ULookAtTargetChanged@Messages@1@@MessageDispatch@@6B@	0x015E81FC	only vtable of MessageDispatch::OwnedTransceiver<class CreatureObject const &,class CuiCombatManagerNamespace::MyCallback,struct CreatureObject::Messages::LookAtTargetChanged>
 ??_7?$OwnedTransceiver@ABVCreatureObject@@VMyCallback@CuiCombatManagerNamespace@@ULookAtTargetLost@Messages@1@@MessageDispatch@@6B@	0x015E81F0	only vtable of MessageDispatch::OwnedTransceiver<class CreatureObject const &,class CuiCombatManagerNamespace::MyCallback,struct CreatureObject::Messages::LookAtTargetLost>
@@ -540,6 +560,7 @@ symbol	va	evidence
 ??_7?$OwnedTransceiver@ABVCuiLoginManagerAvatarInfo@@VSwgCuiAvatarSelection@@UDeleteAvatarConfirmation@Message@SwgCuiDeleteAvatarConfirmation@@@MessageDispatch@@6B@	0x015EFDE4	only vtable of MessageDispatch::OwnedTransceiver<class CuiLoginManagerAvatarInfo const &,class SwgCuiAvatarSelection,struct SwgCuiDeleteAvatarConfirmation::Message::DeleteAvatarConfirmation>
 ??_7?$OwnedTransceiver@ABVCuiMessageBox@@VAddComment@TicketList@SwgCuiService@@UClosed@Messages@1@@MessageDispatch@@6B@	0x015F34B4	only vtable of MessageDispatch::OwnedTransceiver<class CuiMessageBox const &,class SwgCuiService::TicketList::AddComment,struct CuiMessageBox::Messages::Closed>
 ??_7?$OwnedTransceiver@ABVCuiMessageBox@@VFriend@SwgCuiCommunity@@UClosed@Messages@1@@MessageDispatch@@6B@	0x015F8424	only vtable of MessageDispatch::OwnedTransceiver<class CuiMessageBox const &,class SwgCuiCommunity::Friend,struct CuiMessageBox::Messages::Closed>
+??_7?$OwnedTransceiver@ABVCuiMessageBox@@VMyCallback@?A0x90d0d65b@@UClosed@Messages@1@@MessageDispatch@@6B@	0x015E85CC	type descriptor of the same class in an unnamed namespace
 ??_7?$OwnedTransceiver@ABVCuiMessageBox@@VMyCallback@CuiPersistentMessageManagerNamespace@@UClosed@Messages@1@@MessageDispatch@@6B@	0x015E838C	only vtable of MessageDispatch::OwnedTransceiver<class CuiMessageBox const &,class CuiPersistentMessageManagerNamespace::MyCallback,struct CuiMessageBox::Messages::Closed>
 ??_7?$OwnedTransceiver@ABVCuiMessageBox@@VPersonal@SwgCuiCommunity@@UClosed@Messages@1@@MessageDispatch@@6B@	0x015F87BC	only vtable of MessageDispatch::OwnedTransceiver<class CuiMessageBox const &,class SwgCuiCommunity::Personal,struct CuiMessageBox::Messages::Closed>
 ??_7?$OwnedTransceiver@ABVCuiMessageBox@@VSwgCuiAuctionBid@@UClosed@Messages@1@@MessageDispatch@@6B@	0x015EF804	only vtable of MessageDispatch::OwnedTransceiver<class CuiMessageBox const &,class SwgCuiAuctionBid,struct CuiMessageBox::Messages::Closed>
@@ -564,9 +585,11 @@ symbol	va	evidence
 ??_7?$OwnedTransceiver@ABVGroupObject@@VSwgCuiSpaceGroup@@UMemberShipsChanged@Messages@1@@MessageDispatch@@6B@	0x015F5874	only vtable of MessageDispatch::OwnedTransceiver<class GroupObject const &,class SwgCuiSpaceGroup,struct GroupObject::Messages::MemberShipsChanged>
 ??_7?$OwnedTransceiver@ABVGroupObject@@VSwgCuiSpaceGroup@@UMembersChanged@Messages@1@@MessageDispatch@@6B@	0x015F5844	only vtable of MessageDispatch::OwnedTransceiver<class GroupObject const &,class SwgCuiSpaceGroup,struct GroupObject::Messages::MembersChanged>
 ??_7?$OwnedTransceiver@ABVGroupObject@@VSwgCuiSpaceGroupLaunch@@UMembersChanged@Messages@1@@MessageDispatch@@6B@	0x015F33B0	only vtable of MessageDispatch::OwnedTransceiver<class GroupObject const &,class SwgCuiSpaceGroupLaunch,struct GroupObject::Messages::MembersChanged>
+??_7?$OwnedTransceiver@ABVManufactureSchematicObject@@VMyCallback@?A0x32a81e1c@@UReady@Messages@1@@MessageDispatch@@6B@	0x015E8D0C	type descriptor of the same class in an unnamed namespace
 ??_7?$OwnedTransceiver@ABVManufactureSchematicObject@@VSwgCuiCraftAssembly@@UChangeSignal@Messages@1@@MessageDispatch@@6B@	0x015F1100	only vtable of MessageDispatch::OwnedTransceiver<class ManufactureSchematicObject const &,class SwgCuiCraftAssembly,struct ManufactureSchematicObject::Messages::ChangeSignal>
 ??_7?$OwnedTransceiver@ABVMatchMakingId@@VCharacter@SwgCuiCommunity@@UWhoStatusChanged@Messages@PlayerObject@@@MessageDispatch@@6B@	0x015F851C	only vtable of MessageDispatch::OwnedTransceiver<class MatchMakingId const &,class SwgCuiCommunity::Character,struct PlayerObject::Messages::WhoStatusChanged>
 ??_7?$OwnedTransceiver@ABVMatchMakingResult@@VHistory@SwgCuiCommunity@@UMatchFoundResult@Messages@MatchMakingManager@@@MessageDispatch@@6B@	0x015F8608	only vtable of MessageDispatch::OwnedTransceiver<class MatchMakingResult const &,class SwgCuiCommunity::History,struct MatchMakingManager::Messages::MatchFoundResult>
+??_7?$OwnedTransceiver@ABVMessageQueueHarvesterResourceData@@VMyCallback@?A0x7aef1c9d@@VPlayerCreatureController@@@MessageDispatch@@6B@	0x015E8DC0	type descriptor of the same class in an unnamed namespace
 ??_7?$OwnedTransceiver@ABVMessageQueueMissionDetailsResponse@@VSwgCuiMissionBrowser@@UReceiveDetails@Messages@CuiMissionManager@@@MessageDispatch@@6B@	0x015F06EC	only vtable of MessageDispatch::OwnedTransceiver<class MessageQueueMissionDetailsResponse const &,class SwgCuiMissionBrowser,struct CuiMissionManager::Messages::ReceiveDetails>
 ??_7?$OwnedTransceiver@ABVMessageQueueMissionGenericResponse@@VSwgCuiMissionBrowser@@UResponseAccept@Messages@CuiMissionManager@@@MessageDispatch@@6B@	0x015F06E0	only vtable of MessageDispatch::OwnedTransceiver<class MessageQueueMissionGenericResponse const &,class SwgCuiMissionBrowser,struct CuiMissionManager::Messages::ResponseAccept>
 ??_7?$OwnedTransceiver@ABVMessageQueueMissionGenericResponse@@VSwgCuiMissionDetails@@UResponseAccept@Messages@CuiMissionManager@@@MessageDispatch@@6B@	0x015F0804	only vtable of MessageDispatch::OwnedTransceiver<class MessageQueueMissionGenericResponse const &,class SwgCuiMissionDetails,struct CuiMissionManager::Messages::ResponseAccept>
@@ -1059,6 +1082,7 @@ symbol	va	evidence
 ??_7AcceptTransactionMessage@@6BAutoByteStream@Archive@@@	0x015EB58C	vtable of AcceptTransactionMessage at offset 0x0 (base Archive::AutoByteStream)
 ??_7ActionGeneratorSkeletalAnimation@@6B@	0x015E61B4	only vtable of ActionGeneratorSkeletalAnimation
 ??_7ActionGeneratorSkeletalAnimationTemplate@@6B@	0x015E591C	only vtable of ActionGeneratorSkeletalAnimationTemplate
+??_7ActionListener@?A0x7a93d002@@6B@	0x015E8464	type descriptor of the same class in an unnamed namespace
 ??_7AddAnimation@TrackAnimationController@@6B@	0x015E6364	only vtable of TrackAnimationController::AddAnimation
 ??_7AddAnimationFactory@TrackAnimationController@@6B@	0x015E5ED8	only vtable of TrackAnimationController::AddAnimationFactory
 ??_7AddComment@TicketList@SwgCuiService@@6BCuiMediator@@@	0x015F3480	vtable of SwgCuiService::TicketList::AddComment at offset 0x0 (base CuiMediator)
@@ -1095,6 +1119,7 @@ symbol	va	evidence
 ??_7AlignToHardpointActionTemplate@@6B@	0x015DF458	only vtable of AlignToHardpointActionTemplate
 ??_7AlignmentTransformModifier@@6B@	0x015E554C	only vtable of AlignmentTransformModifier
 ??_7AmbientMaterialIntOperation@CustomizableShaderTemplate@@6B@	0x015E3930	only vtable of CustomizableShaderTemplate::AmbientMaterialIntOperation
+??_7AndCondition@?A0x662af6a3@@6B@	0x015E7BDC	type descriptor of the same class in an unnamed namespace
 ??_7AndRule@SlotRuleNamespace@@6B@	0x015DECE0	only vtable of SlotRuleNamespace::AndRule
 ??_7AnimationAction@@6B@	0x015E60C8	only vtable of AnimationAction
 ??_7AnimationActionGroup@@6B@	0x015E6098	only vtable of AnimationActionGroup
@@ -1168,6 +1193,7 @@ symbol	va	evidence
 ??_7BlipPane@SwgCuiSpaceRadarSpherical@@6B@	0x015F933C	only vtable of SwgCuiSpaceRadarSpherical::BlipPane
 ??_7BlueprintSharedTextureRenderer@@6B@	0x015E7C68	only vtable of BlueprintSharedTextureRenderer
 ??_7BlueprintTextureRenderer@@6B@	0x015E7C84	only vtable of BlueprintTextureRenderer
+??_7BlueprintTextureRendererCamera@?A0x662af6a3@@6B@	0x015E7AC4	type descriptor of the same class in an unnamed namespace
 ??_7BlueprintTextureRendererTemplate@@6B@	0x015E7C48	only vtable of BlueprintTextureRendererTemplate
 ??_7Bookmark@TransformAnimationController@@6B@	0x015E5F60	only vtable of TransformAnimationController::Bookmark
 ??_7BoolParam@@6B@	0x01609B00	only vtable of BoolParam
@@ -1303,6 +1329,7 @@ symbol	va	evidence
 ??_7CheckboxData@SwgCuiOptBase@@6BControlDataBase@1@@	0x015F7620	vtable of SwgCuiOptBase::CheckboxData at offset 0x0 (base SwgCuiOptBase::ControlDataBase)
 ??_7CheckboxData@SwgCuiOptBase@@6BUIEventCallback@@@	0x015F759C	vtable of SwgCuiOptBase::CheckboxData at offset 0x8 (base UIEventCallback)
 ??_7Chunk@ProceduralTerrainAppearance@@6B@	0x015ECD34	only vtable of ProceduralTerrainAppearance::Chunk
+??_7ClearFrameBufferRenderCommand@?A0x662af6a3@@6B@	0x015E7B34	type descriptor of the same class in an unnamed namespace
 ??_7ClearNonCollidableFloraNotification@@6B@	0x015E200C	only vtable of ClearNonCollidableFloraNotification
 ??_7ClientBattlefieldMarkerObjectTemplate@@6B@	0x015DFCB4	only vtable of ClientBattlefieldMarkerObjectTemplate
 ??_7ClientBattlefieldMarkerOutlineObject@@6B@	0x015E01A4	only vtable of ClientBattlefieldMarkerOutlineObject
@@ -1401,6 +1428,7 @@ symbol	va	evidence
 ??_7ComboBoxData@SwgCuiOptBase@@6BUIEventCallback@@@	0x015F763C	vtable of SwgCuiOptBase::ComboBoxData at offset 0x8 (base UIEventCallback)
 ??_7CommandButtonKBNode@CuiKnowledgeBaseManager@@6B@	0x015E9510	only vtable of CuiKnowledgeBaseManager::CommandButtonKBNode
 ??_7CommandParser@@6B@	0x015EA3C4	only vtable of CommandParser
+??_7CommandTableParserNode@?A0x3dfe9be5@@6B@	0x016095E8	type descriptor of the same class in an unnamed namespace
 ??_7CompletedMessage@CuiMessageBox@@6B@	0x015E7F90	only vtable of CuiMessageBox::CompletedMessage
 ??_7ComponentAppearance@@6B@	0x015E4C34	only vtable of ComponentAppearance
 ??_7ComponentAppearanceTemplate@@6B@	0x015E4BDC	only vtable of ComponentAppearanceTemplate
@@ -1411,6 +1439,7 @@ symbol	va	evidence
 ??_7Compressor@@6B@	0x015EA3E8	only vtable of Compressor
 ??_7ConGenericMessage@@6B?$Message@VByteStream@Archive@@@MessageDispatch@@@	0x01609904	vtable of ConGenericMessage at offset 0x10 (base MessageDispatch::Message<class Archive::ByteStream>)
 ??_7ConGenericMessage@@6BAutoByteStream@Archive@@@	0x0160990C	vtable of ConGenericMessage at offset 0x0 (base Archive::AutoByteStream)
+??_7Condition@?A0x662af6a3@@6B@	0x015E7BB8	type descriptor of the same class in an unnamed namespace
 ??_7ConnectPlayerMessage@@6B?$Message@VByteStream@Archive@@@MessageDispatch@@@	0x015EB430	vtable of ConnectPlayerMessage at offset 0x10 (base MessageDispatch::Message<class Archive::ByteStream>)
 ??_7ConnectPlayerMessage@@6BAutoByteStream@Archive@@@	0x015EB438	vtable of ConnectPlayerMessage at offset 0x0 (base Archive::AutoByteStream)
 ??_7ConnectPlayerResponseMessage@@6B?$Message@VByteStream@Archive@@@MessageDispatch@@@	0x015EBC74	vtable of ConnectPlayerResponseMessage at offset 0x10 (base MessageDispatch::Message<class Archive::ByteStream>)
@@ -1659,6 +1688,7 @@ symbol	va	evidence
 ??_7FactoryObject@@6BCallbackReceiver@@@	0x015E27E4	vtable of FactoryObject at offset 0x288 (base CallbackReceiver)
 ??_7FactoryObject@@6BClientObject@@@	0x015E27F4	vtable of FactoryObject at offset 0x0 (base ClientObject)
 ??_7FadingTextAppearance@@6B@	0x015DE5EC	only vtable of FadingTextAppearance
+??_7FalseAlwaysCondition@?A0x662af6a3@@6B@	0x015E7BC4	type descriptor of the same class in an unnamed namespace
 ??_7FileLogObserver@@6B@	0x0160091C	only vtable of FileLogObserver
 ??_7FileStreamerFile@@6B@	0x015EA518	only vtable of FileStreamerFile
 ??_7Filter@TerrainGenerator@@6B@	0x015ED160	only vtable of TerrainGenerator::Filter
@@ -1734,6 +1764,7 @@ symbol	va	evidence
 ??_7GrenadeLobActionTemplate@@6B@	0x015DF2D4	only vtable of GrenadeLobActionTemplate
 ??_7GroundScene@@6BReceiver@MessageDispatch@@@	0x015DD97C	vtable of GroundScene at offset 0x10 (base MessageDispatch::Receiver)
 ??_7GroundScene@@6BScene@@@	0x015DD988	vtable of GroundScene at offset 0x0 (base Scene)
+??_7GroupLogicalPacket@@6B@	0x016007CC	stored by the constructor 0x012C8670
 ??_7GroupObject@@6B@	0x015E0ED4	only vtable of GroupObject
 ??_7GuildObject@@6B@	0x015E2714	only vtable of GuildObject
 ??_7GuildRequestMessage@@6B?$Message@VByteStream@Archive@@@MessageDispatch@@@	0x016098E0	vtable of GuildRequestMessage at offset 0x10 (base MessageDispatch::Message<class Archive::ByteStream>)
@@ -1786,6 +1817,7 @@ symbol	va	evidence
 ??_7JoystickDevice@DirectInputNamespace@@6B@	0x015DCAE4	only vtable of DirectInputNamespace::JoystickDevice
 ??_7Key@ConfigFile@@6B@	0x015EA558	only vtable of ConfigFile::Key
 ??_7KeyboardDevice@DirectInputNamespace@@6B@	0x015DCAB4	only vtable of DirectInputNamespace::KeyboardDevice
+??_7KeyframeRotationOperation@?A0x2887c9eb@@6B@	0x015E5CB0	type descriptor of the same class in an unnamed namespace
 ??_7KeyframeRotationOperation@CompressedKeyframeAnimationNamespace@@6B@	0x015E5DB4	only vtable of CompressedKeyframeAnimationNamespace::KeyframeRotationOperation
 ??_7KeyframeSkeletalAnimation@@6B@	0x015E5CBC	only vtable of KeyframeSkeletalAnimation
 ??_7KeyframeSkeletalAnimationTemplate@@6B@	0x015E5D64	only vtable of KeyframeSkeletalAnimationTemplate
@@ -1804,12 +1836,21 @@ symbol	va	evidence
 ??_7LightsaberAppearanceTemplate@@6B@	0x015E0960	only vtable of LightsaberAppearanceTemplate
 ??_7LinkButtonKBNode@CuiKnowledgeBaseManager@@6B@	0x015E9518	only vtable of CuiKnowledgeBaseManager::LinkButtonKBNode
 ??_7List@CommandLine@@6B@	0x015EAA60	only vtable of CommandLine::List
+??_7Listener@?A0x04ccb6d8@@6B@	0x015E8268	type descriptor of the same class in an unnamed namespace
+??_7Listener@?A0x1cbe1d11@@6B@	0x015E8090	type descriptor of the same class in an unnamed namespace
+??_7Listener@?A0x32a81e1c@@6B@	0x015E8D18	type descriptor of the same class in an unnamed namespace
+??_7Listener@?A0x7aef1c9d@@6B@	0x015E8DB4	type descriptor of the same class in an unnamed namespace
+??_7Listener@?A0xb11f5446@@6B@	0x015DF0D0	type descriptor of the same class in an unnamed namespace
+??_7Listener@?A0xba72e1e9@@6B@	0x015E8430	type descriptor of the same class in an unnamed namespace
+??_7Listener@?A0xc599f06f@@6B@	0x015E9F80	type descriptor of the same class in an unnamed namespace
+??_7Listener@?A0xd27596a6@@6B@	0x015E1244	type descriptor of the same class in an unnamed namespace
 ??_7Listener@CSManagerListener@@6B@	0x015E9550	only vtable of CSManagerListener::Listener
 ??_7Listener@ClientEffectManagerNamespace@@6B@	0x015DDB00	only vtable of ClientEffectManagerNamespace::Listener
 ??_7Listener@ClientRegionManagerNamespace@@6B@	0x015DD4A8	only vtable of ClientRegionManagerNamespace::Listener
 ??_7Listener@CuiCombatManagerNamespace@@6B@	0x015E8220	only vtable of CuiCombatManagerNamespace::Listener
 ??_7Listener@CuiDataDrivenPageManagerNamespace@@6B@	0x015E96C4	only vtable of CuiDataDrivenPageManagerNamespace::Listener
 ??_7Listener@CuiLoginManagerNamespace@@6B@	0x015E7FF8	only vtable of CuiLoginManagerNamespace::Listener
+??_7Listener@CuiMissionManagerNamespace@@6B@	0x015E89CC	type descriptor of Listener in the unnamed namespace of CuiMissionManager.cpp
 ??_7Listener@CuiObjectTextManagerNamespace@@6B@	0x015E807C	only vtable of CuiObjectTextManagerNamespace::Listener
 ??_7Listener@CuiPersistentMessageManagerNamespace@@6B@	0x015E8380	only vtable of CuiPersistentMessageManagerNamespace::Listener
 ??_7Listener@CuiRadialMenuManager@@6B@	0x015E890C	only vtable of CuiRadialMenuManager::Listener
@@ -1860,6 +1901,7 @@ symbol	va	evidence
 ??_7LogMessage@@6B?$Message@VByteStream@Archive@@@MessageDispatch@@@	0x01609A3C	vtable of LogMessage at offset 0x10 (base MessageDispatch::Message<class Archive::ByteStream>)
 ??_7LogMessage@@6BAutoByteStream@Archive@@@	0x01609A44	vtable of LogMessage at offset 0x0 (base Archive::AutoByteStream)
 ??_7LogObserver@@6B@	0x01600930	only vtable of LogObserver
+??_7LogicalPacket@@6B@	0x01600784	stored by the constructor 0x012C84A0
 ??_7LogicalSaddleMapEntry@SaddleManagerNamespace@@6B@	0x015E06FC	only vtable of SaddleManagerNamespace::LogicalSaddleMapEntry
 ??_7LogicalTrackTemplate@TrackAnimationController@@6B@	0x015E5EAC	only vtable of TrackAnimationController::LogicalTrackTemplate
 ??_7LoginClientId@@6B?$Message@VByteStream@Archive@@@MessageDispatch@@@	0x015EAC7C	vtable of LoginClientId at offset 0x10 (base MessageDispatch::Message<class Archive::ByteStream>)
@@ -1954,6 +1996,11 @@ symbol	va	evidence
 ??_7MultiListHandle@@6B@	0x016002CC	only vtable of MultiListHandle
 ??_7MultiListNode@@6B@	0x016002D4	only vtable of MultiListNode
 ??_7MyAppearance@NebulaManagerClientNamespace@@6B@	0x015DDD2C	only vtable of NebulaManagerClientNamespace::MyAppearance
+??_7MyCallback@?A0x1b642fb1@@6B@	0x015E8660	type descriptor of the same class in an unnamed namespace
+??_7MyCallback@?A0x32a81e1c@@6B@	0x015E8CF8	type descriptor of the same class in an unnamed namespace
+??_7MyCallback@?A0x7aef1c9d@@6B@	0x015E8DAC	type descriptor of the same class in an unnamed namespace
+??_7MyCallback@?A0x90d0d65b@@6B@	0x015E85C4	type descriptor of the same class in an unnamed namespace
+??_7MyCallback@?A0xfe2d983a@@6B@	0x015F1C28	type descriptor of the same class in an unnamed namespace
 ??_7MyCallback@ClientImageDesignerManagerNamespace@@6B@	0x015DEE3C	only vtable of ClientImageDesignerManagerNamespace::MyCallback
 ??_7MyCallback@CuiCombatManagerNamespace@@6B@	0x015E81E8	only vtable of CuiCombatManagerNamespace::MyCallback
 ??_7MyCallback@CuiLoginManagerNamespace@@6B@	0x015E7FE4	only vtable of CuiLoginManagerNamespace::MyCallback
@@ -1976,6 +2023,7 @@ symbol	va	evidence
 ??_7NetworkScene@@6BReceiver@MessageDispatch@@@	0x015E1588	vtable of NetworkScene at offset 0x10 (base MessageDispatch::Receiver)
 ??_7NetworkScene@@6BScene@@@	0x015E1574	vtable of NetworkScene at offset 0x0 (base Scene)
 ??_7NetworkSetupData@@6B@	0x016006CC	only vtable of NetworkSetupData
+??_7NetworkStatusManager@?A0xe4b28f41@@6B@	0x015E7CBC	type descriptor of the same class in an unnamed namespace
 ??_7NewTicket@SwgCuiTicketSubmission@@6BCuiMediator@@@	0x015F8BA0	vtable of SwgCuiTicketSubmission::NewTicket at offset 0x0 (base CuiMediator)
 ??_7NewTicket@SwgCuiTicketSubmission@@6BUIEventCallback@@@	0x015F8B1C	vtable of SwgCuiTicketSubmission::NewTicket at offset 0x84 (base UIEventCallback)
 ??_7NewTicketActivityMessage@@6B?$Message@VByteStream@Archive@@@MessageDispatch@@@	0x015EB414	vtable of NewTicketActivityMessage at offset 0x10 (base MessageDispatch::Message<class Archive::ByteStream>)
@@ -1989,6 +2037,7 @@ symbol	va	evidence
 ??_7NewbieTutorialResponse@@6B?$Message@VByteStream@Archive@@@MessageDispatch@@@	0x015EAE88	vtable of NewbieTutorialResponse at offset 0x10 (base MessageDispatch::Message<class Archive::ByteStream>)
 ??_7NewbieTutorialResponse@@6BAutoByteStream@Archive@@@	0x015EAE90	vtable of NewbieTutorialResponse at offset 0x0 (base Archive::AutoByteStream)
 ??_7NoBuildNotification@@6B@	0x015FF84C	only vtable of NoBuildNotification
+??_7NoOperation@?A0x662af6a3@@6B@	0x015E7BE8	type descriptor of the same class in an unnamed namespace
 ??_7NoRenderAppearance@@6B@	0x015ECAF4	only vtable of NoRenderAppearance
 ??_7NoRenderAppearanceTemplate@@6B@	0x015ECA30	only vtable of NoRenderAppearanceTemplate
 ??_7NoSkeletalAppearanceFilter@ClientWorldNamespace@@6B@	0x015DE540	only vtable of ClientWorldNamespace::NoSkeletalAppearanceFilter
@@ -2022,6 +2071,7 @@ symbol	va	evidence
 ??_7OnScreenVariableReticlePercentageOfScreen@ClientShipTargetingNamespace@@6B@	0x015DEB18	only vtable of ClientShipTargetingNamespace::OnScreenVariableReticlePercentageOfScreen
 ??_7OpenHolocronToPageMessage@@6B?$Message@VByteStream@Archive@@@MessageDispatch@@@	0x01609824	vtable of OpenHolocronToPageMessage at offset 0x10 (base MessageDispatch::Message<class Archive::ByteStream>)
 ??_7OpenHolocronToPageMessage@@6BAutoByteStream@Archive@@@	0x0160982C	vtable of OpenHolocronToPageMessage at offset 0x0 (base Archive::AutoByteStream)
+??_7OrCondition@?A0x662af6a3@@6B@	0x015E7BD0	type descriptor of the same class in an unnamed namespace
 ??_7OrRule@SlotRuleNamespace@@6B@	0x015DECEC	only vtable of SlotRuleNamespace::OrRule
 ??_7OutOfBandBase@@6B@	0x015FF8C4	only vtable of OutOfBandBase
 ??_7OwnerProxyShader@@6B@	0x015E55D0	only vtable of OwnerProxyShader
@@ -2033,6 +2083,7 @@ symbol	va	evidence
 ??_7PaletteResetCallback@SwgCuiSpaceZoneMapNamespace@@6B@	0x015F2CAC	only vtable of SwgCuiSpaceZoneMapNamespace::PaletteResetCallback
 ??_7Panel@SwgCuiTrade@@6BCuiMediator@@@	0x015F5618	vtable of SwgCuiTrade::Panel at offset 0x0 (base CuiMediator)
 ??_7Panel@SwgCuiTrade@@6BUIEventCallback@@@	0x015F5594	vtable of SwgCuiTrade::Panel at offset 0x84 (base UIEventCallback)
+??_7ParallelProjectionCameraSetup@?A0x662af6a3@@6B@	0x015E7B70	type descriptor of the same class in an unnamed namespace
 ??_7ParametersMessage@@6B?$Message@VByteStream@Archive@@@MessageDispatch@@@	0x015EABC8	vtable of ParametersMessage at offset 0x10 (base MessageDispatch::Message<class Archive::ByteStream>)
 ??_7ParametersMessage@@6BAutoByteStream@Archive@@@	0x015EABD0	vtable of ParametersMessage at offset 0x0 (base Archive::AutoByteStream)
 ??_7Particle@@6B@	0x015E5224	only vtable of Particle
@@ -2103,12 +2154,14 @@ symbol	va	evidence
 ??_7PlayerShipController@@6B@	0x015DFF4C	only vtable of PlayerShipController
 ??_7PlayerShipTurretController@@6B@	0x015DFDC8	only vtable of PlayerShipTurretController
 ??_7PointSetter3d@Bresenham@@6B@	0x0160061C	only vtable of Bresenham::PointSetter3d
+??_7PooledLogicalPacket@@6B@	0x016007F0	stored by the constructor 0x012C8860
 ??_7PopulateMissionBrowserMessage@@6B?$Message@VByteStream@Archive@@@MessageDispatch@@@	0x015EBABC	vtable of PopulateMissionBrowserMessage at offset 0x10 (base MessageDispatch::Message<class Archive::ByteStream>)
 ??_7PopulateMissionBrowserMessage@@6BAutoByteStream@Archive@@@	0x015EBAC4	vtable of PopulateMissionBrowserMessage at offset 0x0 (base Archive::AutoByteStream)
 ??_7PortalAppearance@RenderWorldNamespace@@6B@	0x015E345C	only vtable of RenderWorldNamespace::PortalAppearance
 ??_7PortalBarrierAppearance@@6B@	0x015E3BC4	only vtable of PortalBarrierAppearance
 ??_7PortalProperty@@6B@	0x015EC474	only vtable of PortalProperty
 ??_7PositionClientEffect@@6B@	0x015DF0B4	only vtable of PositionClientEffect
+??_7PrepareOperation@?A0x662af6a3@@6B@	0x015E7BF4	type descriptor of the same class in an unnamed namespace
 ??_7PrimitiveNode@ClientTerrainSorter@@6B@	0x015E6A5C	only vtable of ClientTerrainSorter::PrimitiveNode
 ??_7PriorityAnimationFactory@ProxySkeletalAnimationTemplate@@6B@	0x015E5C24	only vtable of ProxySkeletalAnimationTemplate::PriorityAnimationFactory
 ??_7PriorityBlendAnimation@@6B@	0x015E5A54	only vtable of PriorityBlendAnimation
@@ -2217,6 +2270,12 @@ symbol	va	evidence
 ??_7ServerWeatherMessage@@6B?$Message@VByteStream@Archive@@@MessageDispatch@@@	0x015EAF98	vtable of ServerWeatherMessage at offset 0x10 (base MessageDispatch::Message<class Archive::ByteStream>)
 ??_7ServerWeatherMessage@@6BAutoByteStream@Archive@@@	0x015EAFA0	vtable of ServerWeatherMessage at offset 0x0 (base Archive::AutoByteStream)
 ??_7Service@@6B@	0x01600774	only vtable of Service
+??_7SetShaderConstantTextureOperation@?A0x662af6a3@@6B@	0x015E7C00	type descriptor of the same class in an unnamed namespace
+??_7SetShaderTexture1dOperation@?A0x662af6a3@@6B@	0x015E7C0C	type descriptor of the same class in an unnamed namespace
+??_7SetShaderTexture2dOperation@?A0x662af6a3@@6B@	0x015E7C18	type descriptor of the same class in an unnamed namespace
+??_7SetShaderTextureFactorAlphaOperation@?A0x662af6a3@@6B@	0x015E7C30	type descriptor of the same class in an unnamed namespace
+??_7SetShaderTextureFactorFromPaletteOperation@?A0x662af6a3@@6B@	0x015E7C3C	type descriptor of the same class in an unnamed namespace
+??_7SetShaderTextureFactorOperation@?A0x662af6a3@@6B@	0x015E7C24	type descriptor of the same class in an unnamed namespace
 ??_7SetTextureTest@@6B@	0x015DD814	only vtable of SetTextureTest
 ??_7Shader@@6B@	0x015E374C	only vtable of Shader
 ??_7ShaderAppearance@@6B@	0x015E443C	only vtable of ShaderAppearance
@@ -2224,6 +2283,7 @@ symbol	va	evidence
 ??_7ShaderImplementationPassPixelShaderProgramGraphicsData@@6B@	0x015E3450	only vtable of ShaderImplementationPassPixelShaderProgramGraphicsData
 ??_7ShaderImplementationPassVertexShaderGraphicsData@@6B@	0x015E3448	only vtable of ShaderImplementationPassVertexShaderGraphicsData
 ??_7ShaderPrimitive@@6B@	0x015E385C	only vtable of ShaderPrimitive
+??_7ShaderRenderSetCommand@?A0x662af6a3@@6B@	0x015E7B4C	type descriptor of the same class in an unnamed namespace
 ??_7ShaderTemplate@@6B@	0x015E3680	only vtable of ShaderTemplate
 ??_7ShadowBlobObject@@6B@	0x015E3EB4	only vtable of ShadowBlobObject
 ??_7ShadowBlobShaderPrimitive@ShadowBlobManagerNamespace@@6B@	0x015E47EC	only vtable of ShadowBlobManagerNamespace::ShadowBlobShaderPrimitive
@@ -2293,6 +2353,7 @@ symbol	va	evidence
 ??_7SimpleDynamics@@6B@	0x015EC6A8	only vtable of SimpleDynamics
 ??_7SimpleExtent@@6B@	0x01600104	only vtable of SimpleExtent
 ??_7SimpleIngredient@Crafting@@6B@	0x015FF8F8	only vtable of Crafting::SimpleIngredient
+??_7SimpleLogicalPacket@@6B@	0x016007A8	stored by the constructor 0x012C8540
 ??_7SimplePathGraph@@6B@	0x01600DBC	only vtable of SimplePathGraph
 ??_7SimplePolyPrimitive@@6B@	0x016084FC	only vtable of SimplePolyPrimitive
 ??_7SinglePrioritySkeletalAnimation@@6B@	0x015E5A0C	only vtable of SinglePrioritySkeletalAnimation
@@ -2318,6 +2379,7 @@ symbol	va	evidence
 ??_7SlotRule@@6B@	0x015DECF8	only vtable of SlotRule
 ??_7SlottedContainer@@6B@	0x015EC504	only vtable of SlottedContainer
 ??_7SlottedContainmentProperty@@6B@	0x015EC54C	only vtable of SlottedContainmentProperty
+??_7SocialCommandParserNode@?A0x87352bd3@@6B@	0x015E93D0	type descriptor of the same class in an unnamed namespace
 ??_7Sock@@6B@	0x016006D4	only vtable of Sock
 ??_7SoftwareBlendSkeletalShaderPrimitive@@6B@	0x015E5874	only vtable of SoftwareBlendSkeletalShaderPrimitive
 ??_7Sound2@@6B@	0x015DC81C	only vtable of Sound2
@@ -2807,7 +2869,10 @@ symbol	va	evidence
 ??_7TransformModifier@@6B@	0x015E555C	only vtable of TransformModifier
 ??_7TransformNameMap@@6B@	0x015E6074	only vtable of TransformNameMap
 ??_7TreeFileFactory@TreeFile@@6B@	0x015FE9CC	only vtable of TreeFile::TreeFileFactory
+??_7TriFanRenderCommand@?A0x662af6a3@@6B@	0x015E7B64	type descriptor of the same class in an unnamed namespace
+??_7TriListIndexedRenderCommand@?A0x662af6a3@@6B@	0x015E7B58	type descriptor of the same class in an unnamed namespace
 ??_7TriggerVolumeParam@@6B@	0x01609C20	only vtable of TriggerVolumeParam
+??_7TrueAlwaysCondition@?A0x662af6a3@@6B@	0x015E7BAC	type descriptor of the same class in an unnamed namespace
 ??_7TurretObject@@6B@	0x015DFF9C	only vtable of TurretObject
 ??_7Tweakable@@6B@	0x015E3D74	only vtable of Tweakable
 ??_7UIBaseObject@@6B@	0x015F9CC4	only vtable of UIBaseObject
@@ -2947,6 +3012,7 @@ symbol	va	evidence
 ??_7UITableHeader@@6BUIPage@@@	0x015FE1BC	vtable of UITableHeader at offset 0x0 (base UIPage)
 ??_7UITableModel@@6BUIBaseObject@@@	0x015FB7A4	vtable of UITableModel at offset 0x0 (base UIBaseObject)
 ??_7UITableModel@@6BUINotificationServer@@@	0x015FB79C	vtable of UITableModel at offset 0x1C (base UINotificationServer)
+??_7UITableModelDefault@@6B@	0x015FB6A8	the table at offset 0x48; the two others of the class are known by their base
 ??_7UITableModelDefault@@6BUIBaseObject@@@	0x015FB6BC	vtable of UITableModelDefault at offset 0x0 (base UIBaseObject)
 ??_7UITableModelDefault@@6BUINotificationServer@@@	0x015FB6B4	vtable of UITableModelDefault at offset 0x1C (base UINotificationServer)
 ??_7UITemplate@@6BUIBaseObject@@@	0x015FC6CC	vtable of UITemplate at offset 0x0 (base UIBaseObject)
@@ -3034,6 +3100,7 @@ symbol	va	evidence
 ??_7WeaponObject@@6BCallbackReceiver@@@	0x015E2240	vtable of WeaponObject at offset 0x288 (base CallbackReceiver)
 ??_7WeaponObject@@6BClientObject@@@	0x015E224C	vtable of WeaponObject at offset 0x0 (base ClientObject)
 ??_7WingDynamics@@6B@	0x015E209C	only vtable of WingDynamics
+??_7WrappedLogicalPacket@@6B@	0x01600814	stored by the constructor 0x012C8A50
 ??_7YawSkeletalAnimation@@6B@	0x015E616C	only vtable of YawSkeletalAnimation
 ??_7YawSkeletalAnimationTemplate@@6B@	0x015E58D8	only vtable of YawSkeletalAnimationTemplate
 ??_7ZeroTranslationTransformModifier@@6B@	0x015E53B4	only vtable of ZeroTranslationTransformModifier
@@ -3047,4 +3114,3 @@ symbol	va	evidence
 ??_7_RangedIntCustomizationVariable@SharedTangibleObjectTemplate@@6B@	0x015FF39C	only vtable of SharedTangibleObjectTemplate::_RangedIntCustomizationVariable
 ??_7_SchematicAttribute@SharedDraftSchematicObjectTemplate@@6B@	0x015FEB0C	only vtable of SharedDraftSchematicObjectTemplate::_SchematicAttribute
 ??_7bad_alloc@std@@6B@	0x01600F08	only vtable of std::bad_alloc
-??_7type_info@@6B@	0x016020A0	only vtable of type_info

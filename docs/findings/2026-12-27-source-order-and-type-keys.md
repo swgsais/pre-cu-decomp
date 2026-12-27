@@ -243,3 +243,18 @@ With known variables hidden, 495 of 497 placements were right.
 A header that defaults to `__declspec(dllimport)` makes the rebuilt code read through an import slot
 that the original does not have. Define the library's static switch (`PCRE_STATIC`,
 `GENSOCK_STATIC_LINK`) and bind the plain variable to its address in the original.
+
+## Placing the last variables (round 37)
+
+- **Line up the order of references.** In a paired function, the variables used by our code and by the
+  original appear in the same order when the bodies agree. Over 8,142 placed variables this confirmed
+  nearly all, found about 15 wrong ones and placed about 100 new ones.
+- **Function statics stack downward.** MSVC 7.1 puts the statics of one function directly below their
+  guard word, in declaration order. 772 of 787 known statics follow this rule exactly.
+- **Unnamed-namespace vtables** can be matched through the type descriptor, because the original's
+  type name contains the source file name (`tools/python/hook_vtable_anon.py`, 56 of 56).
+- **A variable that has no place in the original is often a later addition.** Most of the remaining
+  blockers were features that the 2003 client does not have; removing them freed the functions.
+- **Watch short spellings in name rules.** The type map changed `_S` (wide character) to `G` and also
+  damaged the namespace `_STL`. 92 types with wide text had no match, so receivers of those messages
+  were not found by the message dispatcher.

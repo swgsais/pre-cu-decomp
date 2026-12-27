@@ -1378,3 +1378,7 @@ va	symbol	evidence
 0x00854910	??0VertexBufferWriteIterator@@QAE@ABV0@@Z	body review
 0x006E2830	??0Data@?A0xf14f6205@@QAE@ABU01@@Z	body review
 0x004248A0	?narrowToWide@Unicode@@YA?AV?$basic_string@_SV?$char_traits@_S@_STL@@V?$allocator@_S@2@@_STL@@QBD@Z	returns the string by value; strlen of the argument
+0x00BB90A0	?addReceiver@?$Transceiver@_NUAborted@Messages@SwgCuiAvatarCreationHelper@@@MessageDispatch@@AAEXPAV12@@Z	called at 0x00BB4B68 with ecx = 0x019477DC, SwgCuiAvatarCreationHelper aborted transceiver
+0x00BB92A0	?removeReceiver@?$Transceiver@_NUAborted@Messages@SwgCuiAvatarCreationHelper@@@MessageDispatch@@AAEXPAV12@@Z	called at 0x00BB4BA8 with ecx = 0x019477DC, SwgCuiAvatarCreationHelper aborted transceiver
+0x00B9E680	?remove@LocationManagerNamespace@@YAXXZ	body: deletes the map, clears the sphere tree, Node::remove
+0x011CC1C0	?installDerived@Universe@@KAXPAV1@@Z	body: stores the instance, ExitChain "Universe::remove"

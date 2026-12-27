@@ -1,0 +1,12 @@
+symbol	va	evidence
+??_7UITableModelDefault@@6B@	0x015FB6A8	the table at offset 0x48; the two others of the class are known by their base
+??_7LogicalPacket@@6B@	0x01600784	stored by the constructor 0x012C84A0
+??_7SimpleLogicalPacket@@6B@	0x016007A8	stored by the constructor 0x012C8540
+??_7GroupLogicalPacket@@6B@	0x016007CC	stored by the constructor 0x012C8670
+??_7PooledLogicalPacket@@6B@	0x016007F0	stored by the constructor 0x012C8860
+??_7WrappedLogicalPacket@@6B@	0x01600814	stored by the constructor 0x012C8A50
+??_7?$FixedLogicalPacket@$0IA@@@6B@	0x016008A4	holds 0x012C9150 to 0x012C9180, the functions of FixedLogicalPacket<128>
+??_7?$FixedLogicalPacket@$0BAA@@@6B@	0x01600880	holds 0x012C9190 to 0x012C91C0, the functions of FixedLogicalPacket<256>
+??_7?$FixedLogicalPacket@$0CAA@@@6B@	0x0160085C	holds 0x012C91D0 to 0x012C9200, the functions of FixedLogicalPacket<512>
+??_7?$FixedLogicalPacket@$0EAA@@@6B@	0x01600838	holds 0x012C9210 to 0x012C9240, the functions of FixedLogicalPacket<1024>
+??_7Listener@CuiMissionManagerNamespace@@6B@	0x015E89CC	type descriptor of Listener in the unnamed namespace of CuiMissionManager.cpp

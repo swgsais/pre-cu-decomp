@@ -261,10 +261,6 @@ symbol	va	texts	how	agree	copies
 ?bountyFilename@ClientMissionObjectNamespace@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x0191AE20	appearance/ui_bounty.spr	used	1/1	1
 ?deliverFilename@ClientMissionObjectNamespace@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x0191AE2C	appearance/ui_deliver.spr	used	1/1	1
 ?destroyFilename@ClientMissionObjectNamespace@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x0191AE38	appearance/ui_destroy.spr	used	1/1	1
-?table_title@CuiStringIdsMission@@3VStringId@@B	0x0191B18C	table_title | ui_mission	text	0/1	5
-?table_start@CuiStringIdsMission@@3VStringId@@B	0x0191B1E0	table_start | ui_mission	text	0/1	5
-?table_payment@CuiStringIdsMission@@3VStringId@@B	0x0191B1FC	table_payment | ui_mission	text	0/1	5
-?table_creator@CuiStringIdsMission@@3VStringId@@B	0x0191B218	table_creator | ui_mission	text	0/1	5
 ?chase_camera_off@CuiStringIds@@3VStringId@@B	0x0191C4E0	chase_camera_off	used	1/2	55
 ?chase_camera_on@CuiStringIds@@3VStringId@@B	0x0191C4FC	chase_camera_on	used	1/2	55
 ?item_zoom_out_st@CuiSounds@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x0191CE60	item_zoom_out_st	used	1/4	17
@@ -960,6 +956,10 @@ symbol	va	texts	how	agree	copies
 ?s_avatarDeleteGalaxy@?A0x4abf22c9@@3VStringId@@A	0x01973104	avatar_delete_galaxy	used	1/1	1
 ?s_avatarDeleteName@?A0x4abf22c9@@3VStringId@@A	0x01973120	avatar_delete_name	used	1/1	1
 ?s_avatarDeleteRequest@?A0x4abf22c9@@3VStringId@@A	0x0197313C	avatar_delete_request	used	1/1	1
+?table_title@CuiStringIdsMission@@3VStringId@@B	0x01973510	table_title | ui_mission	used	1/1	5
+?table_start@CuiStringIdsMission@@3VStringId@@B	0x01973564	table_start | ui_mission	used	1/1	5
+?table_payment@CuiStringIdsMission@@3VStringId@@B	0x01973580	table_payment | ui_mission	used	1/1	5
+?table_creator@CuiStringIdsMission@@3VStringId@@B	0x0197359C	table_creator | ui_mission	used	1/1	5
 ?create_err_profane_title@CuiStringIdsChatRoom@@3VStringId@@B	0x019741EC	create_err_profane_title | ui_chatroom	used	1/1	6
 ?create_err_profane_name@CuiStringIdsChatRoom@@3VStringId@@B	0x01974208	create_err_profane_name | ui_chatroom	used	1/1	6
 ?create_err_no_name@CuiStringIdsChatRoom@@3VStringId@@B	0x01974240	create_err_no_name | ui_chatroom	used	1/1	6

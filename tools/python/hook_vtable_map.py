@@ -11,8 +11,11 @@ Reads data/rtti/classes.csv, vtables.csv and bases.csv (observed in the original
 A symbol `X::vftable` is mapped when the original has exactly one vtable for class X. A symbol
 `X::vftable{for B}` is mapped when B is listed once as a non-virtual base of X and exactly one
 vtable of X sits at that base's offset. Everything else is left out.
+
+Rows of data/recomp/vtable_anon.tsv (written by hook_vtable_anon.py: classes in unnamed namespaces)
+and data/recomp/vtable_manual.tsv (read by hand, with the evidence) are added at the end and win.
 """
-import sys, re, csv, ctypes, collections
+import os, sys, re, csv, ctypes, collections
 
 _dh = ctypes.WinDLL('dbghelp')
 
@@ -70,6 +73,12 @@ def main():
             why['no single vtable at the base offset'] += 1
             continue
         rows.append((s, at[0], 'vtable of %s at offset 0x%X (base %s)' % (cls, b[0][0], norm(base))))
+    extra = []
+    for f in ('data/recomp/vtable_anon.tsv', 'data/recomp/vtable_manual.tsv'):
+        if os.path.exists(f):
+            extra += [(s, int(a, 16), e) for s, a, e in csv.reader(open(f, encoding='utf-8'), delimiter='\t') if s != 'symbol']
+    known = {s for s, _, _ in extra}
+    rows = sorted([r for r in rows if r[0] not in known] + extra)
     # `basic_string<char16_t>` and `basic_string<unsigned short>` are one class of the original: two
     # symbols that read the same after norm() may share an address, two different names may not
     claims = collections.defaultdict(set)
