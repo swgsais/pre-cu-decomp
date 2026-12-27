@@ -62,7 +62,7 @@ g=[l.rstrip('\n').split('\t') for l in open('data/recomp/global_map.tsv')][1:]
 dup=collections.Counter(r[1] for r in g)
 for r in g:
     if dup[r[1]]==1 and int(r[3])==0: G[r[0]]=int(r[1],16)
-for f in ('global_manual.tsv','init_map.tsv','vtable_map.tsv'):
+for f in ('global_manual.tsv','init_map.tsv','text_map.tsv','vtable_map.tsv'):
     p=os.path.join('data','recomp',f)
     if os.path.exists(p):
         for l in open(p,encoding='utf-8').read().splitlines()[1:]:

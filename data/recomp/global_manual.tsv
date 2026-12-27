@@ -167,3 +167,101 @@ symbol	va	evidence
 ?ms_firstLowRequest@FileStreamerThread@@0PCVRequest@1@C	0x0193C22C	FileStreamerThread::submitRequest 0x00A9BE50 and processRead 0x00A9BF30 use it there
 ?ms_queueCriticalSection@FileStreamerThread@@0VMutex@@A	0x0193C230	FileStreamerThread::submitRequest 0x00A9BE50 and processRead 0x00A9BF30 use it there
 ?ms_eventsPending@FileStreamerThread@@0VSemaphore@@A	0x0193C248	FileStreamerThread::submitRequest 0x00A9BE50 and processRead 0x00A9BF30 use it there
+_swg_iat_AIL_3D_room_type_4	0x015DC5A4	import slot of mss32.dll _AIL_3D_room_type@4 in the original
+_swg_iat_AIL_3D_sample_effects_level_4	0x015DC578	import slot of mss32.dll _AIL_3D_sample_effects_level@4 in the original
+_swg_iat_AIL_3D_sample_offset_4	0x015DC560	import slot of mss32.dll _AIL_3D_sample_offset@4 in the original
+_swg_iat_AIL_3D_sample_playback_rate_4	0x015DC50C	import slot of mss32.dll _AIL_3D_sample_playback_rate@4 in the original
+_swg_iat_AIL_3D_sample_status_4	0x015DC4DC	import slot of mss32.dll _AIL_3D_sample_status@4 in the original
+_swg_iat_AIL_3D_sample_volume_4	0x015DC500	import slot of mss32.dll _AIL_3D_sample_volume@4 in the original
+_swg_iat_AIL_WAV_info_8	0x015DC5AC	import slot of mss32.dll _AIL_WAV_info@8 in the original
+_swg_iat_AIL_allocate_3D_sample_handle_4	0x015DC594	import slot of mss32.dll _AIL_allocate_3D_sample_handle@4 in the original
+_swg_iat_AIL_allocate_sample_handle_4	0x015DC59C	import slot of mss32.dll _AIL_allocate_sample_handle@4 in the original
+_swg_iat_AIL_close_3D_listener_4	0x015DC568	import slot of mss32.dll _AIL_close_3D_listener@4 in the original
+_swg_iat_AIL_close_3D_provider_4	0x015DC4F0	import slot of mss32.dll _AIL_close_3D_provider@4 in the original
+_swg_iat_AIL_close_digital_driver_4	0x015DC4F4	import slot of mss32.dll _AIL_close_digital_driver@4 in the original
+_swg_iat_AIL_close_stream_4	0x015DC51C	import slot of mss32.dll _AIL_close_stream@4 in the original
+_swg_iat_AIL_digital_CPU_percent_4	0x015DC530	import slot of mss32.dll _AIL_digital_CPU_percent@4 in the original
+_swg_iat_AIL_digital_latency_4	0x015DC534	import slot of mss32.dll _AIL_digital_latency@4 in the original
+_swg_iat_AIL_end_3D_sample_4	0x015DC520	import slot of mss32.dll _AIL_end_3D_sample@4 in the original
+_swg_iat_AIL_end_sample_4	0x015DC528	import slot of mss32.dll _AIL_end_sample@4 in the original
+_swg_iat_AIL_enumerate_3D_providers_12	0x015DC5B0	import slot of mss32.dll _AIL_enumerate_3D_providers@12 in the original
+_swg_iat_AIL_file_error_0	0x015DC54C	import slot of mss32.dll _AIL_file_error@0 in the original
+_swg_iat_AIL_file_type_8	0x015DC4E4	import slot of mss32.dll _AIL_file_type@8 in the original
+_swg_iat_AIL_get_preference_4	0x015DC574	import slot of mss32.dll _AIL_get_preference@4 in the original
+_swg_iat_AIL_get_timer_highest_delay_0	0x015DC4EC	import slot of mss32.dll _AIL_get_timer_highest_delay@0 in the original
+_swg_iat_AIL_init_sample_4	0x015DC598	import slot of mss32.dll _AIL_init_sample@4 in the original
+_swg_iat_AIL_last_error_0	0x015DC590	import slot of mss32.dll _AIL_last_error@0 in the original
+_swg_iat_AIL_lock_0	0x015DC548	import slot of mss32.dll _AIL_lock@0 in the original
+_swg_iat_AIL_open_3D_listener_4	0x015DC56C	import slot of mss32.dll _AIL_open_3D_listener@4 in the original
+_swg_iat_AIL_open_3D_provider_4	0x015DC5B4	import slot of mss32.dll _AIL_open_3D_provider@4 in the original
+_swg_iat_AIL_open_digital_driver_16	0x015DC58C	import slot of mss32.dll _AIL_open_digital_driver@16 in the original
+_swg_iat_AIL_open_stream_12	0x015DC4B8	import slot of mss32.dll _AIL_open_stream@12 in the original
+_swg_iat_AIL_register_3D_EOS_callback_8	0x015DC4B4	import slot of mss32.dll _AIL_register_3D_EOS_callback@8 in the original
+_swg_iat_AIL_register_EOS_callback_8	0x015DC4A4	import slot of mss32.dll _AIL_register_EOS_callback@8 in the original
+_swg_iat_AIL_register_stream_callback_8	0x015DC4D0	import slot of mss32.dll _AIL_register_stream_callback@8 in the original
+_swg_iat_AIL_release_3D_sample_handle_4	0x015DC514	import slot of mss32.dll _AIL_release_3D_sample_handle@4 in the original
+_swg_iat_AIL_release_sample_handle_4	0x015DC518	import slot of mss32.dll _AIL_release_sample_handle@4 in the original
+_swg_iat_AIL_sample_ms_position_12	0x015DC55C	import slot of mss32.dll _AIL_sample_ms_position@12 in the original
+_swg_iat_AIL_sample_playback_rate_4	0x015DC510	import slot of mss32.dll _AIL_sample_playback_rate@4 in the original
+_swg_iat_AIL_sample_status_4	0x015DC4D8	import slot of mss32.dll _AIL_sample_status@4 in the original
+_swg_iat_AIL_sample_volume_levels_12	0x015DC504	import slot of mss32.dll _AIL_sample_volume_levels@12 in the original
+_swg_iat_AIL_serve_0	0x015DC540	import slot of mss32.dll _AIL_serve@0 in the original
+_swg_iat_AIL_set_3D_position_16	0x015DC4E8	import slot of mss32.dll _AIL_set_3D_position@16 in the original
+_swg_iat_AIL_set_3D_rolloff_factor_8	0x015DC570	import slot of mss32.dll _AIL_set_3D_rolloff_factor@8 in the original
+_swg_iat_AIL_set_3D_room_type_8	0x015DC5A8	import slot of mss32.dll _AIL_set_3D_room_type@8 in the original
+_swg_iat_AIL_set_3D_sample_distances_12	0x015DC4C0	import slot of mss32.dll _AIL_set_3D_sample_distances@12 in the original
+_swg_iat_AIL_set_3D_sample_effects_level_8	0x015DC484	import slot of mss32.dll _AIL_set_3D_sample_effects_level@8 in the original
+_swg_iat_AIL_set_3D_sample_file_8	0x015DC4AC	import slot of mss32.dll _AIL_set_3D_sample_file@8 in the original
+_swg_iat_AIL_set_3D_sample_loop_count_8	0x015DC4B0	import slot of mss32.dll _AIL_set_3D_sample_loop_count@8 in the original
+_swg_iat_AIL_set_3D_sample_obstruction_8	0x015DC490	import slot of mss32.dll _AIL_set_3D_sample_obstruction@8 in the original
+_swg_iat_AIL_set_3D_sample_occlusion_8	0x015DC494	import slot of mss32.dll _AIL_set_3D_sample_occlusion@8 in the original
+_swg_iat_AIL_set_3D_sample_offset_8	0x015DC554	import slot of mss32.dll _AIL_set_3D_sample_offset@8 in the original
+_swg_iat_AIL_set_3D_sample_playback_rate_8	0x015DC5A0	import slot of mss32.dll _AIL_set_3D_sample_playback_rate@8 in the original
+_swg_iat_AIL_set_3D_sample_volume_8	0x015DC480	import slot of mss32.dll _AIL_set_3D_sample_volume@8 in the original
+_swg_iat_AIL_set_3D_velocity_vector_16	0x015DC4BC	import slot of mss32.dll _AIL_set_3D_velocity_vector@16 in the original
+_swg_iat_AIL_set_file_callbacks_16	0x015DC588	import slot of mss32.dll _AIL_set_file_callbacks@16 in the original
+_swg_iat_AIL_set_named_sample_file_20	0x015DC498	import slot of mss32.dll _AIL_set_named_sample_file@20 in the original
+_swg_iat_AIL_set_preference_8	0x015DC53C	import slot of mss32.dll _AIL_set_preference@8 in the original
+_swg_iat_AIL_set_redist_directory_4	0x015DC580	import slot of mss32.dll _AIL_set_redist_directory@4 in the original
+_swg_iat_AIL_set_sample_loop_block_12	0x015DC49C	import slot of mss32.dll _AIL_set_sample_loop_block@12 in the original
+_swg_iat_AIL_set_sample_loop_count_8	0x015DC4A0	import slot of mss32.dll _AIL_set_sample_loop_count@8 in the original
+_swg_iat_AIL_set_sample_ms_position_8	0x015DC550	import slot of mss32.dll _AIL_set_sample_ms_position@8 in the original
+_swg_iat_AIL_set_sample_playback_rate_8	0x015DC4F8	import slot of mss32.dll _AIL_set_sample_playback_rate@8 in the original
+_swg_iat_AIL_set_sample_reverb_levels_12	0x015DC47C	import slot of mss32.dll _AIL_set_sample_reverb_levels@12 in the original
+_swg_iat_AIL_set_sample_volume_levels_12	0x015DC478	import slot of mss32.dll _AIL_set_sample_volume_levels@12 in the original
+_swg_iat_AIL_set_stream_loop_block_12	0x015DC4C8	import slot of mss32.dll _AIL_set_stream_loop_block@12 in the original
+_swg_iat_AIL_set_stream_loop_count_8	0x015DC4CC	import slot of mss32.dll _AIL_set_stream_loop_count@8 in the original
+_swg_iat_AIL_set_stream_ms_position_8	0x015DC558	import slot of mss32.dll _AIL_set_stream_ms_position@8 in the original
+_swg_iat_AIL_set_stream_playback_rate_8	0x015DC474	import slot of mss32.dll _AIL_set_stream_playback_rate@8 in the original
+_swg_iat_AIL_set_stream_reverb_levels_12	0x015DC48C	import slot of mss32.dll _AIL_set_stream_reverb_levels@12 in the original
+_swg_iat_AIL_set_stream_volume_levels_12	0x015DC488	import slot of mss32.dll _AIL_set_stream_volume_levels@12 in the original
+_swg_iat_AIL_shutdown_0	0x015DC57C	import slot of mss32.dll _AIL_shutdown@0 in the original
+_swg_iat_AIL_start_3D_sample_4	0x015DC4C4	import slot of mss32.dll _AIL_start_3D_sample@4 in the original
+_swg_iat_AIL_start_sample_4	0x015DC4A8	import slot of mss32.dll _AIL_start_sample@4 in the original
+_swg_iat_AIL_start_stream_4	0x015DC4D4	import slot of mss32.dll _AIL_start_stream@4 in the original
+_swg_iat_AIL_startup_0	0x015DC584	import slot of mss32.dll _AIL_startup@0 in the original
+_swg_iat_AIL_stop_3D_sample_4	0x015DC524	import slot of mss32.dll _AIL_stop_3D_sample@4 in the original
+_swg_iat_AIL_stop_sample_4	0x015DC52C	import slot of mss32.dll _AIL_stop_sample@4 in the original
+_swg_iat_AIL_stream_ms_position_12	0x015DC564	import slot of mss32.dll _AIL_stream_ms_position@12 in the original
+_swg_iat_AIL_stream_playback_rate_4	0x015DC508	import slot of mss32.dll _AIL_stream_playback_rate@4 in the original
+_swg_iat_AIL_stream_status_4	0x015DC4E0	import slot of mss32.dll _AIL_stream_status@4 in the original
+_swg_iat_AIL_stream_volume_levels_12	0x015DC4FC	import slot of mss32.dll _AIL_stream_volume_levels@12 in the original
+_swg_iat_AIL_unlock_0	0x015DC544	import slot of mss32.dll _AIL_unlock@0 in the original
+?nameApproved@NameErrors@@3VStringId@@A	0x019BB6F0	its initialiser 0x013EF510 copies the text name_approved
+?nameApprovedModified@NameErrors@@3VStringId@@A	0x019BB6D4	its initialiser 0x013EF600 copies the text name_approved_modified
+?nameDeclinedSyntax@NameErrors@@3VStringId@@A	0x019BB6B8	its initialiser 0x013EF6F0 copies the text name_declined_syntax
+?nameDeclinedEmpty@NameErrors@@3VStringId@@A	0x019BB69C	its initialiser 0x013EF7E0 copies the text name_declined_empty
+?nameDeclinedRaciallyInappropriate@NameErrors@@3VStringId@@A	0x019BB680	its initialiser 0x013EF8D0 copies the text name_declined_racially_inappropriate
+?nameDeclinedFictionallyInappropriate@NameErrors@@3VStringId@@A	0x019BB664	its initialiser 0x013EF9C0 copies the text name_declined_fictionally_inappropriate
+?nameDeclinedProfane@NameErrors@@3VStringId@@A	0x019BB648	its initialiser 0x013EFAB0 copies the text name_declined_profane
+?nameDeclinedInUse@NameErrors@@3VStringId@@A	0x019BB62C	its initialiser 0x013EFBA0 copies the text name_declined_in_use
+?nameDeclinedReserved@NameErrors@@3VStringId@@A	0x019BB610	its initialiser 0x013EFC90 copies the text name_declined_reserved
+?nameDeclinedNoTemplate@NameErrors@@3VStringId@@A	0x019BB5F4	its initialiser 0x013EFD80 copies the text name_declined_no_template
+?nameDeclinedNotCreatureTemplate@NameErrors@@3VStringId@@A	0x019BB5D8	its initialiser 0x013EFE70 copies the text name_declined_not_creature_template
+?nameDeclinedNoNameGenerator@NameErrors@@3VStringId@@A	0x019BB5BC	its initialiser 0x013EFF60 copies the text name_declined_no_name_generator
+?nameDeclinedCantCreateAvatar@NameErrors@@3VStringId@@A	0x019BB5A0	its initialiser 0x013F0050 copies the text name_declined_cant_create_avatar
+?nameDeclinedInternalError@NameErrors@@3VStringId@@A	0x019BB584	its initialiser 0x013F0140 copies the text name_declined_internal_error
+?nameDeclinedRetry@NameErrors@@3VStringId@@A	0x019BB568	its initialiser 0x013F0230 copies the text name_declined_retry
+?nameDeclinedTooFast@NameErrors@@3VStringId@@A	0x019BB54C	its initialiser 0x013F0320 copies the text name_declined_too_fast
+?nameDeclinedNotAuthorizedForSpecies@NameErrors@@3VStringId@@A	0x019BB530	its initialiser 0x013F0410 copies the text name_declined_not_authorized_for_species
+?localizationFile@NameErrors@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@A	0x019BB70C	the table text of every NameErrors initialiser, first argument of StringId::StringId

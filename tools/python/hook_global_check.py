@@ -18,7 +18,7 @@ import sys,struct,collections,csv,bisect,os
 sys.path.insert(0,os.path.dirname(os.path.abspath(__file__))); import hook_safety as H
 exe,lib,OUT=sys.argv[1:4]
 G={}
-for f in ('data/recomp/global_map.tsv','data/recomp/global_manual.tsv'):
+for f in ('data/recomp/global_map.tsv','data/recomp/global_manual.tsv','data/recomp/text_map.tsv'):
     for l in open(f,encoding='utf-8'):
         c=l.rstrip('\n').split('\t')
         if len(c)>1 and c[1].startswith('0x'): G[c[0]]=int(c[1],16)

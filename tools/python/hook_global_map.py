@@ -309,8 +309,17 @@ for n,c in gv.items():
 dg=collections.Counter(MG.values()); known=set(M.values())|{t[0] for t in M2.values()}
 MG={n:v for n,v in MG.items() if dg[v]==1 and v not in known}
 print('guard stage: functions with a guard word',gseen,'agreeing',len(GOK),'guard words mapped',len(MG))
+# Constants placed by their text (hook_text_map.py) are certain: a vote that says otherwise goes.
+TX={}; tp=os.path.join(os.path.dirname(OUT) or '.','text_map.tsv')
+if os.path.exists(tp):
+    for l in open(tp,encoding='utf-8').read().splitlines()[1:]:
+        c=l.split('\t'); TX[c[0]]=int(c[1],16)
+_tv=set(TX.values())
+M={n:v for n,v in M.items() if n not in TX and v not in _tv}
+M2={n:t for n,t in M2.items() if n not in TX and t[0] not in _tv}
+MG={n:v for n,v in MG.items() if n not in TX and v not in _tv}
 # Third stage: stretches between mapped symbols.
-K=dict(M); K.update({n:t[0] for n,t in M2.items()}); K.update(MG)
+K=dict(TX); K.update(M); K.update({n:t[0] for n,t in M2.items()}); K.update(MG)
 mp=os.path.join(os.path.dirname(OUT) or '.','global_manual.tsv')
 if os.path.exists(mp):
     for l in open(mp,encoding='utf-8').read().splitlines()[1:]:
@@ -445,12 +454,20 @@ LINES=os.environ.get('GM_LINES','build/lines.tsv')
 if os.path.exists(LINES):
     import hook_data_order as DO
     import hook_data_match as DM
+    import hook_joint_match as JM
+    IM={}; ip=os.path.join(os.path.dirname(OUT) or '.','init_map.tsv')
+    if os.path.exists(ip):
+        for l in open(ip,encoding='utf-8').read().splitlines()[1:]: c=l.split('\t'); IM[c[0]]=int(c[1],16)
     ORD=DO.Order(DO.groups(LIB,LINES),PAIRS,LSIG,OSIG)
     for turn in range(6):       # elimination and declaration order feed each other
         got=DO.run(ORD,K,taken,badvalue)
         for step in (0,1):
             M5.update(got); K.update({n:t[0] for n,t in got.items()}); taken|={t[0] for t in got.values()}
             if not step: got=DM.run(ORD,PAIRS,LSIG,OSIG,K,taken,badvalue)
+        if got: continue
+        got=JM.run(PAIRS,LSIG,OSIG,dict(IM,**K),badvalue,IM)   # hook_joint_match.py: all users of a variable at once
+        got={n:t for n,t in got.items() if n not in IM}
+        M5.update(got); K.update({n:t[0] for n,t in got.items()}); taken|={t[0] for t in got.values()}
         if not got: break
 # A hand-placed symbol keeps its hand-placed address, and one address goes to one symbol:
 # the bind step drops every symbol of a shared address, so a weak wrong vote would unbind

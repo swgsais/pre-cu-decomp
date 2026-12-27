@@ -49,3 +49,183 @@ va	name	evidence
 0x00527420		virtual slot order only, read against the disassembly
 0x011FC450		virtual slot order only, read against the disassembly
 0x006DDD70		virtual slot order only, read against the disassembly
+0x0140A8D0	DynamicVariable::operator=	2026-12-27 both copy +0, the text at +4 and +0x10; the original has the text copy inline
+0x00554240	ClientObject::ClientObject	2026-12-27 each member it reaches that has no original of its own uses the same offsets as the copy the original has inline here
+0x00579530	ZoneMapObject::addDynamic	2026-12-27 each member it reaches that has no original of its own uses the same offsets as the copy the original has inline here
+0x006E5AA0	CellObjectNamespace::createLight	2026-12-27 each member it reaches that has no original of its own uses the same offsets as the copy the original has inline here
+0x0086E6B0	BlueprintTextureRendererTemplate::fetchSharedTextureRenderer	2026-12-27 each member it reaches that has no original of its own uses the same offsets as the copy the original has inline here
+0x009CC310	CuiSettingsNamespace::load_0003	2026-12-27 each member it reaches that has no original of its own uses the same offsets as the copy the original has inline here
+0x00A50050	CuiWidget3dObjectListViewer::SetProperty	2026-12-27 each member it reaches that has no original of its own uses the same offsets as the copy the original has inline here
+0x00AEFD40	ChatPersistentMessageToClient::ChatPersistentMessageToClient	2026-12-27 each member it reaches that has no original of its own uses the same offsets as the copy the original has inline here
+0x00AEFF70	ChatPersistentMessageToClient::ChatPersistentMessageToClient	2026-12-27 each member it reaches that has no original of its own uses the same offsets as the copy the original has inline here
+0x00B16E80	MessageQueueMissionDetailsResponse::set	2026-12-27 each member it reaches that has no original of its own uses the same offsets as the copy the original has inline here
+0x00B64550	TerrainGenerator::Layer::addLayer	2026-12-27 each member it reaches that has no original of its own uses the same offsets as the copy the original has inline here
+0x00B65130	TerrainGenerator::addLayer	2026-12-27 each member it reaches that has no original of its own uses the same offsets as the copy the original has inline here
+0x00B65C50	TerrainGenerator::load	2026-12-27 each member it reaches that has no original of its own uses the same offsets as the copy the original has inline here
+0x00B65CC0	TerrainGenerator::load_0000	2026-12-27 each member it reaches that has no original of its own uses the same offsets as the copy the original has inline here
+0x00D86380	SwgCuiTicketPurchase::processMessage	2026-12-27 each member it reaches that has no original of its own uses the same offsets as the copy the original has inline here
+0x00E40E40	SwgCuiHudWindowManager::receiveMessage	2026-12-27 each member it reaches that has no original of its own uses the same offsets as the copy the original has inline here
+0x00FAC810	SwgCuiPermissionList::setData	2026-12-27 each member it reaches that has no original of its own uses the same offsets as the copy the original has inline here
+0x010F1360	UICanvas::RestoreState	2026-12-27 each member it reaches that has no original of its own uses the same offsets as the copy the original has inline here
+0x010F15E0	UICanvas::PopState	2026-12-27 each member it reaches that has no original of its own uses the same offsets as the copy the original has inline here
+0x0112BED0	UIPopupMenu::spawnSubMenu	2026-12-27 each member it reaches that has no original of its own uses the same offsets as the copy the original has inline here
+0x01144D50	UITableModel::performSortOnColumn	2026-12-27 each member it reaches that has no original of its own uses the same offsets as the copy the original has inline here
+0x01220040	SharedImageDesignerManager::startSession	2026-12-27 each member it reaches that has no original of its own uses the same offsets as the copy the original has inline here
+0x01220200	SharedImageDesignerManager::updateSession	2026-12-27 each member it reaches that has no original of its own uses the same offsets as the copy the original has inline here
+0x012203B0	SharedImageDesignerManager::getSession	2026-12-27 each member it reaches that has no original of its own uses the same offsets as the copy the original has inline here
+0x01220770	SharedImageDesignerManager::getTimeRemaining	2026-12-27 each member it reaches that has no original of its own uses the same offsets as the copy the original has inline here
+0x01220A40	SharedImageDesignerManager::isSessionValid	2026-12-27 each member it reaches that has no original of its own uses the same offsets as the copy the original has inline here
+0x012C1070	UdpManager::~UdpManager	2026-12-27 each member it reaches that has no original of its own uses the same offsets as the copy the original has inline here
+0x012C1660	UdpManager::GiveTime	2026-12-27 each member it reaches that has no original of its own uses the same offsets as the copy the original has inline here
+0x012C1CA0	UdpManager::ActualReceive	2026-12-27 each member it reaches that has no original of its own uses the same offsets as the copy the original has inline here
+0x012C2190	UdpManager::ProcessRawPacket	2026-12-27 each member it reaches that has no original of its own uses the same offsets as the copy the original has inline here
+0x012C49E0	UdpConnection::FlushChannels	2026-12-27 each member it reaches that has no original of its own uses the same offsets as the copy the original has inline here
+0x0041A5F0	Sound2d::setupFadeIn	side by side: same members in the same order; the differing offsets are string/vector end pointers or bitfield bytes the compilers address differently
+0x005FE580	FireSetupActionTemplate::update	side by side: same members in the same order; the differing offsets are string/vector end pointers or bitfield bytes the compilers address differently
+0x006155B0	ShipObjectDestruction::alter	side by side: same members in the same order; the differing offsets are string/vector end pointers or bitfield bytes the compilers address differently
+0x0067C8B0	GroupObject::getShipFromMember	side by side: same members in the same order; the differing offsets are string/vector end pointers or bitfield bytes the compilers address differently
+0x0067C900	GroupObject::getShipFormationSlotFromMember	side by side: same members in the same order; the differing offsets are string/vector end pointers or bitfield bytes the compilers address differently
+0x007F6F80	EditableMovementAnimationAction::getLogicalAnimationName	side by side: same members in the same order; the differing offsets are string/vector end pointers or bitfield bytes the compilers address differently
+0x007F6FC0	EditableMovementAnimationAction::shouldHideHeldItem	side by side: same members in the same order; the differing offsets are string/vector end pointers or bitfield bytes the compilers address differently
+0x007F7000	EditableMovementAnimationAction::shouldApplyAnimationAsAdd	side by side: same members in the same order; the differing offsets are string/vector end pointers or bitfield bytes the compilers address differently
+0x00A53AB0	CuiWidget3dObjectListViewer::setCameraLookAtBone	side by side: same members in the same order; the differing offsets are string/vector end pointers or bitfield bytes the compilers address differently
+0x00B33B70	CustomizationData::saveToByteVector	side by side: same members in the same order; the differing offsets are string/vector end pointers or bitfield bytes the compilers address differently
+0x00B5BE60	TerrainObject::getHeight	side by side: same members in the same order; the differing offsets are string/vector end pointers or bitfield bytes the compilers address differently
+0x00B5D4A0	ProceduralTerrainAppearance::Chunk::findSurface	side by side: same members in the same order; the differing offsets are string/vector end pointers or bitfield bytes the compilers address differently
+0x00BEC780	SwgCuiAvatarCreation::performActivate	side by side: same members in the same order; the differing offsets are string/vector end pointers or bitfield bytes the compilers address differently
+0x00772C40	ShaderPrimitiveSorter::Phase::pushCell	side by side: same members in the same order; the differing offsets are string/vector end pointers or bitfield bytes the compilers address differently
+0x012408E0	Nebula::setAmbientSound	side by side: same members in the same order; the differing offsets are string/vector end pointers or bitfield bytes the compilers address differently
+0x01261680	CollisionProperty::blocksInteraction	side by side: same members in the same order; the differing offsets are string/vector end pointers or bitfield bytes the compilers address differently
+0x01263880	Footprint::snapObjectToTerrain	side by side: same members in the same order; the differing offsets are string/vector end pointers or bitfield bytes the compilers address differently
+0x0096E0C0	ObjectMenuRequestData::operator=	side by side: same members in the same order; the differing offsets are string/vector end pointers or bitfield bytes the compilers address differently
+0x006600E0	PlayerObject::endBaselines	side by side: same members in the same order; the differing offsets are string/vector end pointers or bitfield bytes the compilers address differently
+0x0085D120	CelestialAppearance::LocalShaderPrimitive::prepareToDraw	side by side: same members in the same order; the differing offsets are string/vector end pointers or bitfield bytes the compilers address differently
+0x0114DF40	UIComboBox::UIComboBox	side by side: same members in the same order; the differing offsets are string/vector end pointers or bitfield bytes the compilers address differently
+0x0113BB00	UIVolumePage::SetProperty	side by side: same members in the same order; the differing offsets are string/vector end pointers or bitfield bytes the compilers address differently
+0x0116EBC0	UIEffector::GetProperty	side by side: same members in the same order; the differing offsets are string/vector end pointers or bitfield bytes the compilers address differently
+0x01155F90	UITreeView::ScrollToRow	side by side: same members in the same order; the differing offsets are string/vector end pointers or bitfield bytes the compilers address differently
+0x013EA2C0	MultiShape::MultiShape	side by side: same members in the same order; the differing offsets are string/vector end pointers or bitfield bytes the compilers address differently
+0x013FB670	VectorParam::cleanSingleParam	side by side: same members in the same order; the differing offsets are string/vector end pointers or bitfield bytes the compilers address differently
+0x0064EFD0	LightsaberAppearance::LightsaberAppearance	side by side: same members in the same order; the differing offsets are string/vector end pointers or bitfield bytes the compilers address differently
+0x0120A860	PlayerCreationManagerNamespace::ProfessionInfo::load	side by side: same members in the same order; the differing offsets are string/vector end pointers or bitfield bytes the compilers address differently
+0x0125F520	BoxExtent::loadBox	side by side: same members in the same order; the differing offsets are string/vector end pointers or bitfield bytes the compilers address differently
+0x0060F9C0	ClientWeaponObjectTemplate::postLoad	side by side: same members in the same order; the differing offsets are string/vector end pointers or bitfield bytes the compilers address differently
+0x006FD080	DestructionSequence::load	side by side: same members in the same order; the differing offsets are string/vector end pointers or bitfield bytes the compilers address differently
+0x00B15980	MessageQueueMissionListResponse::set	side by side: same members in the same order; the differing offsets are string/vector end pointers or bitfield bytes the compilers address differently
+0x00B92300	DataTableColumnType::mangleValue	side by side: same members in the same order; the differing offsets are string/vector end pointers or bitfield bytes the compilers address differently
+0x00ACE410	AddMapLocationMessage::AddMapLocationMessage	side by side: same members in the same order; the differing offsets are string/vector end pointers or bitfield bytes the compilers address differently
+0x00556000	ClientObject::updateLocalizedName	side by side: same members in the same order; the differing offsets are string/vector end pointers or bitfield bytes the compilers address differently
+0x00942980	CuiModifierManagerNamespace::ModifierNode::~ModifierNode	side by side: same members in the same order; the differing offsets are string/vector end pointers or bitfield bytes the compilers address differently
+0x00C894B0	SwgCuiLocations::OnButtonPressed	side by side: same members in the same order; the differing offsets are string/vector end pointers or bitfield bytes the compilers address differently
+0x00D83C40	SwgCuiTicketPurchase::SwgCuiTicketPurchase	side by side: same members in the same order; the differing offsets are string/vector end pointers or bitfield bytes the compilers address differently
+0x00D85160	SwgCuiTicketPurchase::setData	side by side: same members in the same order; the differing offsets are string/vector end pointers or bitfield bytes the compilers address differently
+0x00DB0320	SwgCuiImageDesignerRecipient::SwgCuiImageDesignerRecipient	side by side: same members in the same order; the differing offsets are string/vector end pointers or bitfield bytes the compilers address differently
+0x00DB4A70	SwgCuiQuestJournal::updateQuestTree	side by side: same members in the same order; the differing offsets are string/vector end pointers or bitfield bytes the compilers address differently
+0x00DD3F00	SwgCuiSpaceZoneMap::setSceneId	side by side: same members in the same order; the differing offsets are string/vector end pointers or bitfield bytes the compilers address differently
+0x00DDA3C0	SwgCuiWeaponGroupAssignment::updateWeaponDescriptions	side by side: same members in the same order; the differing offsets are string/vector end pointers or bitfield bytes the compilers address differently
+0x00DFF910	SwgCuiSpaceGroupLaunch::~SwgCuiSpaceGroupLaunch	side by side: same members in the same order; the differing offsets are string/vector end pointers or bitfield bytes the compilers address differently
+0x00E15510	SwgCuiHarassmentReport::onVerifyPlayerNameResponse	side by side: same members in the same order; the differing offsets are string/vector end pointers or bitfield bytes the compilers address differently
+0x00E15830	SwgCuiHarassmentReport::verifyName	side by side: same members in the same order; the differing offsets are string/vector end pointers or bitfield bytes the compilers address differently
+0x00BEC120	SwgCuiAvatarCreation::SwgCuiAvatarCreation	side by side: same members in the same order; the differing offsets are string/vector end pointers or bitfield bytes the compilers address differently
+0x00EDFA00	SwgCuiSpaceGroup::SwgCuiSpaceGroup	side by side: same members in the same order; the differing offsets are string/vector end pointers or bitfield bytes the compilers address differently
+0x00F9F290	SwgCuiCharacterSheet::SwgCuiCharacterSheet	side by side: same members in the same order; the differing offsets are string/vector end pointers or bitfield bytes the compilers address differently
+0x010F9DE0	UILoader::~UILoader	side by side: same members in the same order; the differing offsets are string/vector end pointers or bitfield bytes the compilers address differently
+0x01106640	UIWidget::SetLocalTooltip	side by side: same members in the same order; the differing offsets are string/vector end pointers or bitfield bytes the compilers address differently
+0x011150C0	UIButton::SetLocalText	side by side: same members in the same order; the differing offsets are string/vector end pointers or bitfield bytes the compilers address differently
+0x011664F0	UILoaderToken::CreateFromXML	side by side: same members in the same order; the differing offsets are string/vector end pointers or bitfield bytes the compilers address differently
+0x0102C070	SwgCuiChatWindow::ChannelId::setName	side by side: same members in the same order; the differing offsets are string/vector end pointers or bitfield bytes the compilers address differently
+0x01255A60	MatchMakingCharacterPreferenceId::operator=	side by side: same members in the same order; the differing offsets are string/vector end pointers or bitfield bytes the compilers address differently
+0x012AE9F0	SkillObject::SkillData::~SkillData	side by side: same members in the same order; the differing offsets are string/vector end pointers or bitfield bytes the compilers address differently
+0x013A73B0	CuiColorPicker::CuiColorPicker	side by side: same members in the same order; the differing offsets are string/vector end pointers or bitfield bytes the compilers address differently
+0x013CC640	CuiAvatarCreationEmotes::EmoteGroup::~EmoteGroup	side by side: same members in the same order; the differing offsets are string/vector end pointers or bitfield bytes the compilers address differently
+0x013EF100	ClientMfdStatusUpdateMessage::setSceneName	side by side: same members in the same order; the differing offsets are string/vector end pointers or bitfield bytes the compilers address differently
+0x013F7070	SearchKnowledgeBaseMessage::SearchKnowledgeBaseMessage	side by side: same members in the same order; the differing offsets are string/vector end pointers or bitfield bytes the compilers address differently
+0x0124D700	SuiPageData::get	side by side: same members in the same order; the differing offsets are string/vector end pointers or bitfield bytes the compilers address differently
+0x0124EC60	SuiCommand::initSetProperty	side by side: same members in the same order; the differing offsets are string/vector end pointers or bitfield bytes the compilers address differently
+0x0124EE80	SuiCommand::initAddDataItem	side by side: same members in the same order; the differing offsets are string/vector end pointers or bitfield bytes the compilers address differently
+0x0124F0A0	SuiCommand::initAddDataSourceContainer	side by side: same members in the same order; the differing offsets are string/vector end pointers or bitfield bytes the compilers address differently
+0x011408F0	UITable::updateColumnWidths	side by side: same members in the same order; the differing offsets are string/vector end pointers or bitfield bytes the compilers address differently
+0x00ADB570	Archive::AutoVariable<Archive::ByteStream>::pack	side by side: same members in the same order; the differing offsets are string/vector end pointers or bitfield bytes the compilers address differently
+0x00849350	ClientProceduralTerrainAppearance::ClientProceduralTerrainAppearance	side by side: same members in the same order; the differing offsets are string/vector end pointers or bitfield bytes the compilers address differently
+0x008505D0	EnvironmentBlock::EnvironmentBlock	side by side: same members in the same order; the differing offsets are string/vector end pointers or bitfield bytes the compilers address differently
+0x00538270	ShipObject::~ShipObject	side by side: same members in the same order; the differing offsets are string/vector end pointers or bitfield bytes the compilers address differently
+0x00580CE0	CockpitCamera::setActive	side by side: same members in the same order; the differing offsets are string/vector end pointers or bitfield bytes the compilers address differently
+0x01117170	UIButton::SetPressedStateSticky	side by side: same members in the same order; the differing offsets are string/vector end pointers or bitfield bytes the compilers address differently
+0x01117190	UIButton::SetIsAllMouseButtons	side by side: same members in the same order; the differing offsets are string/vector end pointers or bitfield bytes the compilers address differently
+0x011171D0	UIButton::SetIsToggleDown	side by side: same members in the same order; the differing offsets are string/vector end pointers or bitfield bytes the compilers address differently
+0x01117210	UIButton::SetIsPopupEatPress	side by side: same members in the same order; the differing offsets are string/vector end pointers or bitfield bytes the compilers address differently
+0x011175A0	UIButton::SetAutoPressByDrag	side by side: same members in the same order; the differing offsets are string/vector end pointers or bitfield bytes the compilers address differently
+0x01124160	UITextbox::SetIMEEnabled	side by side: same members in the same order; the differing offsets are string/vector end pointers or bitfield bytes the compilers address differently
+0x01124640	UITextbox::SetKeyClickOn	side by side: same members in the same order; the differing offsets are string/vector end pointers or bitfield bytes the compilers address differently
+0x004195D0	Sound2d::isDeletable	side by side: same virtual calls; only the order the compiler evaluates arguments or places blocks differs
+0x006B8AE0	DraftSchematicInfo::setResourceWeights	side by side: same virtual calls; only the order the compiler evaluates arguments or places blocks differs
+0x00BCE960	SwgCuiStatusGround::update	side by side: same virtual calls; only the order the compiler evaluates arguments or places blocks differs
+0x00E55370	SwgCuiAvatarCustomizationBase::setGroup	side by side: same virtual calls; only the order the compiler evaluates arguments or places blocks differs
+0x01028ED0	SwgCuiCommandParserUINamespace::showObjectAndChildren	side by side: same virtual calls; only the order the compiler evaluates arguments or places blocks differs
+0x0119F6B0	ShipComponentDescriptor::addShipComponentDescriptor	side by side: same virtual calls; only the order the compiler evaluates arguments or places blocks differs
+0x00951DF0	CuiUtils::FormatDate	side by side: same calls; the check does not follow calls the original inlined
+0x01214250	CustomizationManager::MorphParameter::MorphParameter	side by side: same calls; the check does not follow calls the original inlined
+0x01281530	SpatialDatabase::queryCloseStatics	side by side: same calls; the check does not follow calls the original inlined
+0x012C3180	UdpConnection::InternalSend	side by side: same calls; the check does not follow calls the original inlined
+0x013FB520	VectorParam::~VectorParam	side by side: same calls; the check does not follow calls the original inlined
+0x013FBC20	StringIdParam::~StringIdParam	side by side: same calls; the check does not follow calls the original inlined
+0x013FD830	DynamicVariableParam::~DynamicVariableParam	side by side: same calls; the check does not follow calls the original inlined
+0x0085EBE0	ClientProceduralTerrainAppearance::initializeLevelOfDetail	side by side: same body; the listed helper is inlined in the original with the same members
+0x00A49440	CuiInventoryState::setInventoryState	side by side: same body; the listed helper is inlined in the original with the same members
+0x00A49840	CuiInventoryState::getInventoryState	side by side: same body; the listed helper is inlined in the original with the same members
+0x01110090	UIText::ProcessMessage	side by side: same body; the listed helper is inlined in the original with the same members
+0x00439E80	Archive::AutoDeltaVariable<_STL::basic_string<char,_STL::char_traits<char>,_STL::allocator<char>>>::set	template read in 0x0043C950/0x0043D820: same members; container internals are inlined on one side
+0x0043ABF0	Archive::AutoDeltaVector<int,CreatureObject>::insert	template read in 0x0043C950/0x0043D820: same members; container internals are inlined on one side
+0x0043BC30	Archive::AutoDeltaVector<int,Archive::DefaultObjectType>::insert	template read in 0x0043C950/0x0043D820: same members; container internals are inlined on one side
+0x0043C950	Archive::AutoDeltaVariableCallback<_STL::basic_string<char,_STL::char_traits<char>,_STL::allocator<char>>,CreatureObject::Callbacks::DefaultCallback<CreatureObject::Messages::AnimationMoodChanged,_STL::basic_string<char,_STL::char_traits<char>,_STL::allocator<char>>>,CreatureObject>::unpack	template read in 0x0043C950/0x0043D820: same members; container internals are inlined on one side
+0x0043CB90	Archive::AutoDeltaVariableCallback<_STL::basic_string<char,_STL::char_traits<char>,_STL::allocator<char>>,CreatureObject::Callbacks::DefaultCallback<CreatureObject::Messages::AnimationMoodChanged,_STL::basic_string<char,_STL::char_traits<char>,_STL::allocator<char>>>,CreatureObject>::unpackDelta	template read in 0x0043C950/0x0043D820: same members; container internals are inlined on one side
+0x0043D560	Archive::AutoDeltaSet<SkillObject const*,CreatureObject>::clear	template read in 0x0043C950/0x0043D820: same members; container internals are inlined on one side
+0x0043D820	Archive::AutoDeltaSet<SkillObject const*,CreatureObject>::unpack	template read in 0x0043C950/0x0043D820: same members; container internals are inlined on one side
+0x0043D9A0	Archive::AutoDeltaSet<SkillObject const*,CreatureObject>::unpackDelta	template read in 0x0043C950/0x0043D820: same members; container internals are inlined on one side
+0x004412A0	Archive::AutoDeltaVector<WearableEntry,CreatureObject>::set	template read in 0x0043C950/0x0043D820: same members; container internals are inlined on one side
+0x00442080	Archive::AutoDeltaVariableCallback<_STL::basic_string<char,_STL::char_traits<char>,_STL::allocator<char>>,CreatureObject::Callbacks::DefaultCallback<CreatureObject::Messages::AlternateAppearanceSharedObjectTemplateNameChanged,_STL::basic_string<char,_STL::char_traits<char>,_STL::allocator<char>>>,CreatureObject>::unpack	template read in 0x0043C950/0x0043D820: same members; container internals are inlined on one side
+0x004421E0	Archive::AutoDeltaVariableCallback<_STL::basic_string<char,_STL::char_traits<char>,_STL::allocator<char>>,CreatureObject::Callbacks::DefaultCallback<CreatureObject::Messages::AlternateAppearanceSharedObjectTemplateNameChanged,_STL::basic_string<char,_STL::char_traits<char>,_STL::allocator<char>>>,CreatureObject>::unpackDelta	template read in 0x0043C950/0x0043D820: same members; container internals are inlined on one side
+0x00528FA0	Archive::AutoDeltaVariableCallback<_STL::basic_string<char,_STL::char_traits<char>,_STL::allocator<char>>,ClientWaypointObject::Callbacks::DefaultCallback<_STL::basic_string<char,_STL::char_traits<char>,_STL::allocator<char>>,ClientWaypointObject::Callbacks::Dummy>,ClientWaypointObject>::unpack	template read in 0x0043C950/0x0043D820: same members; container internals are inlined on one side
+0x00529100	Archive::AutoDeltaVariableCallback<_STL::basic_string<char,_STL::char_traits<char>,_STL::allocator<char>>,ClientWaypointObject::Callbacks::DefaultCallback<_STL::basic_string<char,_STL::char_traits<char>,_STL::allocator<char>>,ClientWaypointObject::Callbacks::Dummy>,ClientWaypointObject>::unpackDelta	template read in 0x0043C950/0x0043D820: same members; container internals are inlined on one side
+0x00529450	Archive::AutoDeltaVariableCallback<_STL::basic_string<char,_STL::char_traits<char>,_STL::allocator<char>>,ClientWaypointObject::Callbacks::DefaultCallback<_STL::basic_string<char,_STL::char_traits<char>,_STL::allocator<char>>,ClientWaypointObject::Callbacks::ColorChangeDummy>,ClientWaypointObject>::unpack	template read in 0x0043C950/0x0043D820: same members; container internals are inlined on one side
+0x005295B0	Archive::AutoDeltaVariableCallback<_STL::basic_string<char,_STL::char_traits<char>,_STL::allocator<char>>,ClientWaypointObject::Callbacks::DefaultCallback<_STL::basic_string<char,_STL::char_traits<char>,_STL::allocator<char>>,ClientWaypointObject::Callbacks::ColorChangeDummy>,ClientWaypointObject>::unpackDelta	template read in 0x0043C950/0x0043D820: same members; container internals are inlined on one side
+0x00641030	Archive::AutoDeltaVariableCallback<_STL::basic_string<char,_STL::char_traits<char>,_STL::allocator<char>>,TangibleObject::Callbacks::DefaultCallback<TangibleObject::Messages::AppearanceData,_STL::basic_string<char,_STL::char_traits<char>,_STL::allocator<char>>>,TangibleObject>::unpack	template read in 0x0043C950/0x0043D820: same members; container internals are inlined on one side
+0x00641D20	Archive::AutoDeltaVector<CachedNetworkId,Archive::DefaultObjectType>::set	template read in 0x0043C950/0x0043D820: same members; container internals are inlined on one side
+0x00642C70	Archive::AutoDeltaSet<int,Archive::DefaultObjectType>::clear	template read in 0x0043C950/0x0043D820: same members; container internals are inlined on one side
+0x0067F620	Archive::AutoDeltaVector<_STL::pair<NetworkId,int>,GroupObject>::set	template read in 0x0043C950/0x0043D820: same members; container internals are inlined on one side
+0x00703BA0	Archive::AutoDeltaVariableCallback<_STL::basic_string<char,_STL::char_traits<char>,_STL::allocator<char>>,ManufactureSchematicObject::Callbacks::AppearanceCallback<_STL::basic_string<char,_STL::char_traits<char>,_STL::allocator<char>>>,ManufactureSchematicObject>::unpack	template read in 0x0043C950/0x0043D820: same members; container internals are inlined on one side
+0x00703D00	Archive::AutoDeltaVariableCallback<_STL::basic_string<char,_STL::char_traits<char>,_STL::allocator<char>>,ManufactureSchematicObject::Callbacks::AppearanceCallback<_STL::basic_string<char,_STL::char_traits<char>,_STL::allocator<char>>>,ManufactureSchematicObject>::unpackDelta	template read in 0x0043C950/0x0043D820: same members; container internals are inlined on one side
+0x00704090	Archive::AutoDeltaVariableCallback<_STL::basic_string<char,_STL::char_traits<char>,_STL::allocator<char>>,ManufactureSchematicObject::Callbacks::AppearanceDataCallback<_STL::basic_string<char,_STL::char_traits<char>,_STL::allocator<char>>>,ManufactureSchematicObject>::unpack	template read in 0x0043C950/0x0043D820: same members; container internals are inlined on one side
+0x007041F0	Archive::AutoDeltaVariableCallback<_STL::basic_string<char,_STL::char_traits<char>,_STL::allocator<char>>,ManufactureSchematicObject::Callbacks::AppearanceDataCallback<_STL::basic_string<char,_STL::char_traits<char>,_STL::allocator<char>>>,ManufactureSchematicObject>::unpackDelta	template read in 0x0043C950/0x0043D820: same members; container internals are inlined on one side
+0x00726F30	Archive::AutoDeltaVector<NetworkId,ClientInstallationSynchronizedUi>::set	template read in 0x0043C950/0x0043D820: same members; container internals are inlined on one side
+0x0072A370	Archive::AutoDeltaVector<_STL::pair<NetworkId,float>,Archive::DefaultObjectType>::set	template read in 0x0043C950/0x0043D820: same members; container internals are inlined on one side
+0x00A47240	Archive::AutoDeltaVariable<SuiPageData>::set	template read in 0x0043C950/0x0043D820: same members; container internals are inlined on one side
+0x009D2800	CuiDragInfo::setWidget	side by side: the offsets past the class belong to other objects it reaches or to members the original writes as a block
+0x00A46FB0	Archive::AutoDeltaVariable<SuiPageData>::clearDelta	side by side: the offsets past the class belong to other objects it reaches or to members the original writes as a block
+0x00A66EF0	CuiPopupHelpData::CuiPopupHelpData	side by side: the offsets past the class belong to other objects it reaches or to members the original writes as a block
+0x00A67010	CuiPopupHelpData::CuiPopupHelpData	side by side: the offsets past the class belong to other objects it reaches or to members the original writes as a block
+0x00AC1700	SystemAllocation::SystemAllocation	side by side: the offsets past the class belong to other objects it reaches or to members the original writes as a block
+0x00AD7EB0	RequestWatchPathMap::RequestWatchPathMap	side by side: the offsets past the class belong to other objects it reaches or to members the original writes as a block
+0x00AD7FE0	RequestWatchPathMap::RequestWatchPathMap	side by side: the offsets past the class belong to other objects it reaches or to members the original writes as a block
+0x00B0FC20	DroidCommandProgrammingMessage::operator=	side by side: the offsets past the class belong to other objects it reaches or to members the original writes as a block
+0x00520B00	Archive::AutoVariable<_STL::pair<NetworkId,_STL::pair<_STL::basic_string<unsigned short,_STL::char_traits<unsigned short>,_STL::allocator<unsigned short>>,unsigned long>>>::pack	side by side: the offsets past the class belong to other objects it reaches or to members the original writes as a block
+0x00520B40	Archive::AutoVariable<_STL::pair<NetworkId,_STL::pair<_STL::basic_string<unsigned short,_STL::char_traits<unsigned short>,_STL::allocator<unsigned short>>,unsigned long>>>::unpack	side by side: the offsets past the class belong to other objects it reaches or to members the original writes as a block
+0x00520D90	Archive::AutoVariable<_STL::pair<NetworkId,bool>>::pack	side by side: the offsets past the class belong to other objects it reaches or to members the original writes as a block
+0x00520DC0	Archive::AutoVariable<_STL::pair<NetworkId,bool>>::unpack	side by side: the offsets past the class belong to other objects it reaches or to members the original writes as a block
+0x01119830	UIImage::Render	side by side: the offsets past the class belong to other objects it reaches or to members the original writes as a block
+0x012A5600	CompositeExtent::transform	side by side: the offsets past the class belong to other objects it reaches or to members the original writes as a block
+0x012A5660	CompositeExtent::getBoundingBox	side by side: the offsets past the class belong to other objects it reaches or to members the original writes as a block
+0x012A56B0	CompositeExtent::updateBounds	side by side: the offsets past the class belong to other objects it reaches or to members the original writes as a block
+0x00A88B20	ZlibCompressor::compress	the extra text comes from the library headers of our toolchain, not from the function
+0x00A88BE0	ZlibCompressor::expand	the extra text comes from the library headers of our toolchain, not from the function
+0x012CE800	ToolBugReportingNamespace::getMinidump	the extra text comes from the library headers of our toolchain, not from the function
+0x012CEA10	ToolBugReportingNamespace::getBacktrace	the extra text comes from the library headers of our toolchain, not from the function
+0x012CEC30	ToolBugReportingNamespace::getBody	the extra text comes from the library headers of our toolchain, not from the function
+0x012CF050	ToolBugReportingNamespace::getCode	the extra text comes from the library headers of our toolchain, not from the function
+0x012CF440	ToolBugReporting::sendCrashReport	the extra text comes from the library headers of our toolchain, not from the function
+0x012CFAB0	ToolBugReporting::clearCrashReport	the extra text comes from the library headers of our toolchain, not from the function
+0x0059A910	SlotCustomizationVariable::setValue	side by side: same result; only the instruction form of the small body differs
+0x00B8D850	FuncPtrThreadZero::run	side by side: same result; only the instruction form of the small body differs
+0x00D7C090	SwgCuiResourceExtraction::updateResourceList	side by side: same result; only the instruction form of the small body differs
+0x012BE530	TcpClient::getRemotePort	side by side: same result; only the instruction form of the small body differs
+0x0051BD10	GroundScene::receiveMessage	side by side: every message block has the same calls; handleEndBaselines is inlined in the rebuilt copy

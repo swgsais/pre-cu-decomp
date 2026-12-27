@@ -5,7 +5,7 @@ usage: hook_bind_list.py <swgrecomp.map> <out> [bound-symbols-out]   (run from t
   <out>  lines "dll-rva size original-va": the file to name in SWGRECOMP_BIND
   [bound-symbols-out]  symbol names, for the fifth argument of hook_safety.py
 Reads data/recomp/global_map.tsv (hook_global_map.py), data/recomp/global_manual.tsv,
-data/recomp/init_map.tsv (hook_init_map.py) and
+data/recomp/init_map.tsv (hook_init_map.py), data/recomp/text_map.tsv (hook_text_map.py) and
 data/recomp/vtable_map.tsv (hook_vtable_map.py) and
 data/recomp/type_map.tsv (hook_type_map.py). A mapped
 row is used only when no other row claims the same address and no strong vote disagrees. The size
@@ -24,6 +24,11 @@ for l in open('data/recomp/global_manual.tsv').read().splitlines()[1:]:
 if os.path.exists('data/recomp/init_map.tsv'):   # hook_init_map.py: constants placed by the text they hash
     for l in open('data/recomp/init_map.tsv').read().splitlines()[1:]:
         c=l.split('\t'); G.setdefault(c[0],int(c[1],16)); MAN.add(c[0])
+TXT=set()
+if os.path.exists('data/recomp/text_map.tsv'):   # hook_text_map.py: strings and StringIds placed by their text
+    for l in open('data/recomp/text_map.tsv',encoding='utf-8').read().splitlines()[1:]:
+        c=l.split('\t')
+        if c[0] not in MAN: G[c[0]]=int(c[1],16); MAN.add(c[0]); TXT.add(c[0])
 VT=set()
 if os.path.exists('data/recomp/vtable_map.tsv'):
     for l in open('data/recomp/vtable_map.tsv').read().splitlines()[1:]:
@@ -68,6 +73,7 @@ for i in range(len(rows)-1):
     if v0<v1<v0+z0 and (v0+z0<=v1+12 or PTR.search(s0)) and s0 not in VT: rows[i]=(v0,v1-v0,a,s0)
 for (v0,z0,_,s0),(v1,_,_,s1) in zip(rows,rows[1:]):
     if GUARD.match(s0): z0=1
+    if v0==v1 and (s0==s1 or s0 in TXT and s1 in TXT): continue   # copies of a header constant, or equal texts
     if v1<v0+z0 and s0 not in VT and s1 not in VT:
         # two symbols on overlapping original bytes: a symbol placed by hand wins, else trust neither
         if (s0 in MAN)!=(s1 in MAN): drop.add(s1 if s0 in MAN else s0)

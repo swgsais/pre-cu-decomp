@@ -33,7 +33,7 @@ with open(out,'w') as f, open(out+'.rt','w') as g:
         import csv
         R={}
         for r in csv.DictReader(open('symbols/functions.csv',encoding='utf-8')):
-            if r['area']=='crt' or r['name']=='snprintf': R.setdefault(r['name'],[]).append(r['va'])
+            if r['area']=='crt' or r['name']=='snprintf' or re.match(r'lib-signature:(libxml2|zlib)',r['evidence']): R.setdefault(r['name'],[]).append(r['va'])
         S={s:a for a,ss in A.items() for s in ss}
         for l in open('data/recomp/crt_bind.tsv'):
             c=l.split()

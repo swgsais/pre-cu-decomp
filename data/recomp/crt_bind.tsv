@@ -32,3 +32,19 @@ _snprintf	_snprintf
 _sscanf	sscanf
 _snprintf	snprintf
 _printf	printf
+# libxml2 and zlib, linked into the original: recomp/hooks/external_symbols.cpp
+_deflate	deflate
+_deflateEnd	deflateEnd
+_deflateInit_	deflateInit_
+_inflate	inflate
+_inflateEnd	inflateEnd
+_inflateInit_	inflateInit_
+_xmlAddChild	xmlAddChild
+_xmlCleanupParser	xmlCleanupParser
+_xmlDocGetRootElement	xmlDocGetRootElement
+_xmlFreeDoc	xmlFreeDoc
+_xmlMemSetup	xmlMemSetup
+_xmlNewNode	xmlNewNode
+_xmlNewProp	xmlNewProp
+_xmlNewText	xmlNewText
+_xmlParseMemory	xmlParseMemory

@@ -1,7 +1,4 @@
 va	name	failed_checks
-0x0067C900	GroupObject::getShipFormationSlotFromMember	field
-0x00B5D4A0	ProceduralTerrainAppearance::Chunk::findSurface	field
-0x01261680	CollisionProperty::blocksInteraction	field
 0x0127A380	FloorTri::getEdgeType	arguments
 0x011F2D20	HyperspaceManager::HyperspaceLocation::HyperspaceLocation	arguments
 0x0089A400	CuiLoginManager::connectToCluster	gate
@@ -30,17 +27,6 @@ va	name	failed_checks
 0x007C8A80	SkeletalAppearance2::getSphere	gate
 0x007CA490	SkeletalAppearance2::clearAllTransformModifiers	gate
 0x007CAB70	SkeletalAppearance2::areAllMeshGeneratorsReadyForDetailLevel	gate
-0x00439E80	Archive::AutoDeltaVariable<_STL::basic_string<char,_STL::char_traits<char>,_STL::allocator<char>>>::set	field
-0x0043ABF0	Archive::AutoDeltaVector<int,CreatureObject>::insert	field
-0x0043BC30	Archive::AutoDeltaVector<int,Archive::DefaultObjectType>::insert	field
-0x0043D560	Archive::AutoDeltaSet<SkillObject const*,CreatureObject>::clear	field
-0x00642C70	Archive::AutoDeltaSet<int,Archive::DefaultObjectType>::clear	field
-0x0067F620	Archive::AutoDeltaVector<_STL::pair<NetworkId,int>,GroupObject>::set	field
-0x00726F30	Archive::AutoDeltaVector<NetworkId,ClientInstallationSynchronizedUi>::set	field
-0x0072A370	Archive::AutoDeltaVector<_STL::pair<NetworkId,float>,Archive::DefaultObjectType>::set	field
-0x00A47240	Archive::AutoDeltaVariable<SuiPageData>::set	field
-0x00641D20	Archive::AutoDeltaVector<CachedNetworkId,Archive::DefaultObjectType>::set	field
-0x007041F0	Archive::AutoDeltaVariableCallback<_STL::basic_string<char,_STL::char_traits<char>,_STL::allocator<char>>,ManufactureSchematicObject::Callbacks::AppearanceDataCallback<_STL::basic_string<char,_STL::char_traits<char>,_STL::allocator<char>>>,ManufactureSchematicObject>::unpackDelta	field
 0x006B8AE0	DraftSchematicInfo::setResourceWeights	gate+slot
 0x0069D210	ResourceTypeManager::setTypeInfo	gate-review
 0x0069D890	ResourceTypeManager::findTypeDisplayName	gate-review
@@ -56,4 +42,3 @@ va	name	failed_checks
 0x012CFAB0	ToolBugReporting::clearCrashReport	gate-review
 0x006E1880	onResetConfirmClosed	gate-review
 0x0059C1D0	WorldSnapshot::unload	gate-review
-0x006600E0	PlayerObject::endBaselines	field

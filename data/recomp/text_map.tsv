@@ -1,0 +1,1479 @@
+symbol	va	texts	how	agree	copies
+?cms_tableNameString@CreatureObjectNamespace@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x0190892C	datatables/faction/rank.iff	used	1/1	1
+?neutral@AnimationMoods@CreatureObjectNamespace@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x01908970	neutral	used	1/1	2
+?player_kneel@SharedStringIds@@3VStringId@@B	0x0190917C	player_kneel | shared	used	1/1	10
+?player_prone@SharedStringIds@@3VStringId@@B	0x01909198	player_prone | shared	used	1/1	10
+?player_stand@SharedStringIds@@3VStringId@@B	0x019091B4	player_stand | shared	used	1/1	10
+?too_many_commands_queued_generic@ClientStringIds@@3VStringId@@B	0x0190A494	too_many_commands_queued_generic | client	used	1/1	8
+?too_many_commands_queued@ClientStringIds@@3VStringId@@B	0x0190A4B0	too_many_commands_queued | client	used	1/1	8
+?cs_logoutServerCommandName@CommandCppFuncsNamespace@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x0190A604	logoutServer	used	1/1	1
+?cs_sitServerCommandName@CommandCppFuncsNamespace@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x0190A610	sitServer	used	1/1	1
+?booster_pilot_only@SharedStringIds@@3VStringId@@B	0x0190A6E0	booster_pilot_only | space/space_interaction	used	1/2	10
+?no_booster@SharedStringIds@@3VStringId@@B	0x0190A750	no_booster | space/space_interaction	used	1/2	10
+?mission_on_other_planet@SharedStringIds@@3VStringId@@B	0x0190A788	mission_on_other_planet | shared	used	1/1	10
+?waypoint_in_other_space_zone@SharedStringIds@@3VStringId@@B	0x0190A7A4	waypoint_in_other_space_zone | shared	used	1/1	10
+?waypoint_on_other_planet@SharedStringIds@@3VStringId@@B	0x0190A7C0	waypoint_on_other_planet | shared	used	1/1	10
+?no_sitting_in_water@SharedStringIds@@3VStringId@@B	0x0190ABCC	no_sitting_in_water	used	1/1	10
+?usage@CuiStringIdsGameLanguage@@3VStringId@@B	0x0190AC20	usage | game_language	used	1/1	3
+?spoken_languages@CuiStringIdsGameLanguage@@3VStringId@@B	0x0190AC3C	spoken_languages | game_language	used	1/1	3
+?speak@CuiStringIdsGameLanguage@@3VStringId@@B	0x0190AC58	speak | game_language	used	1/1	3
+?prose_comprehend@CuiStringIdsGameLanguage@@3VStringId@@B	0x0190AC74	prose_comprehend | game_language	used	1/1	3
+?prose_speak@CuiStringIdsGameLanguage@@3VStringId@@B	0x0190AC90	prose_speak | game_language	used	1/1	3
+?not_spoken_language@CuiStringIdsGameLanguage@@3VStringId@@B	0x0190ACAC	not_spoken_language | game_language	used	1/1	3
+?not_fluent_in_language@CuiStringIdsGameLanguage@@3VStringId@@B	0x0190ACC8	not_fluent_in_language | game_language	used	1/1	3
+?language_current@CuiStringIdsGameLanguage@@3VStringId@@B	0x0190ADFC	language_current | game_language	used	1/2	3
+?fluent_one@CuiStringIdsGameLanguage@@3VStringId@@B	0x0190AE50	fluent_one | game_language	used	1/1	3
+?fluent_many@CuiStringIdsGameLanguage@@3VStringId@@B	0x0190AE6C	fluent_many | game_language	used	1/1	3
+?comprehend@CuiStringIdsGameLanguage@@3VStringId@@B	0x0190AE88	comprehend | game_language	used	1/1	3
+?friend_invalid@CuiStringIdsCommunity@@3VStringId@@B	0x0190B0F0	friend_invalid | ui_cmnty	used	2/2	7
+?friend_group_usage@CuiStringIdsCommunity@@3VStringId@@B	0x0190B10C	friend_group_usage | ui_cmnty	used	1/1	7
+?friend_group_success@CuiStringIdsCommunity@@3VStringId@@B	0x0190B128	friend_group_success | ui_cmnty	used	1/1	7
+?friend_comment_usage@CuiStringIdsCommunity@@3VStringId@@B	0x0190B144	friend_comment_usage | ui_cmnty	used	1/1	7
+?friend_comment_success@CuiStringIdsCommunity@@3VStringId@@B	0x0190B160	friend_comment_success | ui_cmnty	used	1/1	7
+?chair_out_of_range@CuiStringIds@@3VStringId@@B	0x0190B5DC	chair_out_of_range	used	1/1	55
+?you_cannot_log_out_while_in_combat@ClientStringIds@@3VStringId@@B	0x0190C878	you_cannot_log_out_while_in_combat | client	used	1/1	8
+?cms_visualOrderColumnName@QuestJournalManagerNamespace@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x0190CD40	VISUAL_ORDER	used	1/1	1
+?cms_visibleColumnName@QuestJournalManagerNamespace@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x0190CD4C	IS_VISIBLE	used	1/1	2
+?cms_parentColumnName@QuestJournalManagerNamespace@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x0190CD58	PARENT	used	1/1	2
+?cms_descriptionColumnName@QuestJournalManagerNamespace@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x0190CD70	JOURNAL_ENTRY_DETAILED	used	1/1	1
+?cms_titleColumnName@QuestJournalManagerNamespace@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x0190CD7C	JOURNAL_ENTRY_SUMMARY	used	1/1	1
+?cms_categoryColumnName@QuestJournalManagerNamespace@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x0190CD88	CATEGORY	used	1/1	2
+?quest_10_seconds_left@CuiStringIds@@3VStringId@@B	0x0190CD94	quest_10_seconds_left	used	1/1	55
+?s_baseDir@ClientRegionManagerNamespace@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x0190DB64	datatables/clientregion/	used	2/2	1
+?region_left@CuiStringIds@@3VStringId@@B	0x0190DD9C	region_left	used	1/1	55
+?region_entered@CuiStringIds@@3VStringId@@B	0x0190DDB8	region_entered	used	1/1	55
+?loc_market_name@CuiStringIdsAuction@@3VStringId@@B	0x0190F330	loc_market_name | ui_auc	used	1/1	12
+?loc_region@CuiStringIdsAuction@@3VStringId@@B	0x0190F34C	loc_region | ui_auc	used	1/1	12
+?loc_planet@CuiStringIdsAuction@@3VStringId@@B	0x0190F368	loc_planet | ui_auc	used	1/1	12
+?err_inventory_full@CuiStringIdsAuction@@3VStringId@@B	0x0190F678	err_inventory_full | ui_auc	used	1/1	12
+?err_vendor_deactivated@CuiStringIdsAuction@@3VStringId@@B	0x0190F694	err_vendor_deactivated | ui_auc	used	1/1	12
+?err_retrieve_not_owner@CuiStringIdsAuction@@3VStringId@@B	0x0190F7C8	err_retrieve_not_owner | ui_auc	used	1/1	12
+?err_retrieve_reimbursed@CuiStringIdsAuction@@3VStringId@@B	0x0190F7E4	err_retrieve_reimbursed | ui_auc	used	1/1	12
+?err_retrieve_item_does_not_exist@CuiStringIdsAuction@@3VStringId@@B	0x0190F800	err_retrieve_item_does_not_exist | ui_auc	used	1/1	12
+?err_retrieve_invalid_item@CuiStringIdsAuction@@3VStringId@@B	0x0190F81C	err_retrieve_invalid_item | ui_auc	used	1/1	12
+?err_retrieve_invalid_container@CuiStringIdsAuction@@3VStringId@@B	0x0190F838	err_retrieve_invalid_container | ui_auc	used	1/1	12
+?err_retrieve_invalid_auctioner@CuiStringIdsAuction@@3VStringId@@B	0x0190F854	err_retrieve_invalid_auctioner | ui_auc	used	1/1	12
+?err_create_sale_too_many_vendor_items@CuiStringIdsAuction@@3VStringId@@B	0x0190F8A8	err_create_sale_too_many_vendor_items | ui_auc	used	1/1	12
+?err_create_sale_too_many_vendors@CuiStringIdsAuction@@3VStringId@@B	0x0190F8C4	err_create_sale_too_many_vendors | ui_auc	used	1/1	12
+?err_too_many_auctions@CuiStringIdsAuction@@3VStringId@@B	0x0190F8E0	err_too_many_auctions | ui_auc	used	1/1	12
+?err_create_sale_not_enough_money_prose@CuiStringIdsAuction@@3VStringId@@B	0x0190F8FC	err_create_sale_not_enough_money_prose | ui_auc	used	1/1	12
+?err_create_sale_unknown@CuiStringIdsAuction@@3VStringId@@B	0x0190F918	err_create_sale_unknown | ui_auc	used	1/1	12
+?err_create_sale_not_empty@CuiStringIdsAuction@@3VStringId@@B	0x0190F934	err_create_sale_not_empty | ui_auc	used	1/1	12
+?err_create_sale_not_allowed@CuiStringIdsAuction@@3VStringId@@B	0x0190F950	err_create_sale_not_allowed | ui_auc	used	1/1	12
+?err_create_sale_in_crate@CuiStringIdsAuction@@3VStringId@@B	0x0190F96C	err_create_sale_in_crate | ui_auc	used	1/1	12
+?err_create_sale_in_trade@CuiStringIdsAuction@@3VStringId@@B	0x0190F988	err_create_sale_in_trade | ui_auc	used	1/1	12
+?err_create_sale_not_owner@CuiStringIdsAuction@@3VStringId@@B	0x0190F9A4	err_create_sale_not_owner | ui_auc	used	1/1	12
+?err_create_sale_invalid_price@CuiStringIdsAuction@@3VStringId@@B	0x0190F9C0	err_create_sale_invalid_price | ui_auc	used	1/1	12
+?err_create_sale_invalid_length@CuiStringIdsAuction@@3VStringId@@B	0x0190F9DC	err_create_sale_invalid_length | ui_auc	used	1/1	12
+?err_create_sale_invalid_item@CuiStringIdsAuction@@3VStringId@@B	0x0190F9F8	err_create_sale_invalid_item | ui_auc	used	1/1	12
+?err_create_sale_invalid_container@CuiStringIdsAuction@@3VStringId@@B	0x0190FA14	err_create_sale_invalid_container | ui_auc	used	1/1	12
+?err_create_sale_invalid_auctioner@CuiStringIdsAuction@@3VStringId@@B	0x0190FA30	err_create_sale_invalid_auctioner | ui_auc	used	1/1	12
+?err_create_sale_already_auctioned@CuiStringIdsAuction@@3VStringId@@B	0x0190FA4C	err_create_sale_already_auctioned | ui_auc	used	1/1	12
+?err_create_auction_bid_too_high@CuiStringIdsAuction@@3VStringId@@B	0x0190FA68	err_create_auction_bid_too_high | ui_auc	used	1/1	12
+?err_create_sale_bid_too_high@CuiStringIdsAuction@@3VStringId@@B	0x0190FA84	err_create_sale_bid_too_high | ui_auc	used	1/1	12
+?err_create_auction_not_enough_money_prose@CuiStringIdsAuction@@3VStringId@@B	0x0190FAA0	err_create_auction_not_enough_money_prose | ui_auc	used	1/1	12
+?err_create_auction_unknown@CuiStringIdsAuction@@3VStringId@@B	0x0190FABC	err_create_auction_unknown | ui_auc	used	1/1	12
+?err_create_auction_not_empty@CuiStringIdsAuction@@3VStringId@@B	0x0190FAD8	err_create_auction_not_empty | ui_auc	used	1/1	12
+?err_create_auction_not_allowed@CuiStringIdsAuction@@3VStringId@@B	0x0190FAF4	err_create_auction_not_allowed | ui_auc	used	1/1	12
+?err_create_auction_in_crate@CuiStringIdsAuction@@3VStringId@@B	0x0190FB10	err_create_auction_in_crate | ui_auc	used	1/1	12
+?err_create_auction_in_trade@CuiStringIdsAuction@@3VStringId@@B	0x0190FB2C	err_create_auction_in_trade | ui_auc	used	1/1	12
+?err_create_auction_not_owner@CuiStringIdsAuction@@3VStringId@@B	0x0190FB48	err_create_auction_not_owner | ui_auc	used	1/1	12
+?err_create_auction_invalid_price@CuiStringIdsAuction@@3VStringId@@B	0x0190FB64	err_create_auction_invalid_price | ui_auc	used	1/1	12
+?err_create_auction_invalid_length@CuiStringIdsAuction@@3VStringId@@B	0x0190FB80	err_create_auction_invalid_length | ui_auc	used	1/1	12
+?err_create_auction_invalid_item@CuiStringIdsAuction@@3VStringId@@B	0x0190FB9C	err_create_auction_invalid_item | ui_auc	used	1/1	12
+?err_create_auction_invalid_container@CuiStringIdsAuction@@3VStringId@@B	0x0190FBB8	err_create_auction_invalid_container | ui_auc	used	1/1	12
+?err_create_auction_invalid_auctioner@CuiStringIdsAuction@@3VStringId@@B	0x0190FBD4	err_create_auction_invalid_auctioner | ui_auc	used	1/1	12
+?err_create_auction_already_auctioned@CuiStringIdsAuction@@3VStringId@@B	0x0190FBF0	err_create_auction_already_auctioned | ui_auc	used	1/1	12
+?err_cancel_auction_already_completed@CuiStringIdsAuction@@3VStringId@@B	0x0190FC0C	err_cancel_auction_already_completed | ui_auc	used	1/1	12
+?err_cancel_not_owner@CuiStringIdsAuction@@3VStringId@@B	0x0190FC28	err_cancel_not_owner | ui_auc	used	1/1	12
+?err_cancel_invalid_item@CuiStringIdsAuction@@3VStringId@@B	0x0190FC44	err_cancel_invalid_item | ui_auc	used	1/1	12
+?err_cancel_invalid_auctioner@CuiStringIdsAuction@@3VStringId@@B	0x0190FC60	err_cancel_invalid_auctioner | ui_auc	used	1/1	12
+?err_buy_rejected@CuiStringIdsAuction@@3VStringId@@B	0x0190FC7C	err_buy_rejected | ui_auc	used	1/1	12
+?err_buy_not_enough_money@CuiStringIdsAuction@@3VStringId@@B	0x0190FC98	err_buy_not_enough_money | ui_auc	used	1/3	12
+?err_buy_invalid_item@CuiStringIdsAuction@@3VStringId@@B	0x0190FCB4	err_buy_invalid_item | ui_auc	used	1/1	12
+?err_buy_invalid_container@CuiStringIdsAuction@@3VStringId@@B	0x0190FCD0	err_buy_invalid_container | ui_auc	used	1/1	12
+?err_buy_invalid_auctioner@CuiStringIdsAuction@@3VStringId@@B	0x0190FCEC	err_buy_invalid_auctioner | ui_auc	used	1/1	12
+?err_buy_invalid@CuiStringIdsAuction@@3VStringId@@B	0x0190FD08	err_buy_invalid | ui_auc	used	1/1	12
+?err_bid_bid_too_high@CuiStringIdsAuction@@3VStringId@@B	0x0190FD24	err_bid_bid_too_high | ui_auc	used	1/1	12
+?err_bid_rejected@CuiStringIdsAuction@@3VStringId@@B	0x0190FD40	err_bid_rejected | ui_auc	used	1/1	12
+?err_bid_outbid@CuiStringIdsAuction@@3VStringId@@B	0x0190FD5C	err_bid_outbid | ui_auc	used	1/1	12
+?err_bid_not_enough_money@CuiStringIdsAuction@@3VStringId@@B	0x0190FD78	err_bid_not_enough_money | ui_auc	used	1/2	12
+?err_bid_invalid_item@CuiStringIdsAuction@@3VStringId@@B	0x0190FD94	err_bid_invalid_item | ui_auc	used	1/4	12
+?err_bid_invalid_container@CuiStringIdsAuction@@3VStringId@@B	0x0190FDB0	err_bid_invalid_container | ui_auc	used	1/1	12
+?err_bid_invalid_auctioner@CuiStringIdsAuction@@3VStringId@@B	0x0190FDCC	err_bid_invalid_auctioner | ui_auc	used	1/1	12
+?err_bid_invalid@CuiStringIdsAuction@@3VStringId@@B	0x0190FDE8	err_bid_invalid | ui_auc	used	1/2	12
+?err_accept_bid_auction_already_complete@CuiStringIdsAuction@@3VStringId@@B	0x0190FE04	err_accept_bid_auction_already_complete | ui_auc	used	1/1	12
+?err_accept_bid_no_bids@CuiStringIdsAuction@@3VStringId@@B	0x0190FE20	err_accept_bid_no_bids | ui_auc	used	1/1	12
+?err_accept_bid_not_owner@CuiStringIdsAuction@@3VStringId@@B	0x0190FE3C	err_accept_bid_not_owner | ui_auc	used	1/1	12
+?err_accept_bid_invalid_item@CuiStringIdsAuction@@3VStringId@@B	0x0190FE58	err_accept_bid_invalid_item | ui_auc	used	1/1	12
+?err_accept_bid_invalid_auctioner@CuiStringIdsAuction@@3VStringId@@B	0x0190FE74	err_accept_bid_invalid_auctioner | ui_auc	used	1/1	12
+?retrieve_successful@CuiStringIdsAuction@@3VStringId@@B	0x01910018	retrieve_successful | ui_auc	used	1/1	12
+?create_sale_successful@CuiStringIdsAuction@@3VStringId@@B	0x019100C0	create_sale_successful | ui_auc	used	1/1	12
+?create_auction_successful@CuiStringIdsAuction@@3VStringId@@B	0x019100DC	create_auction_successful | ui_auc	used	1/1	12
+?cancel_successful@CuiStringIdsAuction@@3VStringId@@B	0x019101A0	cancel_successful | ui_auc	used	1/1	12
+?buy_vendor_owner_successful_local@CuiStringIdsAuction@@3VStringId@@B	0x019101BC	buy_vendor_owner_successful_local | ui_auc	used	1/1	12
+?buy_vendor_owner_successful_remote@CuiStringIdsAuction@@3VStringId@@B	0x019101D8	buy_vendor_owner_successful_remote | ui_auc	used	1/1	12
+?buy_vendor_buyer_successful@CuiStringIdsAuction@@3VStringId@@B	0x019101F4	buy_vendor_buyer_successful | ui_auc	used	1/1	12
+?buy_successful_galaxy_prose@CuiStringIdsAuction@@3VStringId@@B	0x01910210	buy_successful_galaxy_prose | ui_auc	used	1/1	12
+?buy_successful_planet_prose@CuiStringIdsAuction@@3VStringId@@B	0x0191022C	buy_successful_planet_prose | ui_auc	used	1/1	12
+?buy_successful_local@CuiStringIdsAuction@@3VStringId@@B	0x01910248	buy_successful_local | ui_auc	used	1/1	12
+?bid_successful@CuiStringIdsAuction@@3VStringId@@B	0x01910280	bid_successful | ui_auc	used	1/1	12
+?accept_bid_successful@CuiStringIdsAuction@@3VStringId@@B	0x0191029C	accept_bid_successful | ui_auc	used	1/1	12
+?ms_nameStringTable@ObjectAttributeManager@@2V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x01910458	obj_attr_n	used	2/2	17
+?yes@SharedStringIds@@3VStringId@@B	0x01910A60	yes	used	1/4	10
+?consider@SharedObjectAttributes@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x01910C68	consider	used	1/1	16
+?factory_count@SharedObjectAttributes@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x01910CB0	factory_count	used	1/1	16
+?original_name_creature@SharedObjectAttributes@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x01910CBC	original_name_creature	used	1/1	16
+?original_name@SharedObjectAttributes@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x01910CC8	original_name	used	1/1	16
+?weapon_cert_status@SharedObjectAttributes@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x01910CD4	weapon_cert_status	used	2/2	16
+?manf_limit@SharedObjectAttributes@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x01910D64	manf_limit	used	1/1	16
+?travel_departure_point@SharedObjectAttributes@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x01910D88	travel_departure_point	used	1/1	16
+?travel_departure_planet@SharedObjectAttributes@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x01910D94	travel_departure_planet	used	1/1	16
+?travel_arrival_point@SharedObjectAttributes@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x01910DA0	travel_arrival_point	used	1/1	16
+?travel_arrival_planet@SharedObjectAttributes@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x01910DAC	travel_arrival_planet	used	1/1	16
+?counter_charges_remaining@SharedObjectAttributes@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x01910F50	counter_charges_remaining	used	1/1	16
+?counter_uses_remaining@SharedObjectAttributes@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x01910F5C	counter_uses_remaining	used	1/1	16
+?waypoint_active@SharedObjectAttributes@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x01910F68	waypoint_active	used	1/1	16
+?waypoint_position@SharedObjectAttributes@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x01910F74	waypoint_position	used	1/1	16
+?waypoint_region@SharedObjectAttributes@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x01910F80	waypoint_region	used	1/1	16
+?waypoint_planet@SharedObjectAttributes@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x01910F8C	waypoint_planet	used	2/2	16
+?resource_class@SharedObjectAttributes@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x01910F98	resource_class	used	1/1	16
+?resource_name@SharedObjectAttributes@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x01910FA4	resource_name	used	1/1	16
+?resource_contents@SharedObjectAttributes@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x01910FB0	resource_contents	used	1/1	16
+?contents@SharedObjectAttributes@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x01910FC8	contents	used	1/1	16
+?condition@SharedObjectAttributes@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x01910FD4	condition	used	1/1	16
+?data_volume@SharedObjectAttributes@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x01910FE0	data_volume	used	1/1	16
+?volume@SharedObjectAttributes@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x01910FEC	volume	used	1/1	16
+?craft_tool_time@SharedObjectAttributes@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x01911040	craft_tool_time	used	1/1	16
+?craft_tool_status@SharedObjectAttributes@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x0191104C	craft_tool_status	used	1/1	16
+?MOOD_TABLE_NAME@?A0x49adfb51@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x019110C0	mood_types	used	1/1	1
+?idle@Names@MoodTypes@?A0x49adfb51@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x019110CC	neutral	used	1/1	2
+?cms_newbieTutorialRequestOverlayMap@GroundSceneNamespace@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x01911458	overlayMap	used	2/2	1
+?cms_newbieTutorialRequestChangeLookAtTarget@GroundSceneNamespace@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x01911464	changeLookAtTarget	used	2/2	1
+?cms_newbieTutorialRequestZoomCamera@GroundSceneNamespace@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x01911470	zoomCamera	used	2/2	1
+?loadingobjects@CuiStringIds@@3VStringId@@B	0x01911F1C	loadingobjects	used	1/1	55
+?generatingterrain@CuiStringIds@@3VStringId@@B	0x01911F38	generatingterrain	used	1/1	55
+?loading@CuiStringIds@@3VStringId@@B	0x01911F54	loading	used	1/1	55
+?s_planetDefaultAppearance@ClientWaypointObjectNamespace@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@A	0x01912DC8	appearance/defaultappearance.apt	used	2/3	1
+?wpn_fire_fail_ammo@SpaceStringIds@@3VStringId@@B	0x01913240	wpn_fire_fail_ammo | space/space_interaction	used	1/1	2
+?wpn_fire_fail_missile_target@SpaceStringIds@@3VStringId@@B	0x01913278	wpn_fire_fail_missile_target | space/space_interaction	used	1/1	2
+?wpn_fire_fail_missile_self@SpaceStringIds@@3VStringId@@B	0x01913294	wpn_fire_fail_missile_self | space/space_interaction	used	1/1	2
+?wpn_fire_fail_missile_range@SpaceStringIds@@3VStringId@@B	0x019132B0	wpn_fire_fail_missile_range | space/space_interaction	used	1/1	2
+?wpn_fire_fail_missile_acquire@SpaceStringIds@@3VStringId@@B	0x019132CC	wpn_fire_fail_missile_acquire | space/space_interaction	used	1/1	2
+?wpn_fire_fail_disabled@SpaceStringIds@@3VStringId@@B	0x019132E8	wpn_fire_fail_disabled | space/space_interaction	used	1/1	2
+?ms_programmableDroidsFile@DroidProgramSizeManagerNamespace@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x01913708	datatables/space_command/programmable_droids.iff	used	1/1	1
+?ms_droidCommandProgramSizeFile@DroidProgramSizeManagerNamespace@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x01913714	datatables/space_command/droid_program_size.iff	used	1/1	1
+?filename@ShipTargetAppearanceManagerNamespace@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x01913A00	datatables/space/ship_target_appearance.iff	used	1/1	1
+?s_missileHardpointName@MissileManagerNamespace@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x01913D5C	missile	used	1/1	1
+?s_muzzleHardpointName@ProjectileManagerNamespace@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x01913D7C	muzzle	used	2/2	3
+?away_from_keyboard_default_message@CuiStringIdsAwayFromKeyBoard@@3VStringId@@B	0x01913F64	away_from_keyboard_default_message | ui_afk	used	1/1	4
+?away_from_keyboard_automatic_response_prefix@CuiStringIdsAwayFromKeyBoard@@3VStringId@@B	0x01913FD4	away_from_keyboard_automatic_response_prefix | ui_afk	used	1/2	4
+?away_from_keyboard_automatic_on@CuiStringIdsAwayFromKeyBoard@@3VStringId@@B	0x01913FF0	away_from_keyboard_automatic_on | ui_afk	used	1/1	4
+?away_from_keyboard_automatic_off@CuiStringIdsAwayFromKeyBoard@@3VStringId@@B	0x0191400C	away_from_keyboard_automatic_off | ui_afk	used	1/1	4
+?chat_log_file_size_mb@CuiStringIds@@3VStringId@@B	0x01914378	chat_log_file_size_mb	used	1/1	55
+?chat_log_file_size_kb@CuiStringIds@@3VStringId@@B	0x01914394	chat_log_file_size_kb	used	1/1	55
+?chat_log_disabled@CuiStringIds@@3VStringId@@B	0x019143B0	chat_log_disabled	used	1/1	55
+?chat_log_enabled@CuiStringIds@@3VStringId@@B	0x019143CC	chat_log_enabled	used	1/1	55
+?alarm_maximum_reached@CuiStringIdsAlarm@@3VStringId@@B	0x01915120	alarm_maximum_reached | ui_alarm	used	2/2	4
+?alarm_in_invalid@CuiStringIdsAlarm@@3VStringId@@B	0x0191513C	alarm_in_invalid | ui_alarm	used	1/2	4
+?alarm_id_invalid@CuiStringIdsAlarm@@3VStringId@@B	0x01915158	alarm_id_invalid | ui_alarm	used	1/2	4
+?alarm_expired@CuiStringIdsAlarm@@3VStringId@@B	0x01915190	alarm_expired | ui_alarm	used	1/1	4
+?alarm_at_invalid@CuiStringIdsAlarm@@3VStringId@@B	0x019151AC	alarm_at_invalid | ui_alarm	used	1/2	3
+?ticket_email_subject@CuiStringIdsCustomerService@@3VStringId@@B	0x019153B8	ticket_email_subject | ui_serv	used	1/1	13
+?ticket_email_message@CuiStringIdsCustomerService@@3VStringId@@B	0x019153D4	ticket_email_message | ui_serv	used	1/1	13
+?create_ticket_success@CuiStringIdsCustomerService@@3VStringId@@B	0x0191563C	create_ticket_success | ui_serv	used	1/1	13
+?create_ticket_failure@CuiStringIdsCustomerService@@3VStringId@@B	0x01915674	create_ticket_failure | ui_serv	used	1/1	13
+?comment_add_success@CuiStringIdsCustomerService@@3VStringId@@B	0x019156E4	comment_add_success | ui_serv	used	1/1	13
+?comment_add_fail@CuiStringIdsCustomerService@@3VStringId@@B	0x01915738	comment_add_fail | ui_serv	used	1/1	13
+?cancel_ticket_success@CuiStringIdsCustomerService@@3VStringId@@B	0x019157C4	cancel_ticket_success | ui_serv	used	1/1	13
+?cancel_ticket_failure@CuiStringIdsCustomerService@@3VStringId@@B	0x019157E0	cancel_ticket_failure | ui_serv	used	1/1	13
+?quick_match_title@CuiStringIdsCommunity@@3VStringId@@B	0x01915974	quick_match_title | ui_cmnty	used	1/1	7
+?quick_match_one@CuiStringIdsCommunity@@3VStringId@@B	0x01915990	quick_match_one | ui_cmnty	used	1/1	7
+?quick_match_none@CuiStringIdsCommunity@@3VStringId@@B	0x019159AC	quick_match_none | ui_cmnty	used	1/1	7
+?quick_match_many@CuiStringIdsCommunity@@3VStringId@@B	0x019159C8	quick_match_many | ui_cmnty	used	1/1	7
+?quick_match_bad_parameters@CuiStringIdsCommunity@@3VStringId@@B	0x019159E4	quick_match_bad_parameters | ui_cmnty	used	1/1	7
+?match_found_prose@CuiStringIdsCommunity@@3VStringId@@B	0x01915A54	match_found_prose | ui_cmnty	used	1/1	7
+?start_fail_target_not_player@CuiStringIdsTrade@@3VStringId@@B	0x01915FB8	start_fail_target_not_player | ui_trade	used	1/1	6
+?start_fail_target_ship@CuiStringIdsTrade@@3VStringId@@B	0x01915FD4	start_fail_target_ship | ui_trade	used	1/1	6
+?start_fail_target_other_prose@CuiStringIdsTrade@@3VStringId@@B	0x01916060	start_fail_target_other_prose | ui_trade	used	1/1	6
+?add_item_failed_prose@CuiStringIdsTrade@@3VStringId@@B	0x0191607C	add_item_failed_prose | ui_trade	used	1/2	6
+?autopilot_disengaged@SpaceStringIds@@3VStringId@@B	0x019164A0	autopilot_disengaged | space/space_interaction	used	1/7	2
+?autopilot_engaged@SpaceStringIds@@3VStringId@@B	0x019164BC	autopilot_engaged | space/space_interaction	used	1/5	2
+?autopilot_obstacle@ClientStringIds@@3VStringId@@B	0x019165F0	autopilot_obstacle | client	used	1/1	8
+?near_zone_edge@ClientStringIds@@3VStringId@@B	0x0191660C	near_zone_edge | client	used	1/1	8
+?follow_stop_prose@ClientStringIds@@3VStringId@@B	0x01917D1C	follow_stop_prose | client	used	1/1	8
+?follow_start_prose@ClientStringIds@@3VStringId@@B	0x01917D38	follow_start_prose | client	used	1/1	8
+?combatAttitudeAggressive@CommandNames@CreatureControllerNamespace@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x01917E08	combatAttitudeAggressive	used	1/1	1
+?combatAttitudeNeutral@CommandNames@CreatureControllerNamespace@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x01917E14	combatAttitudeNeutral	used	1/1	1
+?combatAttitudeEvasive@CommandNames@CreatureControllerNamespace@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x01917E20	combatAttitudeEvasive	used	1/1	1
+?setMoodInternal@CommandNames@CreatureControllerNamespace@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x01917E2C	setMoodInternal	used	1/1	1
+?prone@CommandNames@CreatureControllerNamespace@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x01917E38	prone	used	1/1	1
+?kneel@CommandNames@CreatureControllerNamespace@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x01917E44	kneel	used	1/1	1
+?sit@CommandNames@CreatureControllerNamespace@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x01917E50	sit	used	1/1	1
+?stand@CommandNames@CreatureControllerNamespace@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x01917E5C	stand	used	1/1	1
+?vehicle_destroyed_name_prose@SharedStringIds@@3VStringId@@B	0x01918230	vehicle_destroyed_name_prose | shared	used	1/1	10
+?vehicle_disabled_name_prose@SharedStringIds@@3VStringId@@B	0x0191824C	vehicle_disabled_name_prose | shared	used	1/1	10
+?cs_bladeColorVariableName@LightsaberAppearanceNamespace@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x01918618	/private/index_color_blade	used	1/1	2
+?group_space_launch_cannot_be_passenger@ClientStringIds@@3VStringId@@B	0x01918768	group_space_launch_cannot_be_passenger | client	used	3/3	8
+?group_space_launch_invite@ClientStringIds@@3VStringId@@B	0x01918784	group_space_launch_invite | client	used	1/1	8
+?group_invite@ClientStringIds@@3VStringId@@B	0x01918880	group_invite | client	used	1/1	8
+?group_auto_invite_reject@ClientStringIds@@3VStringId@@B	0x0191889C	group_auto_invite_reject | client	used	1/1	8
+?group_auto_invite_reject_prose@ClientStringIds@@3VStringId@@B	0x019188B8	group_auto_invite_reject_prose | client	used	1/1	8
+?s_adminCommand@PlayerObjectNamespace@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x01918984	admin	used	2/2	1
+?roleplay_false@CuiStringIdsWho@@3VStringId@@B	0x01918D48	roleplay_false | ui_who	used	1/1	5
+?roleplay_true@CuiStringIdsWho@@3VStringId@@B	0x01918D64	roleplay_true | ui_who	used	1/1	5
+?looking_for_group_false@CuiStringIdsWho@@3VStringId@@B	0x01918D9C	looking_for_group_false | ui_who	used	1/1	5
+?looking_for_group_true@CuiStringIdsWho@@3VStringId@@B	0x01918DB8	looking_for_group_true | ui_who	used	1/1	5
+?helper_false@CuiStringIdsWho@@3VStringId@@B	0x01918E7C	helper_false | ui_who	used	1/1	5
+?helper_true@CuiStringIdsWho@@3VStringId@@B	0x01918E98	helper_true | ui_who	used	1/1	5
+?displaying_faction_rank_false@CuiStringIdsWho@@3VStringId@@B	0x01918FE8	displaying_faction_rank_false | ui_who	used	1/1	5
+?displaying_faction_rank_true@CuiStringIdsWho@@3VStringId@@B	0x01919004	displaying_faction_rank_true | ui_who	used	1/1	5
+?anonymous_false@CuiStringIdsWho@@3VStringId@@B	0x0191903C	anonymous_false | ui_who	used	1/1	5
+?anonymous_true@CuiStringIdsWho@@3VStringId@@B	0x01919058	anonymous_true | ui_who	used	1/1	5
+?away_from_keyboard_on@CuiStringIdsAwayFromKeyBoard@@3VStringId@@B	0x019192F8	away_from_keyboard_on | ui_afk	used	1/1	4
+?away_from_keyboard_off@CuiStringIdsAwayFromKeyBoard@@3VStringId@@B	0x01919314	away_from_keyboard_off | ui_afk	used	1/1	4
+?other_joined_prose@CuiStringIdsGroup@@3VStringId@@B	0x01919634	other_joined_prose | group	used	1/1	3
+?other_left_prose@CuiStringIdsGroup@@3VStringId@@B	0x01919650	other_left_prose | group	used	1/1	3
+?s_stringTableName@SpeciesNamespace@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x01919678	species	used	1/1	1
+?resource_type_label_prose@ClientStringIds@@3VStringId@@B	0x01919904	resource_type_label_prose | client	used	1/1	8
+?ms_forcePauseCommand@ClientMacroManager@@0V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@A	0x01919940	/pause 0.25;	used	2/3	1
+?draft_fallbackObject@?A0x7f065f58@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x01919E30	object/tangible/crafting/shared_default_draft_not_found.iff	used	1/1	1
+?manufacture_schematic_volume@SharedObjectAttributes@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x0191A168	manufacture_schematic_volume	used	1/1	16
+?complexity@SharedObjectAttributes@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x0191A174	complexity	used	1/1	16
+?draft_attrib_misc@CuiStringIdsCraft@@3VStringId@@B	0x0191A414	draft_attrib_misc | ui_craft	used	1/1	8
+?draft_attribs_waiting_data@CuiStringIdsCraft@@3VStringId@@B	0x0191A430	draft_attribs_waiting_data | ui_craft	used	1/1	8
+?complexity_level_2@CuiStringIdsCraft@@3VStringId@@B	0x0191A44C	complexity_level_2 | ui_craft	used	1/1	8
+?complexity_level_1@CuiStringIdsCraft@@3VStringId@@B	0x0191A468	complexity_level_1 | ui_craft	used	1/1	8
+?complexity_level_0@CuiStringIdsCraft@@3VStringId@@B	0x0191A484	complexity_level_0 | ui_craft	used	1/1	8
+?draft_slots_waiting_data@CuiStringIdsCraft@@3VStringId@@B	0x0191ABA0	draft_slots_waiting_data | ui_craft	used	1/1	8
+?draft_slot_no_options@CuiStringIdsCraft@@3VStringId@@B	0x0191ABBC	draft_slot_no_options | ui_craft	used	1/1	8
+?draft_slot_option_req_resclass_prose@CuiStringIdsCraft@@3VStringId@@B	0x0191ABF4	draft_slot_option_req_resclass_prose | ui_craft	used	1/1	8
+?draft_slot_option_req_item_generic_prose@CuiStringIdsCraft@@3VStringId@@B	0x0191AC10	draft_slot_option_req_item_generic_prose | ui_craft	used	1/1	8
+?draft_slot_option_req_item_factory_prose@CuiStringIdsCraft@@3VStringId@@B	0x0191AC2C	draft_slot_option_req_item_factory_prose | ui_craft	used	1/1	8
+?draft_slot_option_req_item_prose@CuiStringIdsCraft@@3VStringId@@B	0x0191AC48	draft_slot_option_req_item_prose | ui_craft	used	1/1	8
+?draft_slot_option_loaded_resclass_prose@CuiStringIdsCraft@@3VStringId@@B	0x0191AC64	draft_slot_option_loaded_resclass_prose | ui_craft	used	1/1	8
+?draft_slot_option_loaded_item_prose@CuiStringIdsCraft@@3VStringId@@B	0x0191AC80	draft_slot_option_loaded_item_prose | ui_craft	used	1/1	8
+?escortFilename@ClientMissionObjectNamespace@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x0191ADE4	appearance/ui_escort.spr	used	1/1	1
+?reconFilename@ClientMissionObjectNamespace@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x0191ADF0	appearance/ui_recon.spr	used	1/1	1
+?craftingFilename@ClientMissionObjectNamespace@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x0191ADFC	appearance/ui_craft.spr	used	1/1	1
+?entertainerFilename@ClientMissionObjectNamespace@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x0191AE08	appearance/ui_perform.spr	used	1/1	1
+?surveyFilename@ClientMissionObjectNamespace@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x0191AE14	appearance/ui_survey.spr	used	1/1	1
+?bountyFilename@ClientMissionObjectNamespace@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x0191AE20	appearance/ui_bounty.spr	used	1/1	1
+?deliverFilename@ClientMissionObjectNamespace@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x0191AE2C	appearance/ui_deliver.spr	used	1/1	1
+?destroyFilename@ClientMissionObjectNamespace@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x0191AE38	appearance/ui_destroy.spr	used	1/1	1
+?table_title@CuiStringIdsMission@@3VStringId@@B	0x0191B18C	table_title | ui_mission	text	0/1	5
+?table_start@CuiStringIdsMission@@3VStringId@@B	0x0191B1E0	table_start | ui_mission	text	0/1	5
+?table_payment@CuiStringIdsMission@@3VStringId@@B	0x0191B1FC	table_payment | ui_mission	text	0/1	5
+?table_creator@CuiStringIdsMission@@3VStringId@@B	0x0191B218	table_creator | ui_mission	text	0/1	5
+?chase_camera_off@CuiStringIds@@3VStringId@@B	0x0191C4E0	chase_camera_off	used	1/2	55
+?chase_camera_on@CuiStringIds@@3VStringId@@B	0x0191C4FC	chase_camera_on	used	1/2	55
+?item_zoom_out_st@CuiSounds@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x0191CE60	item_zoom_out_st	used	1/4	17
+?item_zoom_in_st@CuiSounds@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x0191CE6C	item_zoom_in_st	used	1/5	17
+?input_scheme_confirm_reset_prose@ClientStringIds@@3VStringId@@B	0x0191D1D4	input_scheme_confirm_reset_prose | client	used	1/1	8
+?THEATER_FLATTEN_LAYER@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x0191D264	terrain/poi_small.lay	used	1/1	1
+?s_muzzleHardpointName@ShipObjectAttachmentsNamespace@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x0191D2A0	muzzle	used	1/1	3
+?cs_baseDir@ZoneMapSpaceStationTableNamespace@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x0191D304	datatables/space/spacestation/	used	1/1	1
+?alarm_remaining@CuiStringIdsAlarm@@3VStringId@@B	0x0191D350	alarm_remaining | ui_alarm	used	1/1	4
+?alarm_recurring@CuiStringIdsAlarm@@3VStringId@@B	0x0191D36C	alarm_recurring | ui_alarm	used	1/1	4
+?alarm_id_expires@CuiStringIdsAlarm@@3VStringId@@B	0x0191D468	alarm_id_expires | ui_alarm	used	1/1	4
+?default_texture@?A0xba457e4c@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x0191D7CC	texture/ui_res_default.dds	used	1/1	1
+?ship_component_droidinterface_speed@SharedObjectAttributes@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x0191F8EC	ship_component_droidinterface_speed	used	1/1	16
+?ship_component_booster_speed_maximum@SharedObjectAttributes@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x0191FF30	ship_component_booster_speed_maximum	used	1/1	16
+?ship_component_booster_acceleration@SharedObjectAttributes@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x0191FF3C	ship_component_booster_acceleration	used	1/1	16
+?ship_component_booster_energy_consumption_rate@SharedObjectAttributes@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x0191FF48	ship_component_booster_energy_consumption_rate	used	1/1	16
+?ship_component_booster_energy_recharge_rate@SharedObjectAttributes@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x0191FF54	ship_component_booster_energy_recharge_rate	used	1/1	16
+?ship_component_booster_energy@SharedObjectAttributes@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x0191FF60	ship_component_booster_energy	used	1/1	16
+?ship_component_capacitor_energy_recharge_rate@SharedObjectAttributes@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x01920538	ship_component_capacitor_energy_recharge_rate	used	1/1	16
+?ship_component_capacitor_energy@SharedObjectAttributes@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x01920544	ship_component_capacitor_energy	used	1/1	16
+?ship_component_weapon_ammo@SharedObjectAttributes@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x01920A68	ship_component_weapon_ammo	used	1/1	16
+?ship_component_weapon_refire_rate@SharedObjectAttributes@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x01920A74	ship_component_weapon_refire_rate	used	1/1	16
+?ship_component_weapon_energy_per_shot@SharedObjectAttributes@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x01920A80	ship_component_weapon_energy_per_shot	used	1/1	16
+?ship_component_weapon_effectiveness_armor@SharedObjectAttributes@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x01920A8C	ship_component_weapon_effectiveness_armor	used	1/1	16
+?ship_component_weapon_effectiveness_shields@SharedObjectAttributes@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x01920A98	ship_component_weapon_effectiveness_shields	used	1/1	16
+?ship_component_weapon_damage@SharedObjectAttributes@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x01920AA4	ship_component_weapon_damage	used	1/1	16
+?ship_component_shield_recharge_rate@SharedObjectAttributes@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x01921670	ship_component_shield_recharge_rate	used	1/1	16
+?ship_component_shield_hitpoints_back@SharedObjectAttributes@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x0192167C	ship_component_shield_hitpoints_back	used	1/1	16
+?ship_component_shield_hitpoints_front@SharedObjectAttributes@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x01921688	ship_component_shield_hitpoints_front	used	1/1	16
+?ship_component_engine_speed_maximum@SharedObjectAttributes@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x01921CC0	ship_component_engine_speed_maximum	used	1/1	16
+?ship_component_engine_roll_rate_maximum@SharedObjectAttributes@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x01921CCC	ship_component_engine_roll_rate_maximum	used	1/1	16
+?ship_component_engine_yaw_rate_maximum@SharedObjectAttributes@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x01921CD8	ship_component_engine_yaw_rate_maximum	used	1/1	16
+?ship_component_engine_pitch_rate_maximum@SharedObjectAttributes@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x01921CE4	ship_component_engine_pitch_rate_maximum	used	1/1	16
+?ship_component_reactor_generation_rate@SharedObjectAttributes@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x019222D4	ship_component_reactor_generation_rate	used	1/1	16
+?cms_sharedVariablePathPrefix@CustomizableShader@@0V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x019236A4	/shared_owner/	used	2/2	6
+?cms_privateVariablePathPrefix@CustomizableShader@@0V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x019236B4	/private/	used	2/2	5
+?s_bladeColorVariableName@SwooshAppearanceTemplateNamespace@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x01923CE8	/private/index_color_blade	used	1/2	2
+?m_defaultName@ParticleDescription@@0V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x01923D8C	Default	used	2/2	2
+?cms_shaderTemplateDirectory@OwnerProxyShader@@0V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x0192432C	shader/	used	1/1	1
+?cms_sharedOwnerDirectoryName@OwnerProxyShader@@0V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x0192433C	/shared_owner/	used	1/2	6
+?cms_baseDefaultActionName@EditableBasicAnimationAction@@0V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x019243C8	action	used	1/2	3
+?cms_defaultLogicalAnimationName@EditableBasicAnimationAction@@0V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x019243D8	default	used	1/1	6
+?cs_indexColor0@SofwareBlendSkeletalShaderPrimitiveNamespace@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x0192468C	index_color_0	used	1/1	1
+?cms_newGroupNameBase@EditableAnimationActionGroup@@0V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x01924A50	action_group	used	1/2	1
+?cms_sharedVariableNamePrefix@BlueprintTextureRenderer@@0V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x01924C70	/shared_owner/	used	2/2	6
+?cms_privateVariableNamePrefix@BlueprintTextureRenderer@@0V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x01924C80	/private/	used	2/2	5
+?cms_newbieTutorialRequestChangeMouseMode@CuiManagerNamespace@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x01924F1C	changeMouseMode	used	2/2	1
+?confirm_exit_game@CuiStringIds@@3VStringId@@B	0x019259E0	confirm_exit_game	used	1/1	55
+?cancel@CuiStringIds@@3VStringId@@B	0x019273B4	cancel	used	1/1	55
+?abort@CuiStringIds@@3VStringId@@B	0x019275E4	abort	used	1/1	55
+?dialog_warning@CuiSounds@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x019276E4	dialog_warning	used	2/5	17
+?developer@CuiStringIdsWho@@3VStringId@@B	0x01927A14	developer | ui_who	used	1/1	5
+?customer_service_representative@CuiStringIdsWho@@3VStringId@@B	0x01927A30	customer_service_representative | ui_who	used	1/1	5
+?descs@Cmd@StringTables@CuiSkillManager@@2V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x01928138	cmd_d	used	1/2	1
+?names@Cmd@StringTables@CuiSkillManager@@2V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x01928144	cmd_n	used	1/2	1
+?descs@Exp@StringTables@CuiSkillManager@@2V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x01928150	exp_d	used	1/2	1
+?names@Exp@StringTables@CuiSkillManager@@2V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x0192815C	exp_n	used	1/3	1
+?titles@Skill@StringTables@CuiSkillManager@@2V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x01928178	skl_t	used	1/2	1
+?descs@Skill@StringTables@CuiSkillManager@@2V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x01928184	skl_d	used	1/3	1
+?names@Skill@StringTables@CuiSkillManager@@2V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x01928190	skl_n	used	1/5	1
+?descs@SkillMod@StringTables@CuiSkillManager@@2V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x0192819C	stat_d	used	1/2	2
+?names@SkillMod@StringTables@CuiSkillManager@@2V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x019281A8	stat_n	used	1/2	2
+?err_surrender_deps@CuiStringIdsSkill@@3VStringId@@B	0x0192839C	err_surrender_deps | ui_skl	used	1/1	4
+?exp_prose@CuiStringIdsSkill@@3VStringId@@B	0x019283D4	exp_prose | ui_skl	used	1/1	4
+?acquire_exp_prose@CuiStringIdsSkill@@3VStringId@@B	0x019283F0	acquire_exp_prose | ui_skl	used	1/1	4
+?acquire_skill_points_prose@CuiStringIdsSkill@@3VStringId@@B	0x0192840C	acquire_skill_points_prose | ui_skl	used	1/1	4
+?surrender_prose@CuiStringIdsSkill@@3VStringId@@B	0x01928428	surrender_prose | ui_skl	used	1/1	4
+?qualify@CuiStringIdsSkill@@3VStringId@@B	0x0192847C	qualify | ui_skl	used	1/1	4
+?ms_consoleActionName@CuiCombatManager@@0V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@A	0x01928674	homing_test	used	3/3	1
+?lookat_target_lost@CuiStringIds@@3VStringId@@B	0x01928D8C	lookat_target_lost	used	1/1	55
+?cycleComponentTargetBackward@CuiActions@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x019294C4	cycleComponentTargetBackward	used	2/2	36
+?cycleComponentTargetForward@CuiActions@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x019294D0	cycleComponentTargetForward	used	2/2	36
+?cycleTargetGroupNext@CuiActions@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x01929800	cycleTargetGroupNext	used	2/2	36
+?cycleTargetGroupPrev@CuiActions@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x0192980C	cycleTargetGroupPrev	used	2/2	36
+?cycleTargetsInwardAll@CuiActions@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x01929C14	cycleTargetsInwardAll	used	2/2	36
+?cycleTargetsOutwardAll@CuiActions@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x01929C20	cycleTargetsOutwardAll	used	2/2	36
+?cycleTargetsInwardFriendly@CuiActions@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x01929C2C	cycleTargetsInwardFriendly	used	2/2	36
+?cycleTargetsOutwardFriendly@CuiActions@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x01929C38	cycleTargetsOutwardFriendly	used	2/2	36
+?cycleTargetPrev@CuiActions@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x01929C44	cycleTargetPrev	used	2/2	36
+?cycleTargetOutward@CuiActions@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x01929C50	cycleTargetOutward	used	2/2	36
+?cycleTargetNext@CuiActions@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x01929C5C	cycleTargetNext	used	2/2	36
+?cycleTargetInward@CuiActions@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x01929C68	cycleTargetInward	used	2/2	36
+?complete@CuiStringIdsTrade@@3VStringId@@B	0x01929F08	complete | ui_trade	used	1/1	6
+?request_sent_prose@CuiStringIdsTrade@@3VStringId@@B	0x01929F24	request_sent_prose | ui_trade	used	1/1	6
+?requested_prose@CuiStringIdsTrade@@3VStringId@@B	0x01929F40	requested_prose | ui_trade	used	1/1	6
+?confirm_obj_destroy_prose@CuiStringIds@@3VStringId@@B	0x0192A7B8	confirm_obj_destroy_prose	used	1/1	55
+?conversationResponse5@CuiActions@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x0192B83C	conversationResponse5	used	2/2	36
+?conversationResponse4@CuiActions@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x0192B848	conversationResponse4	used	2/2	36
+?conversationResponse3@CuiActions@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x0192B854	conversationResponse3	used	2/2	36
+?conversationResponse2@CuiActions@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x0192B860	conversationResponse2	used	2/2	36
+?conversationResponse1@CuiActions@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x0192B86C	conversationResponse1	used	2/2	36
+?conversationResponse0@CuiActions@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x0192B878	conversationResponse0	used	2/2	36
+?returned_mail_prefix@CuiStringIdsPersistentMessage@@3VStringId@@B	0x0192BA9C	returned_mail_prefix | ui_pm	used	1/1	4
+?recipient_invalid_prose@CuiStringIdsPersistentMessage@@3VStringId@@B	0x0192BAD4	recipient_invalid_prose | ui_pm	used	1/1	4
+?failed_unknown@CuiStringIdsPersistentMessage@@3VStringId@@B	0x0192BBB4	failed_unknown | ui_pm	used	1/1	4
+?failed_unknown_prose@CuiStringIdsPersistentMessage@@3VStringId@@B	0x0192BBD0	failed_unknown_prose | ui_pm	used	1/1	4
+?err_waypoint_matches@CuiStringIdsPersistentMessage@@3VStringId@@B	0x0192BBEC	err_waypoint_matches | ui_pm	used	1/2	4
+?delete_all_mail_success@CuiStringIdsPersistentMessage@@3VStringId@@B	0x0192BC94	delete_all_mail_success | ui_pm	used	1/1	4
+?delete_all_mail_fail@CuiStringIdsPersistentMessage@@3VStringId@@B	0x0192BCB0	delete_all_mail_fail | ui_pm	used	1/1	4
+?confirm_empty_mail@CuiStringIdsPersistentMessage@@3VStringId@@B	0x0192BCCC	confirm_empty_mail | ui_pm	used	1/1	4
+?incoming_mail@CuiSounds@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x0192BD9C	incoming_mail	used	1/1	17
+?im_ttell_no_target@CuiStringIdsInstantMessage@@3VStringId@@B	0x0192BF78	im_ttell_no_target	used	1/1	2
+?im_success_reply_prose@CuiStringIdsInstantMessage@@3VStringId@@B	0x0192BF94	im_success_reply_prose	used	2/2	2
+?im_success_prose@CuiStringIdsInstantMessage@@3VStringId@@B	0x0192BFB0	im_success_prose	used	2/2	2
+?im_tell_usage@CuiStringIdsInstantMessage@@3VStringId@@B	0x0192C004	im_tell_usage	used	1/1	2
+?im_recipient_offline_prose@CuiStringIdsInstantMessage@@3VStringId@@B	0x0192C020	im_recipient_offline_prose	used	1/1	2
+?im_recipient_ignored_prose@CuiStringIdsInstantMessage@@3VStringId@@B	0x0192C058	im_recipient_ignored_prose	used	1/1	2
+?im_no_targets@CuiStringIdsInstantMessage@@3VStringId@@B	0x0192C074	im_no_targets	used	1/1	2
+?im_no_retell_target@CuiStringIdsInstantMessage@@3VStringId@@B	0x0192C090	im_no_retell_target	used	1/1	2
+?im_no_reply_target@CuiStringIdsInstantMessage@@3VStringId@@B	0x0192C0AC	im_no_reply_target	used	1/1	2
+?im_no_message@CuiStringIdsInstantMessage@@3VStringId@@B	0x0192C0C8	im_no_message	used	3/3	2
+?im_messages_sent@CuiStringIdsInstantMessage@@3VStringId@@B	0x0192C0E4	im_messages_sent	used	1/1	2
+?im_message_dupe_discarded_prose@CuiStringIdsInstantMessage@@3VStringId@@B	0x0192C100	im_message_dupe_discarded_prose	used	1/1	2
+?im_failed_unknown_prose@CuiStringIdsInstantMessage@@3VStringId@@B	0x0192C11C	im_failed_unknown_prose	used	1/1	2
+?im_failed_insufficient_privs_prose@CuiStringIdsInstantMessage@@3VStringId@@B	0x0192C138	im_failed_insufficient_privs_prose	used	1/1	2
+?im_bad_target_format@CuiStringIdsInstantMessage@@3VStringId@@B	0x0192C154	im_bad_target_format	used	1/1	2
+?incoming_im@CuiSounds@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x0192C348	incoming_im	used	1/1	17
+?ms_stylePathGround@?A0xdfa4f252@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@A	0x0192C454	/styles.palette	used	2/2	1
+?ms_stylePathSpace@?A0xdfa4f252@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@A	0x0192C460	/styles.space.palette	used	2/2	1
+?ms_overrideSpacePalette@?A0xdfa4f252@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@A	0x0192C46C	Alpha_Blue	used	2/2	1
+?negative@CuiSounds@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x0192CF0C	negative	used	3/10	17
+?increment_small@CuiSounds@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x0192CF24	increment_small	used	1/1	17
+?increment_big@CuiSounds@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x0192CF30	increment_big	used	1/2	17
+?chat_types@StringTable@?A0x75540432@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x0192CFF4	chat_types	used	1/1	1
+?lekku_no_comprehend@CuiStringIdsGameLanguage@@3VStringId@@B	0x0192D0C4	lekku_no_comprehend | game_language	used	1/1	2
+?msg_truncated_spatial@CuiStringIdsChat@@3VStringId@@B	0x0192D2A0	msg_truncated_spatial	used	1/1	3
+?waiting_vendor_sell@CuiStringIdsAuction@@3VStringId@@B	0x0192D7C4	waiting_vendor_sell | ui_auc	used	1/1	12
+?waiting_vendor_owner@CuiStringIdsAuction@@3VStringId@@B	0x0192D7E0	waiting_vendor_owner | ui_auc	used	1/1	12
+?waiting_sell@CuiStringIdsAuction@@3VStringId@@B	0x0192D7FC	waiting_sell | ui_auc	used	1/1	12
+?err_retrieve_not_at_location_prose@CuiStringIdsAuction@@3VStringId@@B	0x0192DA48	err_retrieve_not_at_location_prose | ui_auc	used	1/1	12
+?err_vendor_terminal_no_owner@CuiStringIdsAuction@@3VStringId@@B	0x0192DA9C	err_vendor_terminal_no_owner | ui_auc	used	1/1	12
+?err_vendor_terminal_error@CuiStringIdsAuction@@3VStringId@@B	0x0192DAB8	err_vendor_terminal_error | ui_auc	used	1/1	12
+?err_sell_cannot_sell_intangible@CuiStringIdsAuction@@3VStringId@@B	0x0192DC78	err_sell_cannot_sell_intangible | ui_auc	used	1/1	12
+?confirm_reject@CuiStringIdsAuction@@3VStringId@@B	0x0192E394	confirm_reject | ui_auc	used	1/1	12
+?waiting_auction_info@CuiStringIdsAuction@@3VStringId@@B	0x0192E3CC	waiting_auction_info | ui_auc	used	1/1	12
+?err_auction_terminal_error@CuiStringIdsAuction@@3VStringId@@B	0x0192E6A4	err_auction_terminal_error | ui_auc	used	1/1	12
+?s_simpleSceneName@CuiLoadingManagerNamespace@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x0192F084	simple	used	1/1	1
+?s_tutorialSceneName@CuiLoadingManagerNamespace@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x0192F090	tutorial	used	1/1	1
+?s_generalTableName@CuiLoadingManagerNamespace@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x0192F09C	general	used	1/1	2
+?s_loadingTablePrefix@CuiLoadingManagerNamespace@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x0192F0B4	datatables/loading/	used	1/1	1
+?suffix@Paths@?A0x1b642fb1@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x0192F504	.ca	used	1/1	1
+?prefix@Paths@?A0x1b642fb1@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x0192F510	profiles/	used	1/1	1
+?s_tableName@CuiModifierManagerNamespace@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x0192F5FC	datatables/modifiers/modifiers.iff	used	1/1	1
+?token_seconds_abbrev@CuiStringIds@@3VStringId@@B	0x0192FFC8	token_seconds_abbrev	used	1/2	55
+?token_minutes_abbrev@CuiStringIds@@3VStringId@@B	0x0192FFE4	token_minutes_abbrev	used	1/2	55
+?token_hours@CuiStringIds@@3VStringId@@B	0x01930000	token_hours	used	1/3	55
+?token_days@CuiStringIds@@3VStringId@@B	0x0193001C	token_days	used	1/3	55
+?chat_bubble_icon_types@StringTable@?A0x0066cf4f@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x0193043C	chat_bubble_icon_types	used	1/1	1
+?waypoint_name@CuiStringIds@@3VStringId@@B	0x01930608	waypoint_name	used	1/1	55
+?radial_out_of_range_prose@CuiStringIds@@3VStringId@@B	0x01930758	radial_out_of_range_prose	used	2/2	55
+?select@CuiSounds@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x01931378	select	used	1/1	17
+?socials@StringTable@?A0x64ae2108@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x01931DDC	socials	used	1/1	1
+?wait_remove@CuiStringIdsMission@@3VStringId@@B	0x01932224	wait_remove | ui_mission	used	1/2	5
+?wait_list@CuiStringIdsMission@@3VStringId@@B	0x01932240	wait_list | ui_mission	used	1/1	5
+?wait_details@CuiStringIdsMission@@3VStringId@@B	0x0193225C	wait_details | ui_mission	used	1/1	5
+?wait_accept@CuiStringIdsMission@@3VStringId@@B	0x01932294	wait_accept | ui_mission	used	1/2	5
+?confirm_remove@CuiStringIdsMission@@3VStringId@@B	0x01932588	confirm_remove | ui_mission	used	1/1	5
+?confirm_accept@CuiStringIdsMission@@3VStringId@@B	0x019325C0	confirm_accept | ui_mission	used	1/1	5
+?hopper_output@Slots@?A0x32a81e1c@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x019328B0	anythingCanMod1	used	2/4	1
+?craft_results@CuiStringTables@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x01932BF8	craft_results	used	2/4	2
+?session_ended@CuiStringIdsCraft@@3VStringId@@B	0x01932CD4	session_ended | ui_craft	used	1/1	8
+?completed_manf_schem@CuiStringIdsCraft@@3VStringId@@B	0x01932D0C	completed_manf_schem | ui_craft	used	1/1	8
+?completed_prototype@CuiStringIdsCraft@@3VStringId@@B	0x01932D28	completed_prototype | ui_craft	used	1/1	8
+?wait_send_customization_data@CuiStringIdsCraft@@3VStringId@@B	0x01932D44	wait_send_customization_data | ui_craft	used	1/1	8
+?wait_start_crafting@CuiStringIdsCraft@@3VStringId@@B	0x01932D7C	wait_start_crafting | ui_craft	used	1/1	8
+?wait_restart_crafting@CuiStringIdsCraft@@3VStringId@@B	0x01932D98	wait_restart_crafting | ui_craft	used	1/1	8
+?wait_manf_schem@CuiStringIdsCraft@@3VStringId@@B	0x01932DB4	wait_manf_schem | ui_craft	used	1/1	8
+?wait_finish@CuiStringIdsCraft@@3VStringId@@B	0x01932DD0	wait_finish | ui_craft	used	1/2	8
+?wait_experiment@CuiStringIdsCraft@@3VStringId@@B	0x01932DEC	wait_experiment | ui_craft	used	1/1	8
+?wait_draft_slots@CuiStringIdsCraft@@3VStringId@@B	0x01932E08	wait_draft_slots | ui_craft	used	1/1	8
+?wait_customize@CuiStringIdsCraft@@3VStringId@@B	0x01932E40	wait_customize | ui_craft	used	1/1	8
+?wait_complete_prototype@CuiStringIdsCraft@@3VStringId@@B	0x01932E5C	wait_complete_prototype | ui_craft	used	1/1	8
+?wait_complete_manf_schem@CuiStringIdsCraft@@3VStringId@@B	0x01932E78	wait_complete_manf_schem | ui_craft	used	1/1	8
+?wait_assemble@CuiStringIdsCraft@@3VStringId@@B	0x01932E94	wait_assemble | ui_craft	used	1/1	8
+?err_already_crafting@CuiStringIdsCraft@@3VStringId@@B	0x01932F04	err_already_crafting | ui_craft	used	1/1	8
+?err_transfer@CuiStringIdsCraft@@3VStringId@@B	0x019331F8	err_transfer | ui_craft	used	1/1	8
+?err_start@CuiStringIdsCraft@@3VStringId@@B	0x01933214	err_start | ui_craft	used	1/1	8
+?err_restart@CuiStringIdsCraft@@3VStringId@@B	0x01933230	err_restart | ui_craft	used	1/1	8
+?err_no_draft_schematics@CuiStringIdsCraft@@3VStringId@@B	0x01933284	err_no_draft_schematics | ui_craft	used	1/1	8
+?err_hopper_output_nonempty@CuiStringIdsCraft@@3VStringId@@B	0x019332D8	err_hopper_output_nonempty | ui_craft	used	1/1	8
+?err_finish@CuiStringIdsCraft@@3VStringId@@B	0x019332F4	err_finish | ui_craft	used	1/1	8
+?err_experiment@CuiStringIdsCraft@@3VStringId@@B	0x01933310	err_experiment | ui_craft	used	1/1	8
+?err_customize@CuiStringIdsCraft@@3VStringId@@B	0x0193332C	err_customize | ui_craft	used	2/2	8
+?err_complete@CuiStringIdsCraft@@3VStringId@@B	0x01933348	err_complete | ui_craft	used	1/1	8
+?err_assembly_slots@CuiStringIdsCraft@@3VStringId@@B	0x01933364	err_assembly_slots | ui_craft	used	1/1	8
+?err_assembly@CuiStringIdsCraft@@3VStringId@@B	0x01933380	err_assembly | ui_craft	used	1/1	8
+?confirm_cancel@CuiStringIdsCraft@@3VStringId@@B	0x019334D0	confirm_cancel | ui_craft	used	1/1	8
+?confirm_complete@CuiStringIdsCraft@@3VStringId@@B	0x01933524	confirm_complete | ui_craft	used	1/1	8
+?confirm_assemble@CuiStringIdsCraft@@3VStringId@@B	0x01933540	confirm_assemble | ui_craft	used	1/1	8
+?res_wait_empty_hopper@CuiStringIdsResource@@3VStringId@@B	0x0193372C	res_wait_empty_hopper	used	1/1	4
+?res_err_empty_hopper@CuiStringIdsResource@@3VStringId@@B	0x0193379C	res_err_empty_hopper	used	1/1	4
+?res_confirm_dump_hopper@CuiStringIdsResource@@3VStringId@@B	0x019337B8	res_confirm_dump_hopper	used	1/1	4
+?popupHelpEnabled@Settings@CuiMediatorNamespace@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x019345F8	popupHelpEnabled	used	2/2	1
+?sui_obj_lost@CuiStringIds@@3VStringId@@B	0x01934A6C	sui_obj_lost	used	1/1	55
+?sui_out_of_range_prose@CuiStringIds@@3VStringId@@B	0x01934A88	sui_out_of_range_prose	used	1/1	55
+?ms_filename@CuiCharacterLoadoutManager@@0V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@A	0x01935404	creation/default_pc_equipment.iff	used	3/3	1
+?s_skillDeleteConfirm@?A0xd8b86e47@@3VStringId@@A	0x019354AC	skill_delete_confirm	used	1/1	1
+?s_skillDeleteSkill@?A0xd8b86e47@@3VStringId@@A	0x019354C8	skill_delete_skill	used	1/1	1
+?s_skillDeleteYouRequested@?A0xd8b86e47@@3VStringId@@A	0x019354E4	skill_delete_you_requested	used	1/1	1
+?s_skillDeleteRequiredYes@?A0xd8b86e47@@3VStringId@@A	0x01935500	skill_delete_required_yes	used	1/1	1
+?s_skillDeleteYouEntered@?A0xd8b86e47@@3VStringId@@A	0x0193551C	skill_delete_you_entered	used	1/1	1
+?s_skillDeleteIncorrectText@?A0xd8b86e47@@3VStringId@@A	0x01935538	skill_delete_incorrect_text	used	1/1	1
+?s_waypointOverlayPath@CuiIconManagerNamespace@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x01935670	/Styles.New.active.rs_default	used	1/1	1
+?s_droidCommandKey@CuiIconManagerNamespace@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@A	0x01935680	droid+droidcommand_	used	1/1	1
+?defaultString@CuiIconManagerNamespace@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@A	0x0193568C	default	used	1/1	6
+?ms_fontPathSmall@CuiIconManager@@0V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x019356AC	default_12	used	2/2	1
+?action_target_not_found_id_prose@CuiStringIds@@3VStringId@@B	0x019363EC	action_target_not_found_id_prose	used	1/1	55
+?action_target_not_found_prose@CuiStringIds@@3VStringId@@B	0x01936408	action_target_not_found_prose	used	1/1	55
+?action_no_target_prose@CuiStringIds@@3VStringId@@B	0x01936440	action_no_target_prose	used	1/1	55
+?chat_prepositions@StringTable@CuiChatFormatterNamespace@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x01936540	chat_prepositions	used	1/1	1
+?chat_format_abbrevs@StringTable@CuiChatFormatterNamespace@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x0193654C	chat_format_abbrevs	used	1/1	1
+?spatial_station_gunner@CuiStringIds@@3VStringId@@B	0x01936574	spatial_station_gunner	used	1/1	55
+?spatial_station_operations@CuiStringIds@@3VStringId@@B	0x01936590	spatial_station_operations	used	1/1	55
+?spatial_station_pilot@CuiStringIds@@3VStringId@@B	0x019365AC	spatial_station_pilot	used	1/1	55
+?token_in@CuiStringIds@@3VStringId@@B	0x01936EA4	token_in	used	1/1	55
+?s_chat_emoticon_socials_filename@?A0xa3a1222e@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@A	0x019372E8	chat_emoticon_socials	used	1/1	1
+?channel_unavailable@CuiStringIdsChatRoom@@3VStringId@@B	0x019378A0	channel_unavailable | ui_chatroom	used	1/1	6
+?cms_chatterSpeechTableName@CuiChatterSpeechManagerNamespace@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@A	0x019385CC	datatables/player/chatter_speech.iff	used	1/1	1
+?s_tableName@CuiPoiManagerNamespace@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x019385F8	datatables/clientpoi/clientpoi.iff	used	1/1	1
+?s_scriptMessageButtonType@CuiKnowledgeBaseManager@@2V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x01938618	ScriptMessageButton	used	3/3	1
+?s_linkButtonType@CuiKnowledgeBaseManager@@2V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x01938624	LinkButton	used	3/3	1
+?s_commandButtonType@CuiKnowledgeBaseManager@@2V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x01938630	CommandButton	used	3/3	1
+?s_imageType@CuiKnowledgeBaseManager@@2V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x0193863C	Image	used	3/3	1
+?s_stringType@CuiKnowledgeBaseManager@@2V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x01938648	String	used	3/3	1
+?s_baseDir@CuiKnowledgeBaseManagerNamespace@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x01938688	datatables/knowledgebase/	used	1/1	1
+?s_badgeTable@CuiBadgeManagerNamespace@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x019386B8	datatables/badge/badge_map.iff	used	1/1	1
+?survey_noresource@CuiStringIdsResource@@3VStringId@@B	0x019386F0	survey_noresource	used	2/2	4
+?survey_notool@CuiStringIdsResource@@3VStringId@@B	0x0193870C	survey_notool	used	2/2	4
+?ticket_create_failed_ticket_limit_reached@CuiStringIdsCustomerService@@3VStringId@@B	0x01938AA8	ticket_create_failed_ticket_limit_reached | ui_serv	used	1/1	13
+?invited_prose@CuiStringIdsChatRoom@@3VStringId@@B	0x01939548	invited_prose | ui_chatroom	used	1/1	6
+?unban_fail_banned_prose@CuiStringIdsChatRoom@@3VStringId@@B	0x01939564	unban_fail_banned_prose | ui_chatroom	used	1/1	6
+?unban_fail_no_privs_prose@CuiStringIdsChatRoom@@3VStringId@@B	0x01939580	unban_fail_no_privs_prose | ui_chatroom	used	1/1	6
+?unban_fail_unknown_prose@CuiStringIdsChatRoom@@3VStringId@@B	0x0193959C	unban_fail_unknown_prose | ui_chatroom	used	1/1	6
+?unban_fail_room_not_exist_prose@CuiStringIdsChatRoom@@3VStringId@@B	0x019395B8	unban_fail_room_not_exist_prose | ui_chatroom	used	1/1	6
+?unban_fail_avatar_not_found_prose@CuiStringIdsChatRoom@@3VStringId@@B	0x019395D4	unban_fail_avatar_not_found_prose | ui_chatroom	used	1/1	6
+?unban_success_prose@CuiStringIdsChatRoom@@3VStringId@@B	0x019395F0	unban_success_prose | ui_chatroom	used	1/1	6
+?ban_fail_banned_prose@CuiStringIdsChatRoom@@3VStringId@@B	0x0193960C	ban_fail_banned_prose | ui_chatroom	used	1/1	6
+?ban_fail_no_privs_prose@CuiStringIdsChatRoom@@3VStringId@@B	0x01939628	ban_fail_no_privs_prose | ui_chatroom	used	1/1	6
+?ban_fail_unknown_prose@CuiStringIdsChatRoom@@3VStringId@@B	0x01939644	ban_fail_unknown_prose | ui_chatroom	used	1/1	6
+?ban_fail_room_not_exist_prose@CuiStringIdsChatRoom@@3VStringId@@B	0x01939660	ban_fail_room_not_exist_prose | ui_chatroom	used	1/1	6
+?ban_fail_avatar_not_found_prose@CuiStringIdsChatRoom@@3VStringId@@B	0x0193967C	ban_fail_avatar_not_found_prose | ui_chatroom	used	1/1	6
+?ban_success_prose@CuiStringIdsChatRoom@@3VStringId@@B	0x01939698	ban_success_prose | ui_chatroom	used	1/1	6
+?mod_remove_fail_unknown_prose@CuiStringIdsChatRoom@@3VStringId@@B	0x019396B4	mod_remove_fail_unknown_prose | ui_chatroom	used	1/1	6
+?mod_remove_fail_not_moderator_prose@CuiStringIdsChatRoom@@3VStringId@@B	0x019396D0	mod_remove_fail_not_moderator_prose | ui_chatroom	used	1/1	6
+?mod_remove_fail_room_not_moderated_prose@CuiStringIdsChatRoom@@3VStringId@@B	0x019396EC	mod_remove_fail_room_not_moderated_prose | ui_chatroom	used	1/1	6
+?mod_remove_fail_room_not_exist_prose@CuiStringIdsChatRoom@@3VStringId@@B	0x01939708	mod_remove_fail_room_not_exist_prose | ui_chatroom	used	1/1	6
+?mod_remove_fail_avatar_not_found_prose@CuiStringIdsChatRoom@@3VStringId@@B	0x01939724	mod_remove_fail_avatar_not_found_prose | ui_chatroom	used	1/1	6
+?mod_remove_success_prose@CuiStringIdsChatRoom@@3VStringId@@B	0x01939740	mod_remove_success_prose | ui_chatroom	used	1/1	6
+?mod_add_fail_unknown_prose@CuiStringIdsChatRoom@@3VStringId@@B	0x0193975C	mod_add_fail_unknown_prose | ui_chatroom	used	1/1	6
+?mod_add_fail_not_moderator_prose@CuiStringIdsChatRoom@@3VStringId@@B	0x01939778	mod_add_fail_not_moderator_prose | ui_chatroom	used	1/1	6
+?mod_add_fail_room_not_moderated_prose@CuiStringIdsChatRoom@@3VStringId@@B	0x01939794	mod_add_fail_room_not_moderated_prose | ui_chatroom	used	1/1	6
+?mod_add_fail_room_not_exist_prose@CuiStringIdsChatRoom@@3VStringId@@B	0x019397B0	mod_add_fail_room_not_exist_prose | ui_chatroom	used	1/1	6
+?mod_add_fail_avatar_not_found_prose@CuiStringIdsChatRoom@@3VStringId@@B	0x019397CC	mod_add_fail_avatar_not_found_prose | ui_chatroom	used	1/1	6
+?mod_add_success_prose@CuiStringIdsChatRoom@@3VStringId@@B	0x019397E8	mod_add_success_prose | ui_chatroom	used	1/1	6
+?uninvite_fail_unknown_prose@CuiStringIdsChatRoom@@3VStringId@@B	0x01939804	uninvite_fail_unknown_prose | ui_chatroom	used	1/1	6
+?uninvite_fail_avatar_not_invited_prose@CuiStringIdsChatRoom@@3VStringId@@B	0x01939820	uninvite_fail_avatar_not_invited_prose | ui_chatroom	used	1/1	6
+?uninvite_fail_not_moderator_prose@CuiStringIdsChatRoom@@3VStringId@@B	0x0193983C	uninvite_fail_not_moderator_prose | ui_chatroom	used	1/1	6
+?uninvite_fail_room_not_private_prose@CuiStringIdsChatRoom@@3VStringId@@B	0x01939858	uninvite_fail_room_not_private_prose | ui_chatroom	used	1/1	6
+?uninvite_fail_room_not_exist_prose@CuiStringIdsChatRoom@@3VStringId@@B	0x01939874	uninvite_fail_room_not_exist_prose | ui_chatroom	used	1/1	6
+?uninvite_fail_avatar_not_found_prose@CuiStringIdsChatRoom@@3VStringId@@B	0x01939890	uninvite_fail_avatar_not_found_prose | ui_chatroom	used	1/1	6
+?uninvite_success_prose@CuiStringIdsChatRoom@@3VStringId@@B	0x019398AC	uninvite_success_prose | ui_chatroom	used	1/1	6
+?invite_fail_unknown_prose@CuiStringIdsChatRoom@@3VStringId@@B	0x019398C8	invite_fail_unknown_prose | ui_chatroom	used	1/1	6
+?invite_fail_not_moderator_prose@CuiStringIdsChatRoom@@3VStringId@@B	0x019398E4	invite_fail_not_moderator_prose | ui_chatroom	used	1/1	6
+?invite_fail_room_not_private_prose@CuiStringIdsChatRoom@@3VStringId@@B	0x01939900	invite_fail_room_not_private_prose | ui_chatroom	used	1/1	6
+?invite_fail_room_not_exist_prose@CuiStringIdsChatRoom@@3VStringId@@B	0x0193991C	invite_fail_room_not_exist_prose | ui_chatroom	used	1/1	6
+?invite_fail_avatar_not_found_prose@CuiStringIdsChatRoom@@3VStringId@@B	0x01939938	invite_fail_avatar_not_found_prose | ui_chatroom	used	1/1	6
+?invite_success_prose@CuiStringIdsChatRoom@@3VStringId@@B	0x01939954	invite_success_prose | ui_chatroom	used	1/1	6
+?send_err_unknown_prose@CuiStringIdsChatRoom@@3VStringId@@B	0x019399A8	send_err_unknown_prose | ui_chatroom	used	1/1	6
+?send_err_not_a_moderator_prose@CuiStringIdsChatRoom@@3VStringId@@B	0x019399C4	send_err_not_a_moderator_prose | ui_chatroom	used	1/1	6
+?send_err_no_message@CuiStringIdsChatRoom@@3VStringId@@B	0x019399FC	send_err_no_message | ui_chatroom	used	1/1	6
+?send_err_insufficient_privs_prose@CuiStringIdsChatRoom@@3VStringId@@B	0x01939A18	send_err_insufficient_privs_prose | ui_chatroom	used	1/1	6
+?query_received@CuiStringIdsChatRoom@@3VStringId@@B	0x01939AA4	query_received | ui_chatroom	used	1/1	6
+?not_found@CuiStringIdsChatRoom@@3VStringId@@B	0x01939B68	not_found | ui_chatroom	used	11/14	6
+?not_a_room@CuiStringIdsChatRoom@@3VStringId@@B	0x01939B84	not_a_room | ui_chatroom	used	10/12	6
+?list_received@CuiStringIdsChatRoom@@3VStringId@@B	0x01939BA0	list_received | ui_chatroom	used	1/1	6
+?join_fail_banned_prose@CuiStringIdsChatRoom@@3VStringId@@B	0x01939BBC	join_fail_banned_prose | ui_chatroom	used	1/1	6
+?join_fail_unknown_prose@CuiStringIdsChatRoom@@3VStringId@@B	0x01939BD8	join_fail_unknown_prose | ui_chatroom	used	1/1	6
+?join_fail_not_invited_prose@CuiStringIdsChatRoom@@3VStringId@@B	0x01939BF4	join_fail_not_invited_prose | ui_chatroom	used	1/1	6
+?join_fail_invalid_room_name_prose@CuiStringIdsChatRoom@@3VStringId@@B	0x01939C10	join_fail_invalid_room_name_prose | ui_chatroom	used	1/1	6
+?join_fail_invalid_room_id_prose@CuiStringIdsChatRoom@@3VStringId@@B	0x01939C2C	join_fail_invalid_room_id_prose | ui_chatroom	used	1/1	6
+?err_no_such_moderator@CuiStringIdsChatRoom@@3VStringId@@B	0x01939D60	err_no_such_moderator | ui_chatroom	used	1/1	6
+?err_no_such_member@CuiStringIdsChatRoom@@3VStringId@@B	0x01939D7C	err_no_such_member | ui_chatroom	used	1/3	6
+?err_no_such_invitee@CuiStringIdsChatRoom@@3VStringId@@B	0x01939D98	err_no_such_invitee | ui_chatroom	used	1/1	6
+?err_entered_room_not_found@CuiStringIdsChatRoom@@3VStringId@@B	0x01939DB4	err_entered_room_not_found | ui_chatroom	used	1/2	6
+?err_bad_avatar_name@CuiStringIdsChatRoom@@3VStringId@@B	0x01939DD0	err_bad_avatar_name | ui_chatroom	used	3/3	6
+?destroy_fail_prose@CuiStringIdsChatRoom@@3VStringId@@B	0x01939E24	destroy_fail_prose | ui_chatroom	used	1/1	6
+?create_create_fail_unknown_prose@CuiStringIdsChatRoom@@3VStringId@@B	0x01939F04	create_create_fail_unknown_prose | ui_chatroom	used	1/1	6
+?create_create_fail_invalid_name_prose@CuiStringIdsChatRoom@@3VStringId@@B	0x01939F20	create_create_fail_invalid_name_prose | ui_chatroom	used	1/1	6
+?ROOM_GUILD@ChatRoomTypes@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x01939F58	GuildChat	used	3/3	17
+?ROOM_GROUP@ChatRoomTypes@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x01939F64	GroupChat	used	3/3	17
+?ROOM_CHAT@ChatRoomTypes@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x01939F70	Chat	used	2/2	17
+?ROOM_PLANET@ChatRoomTypes@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x01939F7C	Planet	used	2/3	17
+?ROOM_SYSTEM@ChatRoomTypes@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x01939FA0	system	used	2/3	17
+?tooltip_viewer_3d_controls@CuiStringIds@@3VStringId@@B	0x0193A914	tooltip_viewer_3d_controls	used	1/12	55
+?m_dataLintUnSupportedAssetsFile@DataLintNamespace@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@A	0x0193BFF4	DataLint_UnSupportedAssets.txt	used	1/1	1
+?m_dataLintCategorizedAssetsFile@DataLintNamespace@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@A	0x0193C000	DataLint_CategorizedAssets.txt	used	1/1	1
+?NetworkVersionId@GameNetworkMessage@@2V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x01946468	20050408-18:00	used	2/2	1
+?s_defaultPicture@SwgCuiLoadingGroundNamespace@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x019473D0	loading/generic/generic_overheadmap	used	1/1	1
+?s_defaultTitleId@SwgCuiLoadingGroundNamespace@@3VStringId@@B	0x019473DC	city_map | loading/tips_n	used	1/1	1
+?s_defaultTextId@SwgCuiLoadingGroundNamespace@@3VStringId@@B	0x019473F8	city_map | loading/tips	used	1/1	2
+?s_defaultPlanetName@SwgCuiLoadingGroundNamespace@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x01947414	general	used	1/1	2
+?genericImperial@SwgCuiLoadingGroundNamespace@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x01947420	loading/generic/generic_imperial	used	1/1	1
+?genericRebel@SwgCuiLoadingGroundNamespace@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x0194742C	loading/generic/generic_rebel	used	1/1	1
+?defaultImage@SwgCuiLoadingGroundNamespace@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x01947438	loading/tatooine/creatures/tatooine_jawa	used	1/1	1
+?defaultPlanet@SwgCuiLoadingGroundNamespace@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x01947444	loading/tatooine/ui_load_tatooine	used	1/1	1
+?defaultFlag@SwgCuiLoadingGroundNamespace@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x01947450	loading/generic/ui_load_generic_flag	used	1/1	1
+?texturePre@SwgCuiLoadingGroundNamespace@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x01947468	texture/	used	1/1	1
+?flagPost2@SwgCuiLoadingGroundNamespace@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x01947474	_flag	used	1/1	1
+?flagPost1@SwgCuiLoadingGroundNamespace@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x01947480	/ui_load_	used	1/1	2
+?flagPre@SwgCuiLoadingGroundNamespace@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x0194748C	loading/	used	1/1	2
+?planetPost@SwgCuiLoadingGroundNamespace@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x01947498	/ui_load_	used	1/1	2
+?planetPre@SwgCuiLoadingGroundNamespace@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x019474A4	loading/	used	1/1	2
+?cms_defaultTitleId@SwgCuiLoadingSpaceNamespace@@3VStringId@@B	0x019474BC	city_map | loading/tipcms_n	used	1/1	1
+?cms_defaultTextId@SwgCuiLoadingSpaceNamespace@@3VStringId@@B	0x019474D8	city_map | loading/tips	used	1/1	2
+?s_uiTextureSpace@SwgCuiHudFactoryNamespace@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x019474F8	ui_rebel_final_space	used	1/2	1
+?s_uiStyleName@SwgCuiHudFactoryNamespace@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x01947504	ui_rebel_final	used	1/2	2
+?s_uiTextureDefault@SwgCuiHudFactoryNamespace@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x01947510	ui_rebel_final	used	1/2	2
+?avatar_wait_random_name@CuiStringIds@@3VStringId@@B	0x019484E0	avatar_wait_random_name	used	1/1	55
+?avatar_wait_confirm_create@CuiStringIds@@3VStringId@@B	0x019484FC	avatar_wait_confirm_create	used	1/1	55
+?planet_n@StringTables@SwgCuiStatusGroundNamespace@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x01948824	planet_n	used	1/1	1
+?state_d@StringTables@SwgCuiStatusGroundNamespace@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x01948848	state_d	used	1/1	1
+?state_n@StringTables@SwgCuiStatusGroundNamespace@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x01948854	state_n	used	1/1	1
+?name_hudPageTemplate@SwgCuiHudSpaceNamespace@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x01948868	templateHudSpace	used	2/2	1
+?name_hudPage@SwgCuiHudSpaceNamespace@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x01948874	HudSpace	used	2/2	1
+?name_hudPageTemplate@SwgCuiHudGroundNamespace@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x01948890	templateGroundHUD	used	2/2	1
+?name_hudPage@SwgCuiHudGroundNamespace@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x019488A8	GroundHUD	used	2/2	1
+?ChatTabDragCommand@SwgCuiHudNamespace@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x019488D4	/ui action chatTab 	used	2/3	2
+?scene_no_scene_selected@CuiStringIds@@3VStringId@@B	0x01949374	scene_no_scene_selected	used	2/2	55
+?scene_no_scene_file@CuiStringIds@@3VStringId@@B	0x01949390	scene_no_scene_file	used	1/1	55
+?avatar_err_no_species_selected@CuiStringIds@@3VStringId@@B	0x0194A3F4	avatar_err_no_species_selected	used	1/1	55
+?avatar_err_avatar_not_found@CuiStringIds@@3VStringId@@B	0x0194A410	avatar_err_avatar_not_found	used	1/1	55
+?avatar_create_confirm_cancel@CuiStringIds@@3VStringId@@B	0x0194B1DC	avatar_create_confirm_cancel	used	1/1	55
+?datatable_filename@SwgCuiCreditsNamespace@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x0194B2A0	datatables/player/credits.iff	used	1/1	1
+?waiting_bid@CuiStringIdsAuction@@3VStringId@@B	0x0194B54C	waiting_bid | ui_auc	used	1/1	12
+?container_warning_prose@CuiStringIdsAuction@@3VStringId@@B	0x0194C1FC	container_warning_prose | ui_auc	used	1/2	12
+?waiting_buy@CuiStringIdsAuction@@3VStringId@@B	0x0194C608	waiting_buy | ui_auc	used	1/2	12
+?waiting_details@CuiStringIdsAuction@@3VStringId@@B	0x0194D6F0	waiting_details | ui_auc	used	1/2	12
+?withdraw@CuiStringIdsAuction@@3VStringId@@B	0x0194E288	withdraw | ui_auc	used	1/2	12
+?reject@CuiStringIdsAuction@@3VStringId@@B	0x0194E2C0	reject | ui_auc	used	1/2	12
+?place_bid@CuiStringIdsAuction@@3VStringId@@B	0x0194E2DC	place_bid | ui_auc	used	1/2	12
+?details_vendor_price@CuiStringIdsAuction@@3VStringId@@B	0x0194E2F8	details_vendor_price | ui_auc	used	1/1	12
+?details_instant_sale@CuiStringIdsAuction@@3VStringId@@B	0x0194E314	details_instant_sale | ui_auc	used	1/1	12
+?details_high_bid@CuiStringIdsAuction@@3VStringId@@B	0x0194E330	details_high_bid | ui_auc	used	1/1	12
+?buy@CuiStringIdsAuction@@3VStringId@@B	0x0194E4F0	ui_auc	used	1/2	12
+?list_tab_location@CuiStringIdsAuction@@3VStringId@@B	0x0194F25C	list_tab_location | ui_auc	used	1/1	12
+?list_tab_sales@CuiStringIdsAuction@@3VStringId@@B	0x0194F304	list_tab_sales | ui_auc	used	1/1	12
+?list_tab_bids@CuiStringIdsAuction@@3VStringId@@B	0x0194F320	list_tab_bids | ui_auc	used	1/1	12
+?list_tab_available@CuiStringIdsAuction@@3VStringId@@B	0x0194F33C	list_tab_available | ui_auc	used	1/2	12
+?list_tab_all@CuiStringIdsAuction@@3VStringId@@B	0x0194F358	list_tab_all | ui_auc	used	1/1	12
+?err_vendor_sell_no_item_selected@CuiStringIdsAuction@@3VStringId@@B	0x0194FBFC	err_vendor_sell_no_item_selected | ui_auc	used	1/3	12
+?err_vendor_sell_invalid_price@CuiStringIdsAuction@@3VStringId@@B	0x0194FC18	err_vendor_sell_invalid_price | ui_auc	used	1/3	12
+?err_sell_no_item_selected@CuiStringIdsAuction@@3VStringId@@B	0x0194FC50	err_sell_no_item_selected | ui_auc	used	1/1	12
+?err_sell_invalid_time@CuiStringIdsAuction@@3VStringId@@B	0x0194FC6C	err_sell_invalid_time | ui_auc	used	1/1	12
+?err_sell_invalid_min_bid@CuiStringIdsAuction@@3VStringId@@B	0x0194FC88	err_sell_invalid_min_bid | ui_auc	used	1/1	12
+?err_sell_invalid_instant_price@CuiStringIdsAuction@@3VStringId@@B	0x0194FCA4	err_sell_invalid_instant_price | ui_auc	used	1/1	12
+?LocationDesc@StringTables@?A0x7af980b9@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x01951580	loc_d	used	1/1	1
+?LocationName@StringTables@?A0x7af980b9@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x0195158C	loc_n	used	1/1	1
+?avatar_location_desc_unavailable@CuiStringIds@@3VStringId@@B	0x019520F8	avatar_location_desc_unavailable	used	1/1	55
+?avatar_location_unavailable@CuiStringIds@@3VStringId@@B	0x01952114	avatar_location_unavailable	used	1/1	55
+?avatar_wait_transport_location@CuiStringIds@@3VStringId@@B	0x019521A0	avatar_wait_transport_location	used	2/2	55
+?avatar_select_location_failed@CuiStringIds@@3VStringId@@B	0x019521BC	avatar_select_location_failed	used	1/1	55
+?avatar_wait_select_location@CuiStringIds@@3VStringId@@B	0x019521D8	avatar_wait_select_location	used	1/1	55
+?server_locked@CuiStringIdsServer@@3VStringId@@B	0x01952460	server_locked	used	1/2	5
+?server_loading@CuiStringIdsServer@@3VStringId@@B	0x0195247C	server_loading	used	1/2	5
+?server_connection_locked@CuiStringIdsServer@@3VStringId@@B	0x01952498	server_connection_locked	used	1/2	5
+?server_connection_loading@CuiStringIdsServer@@3VStringId@@B	0x019524B4	server_connection_loading	used	1/2	5
+?server_timeout_gameserver@CuiStringIdsServer@@3VStringId@@B	0x019524D0	server_timeout_gameserver	used	1/1	5
+?server_offline@CuiStringIdsServer@@3VStringId@@B	0x019524EC	server_offline	used	1/2	5
+?server_online@CuiStringIdsServer@@3VStringId@@B	0x01952508	server_online	used	1/2	5
+?server_wait_avatar_delete@CuiStringIdsServer@@3VStringId@@B	0x01952524	server_wait_avatar_delete	used	1/1	5
+?server_loading_scene@CuiStringIdsServer@@3VStringId@@B	0x01952594	server_loading_scene	used	1/1	5
+?server_err_no_character_selected@CuiStringIdsServer@@3VStringId@@B	0x019525E8	server_err_no_character_selected	used	3/3	5
+?server_err_avatar_not_found@CuiStringIdsServer@@3VStringId@@B	0x01952604	server_err_avatar_not_found	used	1/1	5
+?server_connection_unavailable@CuiStringIdsServer@@3VStringId@@B	0x01952620	server_connection_unavailable	used	1/2	5
+?server_connecting_login@CuiStringIdsServer@@3VStringId@@B	0x01952658	server_connecting_login	used	1/2	5
+?server_connecting_game@CuiStringIdsServer@@3VStringId@@B	0x01952674	server_connecting_game	used	1/1	5
+?server_connecting_central@CuiStringIdsServer@@3VStringId@@B	0x01952690	server_connecting_central	used	1/2	5
+?server_cluster_login_failed@CuiStringIdsServer@@3VStringId@@B	0x019526C8	server_cluster_login_failed	used	1/2	5
+?server_cluster_address_missing@CuiStringIdsServer@@3VStringId@@B	0x019526E4	server_cluster_address_missing	used	1/2	5
+?server_avatar_deleted_failed@CuiStringIdsServer@@3VStringId@@B	0x01952754	server_avatar_deleted_failed	used	1/1	5
+?server_avatar_deleted@CuiStringIdsServer@@3VStringId@@B	0x01952770	server_avatar_deleted	used	1/1	5
+?s_emotegroup_reject@?A0xc971ecc0@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x0195358C	reject	used	1/1	2
+?s_emotegroup_accept@?A0xc971ecc0@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x01953598	accept	used	1/1	1
+?s_sharedTemplatePrefix@?A0xe1412eff@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x01953614	object/creature/player/shared_	used	1/1	2
+?avatar_err_surname_space@CuiStringIds@@3VStringId@@B	0x019545E4	avatar_err_surname_space	used	1/1	55
+?avatar_err_name_space@CuiStringIds@@3VStringId@@B	0x01954600	avatar_err_name_space	used	1/1	55
+?server_cluster_table_population_full@CuiStringIdsServer@@3VStringId@@B	0x01954860	server_cluster_table_population_full	used	1/1	5
+?server_cluster_table_population_heavy@CuiStringIdsServer@@3VStringId@@B	0x0195487C	server_cluster_table_population_heavy	used	1/1	5
+?server_cluster_table_population_medium@CuiStringIdsServer@@3VStringId@@B	0x01954898	server_cluster_table_population_medium	used	1/1	5
+?server_cluster_table_population_light@CuiStringIdsServer@@3VStringId@@B	0x019548B4	server_cluster_table_population_light	used	1/1	5
+?server_cluster_full@CuiStringIdsServer@@3VStringId@@B	0x019548D0	server_cluster_full	used	1/1	5
+?server_err_no_cluster_selected@CuiStringIdsServer@@3VStringId@@B	0x01954A58	server_err_no_cluster_selected	used	1/1	5
+?server_character_creation_max_chars@CuiStringIdsServer@@3VStringId@@B	0x01954BA8	server_character_creation_max_chars	used	1/1	5
+?inventoryContainerSortSelection@Settings@SwgCuiInventoryNamespace@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x01954C8C	inventoryContainerSortSelection	used	2/2	1
+?inventoryContainerSortColumn@Settings@SwgCuiInventoryNamespace@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x01954C98	inventoryContainerSortColumn	used	2/2	1
+?cms_mediatorBaseName@SwgCuiInventoryNamespace@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x01954CA4	SwgCuiInventory	used	4/4	1
+?cms_paperdollSettingName@SwgCuiInventoryNamespace@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x01954CB0	ShowPaperDoll	used	2/2	1
+?cms_examineSettingName@SwgCuiInventoryNamespace@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x01954CBC	ShowExamineWindow	used	2/2	1
+?cms_newbieTutorialRequestCloseInventory@SwgCuiInventoryNamespace@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x01954CC8	closeInventory	used	1/1	2
+?inv_out_of_range_prose@CuiStringIds@@3VStringId@@B	0x01955550	inv_out_of_range_prose	used	1/1	55
+?inv_object_destroyed_prose@CuiStringIds@@3VStringId@@B	0x0195556C	inv_object_destroyed_prose	used	1/1	55
+?server_login_cxn_opened@CuiStringIdsServer@@3VStringId@@B	0x01955CB8	server_login_cxn_opened	used	1/1	5
+?server_login_cxn_failed@CuiStringIdsServer@@3VStringId@@B	0x01955CD4	server_login_cxn_failed	used	1/1	5
+?server_err_no_username@CuiStringIdsServer@@3VStringId@@B	0x01955D0C	server_err_no_username	used	1/1	5
+?recon_tab@CuiStringIdsMission@@3VStringId@@B	0x01955F20	recon_tab | ui_mission	used	1/1	5
+?assassin_tab@CuiStringIdsMission@@3VStringId@@B	0x01955F3C	assassin_tab | ui_mission	used	1/1	5
+?hunting_tab@CuiStringIdsMission@@3VStringId@@B	0x01955F58	hunting_tab | ui_mission	used	1/1	5
+?survey_tab@CuiStringIdsMission@@3VStringId@@B	0x01955F74	survey_tab | ui_mission	used	1/1	5
+?crafting_tab@CuiStringIdsMission@@3VStringId@@B	0x01955F90	crafting_tab | ui_mission	used	1/1	5
+?dancer_tab@CuiStringIdsMission@@3VStringId@@B	0x01955FAC	dancer_tab | ui_mission	used	1/1	5
+?musician_tab@CuiStringIdsMission@@3VStringId@@B	0x01955FC8	musician_tab | ui_mission	used	1/1	5
+?bounty_tab@CuiStringIdsMission@@3VStringId@@B	0x01955FE4	bounty_tab | ui_mission	used	1/1	5
+?deliver_tab@CuiStringIdsMission@@3VStringId@@B	0x01956000	deliver_tab | ui_mission	used	1/1	5
+?destroy_tab@CuiStringIdsMission@@3VStringId@@B	0x0195601C	destroy_tab | ui_mission	used	1/1	5
+?err_no_mission_selected@CuiStringIdsMission@@3VStringId@@B	0x0195632C	err_no_mission_selected | ui_mission	used	1/1	5
+?Assassin@Names@MissionType@SwgCuiMissionDetailsNamespace@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x019565F8	Assassin	used	1/1	1
+?Hunting@Names@MissionType@SwgCuiMissionDetailsNamespace@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x01956604	Hunting	used	1/1	1
+?Crafting@Names@MissionType@SwgCuiMissionDetailsNamespace@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x01956610	Crafting	used	1/1	1
+?Survey@Names@MissionType@SwgCuiMissionDetailsNamespace@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x0195661C	Survey	used	1/1	1
+?Entertainer@Names@MissionType@SwgCuiMissionDetailsNamespace@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x01956628	Entertainer	used	1/1	1
+?Bounty@Names@MissionType@SwgCuiMissionDetailsNamespace@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x01956634	Bounty	used	1/1	1
+?Deliver@Names@MissionType@SwgCuiMissionDetailsNamespace@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x01956640	Deliver	used	1/1	1
+?Destroy@Names@MissionType@SwgCuiMissionDetailsNamespace@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x0195664C	Destroy	used	1/1	1
+?waypoint_deactivate@CuiStringIdsMission@@3VStringId@@B	0x01956818	waypoint_deactivate | ui_mission	used	3/3	5
+?waypoint_activate@CuiStringIdsMission@@3VStringId@@B	0x01956834	waypoint_activate | ui_mission	used	3/3	5
+?dynamic_mission@CuiStringIdsMission@@3VStringId@@B	0x01956850	dynamic_mission | ui_mission	used	1/1	5
+?unknown_planet@CuiStringIdsMission@@3VStringId@@B	0x01956888	unknown_planet | ui_mission	used	2/4	5
+?success_rate@CuiStringIdsMission@@3VStringId@@B	0x01956A48	success_rate | ui_mission	used	1/1	5
+?token_currency@CuiStringIds@@3VStringId@@B	0x0195766C	token_currency	used	1/1	55
+?list_tab_vendor_seller_stockroom@CuiStringIdsAuction@@3VStringId@@B	0x0195878C	list_tab_vendor_seller_stockroom | ui_auc	used	1/1	12
+?list_tab_vendor_seller_selling@CuiStringIdsAuction@@3VStringId@@B	0x019587A8	list_tab_vendor_seller_selling | ui_auc	used	1/1	12
+?list_tab_vendor_seller_offers@CuiStringIdsAuction@@3VStringId@@B	0x019587C4	list_tab_vendor_seller_offers | ui_auc	used	1/1	12
+?list_tab_vendor_buyer_selling@CuiStringIdsAuction@@3VStringId@@B	0x019587E0	list_tab_vendor_buyer_selling | ui_auc	used	1/1	12
+?list_tab_vendor_buyer_offers@CuiStringIdsAuction@@3VStringId@@B	0x019587FC	list_tab_vendor_buyer_offers | ui_auc	used	1/1	12
+?confirm_destroy_room@CuiStringIdsChatRoom@@3VStringId@@B	0x01958BD8	confirm_destroy_room | ui_chatroom	used	1/1	6
+?macro@TabNames@?A0xe049451a@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x01959FA0	@ui_command:command_tab_macro	used	2/2	1
+?other@TabNames@?A0xe049451a@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x01959FAC	@ui_command:command_tab_other	used	2/2	1
+?chatter@TabNames@?A0xe049451a@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x01959FB8	@ui_command:command_tab_chatter	used	2/2	1
+?astromech@TabNames@?A0xe049451a@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x01959FC4	@ui_command:command_tab_astromech	used	2/2	1
+?space@TabNames@?A0xe049451a@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x01959FD0	@ui_command:command_tab_space	used	2/2	1
+?mood@TabNames@?A0xe049451a@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x01959FDC	@ui_command:command_tab_mood	used	2/2	1
+?social@TabNames@?A0xe049451a@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x01959FE8	@ui_command:command_tab_social	used	2/2	1
+?combat@TabNames@?A0xe049451a@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x01959FF4	@ui_command:command_tab_combat	used	2/2	1
+?mood_desc_has_animation@CuiStringIds@@3VStringId@@B	0x0195A528	mood_desc_has_animation	used	1/2	55
+?mood_desc_prose@CuiStringIds@@3VStringId@@B	0x0195A544	mood_desc_prose	used	1/2	55
+?s_optStringFileName@SwgCuiControlsMenuNamespace@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x0195B6BC	ui_opt	used	1/1	1
+?s_pointerToggleCommand@SwgCuiControlsMenuNamespace@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x0195B6C8	CMD_uiPointerToggle	used	1/1	2
+?internal@Categories@SwgCuiControlsMenuNamespace@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x0195B6D4	internal	used	2/2	1
+?custom@Categories@SwgCuiControlsMenuNamespace@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x0195B6E0	custom	used	1/1	1
+?all@Categories@SwgCuiControlsMenuNamespace@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x0195B6EC	all	used	1/1	4
+?confirm_modeless_chat@CuiStringIdsOptions@@3VStringId@@B	0x0195B7D8	confirm_modeless_chat | ui_opt	used	1/1	3
+?confirm_modal_chat@CuiStringIdsOptions@@3VStringId@@B	0x0195B7F4	confirm_modal_chat | ui_opt	used	1/1	3
+?bind_delete_cannot_delete_prose@CuiStringIds@@3VStringId@@B	0x0195BCA8	bind_delete_cannot_delete_prose	used	1/1	55
+?tab_hop@CuiStringIdsCraft@@3VStringId@@B	0x0195C75C	tab_hop | ui_craft	used	1/1	8
+?draft_input_item_usable@CuiStringIdsCraft@@3VStringId@@B	0x0195CF58	draft_input_item_usable | ui_craft	used	1/1	8
+?draft_input_item_unusable@CuiStringIdsCraft@@3VStringId@@B	0x0195CF74	draft_input_item_unusable | ui_craft	used	1/1	8
+?err_cust_bad_limit@CuiStringIdsCraft@@3VStringId@@B	0x0195DEA8	err_cust_bad_limit | ui_craft	used	1/1	8
+?craft_types@CuiStringTables@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x0195F4F0	craft_types	used	1/1	2
+?err_no_draft_schematic_selected@CuiStringIdsCraft@@3VStringId@@B	0x0195FB8C	err_no_draft_schematic_selected | ui_craft	used	1/1	8
+?confirm_exp_done_prose@CuiStringIdsCraft@@3VStringId@@B	0x01960728	confirm_exp_done_prose | ui_craft	used	1/1	8
+?err_datapad_full_prose@CuiStringIdsCraft@@3VStringId@@B	0x01960A7C	err_datapad_full_prose | ui_craft	used	1/1	8
+?datapadDraftSortSelection@Settings@SwgCuiDataStorageNamespace@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x0196115C	datapadDraftSortSelection	used	2/2	1
+?datapadDraftSortColumn@Settings@SwgCuiDataStorageNamespace@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x01961168	datapadDraftSortColumn	used	2/2	1
+?datapadPoiSortSelection@Settings@SwgCuiDataStorageNamespace@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x01961174	datapadPoiSortSelection	used	2/2	1
+?datapadPoiSortColumn@Settings@SwgCuiDataStorageNamespace@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x01961180	datapadPoiSortColumn	used	2/2	1
+?datapadDataSortSelection@Settings@SwgCuiDataStorageNamespace@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x0196118C	datapadDataSortSelection	used	2/2	1
+?datapadDataSortColumn@Settings@SwgCuiDataStorageNamespace@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x01961198	datapadDataSortColumn	used	2/2	1
+?datapadWaypointsSortSelection@Settings@SwgCuiDataStorageNamespace@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x019611A4	datapadWaypointsSortSelection	used	2/2	1
+?datapadWaypointsSortColumn@Settings@SwgCuiDataStorageNamespace@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x019611B0	datapadWaypointsSortColumn	used	2/2	1
+?datapadTabSelection@Settings@SwgCuiDataStorageNamespace@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x019611BC	datapadTabSelection	used	2/2	1
+?waypointsSingleWaypointMode@Settings@SwgCuiDataStorageNamespace@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x019611C8	waypointsSingleWaypointMode	used	2/2	1
+?waypointsCurrentPlanetOnly@Settings@SwgCuiDataStorageNamespace@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x019611D4	waypointsCurrentPlanetOnly	used	2/2	1
+?server_no_connection@CuiStringIdsCustomerService@@3VStringId@@B	0x019621FC	server_no_connection | ui_serv	used	1/7	13
+?harassment_ticket_limit@CuiStringIdsCustomerService@@3VStringId@@B	0x01962368	harassment_ticket_limit | ui_serv	used	1/4	13
+?save_all@PopupItems@?A0x8ce14543@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x01962FA0	popup_saveAll	used	2/2	1
+?save@PopupItems@?A0x8ce14543@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x01962FAC	popup_save	used	2/2	1
+?reply_prefix@CuiStringIdsPersistentMessage@@3VStringId@@B	0x01962FE4	reply_prefix | ui_pm	used	1/1	4
+?popup_save_all@CuiStringIdsPersistentMessage@@3VStringId@@B	0x01963038	popup_save_all | ui_pm	used	1/1	4
+?popup_save@CuiStringIdsPersistentMessage@@3VStringId@@B	0x01963054	popup_save | ui_pm	used	1/1	4
+?loading_msg@CuiStringIdsPersistentMessage@@3VStringId@@B	0x019630A8	loading_msg | ui_pm	used	1/1	4
+?fwd_prefix@CuiStringIdsPersistentMessage@@3VStringId@@B	0x019630C4	fwd_prefix | ui_pm	used	1/1	4
+?err_reply_system@CuiStringIdsPersistentMessage@@3VStringId@@B	0x01963150	err_reply_system | ui_pm	used	1/1	4
+?del@PopupItems@?A0xfe2d983a@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x01963BD4	popup_del	used	2/2	1
+?popup_delete@CuiStringIdsPersistentMessage@@3VStringId@@B	0x01963C88	popup_delete | ui_pm	used	1/1	4
+?err_no_recipients@CuiStringIdsPersistentMessage@@3VStringId@@B	0x01963DA0	err_no_recipients | ui_pm	used	1/1	4
+?err_bad_recipients@CuiStringIdsPersistentMessage@@3VStringId@@B	0x01963DBC	err_bad_recipients | ui_pm	used	1/1	4
+?showWaypoints@Settings@SwgCuiPlanetMapNamespace@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x01963FF4	showWaypoints	used	2/2	1
+?showNames@Settings@SwgCuiPlanetMapNamespace@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x01964000	showNames	used	2/2	1
+?showCities@Settings@SwgCuiPlanetMapNamespace@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x0196400C	showCities	used	2/2	1
+?lastSelectedLocationPath@Settings@SwgCuiPlanetMapNamespace@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x01964018	lastSelectedLocationPath	used	2/2	1
+?lastPlanet@Settings@SwgCuiPlanetMapNamespace@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x01964024	lastPlanet	used	2/2	1
+?waypoint_set_name@PopupItems@SwgCuiPlanetMapNamespace@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x01964030	waypoint_set_name	used	2/2	2
+?waypoint_destroy@PopupItems@SwgCuiPlanetMapNamespace@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x0196403C	waypoint_destroy	used	2/2	2
+?waypoint_deactivate@PopupItems@SwgCuiPlanetMapNamespace@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x01964048	waypoint_deactivate	used	2/2	2
+?waypoint_activate@PopupItems@SwgCuiPlanetMapNamespace@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x01964054	waypoint_activate	used	2/2	2
+?waypoint_create@PopupItems@SwgCuiPlanetMapNamespace@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x01964060	waypoint_create	used	2/2	2
+?popup_waypoint_set_name@CuiStringIdsPlanetMap@@3VStringId@@B	0x01964090	popup_waypoint_set_name | ui_planet_map	used	1/1	1
+?popup_waypoint_deactivate@CuiStringIdsPlanetMap@@3VStringId@@B	0x019640AC	popup_waypoint_deactivate | ui_planet_map	used	1/1	1
+?popup_waypoint_activate@CuiStringIdsPlanetMap@@3VStringId@@B	0x019640C8	popup_waypoint_activate | ui_planet_map	used	1/1	1
+?popup_waypoint_destroy@CuiStringIdsPlanetMap@@3VStringId@@B	0x019640E4	popup_waypoint_destroy | ui_planet_map	used	1/1	1
+?popup_waypoint_create@CuiStringIdsPlanetMap@@3VStringId@@B	0x01964100	popup_waypoint_create | ui_planet_map	used	1/1	1
+?tooltip_map@CuiStringIdsPlanetMap@@3VStringId@@B	0x01964138	tooltip_map | ui_planet_map	used	1/1	1
+?res_waiting@CuiStringIdsResource@@3VStringId@@B	0x01964254	res_waiting	used	1/1	4
+?res_activatedwithoutresource@CuiStringIdsResource@@3VStringId@@B	0x01964270	res_activatedwithoutresource	used	1/1	4
+?res_noresourceselected@CuiStringIdsResource@@3VStringId@@B	0x019642A8	res_noresourceselected	used	1/1	4
+?res_confirm_dumpall_hopper@CuiStringIdsResource@@3VStringId@@B	0x019643A8	res_confirm_dumpall_hopper	used	1/1	4
+?res_pleaseselectresource@CuiStringIdsResource@@3VStringId@@B	0x019643FC	res_pleaseselectresource	used	1/1	4
+?err_not_enough_money@CuiStringIdsTrade@@3VStringId@@B	0x01964610	err_not_enough_money | ui_trade	used	1/4	6
+?target_lost@CuiStringIdsTrade@@3VStringId@@B	0x0196462C	target_lost | ui_trade	used	1/1	6
+?out_of_range_prose@CuiStringIdsTrade@@3VStringId@@B	0x01964648	out_of_range_prose | ui_trade	used	1/1	6
+?waiting_complete_prose@CuiStringIdsTrade@@3VStringId@@B	0x01964798	waiting_complete_prose | ui_trade	used	1/1	6
+?aborted@CuiStringIdsTrade@@3VStringId@@B	0x019647D0	aborted | ui_trade	used	1/1	6
+?return_to_tent_warning_prose@CuiStringIdsImageDesigner@@3VStringId@@B	0x0196558C	return_to_tent_warning_prose | ui_imagedesigner	used	1/2	2
+?canceled_session_by_leaving_tent@CuiStringIdsImageDesigner@@3VStringId@@B	0x019655A8	canceled_session_by_leaving_tent | ui_imagedesigner	used	1/2	2
+?canceled_session_by_entering_combat@CuiStringIdsImageDesigner@@3VStringId@@B	0x019655C4	canceled_session_by_entering_combat | ui_imagedesigner	used	1/2	2
+?ready@CuiStringIdsImageDesigner@@3VStringId@@B	0x019655FC	ready | ui_imagedesigner	used	1/2	2
+?noSkill@CuiStringIdsImageDesigner@@3VStringId@@B	0x01965618	noSkill | ui_imagedesigner	used	1/1	2
+?noTarget@CuiStringIdsImageDesigner@@3VStringId@@B	0x01965634	noTarget | ui_imagedesigner	used	1/1	2
+?imagedesigner_wounded_can_not_migrate_stats@SharedStringIds@@3VStringId@@B	0x01965848	imagedesigner_wounded_can_not_migrate_stats | shared	used	1/1	10
+?recipient_caption@CuiStringIdsImageDesigner@@3VStringId@@B	0x01966528	recipient_caption | ui_imagedesigner	used	1/1	2
+?designer_cancelled_session@CuiStringIdsImageDesigner@@3VStringId@@B	0x019665B4	designer_cancelled_session | ui_imagedesigner	used	1/1	2
+?s_completed@Settings@SwgCuiQuestJournalNamespace@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x0196739C	completed	used	2/2	1
+?statmig_usealltpoints@CuiStringIdsCharacterSheet@@3VStringId@@B	0x01967444	statmig_usealltpoints | ui_charsheet	used	1/1	2
+?convo_stop_conversing@CuiStringIds@@3VStringId@@B	0x01967604	convo_stop_conversing	used	1/2	55
+?cs_membraneShader@SwgCuiShipComponentDetailNamespace@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x01968360	shader/ui_membrane.sht	used	1/1	2
+?capacitor_recharge_rate@CuiStringIdsShipComponent@@3VStringId@@B	0x019684D8	capacitor_recharge_rate | ui_shipcomponent	used	1/1	4
+?capacitor_max@CuiStringIdsShipComponent@@3VStringId@@B	0x019684F4	capacitor_max | ui_shipcomponent	used	1/1	4
+?capacitor@CuiStringIdsShipComponent@@3VStringId@@B	0x01968510	capacitor | ui_shipcomponent	used	1/1	4
+?mass_max@CuiStringIdsShipComponent@@3VStringId@@B	0x0196852C	mass_max | ui_shipcomponent	used	1/1	4
+?mass@CuiStringIdsShipComponent@@3VStringId@@B	0x01968548	ui_shipcomponent	used	1/1	4
+?shield_recharge_rate@CuiStringIdsShipComponent@@3VStringId@@B	0x01968564	shield_recharge_rate | ui_shipcomponent	used	1/1	4
+?shield_back_hp_max@CuiStringIdsShipComponent@@3VStringId@@B	0x01968580	shield_back_hp_max | ui_shipcomponent	used	1/1	4
+?shield_back_hp@CuiStringIdsShipComponent@@3VStringId@@B	0x0196859C	shield_back_hp | ui_shipcomponent	used	1/1	4
+?shield_front_hp_max@CuiStringIdsShipComponent@@3VStringId@@B	0x019685B8	shield_front_hp_max | ui_shipcomponent	used	1/1	4
+?shield_front_hp@CuiStringIdsShipComponent@@3VStringId@@B	0x019685D4	shield_front_hp | ui_shipcomponent	used	1/1	4
+?chassis_hp_max@CuiStringIdsShipComponent@@3VStringId@@B	0x019685F0	chassis_hp_max | ui_shipcomponent	used	1/1	4
+?chassis_hp@CuiStringIdsShipComponent@@3VStringId@@B	0x0196860C	chassis_hp | ui_shipcomponent	used	1/1	4
+?engine_roll_max@CuiStringIdsShipComponent@@3VStringId@@B	0x01968628	engine_roll_max | ui_shipcomponent	used	1/1	4
+?engine_pitch_max@CuiStringIdsShipComponent@@3VStringId@@B	0x01968644	engine_pitch_max | ui_shipcomponent	used	1/1	4
+?engine_yaw_max@CuiStringIdsShipComponent@@3VStringId@@B	0x01968660	engine_yaw_max | ui_shipcomponent	used	1/1	4
+?engine_roll_accel@CuiStringIdsShipComponent@@3VStringId@@B	0x0196867C	engine_roll_accel | ui_shipcomponent	used	1/1	4
+?engine_pitch_accel@CuiStringIdsShipComponent@@3VStringId@@B	0x01968698	engine_pitch_accel | ui_shipcomponent	used	1/1	4
+?engine_yaw_accel@CuiStringIdsShipComponent@@3VStringId@@B	0x019686B4	engine_yaw_accel | ui_shipcomponent	used	1/1	4
+?engine_speed_max@CuiStringIdsShipComponent@@3VStringId@@B	0x01968708	engine_speed_max | ui_shipcomponent	used	1/1	4
+?reset_camera@PopupItems@SwgCuiSpaceZoneMapNamespace@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x01968768	reset_camera	used	2/2	1
+?waypoint_create_at_focus_marker@PopupItems@SwgCuiSpaceZoneMapNamespace@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x01968774	waypoint_create_at_focus_marker	used	2/2	1
+?waypoint_set_name@PopupItems@SwgCuiSpaceZoneMapNamespace@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x01968780	waypoint_set_name	used	2/2	2
+?waypoint_destroy@PopupItems@SwgCuiSpaceZoneMapNamespace@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x0196878C	waypoint_destroy	used	2/2	2
+?waypoint_deactivate@PopupItems@SwgCuiSpaceZoneMapNamespace@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x01968798	waypoint_deactivate	used	2/2	2
+?waypoint_activate@PopupItems@SwgCuiSpaceZoneMapNamespace@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x019687A4	waypoint_activate	used	2/2	2
+?waypoint_create@PopupItems@SwgCuiSpaceZoneMapNamespace@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x019687B0	waypoint_create	used	2/2	2
+?autopilot@PopupItems@SwgCuiSpaceZoneMapNamespace@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x019687BC	autopilot	used	2/2	1
+?target@PopupItems@SwgCuiSpaceZoneMapNamespace@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x019687C8	target	used	2/2	1
+?suffix_countermeasure@CuiStringIdsWeaponGroupAssignment@@3VStringId@@B	0x0196886C	suffix_countermeasure | ui_weapongroupassignment	used	1/1	1
+?suffix_projectile@CuiStringIdsWeaponGroupAssignment@@3VStringId@@B	0x01968888	suffix_projectile | ui_weapongroupassignment	used	1/1	1
+?suffix_missile@CuiStringIdsWeaponGroupAssignment@@3VStringId@@B	0x019688A4	suffix_missile | ui_weapongroupassignment	used	1/1	1
+?suffix_empty@CuiStringIdsWeaponGroupAssignment@@3VStringId@@B	0x019688C0	suffix_empty | ui_weapongroupassignment	used	1/1	1
+?weapon_group@CuiStringIdsSpaceHud@@3VStringId@@B	0x01968A10	weapon_group | ui_spacehud	used	1/1	2
+?cms_shipComponentAttributePre@SwgCuiShipComponentManagementNamespace@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x01968AC0	ship_component.	used	1/1	1
+?cms_associateDroidControlDeviceWithShipCommandName@SwgCuiShipComponentManagementNamespace@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x01968ACC	associateDroidControlDeviceWithShip	used	1/1	1
+?cms_loadItemOntoSlotCommandName@SwgCuiShipComponentManagementNamespace@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x01968AD8	insertItemIntoShipComponentSlot	used	1/2	1
+?cms_repairCommandName@SwgCuiShipComponentManagementNamespace@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x01968AE4	repairShipComponentInSlot	used	1/1	1
+?cms_uninstallCommandName@SwgCuiShipComponentManagementNamespace@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x01968AF0	uninstallShipComponent	used	1/1	1
+?cms_installCommandName@SwgCuiShipComponentManagementNamespace@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x01968AFC	installShipComponent	used	1/1	1
+?cms_droidSlotName@SwgCuiShipComponentManagementNamespace@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x01968B08	droid	used	4/4	1
+?cms_countermeasurePacksSlotName@SwgCuiShipComponentManagementNamespace@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x01968B14	countermeasurepacks	used	2/2	1
+?cms_ammuntionSlotName@SwgCuiShipComponentManagementNamespace@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x01968B20	ammunition	used	2/2	1
+?cms_countermeasureLauncherCompatability@SwgCuiShipComponentManagementNamespace@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x01968B2C	cms_0 	used	2/2	1
+?cms_missileLauncherCompatability@SwgCuiShipComponentManagementNamespace@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x01968B38	wpn_1 	used	2/2	1
+?cms_massAttribName@SwgCuiShipComponentManagementNamespace@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x01968B44	ship_component.ship_component_mass	used	1/1	1
+?cms_installed@SwgCuiShipComponentManagementNamespace@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x01968B5C	installed	used	2/2	1
+?droid@CuiStringIdsShipComponent@@3VStringId@@B	0x01968BE0	droid | ui_shipcomponents	used	1/1	4
+?err_component_not_certified@CuiStringIdsShipComponent@@3VStringId@@B	0x01968C50	err_component_not_certified | ui_shipcomponents	used	1/1	4
+?err_too_heavy@CuiStringIdsShipComponent@@3VStringId@@B	0x01968C6C	err_too_heavy | ui_shipcomponents	used	1/1	4
+?not_certified@CuiStringIdsShipComponent@@3VStringId@@B	0x01968C88	not_certified | ui_shipcomponents	used	1/1	4
+?countermeasurepacks@CuiStringIdsShipComponent@@3VStringId@@B	0x01968CC0	countermeasurepacks | ui_shipcomponents	used	2/2	4
+?ammunition@CuiStringIdsShipComponent@@3VStringId@@B	0x01968CDC	ammunition | ui_shipcomponents	used	2/2	4
+?loaded@CuiStringIdsShipComponent@@3VStringId@@B	0x01968CF8	loaded | ui_shipcomponents	used	2/2	4
+?dont_own_a_ship@CuiStringIdsShipChoose@@3VStringId@@B	0x01968F88	dont_own_a_ship | ui_shipchoose	used	1/1	1
+?godparking@CuiStringIdsShipChoose@@3VStringId@@B	0x01968FA4	godparking | ui_shipchoose	used	1/1	1
+?select@CuiStringIdsShipChoose@@3VStringId@@B	0x01968FC0	select | ui_shipchoose	used	1/1	1
+?not_parked_here@CuiStringIdsShipChoose@@3VStringId@@B	0x01968FDC	not_parked_here | ui_shipchoose	used	1/1	1
+?fetching@CuiStringIdsShipChoose@@3VStringId@@B	0x01968FF8	fetching | ui_shipchoose	used	1/1	1
+?no_parking_data@CuiStringIdsShipChoose@@3VStringId@@B	0x01969014	no_parking_data | ui_shipchoose	used	1/1	1
+?here@CuiStringIdsShipChoose@@3VStringId@@B	0x01969030	ui_shipchoose	used	1/1	1
+?condition_pristine@CuiStringIdsShipChoose@@3VStringId@@B	0x0196904C	condition_pristine | ui_shipchoose	used	1/1	1
+?condition_damaged@CuiStringIdsShipChoose@@3VStringId@@B	0x01969068	condition_damaged | ui_shipchoose	used	1/1	1
+?condition_engine_disabled@CuiStringIdsShipChoose@@3VStringId@@B	0x01969084	condition_engine_disabled | ui_shipchoose	used	1/1	1
+?condition_engine_uninstalled@CuiStringIdsShipChoose@@3VStringId@@B	0x019690A0	condition_engine_uninstalled | ui_shipchoose	used	1/1	1
+?condition_reactor_disabled@CuiStringIdsShipChoose@@3VStringId@@B	0x019690BC	condition_reactor_disabled | ui_shipchoose	used	1/1	1
+?condition_reactor_uninstalled@CuiStringIdsShipChoose@@3VStringId@@B	0x019690D8	condition_reactor_uninstalled | ui_shipchoose	used	1/1	1
+?condition_engine_disabled@CuiStringIdsShipView@@3VStringId@@B	0x01969A50	condition_engine_disabled | ui_shipview	used	1/1	2
+?condition_engine_uninstalled@CuiStringIdsShipView@@3VStringId@@B	0x01969A6C	condition_engine_uninstalled | ui_shipview	used	1/1	2
+?condition_reactor_disabled@CuiStringIdsShipView@@3VStringId@@B	0x01969A88	condition_reactor_disabled | ui_shipview	used	1/1	2
+?condition_reactor_uninstalled@CuiStringIdsShipView@@3VStringId@@B	0x01969AA4	condition_reactor_uninstalled | ui_shipview	used	1/1	2
+?chassis@CuiStringIdsShipComponent@@3VStringId@@B	0x01969ADC	chassis | ui_shipcomponents	used	1/1	4
+?cms_droidCommandAttributeName@SwgCuiDroidCommandNamespace@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x0196A7E8	droid_command_name	used	4/4	1
+?cms_droidIntangibleCommandChipTemplateName@SwgCuiDroidCommandNamespace@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x0196A7F4	object/intangible/data_item/shared_droid_command.iff	used	1/1	1
+?cms_droidProgramNameStringFile@SwgCuiDroidCommandNamespace@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x0196A800	space/droid_commands	used	1/6	1
+?cms_droidCommandPre@SwgCuiDroidCommandNamespace@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x0196A80C	droidcommand_	used	1/1	1
+?changes_message_post@CuiStringIdsDroidProgramming@@3VStringId@@B	0x0196A818	changes_message_post | ui_droid	used	1/1	1
+?chip_removed@CuiStringIdsDroidProgramming@@3VStringId@@B	0x0196A834	chip_removed | ui_droid	used	1/1	1
+?chip_added@CuiStringIdsDroidProgramming@@3VStringId@@B	0x0196A850	chip_added | ui_droid	used	1/1	1
+?command_added@CuiStringIdsDroidProgramming@@3VStringId@@B	0x0196A86C	command_added | ui_droid	used	1/1	1
+?changes_message_pre@CuiStringIdsDroidProgramming@@3VStringId@@B	0x0196A888	changes_message_pre | ui_droid	used	1/1	1
+?querying_chip_status@CuiStringIdsDroidProgramming@@3VStringId@@B	0x0196A8A4	querying_chip_status | ui_droid	used	2/2	1
+?no_changes@CuiStringIdsDroidProgramming@@3VStringId@@B	0x0196A8C0	no_changes | ui_droid	used	1/1	1
+?removed@CuiStringIdsDroidProgramming@@3VStringId@@B	0x0196A8DC	removed | ui_droid	used	2/2	1
+?not_enough_space@CuiStringIdsDroidProgramming@@3VStringId@@B	0x0196A8F8	not_enough_space | ui_droid	used	2/2	1
+?loaded@CuiStringIdsDroidProgramming@@3VStringId@@B	0x0196A914	loaded | ui_droid	used	1/1	1
+?unload_warning@CuiStringIdsDroidProgramming@@3VStringId@@B	0x0196A930	unload_warning | ui_droid	used	1/1	1
+?load_warning@CuiStringIdsDroidProgramming@@3VStringId@@B	0x0196A94C	load_warning | ui_droid	used	1/1	1
+?ticket_pending_closed@CuiStringIdsCustomerService@@3VStringId@@B	0x0196A9F8	ticket_pending_closed | ui_serv	used	1/1	13
+?ticket_closed@CuiStringIdsCustomerService@@3VStringId@@B	0x0196AABC	ticket_closed | ui_serv	used	1/1	13
+?comment_add_submitted@CuiStringIdsCustomerService@@3VStringId@@B	0x0196AD94	comment_add_submitted | ui_serv	used	1/1	13
+?comment_add_fail_closed@CuiStringIdsCustomerService@@3VStringId@@B	0x0196ADB0	comment_add_fail_closed | ui_serv	used	1/1	13
+?harassment_waiting_for_response@CuiStringIdsCustomerService@@3VStringId@@B	0x0196BEDC	harassment_waiting_for_response | ui_serv	used	1/1	13
+?harassment_verify_success@CuiStringIdsCustomerService@@3VStringId@@B	0x0196BEF8	harassment_verify_success | ui_serv	used	1/1	13
+?harassment_verify_needed@CuiStringIdsCustomerService@@3VStringId@@B	0x0196BF14	harassment_verify_needed | ui_serv	used	1/1	13
+?harassment_verify_failed@CuiStringIdsCustomerService@@3VStringId@@B	0x0196BF30	harassment_verify_failed | ui_serv	used	1/1	13
+?category_harassment@CuiStringIdsCustomerService@@3VStringId@@B	0x0196C0D4	category_harassment | ui_serv	used	1/1	13
+?category_community_standard@CuiStringIdsCustomerService@@3VStringId@@B	0x0196C0F0	category_community_standard | ui_serv	used	1/3	13
+?not_a_pilot@SharedStringIds@@3VStringId@@B	0x0196C1F0	not_a_pilot | ui_weapongroupassignment	used	1/1	10
+?targetLockUp@CuiActions@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x0196C79C	targetLockUp	used	2/2	36
+?targetLockDown@CuiActions@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x0196C7A8	targetLockDown	used	2/2	36
+?weaponGroupAssignment@CuiActions@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x0196C7D8	weaponGroupAssignment	used	2/3	36
+?shipComponentDetail@CuiActions@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x0196C7F0	shipComponentDetail	used	2/3	36
+?hyperspaceMap@CuiActions@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x0196C7FC	hyperspaceMap	used	2/3	36
+?boosterToggleUp@CuiActions@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x0196C808	boosterToggleUp	used	2/2	36
+?boosterToggleDown@CuiActions@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x0196C814	boosterToggleDown	used	2/2	36
+?autopilotLevelShip@CuiActions@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x0196C820	autopilotLevelShip	used	2/2	36
+?dogfightTauntPlayer@CuiActions@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x0196C844	dogfightTauntPlayer	used	2/3	36
+?spaceConversation@CuiActions@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x0196C850	spaceConversation	used	2/3	36
+?spaceTargetStationAndComm@CuiActions@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x0196CAF0	spaceTargetStationAndComm	used	2/2	36
+?onPointerToggled@CuiActions@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x0196CB98	onPointerToggled	used	2/3	36
+?cms_newbieTutorialEnableHudElementAll@SwgCuiHudWindowManagerSpaceNamespace@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x0196D09C	all	used	1/1	4
+?cms_newbieTutorialEnableHudElementRadar@SwgCuiHudWindowManagerSpaceNamespace@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x0196D0A8	radar	used	1/1	2
+?closeGroupLootLottery@CuiActions@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x0196D0B4	closeGroupLootLottery	used	2/3	36
+?spawnGroupLootLottery@CuiActions@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x0196D0C0	spawnGroupLootLottery	used	2/3	36
+?shipView@CuiActions@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x0196D0E4	shipView	used	2/3	36
+?shipChoose@CuiActions@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x0196D0F0	shipChoose	used	2/3	36
+?droidCommand@CuiActions@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x0196D198	droidCommand	used	2/3	36
+?survey@CuiActions@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x0196D27C	survey	used	2/3	44
+?showSurvey@CuiActions@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x0196D738	showSurvey	used	1/1	36
+?cms_newbieTutorialEnableHudElementAll@SwgCuiHudWindowManagerGroundNamespace@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x0196D9D8	all	used	1/1	4
+?cms_newbieTutorialEnableHudElementRadar@SwgCuiHudWindowManagerGroundNamespace@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x0196D9E4	radar	used	1/1	2
+?cms_newbieTutorialRequestCloseHolocron@SwgCuiHudWindowManagerNamespace@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x0196E314	closeHolocron	used	2/2	1
+?cms_newbieTutorialRequestOpenHolocron@SwgCuiHudWindowManagerNamespace@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x0196E320	openHolocron	used	2/2	1
+?cms_newbieTutorialRequestCloseStatMigration@SwgCuiHudWindowManagerNamespace@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x0196E32C	closeStatMigration	used	2/2	1
+?cms_newbieTutorialRequestOpenStatMigration@SwgCuiHudWindowManagerNamespace@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x0196E338	openStatMigration	used	2/2	1
+?cms_newbieTutorialEnableHudElementButtonbar@SwgCuiHudWindowManagerNamespace@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x0196E344	buttonbar	used	1/1	1
+?cms_newbieTutorialEnableHudElementToolbar@SwgCuiHudWindowManagerNamespace@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x0196E350	toolbar	used	1/1	1
+?cms_newbieTutorialEnableHudElementHambar@SwgCuiHudWindowManagerNamespace@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x0196E35C	hambar	used	1/1	1
+?cms_newbieTutorialEnableHudElementChatbox@SwgCuiHudWindowManagerNamespace@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x0196E368	chatbox	used	1/1	1
+?cms_newbieTutorialEnableHudElementAll@SwgCuiHudWindowManagerNamespace@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x0196E374	all	used	1/1	4
+?cms_newbieTutorialRequestCloseInventory@SwgCuiHudWindowManagerNamespace@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x0196E380	closeInventory	used	1/1	2
+?cms_newbieTutorialRequestOpenInventory@SwgCuiHudWindowManagerNamespace@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x0196E38C	openInventory	used	2/2	1
+?cms_newbieTutorialRequestCloseCharacterSheet@SwgCuiHudWindowManagerNamespace@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x0196E398	closeCharacterSheet	used	2/2	1
+?cms_newbieTutorialRequestOpenCharacterSheet@SwgCuiHudWindowManagerNamespace@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x0196E3A4	openCharacterSheet	used	2/2	1
+?request_player_unreachable_no_obj@CuiStringIdsTrade@@3VStringId@@B	0x0196E490	request_player_unreachable_no_obj | ui_trade	used	1/1	6
+?request_player_unreachable_prose@CuiStringIdsTrade@@3VStringId@@B	0x0196E4AC	request_player_unreachable_prose | ui_trade	used	1/1	6
+?request_player_denied_no_obj@CuiStringIdsTrade@@3VStringId@@B	0x0196E4C8	request_player_denied_no_obj | ui_trade	used	1/1	6
+?request_player_denied_prose@CuiStringIdsTrade@@3VStringId@@B	0x0196E4E4	request_player_denied_prose | ui_trade	used	1/1	6
+?request_player_busy_no_obj@CuiStringIdsTrade@@3VStringId@@B	0x0196E500	request_player_busy_no_obj | ui_trade	used	1/1	6
+?request_player_busy_prose@CuiStringIdsTrade@@3VStringId@@B	0x0196E51C	request_player_busy_prose | ui_trade	used	1/1	6
+?err_cannot_open_noncombat_ship@CuiStringIdsShipComponent@@3VStringId@@B	0x0196E634	err_cannot_open_noncombat_ship | ui_shipcomponents	used	1/1	4
+?err_cannot_open_newbie_ship@CuiStringIdsShipComponent@@3VStringId@@B	0x0196E650	err_cannot_open_newbie_ship | ui_shipcomponents	used	1/1	4
+?err_cannot_open_ship_not_certified@CuiStringIdsShipComponent@@3VStringId@@B	0x0196E66C	err_cannot_open_ship_not_certified | ui_shipcomponents	used	1/1	4
+?hairstyle_bald@CuiStringIds@@3VStringId@@B	0x0196FE3C	hairstyle_bald	used	1/1	55
+?button_random@CuiSounds@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x019701CC	button_random	used	1/1	17
+?cpt_vendor_owner_list@CuiStringIdsAuction@@3VStringId@@B	0x01971130	cpt_vendor_owner_list | ui_auc	used	1/1	12
+?cpt_vendor_list@CuiStringIdsAuction@@3VStringId@@B	0x0197114C	cpt_vendor_list | ui_auc	used	1/1	12
+?cpt_auction_list@CuiStringIdsAuction@@3VStringId@@B	0x01971168	cpt_auction_list | ui_auc	used	1/1	12
+?examine_notitle@CuiStringIds@@3VStringId@@B	0x0197169C	examine_notitle	used	1/1	55
+?examine_guild@CuiStringIds@@3VStringId@@B	0x019716B8	examine_guild	used	1/1	55
+?examine_badges@CuiStringIds@@3VStringId@@B	0x019716D4	examine_badges	used	1/1	55
+?examine_title@CuiStringIds@@3VStringId@@B	0x019716F0	examine_title	used	1/1	55
+?examine_fetchingguild@CuiStringIds@@3VStringId@@B	0x0197170C	examine_fetchingguild	used	1/1	55
+?examine_fetchingbadges@CuiStringIds@@3VStringId@@B	0x01971728	examine_fetchingbadges	used	1/1	55
+?examine_fetchingtitle@CuiStringIds@@3VStringId@@B	0x01971744	examine_fetchingtitle	used	1/1	55
+?examine_fetchingbio@CuiStringIds@@3VStringId@@B	0x01971760	examine_fetchingbio	used	1/1	55
+?examine_nobadges@CuiStringIds@@3VStringId@@B	0x0197177C	examine_nobadges	used	1/1	55
+?examine_unguilded@CuiStringIds@@3VStringId@@B	0x01971798	examine_unguilded	used	1/1	55
+?inv_container_suffix_equipped@CuiStringIds@@3VStringId@@B	0x019729B0	inv_container_suffix_equipped	used	1/1	55
+?inv_container_suffix_inventory@CuiStringIds@@3VStringId@@B	0x019729CC	inv_container_suffix_inventory	used	1/1	55
+?container_none@CuiStringIds@@3VStringId@@B	0x01972C88	container_none	used	1/1	55
+?backpack_open@CuiSounds@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x01973070	backpack_open	used	1/3	17
+?backpack_close@CuiSounds@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x0197307C	backpack_close	used	1/3	17
+?s_avatarDeleteRequired@?A0x4abf22c9@@3VStringId@@A	0x01973094	avatar_delete_required	used	1/1	1
+?s_avatarDeleteYouEntered@?A0x4abf22c9@@3VStringId@@A	0x019730B0	avatar_delete_you_entered	used	1/1	1
+?s_avatarDeleteNotMatch@?A0x4abf22c9@@3VStringId@@A	0x019730CC	avatar_delete_notmatch	used	1/1	1
+?s_avatarDeleteConfirm@?A0x4abf22c9@@3VStringId@@A	0x019730E8	avatar_delete_confirm	used	1/1	1
+?s_avatarDeleteGalaxy@?A0x4abf22c9@@3VStringId@@A	0x01973104	avatar_delete_galaxy	used	1/1	1
+?s_avatarDeleteName@?A0x4abf22c9@@3VStringId@@A	0x01973120	avatar_delete_name	used	1/1	1
+?s_avatarDeleteRequest@?A0x4abf22c9@@3VStringId@@A	0x0197313C	avatar_delete_request	used	1/1	1
+?create_err_profane_title@CuiStringIdsChatRoom@@3VStringId@@B	0x019741EC	create_err_profane_title | ui_chatroom	used	1/1	6
+?create_err_profane_name@CuiStringIdsChatRoom@@3VStringId@@B	0x01974208	create_err_profane_name | ui_chatroom	used	1/1	6
+?create_err_no_name@CuiStringIdsChatRoom@@3VStringId@@B	0x01974240	create_err_no_name | ui_chatroom	used	1/1	6
+?create_err_invalid_name@CuiStringIdsChatRoom@@3VStringId@@B	0x01974278	create_err_invalid_name | ui_chatroom	used	1/1	6
+?err_ingredient_not_for_slot@CuiStringIdsCraft@@3VStringId@@B	0x019745A8	err_ingredient_not_for_slot | ui_craft	used	1/1	8
+?err_no_option_selected@CuiStringIdsCraft@@3VStringId@@B	0x01974928	err_no_option_selected | ui_craft	used	1/1	8
+?s_unobtainable@SwgCuiExpMonitorNamespace@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x01974C74	unobtainable	used	2/2	1
+?alarm_pm@CuiStringIdsAlarm@@3VStringId@@B	0x01974D60	alarm_pm | ui_alarm	used	1/1	4
+?alarm_number@CuiStringIdsAlarm@@3VStringId@@B	0x01974D7C	alarm_number | ui_alarm	used	1/1	4
+?alarm_noon@CuiStringIdsAlarm@@3VStringId@@B	0x01974D98	alarm_noon | ui_alarm	used	1/1	4
+?alarm_none@CuiStringIdsAlarm@@3VStringId@@B	0x01974DB4	alarm_none | ui_alarm	used	1/2	4
+?alarm_midnight@CuiStringIdsAlarm@@3VStringId@@B	0x01974DD0	alarm_midnight | ui_alarm	used	1/1	4
+?alarm_am@CuiStringIdsAlarm@@3VStringId@@B	0x01974E94	alarm_am | ui_alarm	used	1/1	4
+?res_hopper_amount@CuiStringIds@@3VStringId@@B	0x01975744	res_hopper_amount	used	1/1	55
+?res_hopper_name@CuiStringIds@@3VStringId@@B	0x01975760	res_hopper_name	used	1/2	55
+?res_hopper_icon@CuiStringIds@@3VStringId@@B	0x0197577C	res_hopper_icon	used	1/2	55
+?res_hopper_efficiency@CuiStringIds@@3VStringId@@B	0x019765A0	res_hopper_efficiency	used	1/1	55
+?acceptable_other@CuiStringIdsTrade@@3VStringId@@B	0x01977470	acceptable_other | ui_trade	used	1/1	6
+?toggle_mouse_mode@CuiSounds@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x01977E54	toggle_mouse_mode	used	1/1	17
+?manageShipComponents@CuiActions@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x01977F98	manageShipComponents	used	2/5	36
+?spaceZoneMap@CuiActions@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x01977FB0	spaceZoneMap	used	2/3	36
+?editBiography@CuiActions@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x01978028	editBiography	used	2/3	41
+?harassmentMessageFromKBSearch@CuiActions@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x01978040	harassmentMessageFromKBSearch	used	2/3	36
+?harassmentMessage@CuiActions@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x0197804C	harassmentMessage	used	2/6	36
+?ticketSubmission@CuiActions@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x01978058	ticketSubmission	used	2/4	36
+?questJournal@CuiActions@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x01978064	questJournal	used	2/4	36
+?setName@CuiActions@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x01978070	setName	used	2/3	36
+?notepad@CuiActions@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x0197807C	notepad	used	2/3	36
+?bugReport@CuiActions@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x01978088	bugReport	used	2/7	36
+?waypointMonitor@CuiActions@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x01978094	waypointMonitor	used	2/3	36
+?cancelButton@CuiActions@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x019780A0	cancelButton	used	1/1	36
+?defaultButton@CuiActions@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x019780AC	defaultButton	used	2/2	36
+?harvester@CuiActions@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x019780C4	harvester	used	2/3	41
+?holocronClosed@CuiActions@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x019780D0	holocronClosed	used	2/3	36
+?holocron@CuiActions@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x019780DC	holocron	used	2/3	41
+?keymap@CuiActions@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x019780E8	keymap	used	2/2	36
+?ticketPurchase@CuiActions@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x019780F4	ticketPurchase	used	2/2	36
+?expMonitor@CuiActions@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x01978100	expMonitor	used	2/3	36
+?getSample@CuiActions@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x0197810C	getSample	used	2/3	36
+?askconsent@CuiActions@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x01978124	askconsent	used	2/2	36
+?console@CuiActions@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x01978130	console	used	2/2	36
+?chatPaste@CuiActions@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x0197813C	chatPaste	used	2/2	36
+?chatCut@CuiActions@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x01978148	chatCut	used	2/2	36
+?chatCopy@CuiActions@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x01978154	chatCopy	used	2/2	36
+?targetAtCursorStop@CuiActions@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x01978160	targetAtCursorStop	used	2/2	36
+?targetAtCursor@CuiActions@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x0197816C	targetAtCursor	used	2/2	36
+?options@CuiActions@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x019781C0	options	used	2/2	36
+?radialMenu@CuiActions@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x01978238	radialMenu	used	2/2	36
+?defaultAction@CuiActions@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x01978244	defaultAction	used	2/2	36
+?untarget@CuiActions@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x01978250	untarget	used	2/2	36
+?netStatus@CuiActions@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x0197825C	netStatus	used	2/3	36
+?newMacro@CuiActions@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x01978268	newMacro	used	2/3	36
+?planetMap@CuiActions@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x01978274	planetMap	used	2/2	36
+?imageDesignerRecipient@CuiActions@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x01978280	imageDesignerRecipient	used	2/3	36
+?imageDesignerDesigner@CuiActions@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x0197828C	imageDesignerDesigner	used	2/3	36
+?vendorUse@CuiActions@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x01978298	vendorUse	used	2/3	36
+?terminalAuctionUse@CuiActions@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x019782A4	terminalAuctionUse	used	2/3	36
+?examine@CuiActions@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x019782B0	examine	used	2/5	36
+?targetGroup7@CuiActions@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x019782C8	targetGroup7	used	2/2	36
+?targetGroup6@CuiActions@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x019782D4	targetGroup6	used	2/2	36
+?targetGroup5@CuiActions@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x019782E0	targetGroup5	used	2/2	36
+?targetGroup4@CuiActions@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x019782EC	targetGroup4	used	2/2	36
+?targetGroup3@CuiActions@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x019782F8	targetGroup3	used	2/2	36
+?targetGroup2@CuiActions@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x01978304	targetGroup2	used	2/2	36
+?targetGroup1@CuiActions@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x01978310	targetGroup1	used	2/2	36
+?targetGroup0@CuiActions@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x0197831C	targetGroup0	used	2/2	36
+?targetSelf@CuiActions@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x01978328	targetSelf	used	2/2	36
+?toggleObjectNamesDown@CuiActions@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x0197834C	toggleObjectNamesDown	used	2/2	36
+?toggleObjectNamesUp@CuiActions@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x01978358	toggleObjectNamesUp	used	2/2	36
+?pointerToggleDown@CuiActions@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x01978370	pointerToggleDown	used	2/2	36
+?pointerToggleUp@CuiActions@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x0197837C	pointerToggleUp	used	2/2	36
+?toggleHud@CuiActions@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x0197855C	toggleHud	used	2/2	41
+?chatBubblesClear@CuiActions@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x01978568	chatBubblesClear	used	2/2	36
+?toggleChatBubblesMinimized@CuiActions@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x01978574	toggleChatBubblesMinimized	used	2/2	41
+?permissionList@CuiActions@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x019785C8	permissionList	used	1/1	41
+?startChatCommand@CuiActions@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x019785E0	startChatCommand	used	2/2	36
+?startChatReply@CuiActions@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x019785EC	startChatReply	used	2/2	36
+?startChatTell@CuiActions@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x019785F8	startChatTell	used	2/2	36
+?startChatGroup@CuiActions@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x01978604	startChatGroup	used	2/2	36
+?startChat@CuiActions@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x01978610	startChat	used	2/2	41
+?skills@CuiActions@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x0197861C	skills	used	2/2	41
+?service@CuiActions@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x01978628	service	used	2/3	36
+?commandBrowserMacro@CuiActions@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x01978634	commandBrowserMacro	used	2/3	36
+?commandBrowserString@CuiActions@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x01978640	commandBrowserString	used	2/3	36
+?commandBrowser@CuiActions@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x0197864C	commandBrowser	used	2/2	36
+?persistentMessageComposer@CuiActions@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x01978694	persistentMessageComposer	used	2/4	41
+?persistentMessageBrowser@CuiActions@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x019786A0	persistentMessageBrowser	used	2/2	41
+?missionDetails@CuiActions@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x019786AC	missionDetails	used	2/3	36
+?missionCreation@CuiActions@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x019786B8	missionCreation	used	1/1	36
+?missionBrowser@CuiActions@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x019786C4	missionBrowser	used	2/3	36
+?inventoryClose@CuiActions@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x01978718	inventoryClose	used	2/2	41
+?gameMenuActivate@CuiActions@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x01978724	gameMenuActivate	used	2/2	36
+?debugPrint@CuiActions@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x01978730	debugPrint	used	2/2	41
+?dataPad@CuiActions@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x0197873C	dataPad	used	2/2	36
+?conversationStop@CuiActions@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x019787A8	conversationStop	used	1/1	36
+?conversationStart@CuiActions@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x019787B4	conversationStart	used	2/2	36
+?community@CuiActions@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x01978808	community	used	2/2	36
+?chatRoomWho@CuiActions@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x01978844	chatRoomWho	used	2/4	36
+?chatRoomBrowser@CuiActions@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x01978850	chatRoomBrowser	used	2/6	36
+?characterSheet@CuiActions@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x0197885C	characterSheet	used	2/2	41
+?out_of_range_suffix@CuiStringIdsGroup@@3VStringId@@B	0x01978894	out_of_range_suffix | group	used	1/2	3
+?selectedgroupprose@CuiStringIdsSpaceHud@@3VStringId@@B	0x01978FB8	selectedgroupprose | ui_spacehud	used	1/1	2
+?s_muzzleHardpointName@SwgCuiAllTargetsSpaceNamespace@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x01979050	muzzle	used	1/1	3
+?range@Settings@SwgCuiSpaceRadarNamespace@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x019790A8	range	used	2/2	2
+?radarRangeIncrease@SwgCuiActions@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x019791B0	radarRangeIncrease	used	2/4	41
+?radarRangeDecrease@SwgCuiActions@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x019791BC	radarRangeDecrease	used	2/4	41
+?group_leave@PopupIds@SwgCuiGroupNamespace@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x01979454	group_leave	used	2/2	1
+?group_disband@PopupIds@SwgCuiGroupNamespace@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x01979460	group_disband	used	2/2	1
+?group_kick@PopupIds@SwgCuiGroupNamespace@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x0197946C	group_kick	used	2/2	1
+?IconFocusName@SwgCuiGroupNamespace@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x01979478	IconFocus	used	1/1	1
+?cs_everBeenOpened@SwgCuiAttributeModifiersNamespace@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x0197951C	everBeenOpened	used	2/2	1
+?timeleft@CuiStringIdsAttributeModifiers@@3VStringId@@B	0x0197955C	timeleft | ui_attrib_mod	used	1/1	1
+?description@CuiStringIdsAttributeModifiers@@3VStringId@@B	0x01979578	description | ui_attrib_mod	used	1/1	1
+?name@CuiStringIdsAttributeModifiers@@3VStringId@@B	0x01979594	ui_attrib_mod	used	1/1	1
+?s_conMode@Settings@?A0x44eed7a4@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x0197A3A4	conMode	used	2/2	1
+?s_range@Settings@?A0x44eed7a4@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x0197A3B0	range	used	2/2	2
+?radarConMode@SwgCuiActions@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x0197A4AC	radarConMode	used	4/4	5
+?survey_select_resource@CuiStringIds@@3VStringId@@B	0x0197AE80	survey_select_resource	used	1/1	55
+?survey_nothingfound@CuiStringIds@@3VStringId@@B	0x0197AEF0	survey_nothingfound	used	1/1	55
+?activeTab@Settings@SwgCuiChatWindowNamespace@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x0197B690	activeTab	used	2/2	1
+?tabCount@Settings@SwgCuiChatWindowNamespace@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x0197B69C	tornOffIndex	used	2/2	2
+?tornOffIndex@Settings@SwgCuiChatWindowNamespace@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x0197B6A8	tornOffIndex	used	2/2	2
+?tornOffPrefix@Settings@SwgCuiChatWindowNamespace@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x0197B6C0	tornOffPrefix_	used	2/2	1
+?numWindowsTurnOff@Settings@SwgCuiChatWindowNamespace@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x0197B6CC	numWindowsTurnOff	used	2/2	1
+?ChatTabDragCommand@SwgCuiChatWindowNamespace@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x0197B80C	/ui action chatTab 	used	2/2	2
+?tab_reset_defaults@MenuItems@SwgCuiChatWindowNamespace@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x0197B820	tab_reset_defaults	used	2/2	1
+?tab_channel_join@MenuItems@SwgCuiChatWindowNamespace@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x0197B838	tab_channel_join	used	2/2	1
+?tab_channels@MenuItems@SwgCuiChatWindowNamespace@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x0197B844	tab_channels	used	2/2	1
+?tab_delete@MenuItems@SwgCuiChatWindowNamespace@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x0197B850	tab_delete	used	2/2	1
+?tab_clone@MenuItems@SwgCuiChatWindowNamespace@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x0197B85C	tab_clone	used	2/2	1
+?tab_add@MenuItems@SwgCuiChatWindowNamespace@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x0197B868	tab_add	used	2/2	1
+?chatTabPrev@SwgCuiActions@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x0197BAA0	chatTabPrev	used	2/2	5
+?chatTabNext@SwgCuiActions@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x0197BAAC	chatTabNext	used	2/2	5
+?chatTabNew@SwgCuiActions@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x0197BAB8	chatTabNew	used	1/1	5
+?chatTabKill@SwgCuiActions@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x0197BAC4	chatTabKill	used	1/1	5
+?chatTabEdit@SwgCuiActions@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x0197BAD0	chatTabEdit	used	1/1	5
+?chatTab@SwgCuiActions@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x0197BADC	chatTab	used	1/1	5
+?chatMaximize@SwgCuiActions@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x0197BAE8	chatMaximize	used	1/1	5
+?chatIconify@SwgCuiActions@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x0197BAF4	chatIconify	used	1/1	5
+?chatCollapse@SwgCuiActions@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x0197BB00	chatCollapse	used	2/2	5
+?title@CuiStringIdsWho@@3VStringId@@B	0x0197BB6C	title | ui_who	used	1/1	5
+?ignore_title@CuiStringIdsWho@@3VStringId@@B	0x0197BC4C	ignore_title | ui_who	used	1/1	5
+?ignore_one@CuiStringIdsWho@@3VStringId@@B	0x0197BC68	ignore_one | ui_who	used	1/1	5
+?ignore_none@CuiStringIdsWho@@3VStringId@@B	0x0197BC84	ignore_none | ui_who	used	1/1	5
+?ignore_many@CuiStringIdsWho@@3VStringId@@B	0x0197BCA0	ignore_many | ui_who	used	1/1	5
+?friend_title@CuiStringIdsWho@@3VStringId@@B	0x0197BD10	friend_title | ui_who	used	1/1	5
+?friend_none@CuiStringIdsWho@@3VStringId@@B	0x0197BD2C	friend_none | ui_who	used	1/1	5
+?friend_one@CuiStringIdsWho@@3VStringId@@B	0x0197BD48	friend_one | ui_who	used	1/1	5
+?friend_many@CuiStringIdsWho@@3VStringId@@B	0x0197BD64	friend_many | ui_who	used	1/1	5
+?friend_list_group_other@CuiStringIdsWho@@3VStringId@@B	0x0197BD80	friend_list_group_other | ui_who	used	1/1	5
+?friend_hidden@CuiStringIdsWho@@3VStringId@@B	0x0197BD9C	friend_hidden | ui_who	used	1/1	5
+?found_truncated@CuiStringIdsWho@@3VStringId@@B	0x0197BDB8	found_truncated | ui_who	used	1/1	5
+?found_one@CuiStringIdsWho@@3VStringId@@B	0x0197BDD4	found_one | ui_who	used	1/1	5
+?found_many@CuiStringIdsWho@@3VStringId@@B	0x0197BDF0	found_many | ui_who	used	1/1	5
+?empty@CuiStringIdsWho@@3VStringId@@B	0x0197BE0C	empty | ui_who	used	1/2	5
+?new_message_received@CuiStringIdsPersistentMessage@@3VStringId@@B	0x0197BF78	new_message_received | ui_pm	used	1/1	4
+?im_received_prose@CuiStringIdsInstantMessage@@3VStringId@@B	0x0197C154	im_received_prose	used	1/1	2
+?im_received_brief_prose@CuiStringIdsInstantMessage@@3VStringId@@B	0x0197C170	im_received_brief_prose	used	1/1	2
+?friend_online@CuiStringIdsCommunity@@3VStringId@@B	0x0197C4B8	friend_online | ui_cmnty	used	1/1	7
+?friend_offline@CuiStringIdsCommunity@@3VStringId@@B	0x0197C4D4	friend_offline | ui_cmnty	used	1/1	7
+?self_moderator_removed@CuiStringIdsChatRoom@@3VStringId@@B	0x0197CB2C	self_moderator_removed | ui_chatroom	used	1/1	6
+?self_moderator_added@CuiStringIdsChatRoom@@3VStringId@@B	0x0197CB48	self_moderator_added | ui_chatroom	used	1/1	6
+?self_left@CuiStringIdsChatRoom@@3VStringId@@B	0x0197CB64	self_left | ui_chatroom	used	1/1	6
+?self_join@CuiStringIdsChatRoom@@3VStringId@@B	0x0197CB80	self_join | ui_chatroom	used	1/1	6
+?other_moderator_removed_prose@CuiStringIdsChatRoom@@3VStringId@@B	0x0197CBD4	other_moderator_removed_prose | ui_chatroom	used	1/1	6
+?other_moderator_added_prose@CuiStringIdsChatRoom@@3VStringId@@B	0x0197CBF0	other_moderator_added_prose | ui_chatroom	used	1/1	6
+?other_left_prose@CuiStringIdsChatRoom@@3VStringId@@B	0x0197CC0C	other_left_prose | ui_chatroom	used	1/1	6
+?other_entered_prose@CuiStringIdsChatRoom@@3VStringId@@B	0x0197CC28	other_entered_prose | ui_chatroom	used	1/1	6
+?destroyed_self@CuiStringIdsChatRoom@@3VStringId@@B	0x0197CEE4	destroyed_self | ui_chatroom	used	1/1	6
+?destroyed_other_prose@CuiStringIdsChatRoom@@3VStringId@@B	0x0197CF00	destroyed_other_prose | ui_chatroom	used	1/1	6
+?created@CuiStringIdsChatRoom@@3VStringId@@B	0x0197CF38	created | ui_chatroom	used	1/1	6
+?chat_tab_confirm_reset_defaults@CuiStringIdsChat@@3VStringId@@B	0x0197D050	chat_tab_confirm_reset_defaults	used	1/1	3
+?chat_tab_menu_tab_delete@CuiStringIdsChat@@3VStringId@@B	0x0197D088	chat_tab_menu_tab_delete	used	1/1	3
+?chat_tab_menu_tab_clone@CuiStringIdsChat@@3VStringId@@B	0x0197D0A4	chat_tab_menu_tab_clone	used	1/1	3
+?chat_tab_menu_tab_channels@CuiStringIdsChat@@3VStringId@@B	0x0197D0C0	chat_tab_menu_tab_channels	used	1/1	3
+?chat_tab_menu_tab_add@CuiStringIdsChat@@3VStringId@@B	0x0197D0DC	chat_tab_menu_tab_add	used	1/1	3
+?chat_tab_menu_reset_defaults@CuiStringIdsChat@@3VStringId@@B	0x0197D0F8	chat_tab_menu_reset_defaults	used	1/1	3
+?chat_tab_menu_join_channel@CuiStringIdsChat@@3VStringId@@B	0x0197D114	chat_tab_menu_join_channel	used	1/1	3
+?chat_tab_menu_font_size@CuiStringIdsChat@@3VStringId@@B	0x0197D130	chat_tab_menu_font_size	used	1/1	3
+?chat_tab_default_recreated@CuiStringIdsChat@@3VStringId@@B	0x0197D14C	chat_tab_default_recreated	used	1/1	3
+?chatEnter@CuiActions@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x0197E28C	chatEnter	used	2/2	36
+?chatBackspace@CuiActions@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x0197E298	chatBackspace	used	2/2	36
+?chatDelete@CuiActions@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x0197E2A4	chatDelete	used	2/2	36
+?chatFontSmaller@CuiActions@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x0197E2B0	chatFontSmaller	used	2/2	36
+?chatFontBigger@CuiActions@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x0197E2BC	chatFontBigger	used	2/2	36
+?chatCommandCompletion@CuiActions@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x0197E2E0	chatCommandCompletion	used	2/2	36
+?chatHistoryDown@CuiActions@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x0197E2EC	chatHistoryDown	used	2/2	36
+?chatHistoryUp@CuiActions@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x0197E2F8	chatHistoryUp	used	2/2	36
+?chatCursorEnd@CuiActions@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x0197E304	chatCursorEnd	used	2/2	36
+?chatCursorHome@CuiActions@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x0197E310	chatCursorHome	used	2/2	36
+?chatCursorRight@CuiActions@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x0197E31C	chatCursorRight	used	2/2	36
+?chatCursorLeft@CuiActions@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x0197E328	chatCursorLeft	used	2/2	36
+?chatCursorRightOneWord@CuiActions@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x0197E334	chatCursorRightOneWord	used	2/2	36
+?chatCursorLeftOneWord@CuiActions@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x0197E340	chatCursorLeftOneWord	used	2/2	36
+?combatQueueExpand@SwgCuiActions@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x0197EB40	combatQueueExpand	used	2/3	5
+?combatQueueCollapse@SwgCuiActions@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x0197EB4C	combatQueueCollapse	used	2/3	5
+?clearCombatQueue@SwgCuiActions@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x0197EE4C	clearCombatQueue	used	2/2	36
+?inventory_full@SwgCuiButtonBarNamespace@@3VStringId@@B	0x0197F500	inventory_full | ui_inv	used	1/1	1
+?pop_vertical@SwgCuiButtonBarNamespace@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x0197F51C	vertical	used	2/2	1
+?pop_horizontal@SwgCuiButtonBarNamespace@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x0197F528	horizontal	used	2/2	1
+?bb_popup_vertical@CuiStringIds@@3VStringId@@B	0x0197F6D8	bb_popup_vertical	used	1/1	55
+?bb_popup_horizontal@CuiStringIds@@3VStringId@@B	0x0197F6F4	bb_popup_horizontal	used	1/1	55
+?itemId@Settings@?A0x89791593@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x0198040C	itemId	used	2/2	1
+?itemType@Settings@?A0x89791593@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x01980418	itemType	used	2/2	1
+?itemStr@Settings@?A0x89791593@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x01980424	itemStr	used	2/2	1
+?itemCmd@Settings@?A0x89791593@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x01980430	itemCmd	used	2/2	1
+?numItems@Settings@?A0x89791593@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x0198043C	numItems	used	2/2	1
+?numPanes@Settings@?A0x89791593@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x01980448	numPanes	used	2/2	1
+?cms_newbieTutorialRequestEquipToolbar@SwgCuiToolbarNamespace@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x01980498	equipToolbar	used	2/2	1
+?command_acquired_prose@CuiStringIdsSkill@@3VStringId@@B	0x019805D8	command_acquired_prose | ui_skl	used	1/1	4
+?select_popup@CuiSounds@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x01980680	select_popup	used	1/2	17
+?toolbarSlot23@CuiActions@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x01980BD8	toolbarSlot23	used	2/2	36
+?toolbarSlot22@CuiActions@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x01980BE4	toolbarSlot22	used	2/2	36
+?toolbarSlot21@CuiActions@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x01980BF0	toolbarSlot21	used	2/2	36
+?toolbarSlot20@CuiActions@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x01980BFC	toolbarSlot20	used	2/2	36
+?toolbarSlot19@CuiActions@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x01980C08	toolbarSlot19	used	2/2	36
+?toolbarSlot18@CuiActions@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x01980C14	toolbarSlot18	used	2/2	36
+?toolbarSlot17@CuiActions@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x01980C20	toolbarSlot17	used	2/2	36
+?toolbarSlot16@CuiActions@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x01980C2C	toolbarSlot16	used	2/2	36
+?toolbarSlot15@CuiActions@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x01980C38	toolbarSlot15	used	2/2	36
+?toolbarSlot14@CuiActions@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x01980C44	toolbarSlot14	used	2/2	36
+?toolbarSlot13@CuiActions@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x01980C50	toolbarSlot13	used	2/2	36
+?toolbarSlot12@CuiActions@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x01980C5C	toolbarSlot12	used	2/2	36
+?toolbarSlot11@CuiActions@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x01980C68	toolbarSlot11	used	2/2	36
+?toolbarSlot10@CuiActions@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x01980C74	toolbarSlot10	used	2/2	36
+?toolbarSlot09@CuiActions@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x01980C80	toolbarSlot09	used	2/2	36
+?toolbarSlot08@CuiActions@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x01980C8C	toolbarSlot08	used	2/2	36
+?toolbarSlot07@CuiActions@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x01980C98	toolbarSlot07	used	2/2	36
+?toolbarSlot06@CuiActions@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x01980CA4	toolbarSlot06	used	2/2	36
+?toolbarSlot05@CuiActions@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x01980CB0	toolbarSlot05	used	2/2	36
+?toolbarSlot04@CuiActions@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x01980CBC	toolbarSlot04	used	2/2	36
+?toolbarSlot03@CuiActions@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x01980CC8	toolbarSlot03	used	2/2	36
+?toolbarSlot02@CuiActions@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x01980CD4	toolbarSlot02	used	2/2	36
+?toolbarSlot01@CuiActions@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x01980CE0	toolbarSlot01	used	2/2	36
+?toolbarSlot00@CuiActions@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x01980CEC	toolbarSlot00	used	2/2	36
+?toolbarPane07@CuiActions@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x01980CF8	toolbarPane07	used	2/2	36
+?toolbarPane06@CuiActions@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x01980D04	toolbarPane06	used	2/2	36
+?toolbarPane05@CuiActions@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x01980D10	toolbarPane05	used	2/2	36
+?toolbarPane04@CuiActions@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x01980D1C	toolbarPane04	used	2/2	36
+?toolbarPane03@CuiActions@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x01980D28	toolbarPane03	used	2/2	36
+?toolbarPane02@CuiActions@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x01980D34	toolbarPane02	used	2/2	36
+?toolbarPane01@CuiActions@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x01980D40	toolbarPane01	used	2/2	36
+?toolbarPane00@CuiActions@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x01980D4C	toolbarPane00	used	2/2	36
+?toolbarPanePrev@CuiActions@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x01980D58	toolbarPanePrev	used	2/2	36
+?toolbarPaneNext@CuiActions@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x01980D64	toolbarPaneNext	used	2/2	36
+?badges_all@CuiStringIdsCharacterSheet@@3VStringId@@B	0x019839FC	badges_all | ui_charsheet	used	1/1	2
+?badges_none@CuiStringIdsCharacterSheet@@3VStringId@@B	0x01983A18	badges_none | ui_charsheet	used	1/1	2
+?badges_unearned@CuiStringIdsCharacterSheet@@3VStringId@@B	0x01983A34	badges_unearned | ui_charsheet	used	1/1	2
+?badges_earned@CuiStringIdsCharacterSheet@@3VStringId@@B	0x01983A50	badges_earned | ui_charsheet	used	1/1	2
+?faction_imperialonleave@CuiStringIdsCharacterSheet@@3VStringId@@B	0x01983A88	faction_imperialonleave | ui_charsheet	used	1/1	2
+?faction_imperialdeclared@CuiStringIdsCharacterSheet@@3VStringId@@B	0x01983AA4	faction_imperialdeclared | ui_charsheet	used	1/1	2
+?faction_imperialcovert@CuiStringIdsCharacterSheet@@3VStringId@@B	0x01983AC0	faction_imperialcovert | ui_charsheet	used	1/1	2
+?faction_rebelonleave@CuiStringIdsCharacterSheet@@3VStringId@@B	0x01983ADC	faction_rebelonleave | ui_charsheet	used	1/1	2
+?faction_rebeldeclared@CuiStringIdsCharacterSheet@@3VStringId@@B	0x01983AF8	faction_rebeldeclared | ui_charsheet	used	1/1	2
+?faction_rebelcovert@CuiStringIdsCharacterSheet@@3VStringId@@B	0x01983B14	faction_rebelcovert | ui_charsheet	used	1/1	2
+?faction_neutral@CuiStringIdsCharacterSheet@@3VStringId@@B	0x01983B30	faction_neutral | ui_charsheet	used	1/1	2
+?unknown@CuiStringIdsCharacterSheet@@3VStringId@@B	0x01983B4C	unknown | ui_charsheet	used	2/2	2
+?unmarried@CuiStringIdsCharacterSheet@@3VStringId@@B	0x01983B68	unmarried | ui_charsheet	used	2/2	2
+?homeless@CuiStringIdsCharacterSheet@@3VStringId@@B	0x01983BA0	homeless | ui_charsheet	used	2/2	2
+?permissionlist_title@CuiStringIds@@3VStringId@@B	0x01984060	permissionlist_title	used	2/2	55
+?macro_badcommand2@CuiStringIds@@3VStringId@@B	0x01984CD4	macro_badcommand2	used	1/1	55
+?macro_badcommand1@CuiStringIds@@3VStringId@@B	0x01984CF0	macro_badcommand1	used	1/1	55
+?macro_selecticon@CuiStringIds@@3VStringId@@B	0x01984D0C	macro_selecticon	used	1/1	55
+?macro_nospaces@CuiStringIds@@3VStringId@@B	0x01984D28	macro_nospaces	used	1/1	55
+?filterType@Settings@?A0x536ffcc0@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x019875E8	filterType	used	2/2	1
+?createWaypoint@PopupData@?A0x536ffcc0@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x019875F8	createWaypoint	used	2/2	1
+?retrieve@PopupData@?A0x536ffcc0@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x01987604	retrieve	used	2/2	1
+?accept_bid@PopupData@?A0x536ffcc0@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x01987610	accept_bid	used	2/2	1
+?withdraw@PopupData@?A0x536ffcc0@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x0198761C	withdraw	used	2/2	1
+?reject@PopupData@?A0x536ffcc0@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x01987628	reject	used	2/2	2
+?offer@PopupData@?A0x536ffcc0@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x01987634	offer	used	2/2	1
+?sell_from_stock@PopupData@?A0x536ffcc0@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x01987640	sell_from_stock	used	2/2	1
+?sell_new@PopupData@?A0x536ffcc0@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x0198764C	sell_new	used	2/2	1
+?place_bid@PopupData@?A0x536ffcc0@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x01987658	place_bid	used	2/2	1
+?buy@PopupData@?A0x536ffcc0@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x01987664	buy	used	2/2	1
+?details@PopupData@?A0x536ffcc0@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x01987670	details	used	2/2	1
+?waypoint_to_vendor@CuiStringIdsAuction@@3VStringId@@B	0x0198767C	waypoint_to_vendor | ui_auc	used	2/2	12
+?page_text_prefix@CuiStringIdsAuction@@3VStringId@@B	0x01987698	page_text_prefix | ui_auc	used	1/1	12
+?list_test_status_no_list_filter@CuiStringIdsAuction@@3VStringId@@B	0x019876B4	list_test_status_no_list_filter | ui_auc	used	1/1	12
+?list_test_status_no_list@CuiStringIdsAuction@@3VStringId@@B	0x019876D0	list_test_status_no_list | ui_auc	used	1/1	12
+?list_test_status_no_entries@CuiStringIdsAuction@@3VStringId@@B	0x019876EC	list_test_status_no_entries | ui_auc	used	1/1	12
+?retrieve@CuiStringIdsAuction@@3VStringId@@B	0x01987708	retrieve | ui_auc	used	1/1	12
+?accept_bid@CuiStringIdsAuction@@3VStringId@@B	0x01987724	accept_bid | ui_auc	used	1/1	12
+?offer@CuiStringIdsAuction@@3VStringId@@B	0x01987740	offer | ui_auc	used	1/1	12
+?sell_from_stock@CuiStringIdsAuction@@3VStringId@@B	0x0198775C	sell_from_stock | ui_auc	used	1/1	12
+?sell_new@CuiStringIdsAuction@@3VStringId@@B	0x01987778	sell_new | ui_auc	used	1/1	12
+?details@CuiStringIdsAuction@@3VStringId@@B	0x01987794	details | ui_auc	used	1/1	12
+?confirm_reset_defaults_prose@CuiStringIdsOptions@@3VStringId@@B	0x019888F0	confirm_reset_defaults_prose | ui_opt	used	1/1	3
+?tooltip_skill_link_prose@CuiStringIdsSkill@@3VStringId@@B	0x01988A7C	tooltip_skill_link_prose | ui_skl	used	1/1	4
+?skill_to_prefix@CuiStringIdsSkill@@3VStringId@@B	0x01988B08	skill_to_prefix | ui_skl	used	1/1	4
+?cs_membraneShader@SwgCuiStatusSpaceNamespace@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x01988BF8	shader/ui_membrane.sht	used	1/1	2
+?na@CuiStringIdsShipView@@3VStringId@@B	0x01988C04	ui_shipview	used	1/1	2
+?away_from_keyboard_automatic_time_invalid@CuiStringIdsAwayFromKeyBoard@@3VStringId@@B	0x01988E30	away_from_keyboard_automatic_time_invalid | ui_afk	used	1/1	4
+?away_from_keyboard_automatic_time_one@CuiStringIdsAwayFromKeyBoard@@3VStringId@@B	0x01988E4C	away_from_keyboard_automatic_time_one | ui_afk	used	1/1	4
+?away_from_keyboard_automatic_time_many@CuiStringIdsAwayFromKeyBoard@@3VStringId@@B	0x01988E68	away_from_keyboard_automatic_time_many | ui_afk	used	1/1	4
+?away_from_keyboard_automatic_disabled@CuiStringIdsAwayFromKeyBoard@@3VStringId@@B	0x01988ED8	away_from_keyboard_automatic_disabled | ui_afk	used	1/1	4
+?alarm_title@CuiStringIdsAlarm@@3VStringId@@B	0x01988EF4	alarm_title | ui_alarm	used	1/1	4
+?alarm_remove@CuiStringIdsAlarm@@3VStringId@@B	0x01988F10	alarm_remove | ui_alarm	used	1/1	4
+?profanity_filter_on@CuiStringIds@@3VStringId@@B	0x01989648	profanity_filter_on	used	1/1	55
+?profanity_filter_off@CuiStringIds@@3VStringId@@B	0x01989664	profanity_filter_off	used	1/1	55
+?earth_time@CuiStringIds@@3VStringId@@B	0x01989680	earth_time	used	1/1	55
+?s_chatTabNamesStringFile@SwgCuiChatWindowChannelIdNamespace@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x0198C288	chat_tab_names	used	1/1	1
+?chat_channelid_quest@CuiStringIdsChat@@3VStringId@@B	0x0198C3AC	chat_channelid_quest	used	1/1	3
+?chat_channelid_match_making@CuiStringIdsChat@@3VStringId@@B	0x0198C3C8	chat_channelid_match_making	used	1/1	3
+?chat_channelid_guild@CuiStringIdsChat@@3VStringId@@B	0x0198C3E4	chat_channelid_guild	used	1/1	3
+?chat_channelid_group@CuiStringIdsChat@@3VStringId@@B	0x0198C400	chat_channelid_group	used	1/1	3
+?chat_channelid_systemmessage@CuiStringIdsChat@@3VStringId@@B	0x0198C41C	chat_channelid_systemmessage	used	1/1	3
+?chat_channelid_spatial@CuiStringIdsChat@@3VStringId@@B	0x0198C438	chat_channelid_spatial	used	1/1	3
+?chat_channelid_planet@CuiStringIdsChat@@3VStringId@@B	0x0198C454	chat_channelid_planet	used	1/1	3
+?chat_channelid_none@CuiStringIdsChat@@3VStringId@@B	0x0198C470	chat_channelid_none	used	1/1	3
+?chat_channelid_instantmessage@CuiStringIdsChat@@3VStringId@@B	0x0198C48C	chat_channelid_instantmessage	used	1/1	3
+?chat_channelid_combat@CuiStringIdsChat@@3VStringId@@B	0x0198C4A8	chat_channelid_combat	used	1/1	3
+?saveUserAssignedNamePrefix@Settings@?A0xec7a722e@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x0198C624	saveUserAssignedName	used	2/2	1
+?userAssignedNamePrefix@Settings@?A0xec7a722e@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x0198C630	userAssignedName	used	2/2	1
+?channelIsPublic@Settings@?A0xec7a722e@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x0198C63C	channelIsPublic	used	2/2	1
+?defaultChannelNamePrefix@Settings@?A0xec7a722e@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x0198C648	defaultChannelName	used	2/2	1
+?defaultChannelTypePrefix@Settings@?A0xec7a722e@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x0198C654	defaultChannelType	used	2/2	1
+?channelNamePrefix@Settings@?A0xec7a722e@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x0198C660	channelName	used	2/2	1
+?channelIdPrefix@Settings@?A0xec7a722e@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x0198C66C	channelId	used	2/2	1
+?tabIdPrefix@Settings@?A0xec7a722e@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x0198C678	tabId	used	2/2	1
+?numChannelsPrefix@Settings@?A0xec7a722e@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x0198C684	numChannels	used	2/2	1
+?err_parser_no_room_specified@CuiStringIdsChatRoom@@3VStringId@@B	0x0198CB10	err_parser_no_room_specified | ui_chatroom	used	1/1	6
+?who_header@CuiStringIdsChatRoom@@3VStringId@@B	0x0198CB2C	who_header | ui_chatroom	used	1/1	6
+?ops_header@CuiStringIdsChatRoom@@3VStringId@@B	0x0198CCEC	ops_header | ui_chatroom	used	1/1	6
+?invitees_header@CuiStringIdsChatRoom@@3VStringId@@B	0x0198CDE8	invitees_header | ui_chatroom	used	1/1	6
+?info_moderated_prefix@CuiStringIdsChatRoom@@3VStringId@@B	0x0198CE04	info_moderated_prefix | ui_chatroom	used	1/1	6
+?info_private_prefix@CuiStringIdsChatRoom@@3VStringId@@B	0x0198CE20	info_private_prefix | ui_chatroom	used	1/1	6
+?info_owner@CuiStringIdsChatRoom@@3VStringId@@B	0x0198CE3C	info_owner | ui_chatroom	used	1/1	6
+?info_moderators@CuiStringIdsChatRoom@@3VStringId@@B	0x0198CE58	info_moderators | ui_chatroom	used	1/1	6
+?info_members@CuiStringIdsChatRoom@@3VStringId@@B	0x0198CE74	info_members | ui_chatroom	used	1/1	6
+?info_invitees@CuiStringIdsChatRoom@@3VStringId@@B	0x0198CE90	info_invitees | ui_chatroom	used	1/1	6
+?info_header@CuiStringIdsChatRoom@@3VStringId@@B	0x0198CEAC	info_header | ui_chatroom	used	1/1	6
+?info_creator@CuiStringIdsChatRoom@@3VStringId@@B	0x0198CEC8	info_creator | ui_chatroom	used	1/1	6
+?err_not_found@CuiStringIdsChatRoom@@3VStringId@@B	0x0198CEE4	err_not_found | ui_chatroom	used	1/1	6
+?friend_status_online@CuiStringIdsCommunity@@3VStringId@@B	0x0198DE44	friend_status_online | ui_cmnty	used	2/2	7
+?friend_status_offline@CuiStringIdsCommunity@@3VStringId@@B	0x0198DE60	friend_status_offline | ui_cmnty	used	2/2	7
+?friend_remove_confirmation@CuiStringIdsCommunity@@3VStringId@@B	0x0198DE7C	friend_remove_confirmation | ui_cmnty	used	1/1	7
+?friend_list_modify@CuiStringIdsCommunity@@3VStringId@@B	0x0198DED0	friend_list_modify | ui_cmnty	used	1/1	7
+?friend_list_hide_offline@CuiStringIdsCommunity@@3VStringId@@B	0x0198DEEC	friend_list_hide_offline | ui_cmnty	used	1/1	7
+?friend_list_add@CuiStringIdsCommunity@@3VStringId@@B	0x0198DF08	friend_list_add | ui_cmnty	used	1/1	7
+?any@CuiStringIdsCommunity@@3VStringId@@B	0x0198EFCC	ui_cmnty	used	2/2	7
+?no_title@CuiStringIdsCommunity@@3VStringId@@B	0x0198F100	no_title | ui_cmnty	used	1/1	7
+?search_time_never@CuiStringIdsCommunity@@3VStringId@@B	0x0198F390	search_time_never | ui_cmnty	used	1/1	7
+?search_time_10_minutes@CuiStringIdsCommunity@@3VStringId@@B	0x0198F3AC	search_time_10_minutes | ui_cmnty	used	1/1	7
+?search_time_5_minutes@CuiStringIdsCommunity@@3VStringId@@B	0x0198F3C8	search_time_5_minutes | ui_cmnty	used	1/1	7
+?search_time_2_minutes@CuiStringIdsCommunity@@3VStringId@@B	0x0198F3E4	search_time_2_minutes | ui_cmnty	used	1/1	7
+?one_selection_only@CuiStringIdsCommunity@@3VStringId@@B	0x0198F48C	one_selection_only | ui_cmnty	used	1/1	7
+?no_more_selections@CuiStringIdsCommunity@@3VStringId@@B	0x0198F4C4	no_more_selections | ui_cmnty	used	1/1	7
+?clear_profile_confirmation@CuiStringIdsCommunity@@3VStringId@@B	0x0198F668	clear_profile_confirmation | ui_cmnty	used	1/1	7
+?clear_preference_confirmation@CuiStringIdsCommunity@@3VStringId@@B	0x0198F684	clear_preference_confirmation | ui_cmnty	used	1/1	7
+?ticket_usage@CuiStringIdsCustomerService@@3VStringId@@B	0x0198F73C	ticket_usage | ui_serv	used	1/1	13
+?ticket_unread@CuiStringIdsCustomerService@@3VStringId@@B	0x0198F758	ticket_unread | ui_serv	used	1/1	13
+?ticket_none@CuiStringIdsCustomerService@@3VStringId@@B	0x0198F790	ticket_none | ui_serv	used	1/1	13
+?ticket_delete_confirmation@CuiStringIdsCustomerService@@3VStringId@@B	0x0198F800	ticket_delete_confirmation | ui_serv	used	1/1	13
+?ticket_click@CuiStringIdsCustomerService@@3VStringId@@B	0x0198F854	ticket_click | ui_serv	used	1/1	13
+?status_open@CuiStringIdsCustomerService@@3VStringId@@B	0x0198F870	status_open | ui_serv	used	1/1	13
+?status_closed@CuiStringIdsCustomerService@@3VStringId@@B	0x0198F88C	status_closed | ui_serv	used	1/1	13
+?comment_ticket_id@CuiStringIdsCustomerService@@3VStringId@@B	0x0198FAA0	comment_ticket_id | ui_serv	used	1/1	13
+?comment_id@CuiStringIdsCustomerService@@3VStringId@@B	0x0198FABC	comment_id | ui_serv	used	1/1	13
+?comment_from@CuiStringIdsCustomerService@@3VStringId@@B	0x0198FAD8	comment_from | ui_serv	used	1/1	13
+?know_no_article_selected@CuiStringIdsCustomerService@@3VStringId@@B	0x01990328	know_no_article_selected | ui_serv	used	2/2	13
+?know_article_search@CuiStringIdsCustomerService@@3VStringId@@B	0x01990360	know_article_search | ui_serv	used	1/1	13
+?know_article_retrieve@CuiStringIdsCustomerService@@3VStringId@@B	0x0199037C	know_article_retrieve | ui_serv	used	2/3	13
+?know_article_response_error@CuiStringIdsCustomerService@@3VStringId@@B	0x01990398	know_article_response_error | ui_serv	used	3/4	13
+?know_article_no_matches@CuiStringIdsCustomerService@@3VStringId@@B	0x019903B4	know_article_no_matches | ui_serv	used	1/1	13
+?know_article_id@CuiStringIdsCustomerService@@3VStringId@@B	0x019903D0	know_article_id | ui_serv	used	3/3	13
+?querying_server@CuiStringIdsCustomerService@@3VStringId@@B	0x01991D88	querying_server | ui_serv	used	1/1	13
+?ticket_limit_message@CuiStringIdsCustomerService@@3VStringId@@B	0x01991E14	ticket_limit_message | ui_serv	used	1/1	13
+?no_categories_found@CuiStringIdsCustomerService@@3VStringId@@B	0x01991F2C	no_categories_found | ui_serv	used	1/3	13
+?create_ticket_submitted@CuiStringIdsCustomerService@@3VStringId@@B	0x019920D0	create_ticket_submitted | ui_serv	used	1/1	13
+?category_ticket_limit@CuiStringIdsCustomerService@@3VStringId@@B	0x019921CC	category_ticket_limit | ui_serv	used	1/1	13
+?err_text_filter_token_too_small@CuiStringIdsAuction@@3VStringId@@B	0x01993B44	err_text_filter_token_too_small | ui_auc	used	1/1	12
+?err_selected_item_invalid@CuiStringIdsAuction@@3VStringId@@B	0x01993BD0	err_selected_item_invalid | ui_auc	used	2/2	12
+?err_no_item_selected@CuiStringIdsAuction@@3VStringId@@B	0x01993C94	err_no_item_selected | ui_auc	used	2/2	12
+?inv_details_planet@CuiStringIds@@3VStringId@@B	0x019950A0	inv_details_planet	used	1/1	55
+?inv_details_volume@CuiStringIds@@3VStringId@@B	0x019950BC	inv_details_volume	used	1/1	55
+?inv_details_equipped@CuiStringIds@@3VStringId@@B	0x019950D8	inv_details_equipped	used	1/1	55
+?inv_details_type@CuiStringIds@@3VStringId@@B	0x019950F4	inv_details_type	used	1/1	55
+?inv_details_name@CuiStringIds@@3VStringId@@B	0x01995110	inv_details_name	used	1/1	55
+?inv_details_icon@CuiStringIds@@3VStringId@@B	0x0199512C	inv_details_icon	used	1/1	55
+?sale_type_instant@CuiStringIdsAuction@@3VStringId@@B	0x01995B50	sale_type_instant | ui_auc	used	1/1	12
+?sale_type_auction@CuiStringIdsAuction@@3VStringId@@B	0x01995B6C	sale_type_auction | ui_auc	used	1/1	12
+?table_entrance_fee@CuiStringIdsAuction@@3VStringId@@B	0x01995CA0	table_entrance_fee | ui_auc	used	1/1	12
+?table_distance_to@CuiStringIdsAuction@@3VStringId@@B	0x01995CBC	table_distance_to | ui_auc	used	1/1	12
+?table_premium@CuiStringIdsAuction@@3VStringId@@B	0x01995CD8	table_premium | ui_auc	used	1/1	12
+?table_type@CuiStringIdsAuction@@3VStringId@@B	0x01995CF4	table_type | ui_auc	used	1/1	12
+?table_time@CuiStringIdsAuction@@3VStringId@@B	0x01995D10	table_time | ui_auc	used	1/1	12
+?table_price@CuiStringIdsAuction@@3VStringId@@B	0x01995D2C	table_price | ui_auc	used	1/1	12
+?table_owner@CuiStringIdsAuction@@3VStringId@@B	0x01995D48	table_owner | ui_auc	used	1/1	12
+?table_name@CuiStringIdsAuction@@3VStringId@@B	0x01995D64	table_name | ui_auc	used	1/1	12
+?table_my_proxy@CuiStringIdsAuction@@3VStringId@@B	0x01995D80	table_my_proxy | ui_auc	used	1/1	12
+?table_my_bid@CuiStringIdsAuction@@3VStringId@@B	0x01995D9C	table_my_bid | ui_auc	used	1/1	12
+?table_location@CuiStringIdsAuction@@3VStringId@@B	0x01995DB8	table_location | ui_auc	used	1/1	12
+?table_sale_type@CuiStringIdsAuction@@3VStringId@@B	0x01995DD4	table_sale_type | ui_auc	used	1/1	12
+?table_high_bidder@CuiStringIdsAuction@@3VStringId@@B	0x01995DF0	table_high_bidder | ui_auc	used	1/1	12
+?table_bid@CuiStringIdsAuction@@3VStringId@@B	0x01995E0C	table_bid | ui_auc	used	1/1	12
+?Right@AlignmentNames@UITextStyle@@2V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x0199775C	Right	used	2/2	3
+?Center@AlignmentNames@UITextStyle@@2V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x01997768	Center	used	2/2	6
+?Bottom@TextAlignmentVerticalNames@UIText@@2V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x0199796C	Bottom	used	2/4	1
+?Center@TextAlignmentVerticalNames@UIText@@2V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x01997978	Center	used	2/4	6
+?Top@TextAlignmentVerticalNames@UIText@@2V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x01997988	Top	used	2/4	1
+?External@PaddingNames@UIComposite@@2V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x019989A0	External	used	2/2	1
+?Internal@PaddingNames@UIComposite@@2V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x019989B0	Internal	used	2/2	1
+?Constant@SpacingTypeNames@UIComposite@@2V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x019989BC	Constant	used	2/2	2
+?Spread@SpacingTypeNames@UIComposite@@2V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x019989C8	Spread	used	2/2	1
+?Center@AlignmentNames@UIComposite@@2V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x019989EC	Center	used	2/2	6
+?Front@AlignmentNames@UIComposite@@2V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x019989F8	Front	used	2/2	2
+?Vertical@OrientationNames@UIComposite@@2V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x01998A04	Vertical	used	2/2	1
+?Horizontal@OrientationNames@UIComposite@@2V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x01998A14	Horizontal	used	2/2	1
+?s_pathString@LocalizationManagerNamespace@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x01998D74	string/	used	1/1	1
+?cs_taskTablePrefix@QuestManagerNamespace@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x01998E14	datatables/questtask/	used	1/1	2
+?cs_summaryTablePrefix@QuestManagerNamespace@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x01998E20	datatables/questlist/	used	1/1	2
+?s_questListFileName@QuestManagerNamespace@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x01998E2C	misc/quest_crc_string_table.iff	used	1/1	1
+?emptyString@?A0xdb44cd2e@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x019990DC	unknown	used	1/1	2
+?stringTableName@?A0xdb44cd2e@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x019990E8	got_n	used	1/1	1
+?basic@SharedStringIds@@3VStringId@@B	0x01999C20	basic | game_language	used	1/2	10
+?s_filename@SpatialChatManagerNamespace@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x01999CB0	chat/spatial_chat_types.iff	used	1/1	1
+?cs_completeQuestWhenTasksCompleteColumn@Quest_Namespace@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x01999D0C	COMPLETE_WHEN_TASKS_COMPLETE	used	1/1	1
+?cs_categoryColumn@Quest_Namespace@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x01999D18	CATEGORY	used	1/1	2
+?cs_allowRepeatsColumn@Quest_Namespace@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x01999D24	ALLOW_REPEATS	used	1/1	2
+?cs_exclusionQuestsColumn@Quest_Namespace@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x01999D30	EXCLUSION_QUESTS	used	1/1	1
+?cs_prerequisiteQuestsColumn@Quest_Namespace@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x01999D3C	PREREQUISITE_QUESTS	used	1/1	1
+?cs_journalEntryDescriptionColumn@Quest_Namespace@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x01999D48	JOURNAL_ENTRY_DESCRIPTION	used	1/1	2
+?cs_journalEntryTitleColumn@Quest_Namespace@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x01999D54	JOURNAL_ENTRY_TITLE	used	1/1	2
+?cs_taskTablePrefix@Quest_Namespace@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x01999D60	datatables/questtask/	used	1/1	2
+?cs_summaryTablePrefix@Quest_Namespace@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x01999D6C	datatables/questlist/	used	1/1	2
+?cs_systemMessageOnActivateColumn@QuestTask_namespace@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x01999D78	SYSTEM_MESSAGE_ON_ACTIVATE	used	1/1	1
+?cs_musicOnActivateColumn@QuestTask_namespace@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x01999D84	MUSIC_ON_ACTIVATE	used	1/1	1
+?cs_allowRepeatsColumn@QuestTask_namespace@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x01999D90	ALLOW_REPEATS	used	1/1	2
+?cs_showSystemMessagesColumn@QuestTask_namespace@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x01999D9C	SHOW_SYSTEM_MESSAGES	used	1/1	1
+?cs_visibleColumn@QuestTask_namespace@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x01999DA8	IS_VISIBLE	used	1/1	2
+?cs_parameterColumn@QuestTask_namespace@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x01999DB4	PARAMETER	used	1/1	1
+?cs_targetColumn@QuestTask_namespace@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x01999DC0	TARGET	used	1/1	1
+?cs_tasksOnFailColumn@QuestTask_namespace@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x01999DCC	TASKS_ON_FAIL	used	1/1	1
+?cs_tasksOnCompleteColumn@QuestTask_namespace@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x01999DD8	TASKS_ON_COMPLETE	used	1/1	1
+?cs_journalEntryDescriptionColumn@QuestTask_namespace@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x01999DE4	JOURNAL_ENTRY_DESCRIPTION	used	1/1	2
+?cs_journalEntryTitleColumn@QuestTask_namespace@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x01999DF0	JOURNAL_ENTRY_TITLE	used	1/1	2
+?cs_attachScriptColumn@QuestTask_namespace@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x01999DFC	ATTACH_SCRIPT	used	1/1	1
+?cs_exclusionTasksColumn@QuestTask_namespace@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x01999E08	EXCLUSION_TASKS	used	1/1	1
+?cs_prerequisiteTasksColumn@QuestTask_namespace@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x01999E14	PREREQUISITE_TASKS	used	1/1	1
+?s_filename@?A0x5e1aeabc@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x01999E58	chat/mood_types.iff	used	1/1	1
+?s_baseDir@AsteroidGenerationManagerNamespace@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x0199AFAC	datatables/space/asteroidfield/	used	1/1	1
+?s_attachmentTemplatePrefix@ShipComponentAttachmentManagerNamespace@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@A	0x0199B058	object/tangible/ship/attachment/	used	3/3	1
+?cs_emptyStringPlaceholder@FormManagerNamespace@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x0199B0EC	<none>	used	1/3	1
+?cs_commandName@FormManagerNamespace@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x0199B110	sendFormObjectData	used	1/1	1
+?cs_formMapTableName@FormManagerNamespace@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x0199B11C	datatables/form/formmap.iff	used	1/1	1
+?cs_fileTableName@FormManagerNamespace@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x0199B128	datatables/form/filelist.iff	used	1/1	1
+?cs_baseDir@FormManagerNamespace@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x0199B140	datatables/form/	used	1/1	1
+?ms_filename@PlayerCreationManager@@0V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@A	0x0199B154	creation/profession_defaults.iff	used	1/3	1
+?s_professionModsIffName@PlayerCreationManagerNamespace@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@A	0x0199B17C	datatables/creation/profession_mods.iff	used	1/1	1
+?s_racialModsIffName@PlayerCreationManagerNamespace@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@A	0x0199B188	datatables/creation/racial_mods.iff	used	1/1	1
+?sharedTemplatePre@PlayerCreationManagerNamespace@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@A	0x0199B1A0	object/creature/player/shared_	used	2/2	2
+?cms_priv@CustomizationManager@@2V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x0199B33C	/private/	used	1/2	5
+?cms_shared_owner_no_slash@CustomizationManager@@2V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x0199B348	/shared_owner	used	1/2	1
+?cms_shared_owner@CustomizationManager@@2V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x0199B358	/shared_owner/	used	2/4	6
+?cms_markingsSkillModName@SharedImageDesignerManager@@2V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x0199B380	markings	used	3/3	1
+?Name@StringTables@SharedObjectAttributes@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x0199C050	obj_attr_n	used	1/1	17
+?ship_component_mass@SharedObjectAttributes@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x0199C290	ship_component_mass	used	1/1	16
+?ship_component_energy_required@SharedObjectAttributes@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x0199C29C	ship_component_energy_required	used	1/1	16
+?ship_component_efficiency_energy@SharedObjectAttributes@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x0199C2A8	ship_component_efficiency_energy	used	1/1	16
+?ship_component_efficiency_general@SharedObjectAttributes@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x0199C2B4	ship_component_efficiency_general	used	1/1	16
+?ship_component_hitpoints@SharedObjectAttributes@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x0199C2C0	ship_component_hitpoints	used	1/1	16
+?ship_component_armor@SharedObjectAttributes@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x0199C2CC	ship_component_armor	used	1/1	16
+?s_filename@?A0xc2588a2e@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x0199C6F0	datatables/chat/social_types.iff	used	1/4	1
+?ms_moneyRequiredLabel@SkillObject@@0V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x0199D000	MONEY_REQUIRED	used	1/1	1
+?ms_isProfessionLabel@SkillObject@@0V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x0199D010	IS_PROFESSION	used	1/1	1
+?ms_isTitleLabel@SkillObject@@0V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x0199D01C	IS_TITLE	used	1/1	1
+?ms_apprenticeshipsRequiredLabel@SkillObject@@0V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x0199D028	APPRENTICESHIPS_REQUIRED	used	1/1	1
+?ms_schematicsRevokedLabel@SkillObject@@0V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x0199D034	SCHEMATICS_REVOKED	used	1/1	1
+?ms_schematicsGrantedLabel@SkillObject@@0V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x0199D040	SCHEMATICS_GRANTED	used	1/1	1
+?ms_godOnlyLabel@SkillObject@@0V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x0199D04C	GOD_ONLY	used	1/1	1
+?ms_parentLabel@SkillObject@@0V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x0199D058	PARENT	used	2/2	2
+?ms_skillPointsRequiredLabel@SkillObject@@0V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x0199D064	POINTS_REQUIRED	used	1/1	1
+?ms_statisticsModifiersLabel@SkillObject@@0V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x0199D080	SKILL_MODS	used	1/1	1
+?ms_commandsLabel@SkillObject@@0V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x0199D08C	COMMANDS	used	1/1	1
+?ms_isHiddenLabel@SkillObject@@0V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x0199D0B0	IS_HIDDEN	used	1/1	1
+?ms_jediStateRequiredLabel@SkillObject@@0V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x0199D0BC	JEDI_STATE_REQUIRED	used	1/1	1
+?ms_missionsRequiredLabel@SkillObject@@0V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x0199D0C8	MISSIONS_REQUIRED	used	1/1	1
+?ms_prerequisiteSpeciesLabel@SkillObject@@0V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x0199D0D8	SPECIES_REQUIRED	used	1/1	1
+?ms_prerequisiteExperienceLimitLabel@SkillObject@@0V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x0199D0E4	XP_CAP	used	1/2	1
+?ms_prerequisiteExperienceAmountLabel@SkillObject@@0V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x0199D0F0	XP_COST	used	1/2	1
+?ms_prerequisiteExperienceTypeLabel@SkillObject@@0V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x0199D0FC	XP_TYPE	used	1/2	1
+?ms_preclusionSkillsLabel@SkillObject@@0V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x0199D108	PRECLUSION_SKILLS	used	1/1	1
+?ms_prerequisiteSkillsLabel@SkillObject@@0V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x0199D114	SKILLS_REQUIRED	used	1/1	1
+?ms_skillsRequiredCountLabel@SkillObject@@0V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x0199D120	SKILLS_REQUIRED_COUNT	used	1/1	1
+?ms_graphTypeLabel@SkillObject@@0V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x0199D13C	GRAPH_TYPE	used	1/1	1
+?cms_reportFatalChannel@SetupSharedLogNamespace@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x0199D644	fatal	used	1/1	1
+?cms_reportWarningChannel@SetupSharedLogNamespace@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x0199D650	warning	used	1/1	1
+?cms_reportLogChannel@SetupSharedLogNamespace@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x0199D65C	reportLog	used	1/1	1
+?ms_smtpServer@ClientBugReporting@@0V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x019A16E8	mail.station.sony.com	used	1/1	1
+?s_dataTableName@SpeciesRestrictionsNamespace@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@A	0x019A8BA0	datatables/creation/species_account_features_restrictions.iff	used	1/1	1
+?who_friend@CuiStringIdsWho@@3VStringId@@B	0x019B2E1C	who_friend | ui_who	used	1/1	5
+?roleplay@CuiStringIdsWho@@3VStringId@@B	0x019B2E8C	roleplay | ui_who	used	1/1	5
+?looking_for_group@CuiStringIdsWho@@3VStringId@@B	0x019B2EE0	looking_for_group | ui_who	used	1/1	5
+?helper@CuiStringIdsWho@@3VStringId@@B	0x019B2FC0	helper | ui_who	used	1/1	5
+?away_from_keyboard@CuiStringIdsWho@@3VStringId@@B	0x019B312C	away_from_keyboard | ui_who	used	1/1	5
+?s_hairstyleAssetTable@Filenames@CuiCharacterHairManagerNamespace@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x019B318C	datatables/customization/hair_assets_skill_mods.iff	used	4/5	1
+?s_defaultHairstyles@Filenames@CuiCharacterHairManagerNamespace@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x019B3198	creation/default_pc_hairstyles.iff	used	1/1	1
+?priv@PathPrefixes@CuiColorPickerNamespace@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x019B31DC	/private/	used	1/2	5
+?shared_owner@PathPrefixes@CuiColorPickerNamespace@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x019B31E8	/shared_owner/	used	1/2	6
+?priv@PathPrefixes@?A0x05303ba5@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x019B3220	/private/	used	1/1	5
+?shared_owner@PathPrefixes@?A0x05303ba5@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x019B322C	/shared_owner/	used	1/1	6
+?bug_success@CuiStringIds@@3VStringId@@B	0x019B3930	bug_success	used	1/1	55
+?bug_failed@CuiStringIds@@3VStringId@@B	0x019B394C	bug_failed	used	1/1	55
+?bug_chooserepeatable@CuiStringIds@@3VStringId@@B	0x019B3968	bug_chooserepeatable	used	1/1	55
+?bug_choosetype@CuiStringIds@@3VStringId@@B	0x019B3984	bug_choosetype	used	1/1	55
+?bug_desc@CuiStringIds@@3VStringId@@B	0x019B39A0	bug_desc	used	1/1	55
+?cs_defaultFileName@CuiNotepadNamespace@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x019B4D44	notes.txt	used	1/1	1
+?select_rotate@CuiSounds@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x019B5F74	select_rotate	used	1/1	17
+?s_selectionEmotesPath@?A0x8477de7f@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@A	0x019B6078	/AvatarData.ProfessionSelectionEmotes	used	1/1	1
+?s_pointerToggleCommand@CuiControlsMenuBindEntryNamespace@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x019B6138	CMD_uiPointerToggle	used	1/1	2
+?invalid_command_type@CuiStringIdsOptions@@3VStringId@@B	0x019B6144	invalid_command_type | ui_opt	used	1/1	3
+?confirm_keymap_chat_clash@CuiStringIdsOptions@@3VStringId@@B	0x019B6160	confirm_keymap_chat_clash | ui_opt	used	1/1	3
+?bind_key_prose@CuiStringIds@@3VStringId@@B	0x019B6358	bind_key_prose	used	1/1	55
+?bind_conflict_cannot_overwrite_prose@CuiStringIds@@3VStringId@@B	0x019B6710	bind_conflict_cannot_overwrite_prose	used	1/1	55
+?bind_conflict_prose@CuiStringIds@@3VStringId@@B	0x019B672C	bind_conflict_prose	used	1/1	55
+?nameApproved@NameErrors@@3VStringId@@A	0x019BB6F0	name_approved	used	1/1	1

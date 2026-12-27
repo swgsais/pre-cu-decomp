@@ -60,9 +60,19 @@ struct VaList
 	unsigned n;
 	bool active;
 };
-static unsigned g_skipBuf[32768], g_allowBuf[32768];
+enum { LIST_CAP = 65536, PAIR_CAP = 1 << 19 };
+static unsigned g_skipBuf[LIST_CAP], g_allowBuf[LIST_CAP];
 static VaList g_skip = { g_skipBuf, 0, false };
 static VaList g_allow = { g_allowBuf, 0, false };
+
+
+// A list that does not fit would leave part of the hooks or bindings out without a sign, and the
+// client would then crash far away from the cause. Stop instead.
+static void tableFull(const char *var)
+{
+	logf_("%s: the list is larger than the table of the loader, stopping\n", var);
+	ExitProcess(3);
+}
 
 // Reads the file named by environment variable `var`: hexadecimal VAs, any separators.
 static void loadList(const char *var, VaList &list)
@@ -73,8 +83,9 @@ static void loadList(const char *var, VaList &list)
 	HANDLE f = CreateFileA(path, GENERIC_READ, FILE_SHARE_READ, 0, OPEN_EXISTING, 0, 0);
 	if (f == INVALID_HANDLE_VALUE) return;
 	list.active = true;
-	static char buf[1 << 19];
+	static char buf[1 << 20];
 	DWORD n = 0;
+	if (GetFileSize(f, 0) > sizeof buf - 1) tableFull(var);
 	ReadFile(f, buf, sizeof buf - 1, &n, 0);
 	CloseHandle(f);
 	buf[n] = 0;
@@ -86,7 +97,8 @@ static void loadList(const char *var, VaList &list)
 		int d = (ch >= '0' && ch <= '9') ? ch - '0' : (ch >= 'a' && ch <= 'f') ? ch - 'a' + 10 : (ch >= 'A' && ch <= 'F') ? ch - 'A' + 10 : -1;
 		if (ch == 'x' || ch == 'X') { v = 0; any = false; continue; }
 		if (d >= 0) { v = v * 16 + (unsigned)d; any = true; continue; }
-		if (any && list.n < 32768) list.v[list.n++] = v;
+		if (any && list.n >= LIST_CAP) tableFull(var);
+		if (any) list.v[list.n++] = v;
 		v = 0; any = false;
 		if (!ch) break;
 	}
@@ -104,9 +116,9 @@ static bool contains(const VaList &l, unsigned va)
 // opposite detour: the rebuilt copy jumps to the original. A live hook that calls such a function
 // then runs the original code on the original's globals, so only the hooked function itself has
 // to be free of global state (tools/python/hook_safety.py treats these pairs as boundaries).
-static unsigned g_revBuf[131072];
+static unsigned g_revBuf[PAIR_CAP];
 static VaList g_rev = { g_revBuf, 0, false };
-static unsigned g_doneBuf[32768];
+static unsigned g_doneBuf[LIST_CAP];
 static VaList g_done = { g_doneBuf, 0, false };
 
 static void loadPairs(const char *var, VaList &list, unsigned cap)
@@ -117,8 +129,9 @@ static void loadPairs(const char *var, VaList &list, unsigned cap)
 	HANDLE f = CreateFileA(path, GENERIC_READ, FILE_SHARE_READ, 0, OPEN_EXISTING, 0, 0);
 	if (f == INVALID_HANDLE_VALUE) return;
 	list.active = true;
-	static char buf[1 << 21];
+	static char buf[1 << 22];
 	DWORD n = 0;
+	if (GetFileSize(f, 0) > sizeof buf - 1) tableFull(var);
 	ReadFile(f, buf, sizeof buf - 1, &n, 0);
 	CloseHandle(f);
 	buf[n] = 0;
@@ -129,7 +142,8 @@ static void loadPairs(const char *var, VaList &list, unsigned cap)
 		char ch = *c;
 		int d = (ch >= '0' && ch <= '9') ? ch - '0' : (ch >= 'a' && ch <= 'f') ? ch - 'a' + 10 : (ch >= 'A' && ch <= 'F') ? ch - 'A' + 10 : -1;
 		if (d >= 0) { v = v * 16 + (unsigned)d; any = true; continue; }
-		if (any && list.n < cap) list.v[list.n++] = v;
+		if (any && list.n >= cap) tableFull(var);
+		if (any) list.v[list.n++] = v;
 		v = 0; any = false;
 		if (!ch) break;
 	}
@@ -141,12 +155,12 @@ extern "C" IMAGE_DOS_HEADER __ImageBase;
 // DLL whose original address is known. Every address fixup of the DLL that points into such a
 // symbol is rewritten to point at the original's copy, so rebuilt code reads and writes the same
 // global as the original code.
-static unsigned g_bindBuf[65536];
+static unsigned g_bindBuf[PAIR_CAP];
 static VaList g_bind = { g_bindBuf, 0, false };
 
 static void installBind()
 {
-	loadPairs("SWGRECOMP_BIND", g_bind, 65536);
+	loadPairs("SWGRECOMP_BIND", g_bind, PAIR_CAP);
 	if (!g_bind.active || g_bind.n < 3) return;
 	unsigned char *base = (unsigned char *)&__ImageBase;
 	IMAGE_NT_HEADERS *nt = (IMAGE_NT_HEADERS *)(base + __ImageBase.e_lfanew);
@@ -191,7 +205,7 @@ static void installBind()
 
 static void installReverse()
 {
-	loadPairs("SWGRECOMP_REV", g_rev, 131072);
+	loadPairs("SWGRECOMP_REV", g_rev, PAIR_CAP);
 	if (!g_rev.active) return;
 	unsigned char *base = (unsigned char *)&__ImageBase;
 	unsigned done = 0, kept = 0;
@@ -675,7 +689,7 @@ static void install()
 		p[0] = 0xE9;
 		*(unsigned *)(p + 1) = target - (unsigned)(p + 5);
 		VirtualProtect(p, 5, old, &old);
-		if (g_done.n < 32768) g_done.v[g_done.n++] = (unsigned)p;
+		if (g_done.n < LIST_CAP) g_done.v[g_done.n++] = (unsigned)p;
 		++done;
 	}
 	FlushInstructionCache(GetCurrentProcess(), NULL, 0);
