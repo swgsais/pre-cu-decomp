@@ -537,6 +537,7 @@ va	symbol	evidence
 0x01175CB0	?GetDefaultImage@UITreeViewStyle@@QAEAAVUIImage@@PAVUIImageStyle@@@Z	refers to the same things: 2 shared, similarity 1.00
 0x0118AEA0	??0ByteStream@Archive@@QAE@PAVReadIterator@1@@Z	refers to the same things: 3 shared, similarity 1.00
 0x0118E390	?fetchStringTable@LocalizationManager@@QAEXPBVLocalizedStringTable@@@Z	last unpaired row and symbol of its name group
+0x01192F10	?toUpper@Unicode@@YA?AV?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@ABV23@@Z	last unpaired row and symbol of its name group
 0x01193560	?tokenize@Unicode@@YA_NABV?$basic_string@_SV?$char_traits@_S@_STL@@V?$allocator@_S@2@@_STL@@AAV?$vector@V?$basic_string@_SV?$char_traits@_S@_STL@@V?$allocator@_S@2@@_STL@@V?$allocator@V?$basic_string@_SV?$char_traits@_S@_STL@@V?$allocator@_S@2@@_STL@@@2@@3@QBV23@2@Z	last unpaired row and symbol of its name group, similarity 1.00
 0x01198D30	??0ProsePackage@@QAE@ABV0@@Z	last unpaired row and symbol of its name group, similarity 1.00
 0x0119B550	??2MessageQueueCombatDamage@@SAPAXI@Z	refers to the same things: 2 shared, similarity 1.00

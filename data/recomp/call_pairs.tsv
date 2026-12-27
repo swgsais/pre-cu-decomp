@@ -1147,6 +1147,7 @@ va	symbol	kind	evidence
 0x011928B0	?utf8ToWide@Unicode@@YA?AV?$basic_string@_SV?$char_traits@_S@_STL@@V?$allocator@_S@2@@_STL@@ABV?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@3@@Z	hook	2 of 2 call-site votes; registry has the same name
 0x01192E00	?toLower@Unicode@@YA?AV?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@ABV23@@Z	hook	4 of 5 call-site votes; registry has the same name
 0x01193060	?toLower@Unicode@@YA?AV?$basic_string@_SV?$char_traits@_S@_STL@@V?$allocator@_S@2@@_STL@@ABV23@@Z	hook	1 of 1 call-site votes; registry has the same name
+0x01193180	?toUpper@Unicode@@YA?AV?$basic_string@_SV?$char_traits@_S@_STL@@V?$allocator@_S@2@@_STL@@ABV23@@Z	hook	1 of 1 call-site votes; registry has the same name
 0x011935A0	?tokenize@Unicode@@YA_NABV?$basic_string@_SV?$char_traits@_S@_STL@@V?$allocator@_S@2@@_STL@@AAV?$vector@V?$basic_string@_SV?$char_traits@_S@_STL@@V?$allocator@_S@2@@_STL@@V?$allocator@V?$basic_string@_SV?$char_traits@_S@_STL@@V?$allocator@_S@2@@_STL@@@2@@3@IAAI22QBV23@3@Z	hook	2 of 2 call-site votes; registry has the same name
 0x011AC990	?readParamsFromCustomizationData@VehicleHoverDynamics@@SAXABVCustomizationData@@AAM1111111111111@Z	hook	1 of 1 call-site votes; registry has the same name
 0x011B8C10	??1SharedWeaponObjectTemplate@@UAE@XZ	hook	1 of 1 call-site votes; registry has the same name
