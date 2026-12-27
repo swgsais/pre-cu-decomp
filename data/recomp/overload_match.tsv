@@ -194,6 +194,8 @@ va	symbol	evidence
 0x0086A3B0	?fetch@TextureRendererList@@SAPBVTextureRendererTemplate@@PAVIff@@@Z	refers to the same things: 2 shared, similarity 1.00
 0x008A8810	?canSee@CuiObjectTextManager@@SA_NABVVector@@PBVCellProperty@@ABVObject@@AAM@Z	last unpaired row and symbol of its name group, similarity 0.42
 0x008ADD90	?process@CuiStringVariablesManager@@SAXABVStringId@@ABVCuiStringVariablesData@@AAV?$basic_string@_SV?$char_traits@_S@_STL@@V?$allocator@_S@2@@_STL@@@Z	last unpaired row and symbol of its name group, similarity 0.40
+0x008B0750	?setSelectedProfession@CuiSkillManager@@SAXABV?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@@Z	refers to the same things: 11 shared, similarity 1.00
+0x008B0860	?setSelectedProfession@CuiSkillManager@@SAXPBVSkillObject@@@Z	refers to the same things: 5 shared, similarity 0.50
 0x008C7E00	?simulateSinglePlayerCombat@CuiCombatManager@@SA_NXZ	last unpaired row and symbol of its name group, similarity 0.33
 0x008C7FC0	?simulateSinglePlayerCombat@CuiCombatManager@@SA_NABVNetworkId@@@Z	refers to the same things: 22 shared, similarity 1.00
 0x008C9910	?getConMessage@CuiCombatManager@@SA_NABVCreatureObject@@AAV?$basic_string@_SV?$char_traits@_S@_STL@@V?$allocator@_S@2@@_STL@@@Z	last unpaired row and symbol of its name group, similarity 1.00
