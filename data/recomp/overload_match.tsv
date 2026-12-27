@@ -160,7 +160,7 @@ va	symbol	evidence
 0x007C9D40	?getWearableAppearance@SkeletalAppearance2@@QBEPBV1@H@Z	last unpaired row and symbol of its name group
 0x007D06C0	??2LookAtTransformModifier@@SAPAXI@Z	refers to the same things: 2 shared, similarity 1.00
 0x007D06D0	??2LookAtTransformModifier@@SAPAXIPAX@Z	last unpaired row and symbol of its name group
-0x007D16B0	?fetch@MeshGeneratorTemplateList@@SAPBVMeshGeneratorTemplate@@AAVIff@@@Z	refers to the same things: 7 shared, similarity 0.78
+0x007D16B0	?fetch@MeshGeneratorTemplateList@@SAPBVMeshGeneratorTemplate@@AAVIff@@@Z	refers to the same things: 7 shared, similarity 0.88
 0x007D1930	?fetch@MeshGeneratorTemplateList@@CAPBVMeshGeneratorTemplate@@ABVCrcString@@_N@Z	refers to the same things: 22 shared, similarity 1.00
 0x007D2FC0	??2AnimationEnvironment@@SAPAXIPAX@Z	last unpaired row and symbol of its name group
 0x007D7C20	?getAnimationController@TransformAnimationResolver@@QBEPBVTransformAnimationController@@H@Z	last unpaired row and symbol of its name group
@@ -234,7 +234,7 @@ va	symbol	evidence
 0x00865A40	??2ShaderSet@ClientProceduralTerrainAppearance@@SAPAXI@Z	refers to the same things: 2 shared, similarity 1.00
 0x00866D50	??2Primitive@ShaderSet@ClientProceduralTerrainAppearance@@SAPAXI@Z	refers to the same things: 2 shared, similarity 1.00
 0x0086A350	?fetch@TextureRendererList@@SAPBVTextureRendererTemplate@@PBD@Z	refers to the same things: 3 shared, similarity 1.00
-0x0086A3B0	?fetch@TextureRendererList@@SAPBVTextureRendererTemplate@@PAVIff@@@Z	refers to the same things: 2 shared, similarity 0.67
+0x0086A3B0	?fetch@TextureRendererList@@SAPBVTextureRendererTemplate@@PAVIff@@@Z	refers to the same things: 2 shared, similarity 1.00
 0x008A8810	?canSee@CuiObjectTextManager@@SA_NABVVector@@PBVCellProperty@@ABVObject@@AAM@Z	last unpaired row and symbol of its name group, similarity 0.44
 0x008ADD90	?process@CuiStringVariablesManager@@SAXABVStringId@@ABVCuiStringVariablesData@@AAV?$basic_string@_SV?$char_traits@_S@_STL@@V?$allocator@_S@2@@_STL@@@Z	last unpaired row and symbol of its name group, similarity 0.40
 0x008B0750	?setSelectedProfession@CuiSkillManager@@SAXABV?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@@Z	refers to the same things: 11 shared, similarity 1.00
@@ -477,7 +477,7 @@ va	symbol	evidence
 0x00B8E450	?getFloatValue@DataTable@@QBEMABV?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@H@Z	last unpaired row and symbol of its name group
 0x00B91A50	?getTrim@Unicode@@YA?BV?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@ABV23@PBD@Z	last unpaired row and symbol of its name group, similarity 1.00
 0x00B91EB0	??0DataTableColumnType@@QAE@ABV0@@Z	refers to the same things: 3 shared, similarity 0.75
-0x00B94E70	??0FileName@@QAE@PBD00@Z	refers to the same things: 2 shared, similarity 0.67
+0x00B94E70	??0FileName@@QAE@PBD00@Z	refers to the same things: 2 shared, similarity 1.00
 0x00B95030	?stripPathAndExt@FileName@@SAXPADH@Z	last unpaired row and symbol of its name group
 0x00B95650	??2Callback@@SAPAXIPAX@Z	last unpaired row and symbol of its name group
 0x00B967D0	?load@InteriorLayoutReaderWriter@@AAEXAAVIff@@@Z	refers to the same things: 5 shared, similarity 1.00
@@ -532,7 +532,8 @@ va	symbol	evidence
 0x01150360	?GetDataAtIndex@UIComboBox@@QBEPBVUIData@@J@Z	last unpaired row and symbol of its name group, similarity 1.00
 0x01168510	??2UIImageFragment@@SAPAXIPAX@Z	last unpaired row and symbol of its name group
 0x01175CB0	?GetDefaultImage@UITreeViewStyle@@QAEAAVUIImage@@PAVUIImageStyle@@@Z	refers to the same things: 2 shared, similarity 1.00
-0x0118AEA0	??0ByteStream@Archive@@QAE@PAVReadIterator@1@@Z	refers to the same things: 3 shared, similarity 1.00
+0x0118AC70	??0ReadIterator@Archive@@QAE@PAVByteStream@1@@Z	last unpaired row and symbol of its name group
+0x0118AEA0	??0ByteStream@Archive@@QAE@PAVReadIterator@1@@Z	refers to the same things: 3 shared, similarity 0.75
 0x0118E390	?fetchStringTable@LocalizationManager@@QAEXPBVLocalizedStringTable@@@Z	last unpaired row and symbol of its name group
 0x01193560	?tokenize@Unicode@@YA_NABV?$basic_string@_SV?$char_traits@_S@_STL@@V?$allocator@_S@2@@_STL@@AAV?$vector@V?$basic_string@_SV?$char_traits@_S@_STL@@V?$allocator@_S@2@@_STL@@V?$allocator@V?$basic_string@_SV?$char_traits@_S@_STL@@V?$allocator@_S@2@@_STL@@@2@@3@QBV23@2@Z	last unpaired row and symbol of its name group, similarity 1.00
 0x01198D30	??0ProsePackage@@QAE@ABV0@@Z	last unpaired row and symbol of its name group, similarity 1.00
@@ -540,7 +541,7 @@ va	symbol	evidence
 0x0119B560	??2MessageQueueCombatDamage@@SAPAXIPAX@Z	last unpaired row and symbol of its name group
 0x0119BC20	??2MessageQueueCombatAction@@SAPAXI@Z	refers to the same things: 2 shared, similarity 1.00
 0x0119BC30	??2MessageQueueCombatAction@@SAPAXIPAX@Z	last unpaired row and symbol of its name group
-0x0119D5C0	?getQuest@QuestManager@@SAPBVQuest@@ABV?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@@Z	refers to the same things: 2 shared, similarity 0.67
+0x0119D500	?getQuest@QuestManager@@SAPBVQuest@@ABVCrcString@@@Z	refers to the same things: 2 shared, similarity 1.00
 0x0119ED40	??0ShipComponentDescriptor@@AAE@XZ	refers to the same things: 2 shared, similarity 1.00
 0x0119EDD0	??0ShipComponentDescriptor@@AAE@ABVCrcString@@W4Type@ShipComponentType@@0II@Z	refers to the same things: 2 shared, similarity 1.00
 0x0119EE40	??0ShipComponentDescriptor@@IAE@ABVCrcString@@W4Type@ShipComponentType@@0ABV?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@2@Z	refers to the same things: 3 shared, similarity 1.00

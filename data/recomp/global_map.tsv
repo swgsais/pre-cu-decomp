@@ -183,6 +183,7 @@ symbol	va	strong	other_strong	weak_agree
 ?ms_allowDefaultTemplateParams@SharedCreatureObjectTemplate@@0_NA	0x018DE794	2	0	0
 ?ms_allowDefaultTemplateParams@SharedShipObjectTemplate@@0_NA	0x018E04DC	2	0	0
 ?s_clampMovementToZoneVolume@ShipDynamicsModelNamespace@@3_NA	0x018E116C	3	0	0
+?s_fatalOnBadFormData@FormManagerNamespace@@3_NA	0x018E1E28	2	0	1
 ?ms_allowDefaultTemplateParams@SharedManufactureSchematicObjectTemplate@@0_NA	0x018E291C	2	0	0
 ?ms_allowDefaultTemplateParams@SharedIntangibleObjectTemplate@@0_NA	0x018E2920	2	0	0
 ?ms_allowDefaultTemplateParams@SharedTangibleObjectTemplate@@0_NA	0x018E2924	2	0	0
@@ -262,6 +263,7 @@ symbol	va	strong	other_strong	weak_agree
 ?s_debugVisuals@AudioNamespace@@3_NA	0x0190805A	2	0	0
 ?s_toolApplication@AudioNamespace@@3_NA	0x0190805C	2	0	0
 ?s_nonBackgroundMusicFadeIn@AudioNamespace@@3_NA	0x01908070	2	0	2
+?s_nonBackgroundMusicFadeTime@AudioNamespace@@3MA	0x01908074	2	0	1
 ?s_maxDigitalMixerChannels@AudioNamespace@@3HA	0x01908080	2	0	0
 ?s_allocated3dSampleHandles@AudioNamespace@@3HA	0x01908084	2	0	0
 ?s_anonymousList@SoundTemplateListNamespace@@3PAV?$set@PAVSoundTemplate@@U?$less@PAVSoundTemplate@@@_STL@@V?$allocator@PAVSoundTemplate@@@3@@_STL@@A	0x019080A0	2	0	1
@@ -306,8 +308,8 @@ symbol	va	strong	other_strong	weak_agree
 ?ms_nonInstanceSceneId@Game@@0V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@A	0x01908834	2	0	0
 ?ms_sceneId@Game@@0V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@A	0x01908840	2	0	3
 ?ms_elapsedTime@Game@@0MA	0x0190884C	3	0	7
-?ms_application@Game@@0W4Application@1@A	0x01908854	3	0	2
-?ms_singlePlayer@Game@@0_NA	0x01908858	15	0	28
+?ms_application@Game@@0W4Application@1@A	0x01908854	3	0	4
+?ms_singlePlayer@Game@@0_NA	0x01908858	17	0	28
 ?ms_scene@Game@@0PAVScene@@A	0x0190885C	10	0	7
 ?s_receivedCompressedBytesPerSecond@GameNamespace@@3HA	0x01908864	2	0	1
 ?s_sentCompressedBytesPerSecond@GameNamespace@@3HA	0x0190886C	2	0	1
@@ -552,6 +554,7 @@ symbol	va	strong	other_strong	weak_agree
 ?s_installed@CommunityManagerNamespace@@3_NA	0x01914210	2	0	2
 ?s_chatSystemConnected@CommunityManagerNamespace@@3_NA	0x01914211	2	0	0
 ?s_loaded@CommunityManagerNamespace@@3_NA	0x01914212	2	0	2
+?s_gameStart@CommunityManagerNamespace@@3_NA	0x01914213	2	0	1
 ?s_hideOfflineFriends@CommunityManagerNamespace@@3_NA	0x01914215	2	0	1
 ?s_resetColorCode@ClientTextManagerNamespace@@3V?$basic_string@_SV?$char_traits@_S@_STL@@V?$allocator@_S@2@@_STL@@A	0x01914218	2	0	0
 ?s_coloredGameText@ClientTextManagerNamespace@@3V?$map@V?$basic_string@_SV?$char_traits@_S@_STL@@V?$allocator@_S@2@@_STL@@VColorCodedText@ClientTextManagerNamespace@@U?$less@V?$basic_string@_SV?$char_traits@_S@_STL@@V?$allocator@_S@2@@_STL@@@2@V?$allocator@U?$pair@$$CBV?$basic_string@_SV?$char_traits@_S@_STL@@V?$allocator@_S@2@@_STL@@VColorCodedText@ClientTextManagerNamespace@@@_STL@@@2@@_STL@@A	0x0191423C	2	0	3
@@ -648,6 +651,8 @@ symbol	va	strong	other_strong	weak_agree
 ?ms_lightColor@PlayerCreatureControllerNamespace@@3VVectorArgb@@B	0x019170F8	2	0	0
 ?gs_forceTransformThisFrame@PlayerCreatureControllerNamespace@@3_NA	0x01917DE5	2	0	0
 ?s_locomotionPriority@CreatureControllerNamespace@@3HA	0x01917E74	2	0	1
+?ms_logChangedConditions@TangibleObjectNamespace@@3_NA	0x01917EB4	2	0	2
+?ms_useTestDamageLevel@TangibleObjectNamespace@@3_NA	0x01917EB5	2	0	2
 ?cs_chairHardpointName@TangibleObjectNamespace@@3VConstCharCrcLowerString@@B	0x01917EB8	2	0	0
 ?s_installed@SaddleManagerNamespace@@3_NA	0x01918548	2	0	0
 ?cs_saddleHardpointName@SaddleManagerNamespace@@3VConstCharCrcString@@B	0x0191854C	2	0	0
@@ -673,6 +678,7 @@ symbol	va	strong	other_strong	weak_agree
 ?s_groupMembers@GroupManagerNamespace@@3V?$map@VNetworkId@@V?$set@PAVCreatureObject@@U?$less@PAVCreatureObject@@@_STL@@V?$allocator@PAVCreatureObject@@@3@@_STL@@U?$less@VNetworkId@@@3@V?$allocator@U?$pair@$$CBVNetworkId@@V?$set@PAVCreatureObject@@U?$less@PAVCreatureObject@@@_STL@@V?$allocator@PAVCreatureObject@@@3@@_STL@@@_STL@@@3@@_STL@@A	0x01918740	2	0	1
 ?ms_numberOfLaunchIntoSpaceUIOpen@GroupManagerNamespace@@3HA	0x0191890C	2	0	0
 ?waypointsChanged@Transceivers@PlayerObjectNamespace@@3V?$Transceiver@ABVPlayerObject@@UWaypointsChanged@Messages@1@@MessageDispatch@@A	0x01918AA8	2	0	0
+?s_admin@PlayerObject@@0_NA	0x01919410	2	0	4
 ?ms_lastLookAtTargetSlotRequest@ShipObject_ComponentsNamespace@@3HA	0x019196AC	2	0	0
 ?s_idTypeMap@?A0xecf2d660@@3V?$map@VNetworkId@@UTypeInfo@?A0xecf2d660@@U?$less@VNetworkId@@@_STL@@V?$allocator@U?$pair@$$CBVNetworkId@@UTypeInfo@?A0xecf2d660@@@_STL@@@5@@_STL@@A	0x01919754	3	0	3
 ?ms_disallowedMacroCommands@ClientMacroManager@@0V?$vector@V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@V?$allocator@V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@@2@@_STL@@A	0x01919930	2	0	0
@@ -966,6 +972,7 @@ symbol	va	strong	other_strong	weak_agree
 ?s_enabled@OwnerProxyShaderNamespace@@3_NA	0x01924348	2	0	1
 ?s_noRenderShader@OwnerProxyShaderNamespace@@3PAVShader@@A	0x0192434C	2	0	1
 ?s_installed@OwnerProxyShaderNamespace@@3_NA	0x01924350	2	0	0
+?cms_stitchedSkinInheritsFromSelf@OwnerProxyShader@@0_NA	0x01924351	2	0	0
 ?ms_noRenderShader@OwnerProxyShaderTemplate@@0PAVShader@@A	0x01924354	2	0	2
 ?ms_memoryBlockManager@OwnerProxyShaderTemplate@@0PAVMemoryBlockManager@@A	0x01924358	2	0	2
 ?ms_installed@OwnerProxyShaderTemplate@@0_NA	0x0192435C	2	0	2
@@ -1290,6 +1297,7 @@ symbol	va	strong	other_strong	weak_agree
 ?ms_bubblesDurationScale@CuiChatBubbleManager@@0MA	0x01930450	2	0	2
 ?ms_flags@CuiChatBubbleManager@@0HA	0x01930454	10	0	2
 ?ms_flagsDefault@CuiChatBubbleManager@@0HA	0x01930478	8	0	1
+?s_damageVector@CuiDamageManagerNamespace@@3PAV?$vector@PAVDeferredDamage@CuiDamageManagerNamespace@@V?$allocator@PAVDeferredDamage@CuiDamageManagerNamespace@@@_STL@@@_STL@@A	0x0193047C	2	0	1
 ?s_cacheMap@CuiRadialMenuManagerNamespace@@3V?$map@VNetworkId@@UObjectMenuCacheData@CuiRadialMenuManagerNamespace@@U?$less@VNetworkId@@@_STL@@V?$allocator@U?$pair@$$CBVNetworkId@@UObjectMenuCacheData@CuiRadialMenuManagerNamespace@@@_STL@@@5@@_STL@@A	0x0193053C	2	0	1
 ?s_pendingServerNotifications@CuiRadialMenuManagerNamespace@@3V?$map@U?$pair@VNetworkId@@E@_STL@@GU?$less@U?$pair@VNetworkId@@E@_STL@@@2@V?$allocator@U?$pair@$$CBU?$pair@VNetworkId@@E@_STL@@G@_STL@@@2@@_STL@@A	0x01930554	2	0	0
 ?s_installed@?A0x64ae2108@@3_NA	0x01931DE8	2	0	1
@@ -1561,7 +1569,7 @@ symbol	va	strong	other_strong	weak_agree
 ?empty@CrcLowerString@@2V1@B	0x01944648	27	0	7
 ?empty@PersistentCrcString@@2V1@B	0x01944668	3	0	3
 ?crcNull@Crc@@2IB	0x019446B8	5	0	0
-?cms_invalid@NetworkId@@2V1@B	0x019446C8	52	0	81
+?cms_invalid@NetworkId@@2V1@B	0x019446C8	52	0	99
 ?ms_frameRateLimit@ClockNamespace@@3MA	0x019446D0	2	0	1
 ?ms_timeZone@ClockNamespace@@3HA	0x019446FC	2	0	0
 ?ms_realTimeMilliseconds@ClockNamespace@@3NA	0x01944710	2	0	3
@@ -1588,6 +1596,7 @@ symbol	va	strong	other_strong	weak_agree
 ?ms_fpuExceptionPrecision@ConfigSharedFoundationNamespace@@3_NA	0x019447B6	2	0	1
 ?ms_noExceptionHandling@ConfigSharedFoundationNamespace@@3_NA	0x019447B7	2	0	1
 ?ms_memoryBlockManager@StaticCallbackEntry@@0PAVMemoryBlockManager@@A	0x019447D0	3	0	0
+?absorbedStringCount@CommandLine@@0HA	0x019447D8	2	0	1
 ?optionTable@CommandLine@@0PAVOptionTable@1@A	0x019447DC	2	0	3
 ?treeRoot@CommandLine@@0PAVCollection@1@A	0x019447E0	2	0	1
 ?bufferSize@CommandLine@@0HA	0x019447E4	2	0	2
@@ -1734,7 +1743,7 @@ symbol	va	strong	other_strong	weak_agree
 ?ms_crashReportInfo@AppearanceTemplateNamespace@@3PADA	0x019468B8	2	0	2
 ?invalid@SlotId@@2V1@B	0x01946EE4	5	0	7
 ?cms_invalid@CachedNetworkId@@2VNetworkId@@B	0x01946EE8	2	0	2
-?cms_cachedInvalid@CachedNetworkId@@2V1@B	0x01946EF8	10	1	1
+?cms_cachedInvalid@CachedNetworkId@@2V1@B	0x01946EF8	10	1	2
 ?s_slotsThatHoldAnything@SlotIdManagerNamespace@@3V?$vector@V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@V?$allocator@V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@@2@@_STL@@A	0x01946F08	2	0	0
 ?s_slots@SlotIdManagerNamespace@@3V?$vector@PAVSlot@SlotIdManagerNamespace@@V?$allocator@PAVSlot@SlotIdManagerNamespace@@@_STL@@@_STL@@A	0x01946F20	4	0	8
 ?s_installed@SlotIdManagerNamespace@@3_NA	0x01946F2C	2	0	0
@@ -1858,6 +1867,7 @@ symbol	va	strong	other_strong	weak_agree
 ?s_installed@?A0x8d1b120c@@3_NA	0x01948630	2	0	0
 ?s_rangeBuffer@SwgCuiStatusGroundNamespace@@3PADA	0x01948730	2	0	0
 ?s_mfdStatusObjects@SwgCuiStatusGroundNamespace@@3V?$set@U?$pair@VNetworkId@@PAVSwgCuiMfdStatus@@@_STL@@U?$less@U?$pair@VNetworkId@@PAVSwgCuiMfdStatus@@@_STL@@@2@V?$allocator@U?$pair@VNetworkId@@PAVSwgCuiMfdStatus@@@_STL@@@2@@_STL@@A	0x019487DC	2	0	0
+?hashSetBiography@SwgCuiBiographyEditNamespace@@3IB	0x019496C8	2	0	0
 ?s_purgePoolOnDeactivate@SwgCuiAvatarCustomize2Namespace@@3_NA	0x0194B284	2	0	2
 ?s_purgeExtraPoolMembersOnDeactivate@SwgCuiAvatarCustomize2Namespace@@3_NA	0x0194B285	2	0	2
 ?s_installed@?1???0SwgCuiClusterSelection@@QAE@AAVUIPage@@@Z@4_NA	0x01954C79	2	0	0
@@ -1886,6 +1896,12 @@ symbol	va	strong	other_strong	weak_agree
 ?SimpleIdentifierKey@DataProperties@SwgCuiSpaceZoneMapNamespace@@3VUILowerString@@B	0x0196884C	2	0	0
 ?s_paletteChanged@SwgCuiSpaceZoneMapNamespace@@3_NA	0x01968858	2	0	0
 ?cms_weaponIndex@SwgCuiWeaponGroupAssignmentNamespace@@3VUILowerString@@B	0x01968868	2	0	0
+?buffer@?1??updateBaseShipInformation@SwgCuiShipComponentManagement@@AAEXXZ@4PADA	0x01968A30	2	0	0
+?cms_associateDroidControlDeviceWithShipCommandName@SwgCuiShipComponentManagementNamespace@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x01968ACC	2	0	0
+?cms_loadItemOntoSlotCommandName@SwgCuiShipComponentManagementNamespace@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x01968AD8	2	0	0
+?cms_repairCommandName@SwgCuiShipComponentManagementNamespace@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x01968AE4	2	0	0
+?cms_uninstallCommandName@SwgCuiShipComponentManagementNamespace@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x01968AF0	2	0	0
+?ms_terminal@SwgCuiShipComponentManagementNamespace@@3VNetworkId@@A	0x01968B98	2	0	3
 ?ms_energyUsageDirty@SwgCuiShipComponentManagementNamespace@@3_NA	0x01968F61	2	0	1
 ?ms_currentEnergyUsage@SwgCuiShipComponentManagementNamespace@@3MA	0x01968F64	2	0	1
 ?ms_badShipSet@SwgCuiShipComponentManagementNamespace@@3_NA	0x01968F68	2	0	0
@@ -1944,7 +1960,7 @@ symbol	va	strong	other_strong	weak_agree
 ?zero@UIPoint@@2U1@B	0x01996D30	17	0	24
 ?cyan@UIColor@@2U1@B	0x01996D50	2	0	2
 ?red@UIColor@@2U1@B	0x01996D5C	2	0	2
-?black@UIColor@@2U1@B	0x01996D60	2	0	4
+?black@UIColor@@2U1@B	0x01996D60	3	0	5
 ?white@UIColor@@2U1@B	0x01996D64	12	0	9
 ?s_theManager@UITextStyleManager@@0PAV1@A	0x01996DB0	2	0	0
 ?nullstring@UILowerString@@2V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x01996DB8	2	0	1
@@ -2058,6 +2074,7 @@ symbol	va	strong	other_strong	weak_agree
 ?ms_memoryBlockManager@MessageQueueCombatDamage@@0PAVMemoryBlockManager@@A	0x01998DEC	4	0	0
 ?ms_memoryBlockManager@MessageQueueCombatAction@@0PAVMemoryBlockManager@@A	0x01998DF0	4	0	0
 ?s_actionNameLookupFunction@MessageQueueCombatActionNamespace@@3P6AXIPADH@ZA	0x01998DF4	2	0	0
+?s_questsByName@QuestManagerNamespace@@3V?$map@PBVCrcString@@PAVQuest@@VLessPointerComparator@@V?$allocator@U?$pair@QBVCrcString@@PAVQuest@@@_STL@@@_STL@@@_STL@@A	0x01998DFC	2	0	0
 ?ms_installed@QuestManagerNamespace@@3_NA	0x01998E38	2	0	0
 ?ms_debugging@QuestManagerNamespace@@3_NA	0x01998E39	2	0	0
 ?s_installed@GameSchedulerNamespace@@3_NA	0x01998E3C	2	0	2
@@ -2355,7 +2372,6 @@ symbol	va	strong	other_strong	weak_agree
 ?dummyReturn@?1??getRange@?$TemplateBase@HH@@MBEHXZ@4HA	0x019BBB3C	2	0	0
 ?dummyReturn@?1??getDieRoll@?$TemplateBase@PAVObjectTemplate@@PAV1@@@MBEPAVObjectTemplate@@XZ@4PAV3@A	0x019BBB90	2	0	0
 ?dummyReturn@?1??getRange@?$TemplateBase@PAVObjectTemplate@@PAV1@@@MBEPAVObjectTemplate@@XZ@4PAV3@A	0x019BBB94	2	0	0
-?s_nonBackgroundMusicFadeTime@AudioNamespace@@3MA	0x01908074	1	0	1
 ?POINTER_INPUT_TOGGLED@Messages@CuiIoWin@@2QBDB	0x015E8600	5	0	shared by 5 of 5 users
 ?FullscreenBackButtonEnabled@Messages@CuiLoadingManager@@2QBDB	0x015E862C	3	0	shared by 3 of 3 users
 ?cms_keepNoAlter@AlterResult@@2MB	0x015EC4C0	13	0	shared by 13 of 13 users
@@ -2400,7 +2416,6 @@ symbol	va	strong	other_strong	weak_agree
 ?outgoing@LastMessage@?A0xba72e1e9@@3VCuiInstantMessageManagerElement@@A	0x0192BE5C	7	0	shared by 7 of 7 users
 ?s_waitingSellId@?A0x90d0d65b@@3VNetworkId@@A	0x0192D5B8	4	0	shared by 4 of 4 users
 ?s_waitingRejectId@?A0x90d0d65b@@3VNetworkId@@A	0x0192D5C0	4	0	shared by 4 of 4 users
-?s_damageVector@CuiDamageManagerNamespace@@3PAV?$vector@PAVDeferredDamage@CuiDamageManagerNamespace@@V?$allocator@PAVDeferredDamage@CuiDamageManagerNamespace@@@_STL@@@_STL@@A	0x0193047C	4	0	shared by 4 of 4 users
 ?s_object@?A0xd791da99@@3V?$Watcher@VObject@@@@A	0x01930528	11	0	shared by 11 of 11 users
 ?s_prefixString@CuiSettingsNamespace@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@A	0x0193544C	4	0	shared by 4 of 4 users
 ?s_white@CuiChatFormatterNamespace@@3V?$basic_string@_SV?$char_traits@_S@_STL@@V?$allocator@_S@2@@_STL@@B	0x0193651C	4	0	shared by 4 of 4 users
@@ -2441,6 +2456,7 @@ symbol	va	strong	other_strong	weak_agree
 ?s_palettePropertyTypes@?A0x14b8b35e@@3V?$map@W4UITypeID@@V?$map@VUILowerString@@V1@U?$less@VUILowerString@@@_STL@@V?$allocator@U?$pair@$$CBVUILowerString@@V1@@_STL@@@3@@_STL@@U?$less@W4UITypeID@@@3@V?$allocator@U?$pair@$$CBW4UITypeID@@V?$map@VUILowerString@@V1@U?$less@VUILowerString@@@_STL@@V?$allocator@U?$pair@$$CBVUILowerString@@V1@@_STL@@@3@@_STL@@@_STL@@@3@@_STL@@A	0x01997C28	5	0	shared by 5 of 5 users
 ?Text@DataProperties@UITabbedPane@@2VUILowerString@@B	0x01998280	4	0	shared by 4 of 4 users
 ?DATA_ICON_PATH@DataProperties@UITabbedPane@@2VUILowerString@@B	0x01998288	4	0	shared by 4 of 4 users
+?LocalText@DataProperties@UITreeView@@2VUILowerString@@B	0x0199833C	16	0	shared by 16 of 17 users
 ?s_pct@UIImageFragmentNamespace@@3UUIPoint@@B	0x019986C4	4	0	shared by 4 of 4 users
 ?Layout@PropertyName@UITabSetStyle@@2VUILowerString@@B	0x01998AA8	3	0	shared by 3 of 3 users
 ?Layout@PropertyName@UISliderbarStyle@@2VUILowerString@@B	0x01998B94	3	0	shared by 3 of 3 users
@@ -2500,14 +2516,14 @@ symbol	va	strong	other_strong	weak_agree
 ?$S2@?1??startCrafting@TangibleObject@@QAEXXZ@4IA	0x01917EA8	2	0	guard word: same count, order and bits as the original function
 ?$S2@?L@??handleGroupInviterChange@GroupManager@@SAXAAVCreatureObject@@@Z@4IA	0x0191870C	2	0	guard word: same count, order and bits as the original function
 ?$S3@?4??transferItemToUnknownContainer@ContainerInterface@@SA_NAAVClientObject@@0HABVTransform@@@Z@4IA	0x01918924	2	0	guard word: same count, order and bits as the original function
-?$S11@?6??setSpokenLanguage@PlayerObject@@QAEXH@Z@4IA	0x01918934	2	0	guard word: same count, order and bits as the original function
-?$S10@?6??setTitle@PlayerObject@@QAEXABV?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@@Z@4IA	0x0191893C	2	0	guard word: same count, order and bits as the original function
-?$S9@?1??toggleLookingForGroup@PlayerObject@@QBEXXZ@4IA	0x01918944	2	0	guard word: same count, order and bits as the original function
-?$S8@?1??toggleHelper@PlayerObject@@QBEXXZ@4IA	0x0191894C	2	0	guard word: same count, order and bits as the original function
-?$S7@?1??toggleRolePlay@PlayerObject@@QBEXXZ@4IA	0x01918954	2	0	guard word: same count, order and bits as the original function
-?$S6@?1??toggleAnonymous@PlayerObject@@QBEXXZ@4IA	0x0191895C	2	0	guard word: same count, order and bits as the original function
+?$S9@?4??setSpokenLanguage@PlayerObject@@QAEXH@Z@4IA	0x01918934	2	0	guard word: same count, order and bits as the original function
+?$S8@?4??setTitle@PlayerObject@@QAEXABV?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@@Z@4IA	0x0191893C	2	0	guard word: same count, order and bits as the original function
+?$S7@?1??toggleLookingForGroup@PlayerObject@@QBEXXZ@4IA	0x01918944	2	0	guard word: same count, order and bits as the original function
+?$S6@?1??toggleHelper@PlayerObject@@QBEXXZ@4IA	0x0191894C	2	0	guard word: same count, order and bits as the original function
+?$S5@?1??toggleRolePlay@PlayerObject@@QBEXXZ@4IA	0x01918954	2	0	guard word: same count, order and bits as the original function
+?$S4@?1??toggleAnonymous@PlayerObject@@QBEXXZ@4IA	0x0191895C	2	0	guard word: same count, order and bits as the original function
 ?$S1@?4??requestBadges@PlayerObject@@QBEXXZ@4IA	0x01918964	2	0	guard word: same count, order and bits as the original function
-?$S3@?6??setBiography@PlayerObject@@QAEXABV?$basic_string@_SV?$char_traits@_S@_STL@@V?$allocator@_S@2@@_STL@@_N@Z@4IA	0x0191896C	2	0	guard word: same count, order and bits as the original function
+?$S3@?4??setBiography@PlayerObject@@QAEXABV?$basic_string@_SV?$char_traits@_S@_STL@@V?$allocator@_S@2@@_STL@@_N@Z@4IA	0x0191896C	2	0	guard word: same count, order and bits as the original function
 ?$S2@?1??requestBiography@PlayerObject@@QBEXXZ@4IA	0x01918980	2	0	guard word: same count, order and bits as the original function
 ?$S1@?1??send@TaskConnection@@UAEXABVGameNetworkMessage@@@Z@4IA	0x01919700	2	0	guard word: same count, order and bits as the original function
 ?$S4@?4??sendLagReport@ConnectionServerConnection@@AAEXXZ@4IA	0x01919708	2	0	guard word: same count, order and bits as the original function
@@ -2796,7 +2812,6 @@ symbol	va	strong	other_strong	weak_agree
 ?Tab@UIMessage@@2GA	0x018D98F6	2	0	5 of 5 stretch votes
 ?ms_allowDefaultTemplateParams@SharedTerrainSurfaceObjectTemplate@@0_NA	0x018DDEC0	2	0	one vote, the only unknown between mapped symbols
 ?s_defaultVolume@SpatialChatManagerNamespace@@3GA	0x018DFF54	2	0	2 of 2 stretch votes
-?s_fatalOnBadFormData@FormManagerNamespace@@3_NA	0x018E1E28	2	0	one vote, the only unknown between mapped symbols
 ?angleEpsilon@?1??SingleSlide@Collision3d@@YA?AVVector@@V3@0@Z@4MA	0x018E56D0	2	0	one vote, the only unknown between mapped symbols
 ?s_createCSTicket@CuiBugSubmissionPageNamespace@@3_NA	0x0190579C	2	0	one vote, the only unknown between mapped symbols
 ?shapeTable@@3PAY02W4ShapeType@MultiShape@@A	0x019066D0	2	0	one vote, the only unknown between mapped symbols
@@ -2940,7 +2955,6 @@ symbol	va	strong	other_strong	weak_agree
 ?ri@?1??onReceive@GameNetworkConnection@@UAEXABVByteStream@Archive@@@Z@4VReadIterator@4@A	0x01914050	2	0	2 of 2 stretch votes
 ?s_installed@GameNetworkConnectionNamespace@@3_NA	0x01914071	2	0	2 of 2 stretch votes
 ?s_logNetworkTraffic@GameNetworkConnectionNamespace@@3_NA	0x01914072	2	0	2 of 2 stretch votes
-?s_gameStart@CommunityManagerNamespace@@3_NA	0x01914213	2	0	2 of 2 stretch votes
 ?s_whiteColorCode@ClientTextManagerNamespace@@3VColorCode@1@A	0x01914230	2	0	one vote, the only unknown between mapped symbols
 ?s_installed@ClientTextManagerNamespace@@3_NA	0x0191426C	2	0	2 of 2 stretch votes
 ?s_installed@AlarmManagerNamespace@@3_NA	0x0191501C	2	0	one vote, the only unknown between mapped symbols
@@ -2954,7 +2968,6 @@ symbol	va	strong	other_strong	weak_agree
 ?s_sitInChairScriptTemplate@GamePlaybackScriptNamespace@@3PBVPlaybackScriptTemplate@@B	0x01916224	2	0	3 of 3 stretch votes
 ?s_installed@GamePlaybackScriptNamespace@@3_NA	0x01916228	2	0	2 of 2 stretch votes
 ?s_hardpointName@UseLightningActionNamespace@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@A	0x01916270	2	0	2 of 2 stretch votes
-?temporaryString@ThrowSwordActionNamespace@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@A	0x01916290	2	0	4 of 4 stretch votes
 ?s_randomizePlanes@ShipObjectDestructionNamespace@@3_NA	0x0191645A	2	0	2 of 2 stretch votes
 ?ms_disableModeling@RemoteShipControllerNamespace@@3_NA	0x01916470	2	0	2 of 2 stretch votes
 ?ms_disableSmoothing@RemoteShipControllerNamespace@@3_NA	0x01916471	2	0	2 of 2 stretch votes
@@ -2997,8 +3010,6 @@ symbol	va	strong	other_strong	weak_agree
 ?ms_combatStateId@CreatureController@@0VAnimationStateNameId@@A	0x01917E04	2	0	2 of 2 stretch votes
 ?setMoodInternal@CommandNames@CreatureControllerNamespace@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x01917E2C	2	0	one vote, the only unknown between mapped symbols
 ?s_ridingStateId@CreatureControllerNamespace@@3VAnimationStateNameId@@A	0x01917E80	2	0	2 of 2 stretch votes
-?ms_logChangedConditions@TangibleObjectNamespace@@3_NA	0x01917EB4	2	0	2 of 2 stretch votes
-?ms_useTestDamageLevel@TangibleObjectNamespace@@3_NA	0x01917EB5	2	0	2 of 2 stretch votes
 ?ms_weightMultiplier@BloomNamespace@@3MA	0x01918564	2	0	2 of 2 stretch votes
 ?ms_standardDeviation@BloomNamespace@@3MA	0x01918568	2	0	2 of 2 stretch votes
 ?ms_bloomShader@BloomNamespace@@3PAVStaticShader@@A	0x0191856C	2	0	3 of 3 stretch votes
@@ -3011,8 +3022,8 @@ symbol	va	strong	other_strong	weak_agree
 ?hash_group_decline@?L@??handleGroupInviterChange@GroupManager@@SAXAAVCreatureObject@@@Z@4IB	0x01918708	2	0	one vote, the only unknown between mapped symbols
 ?ms_currentSpaceLaunchConsentGroupInviter@GroupManagerNamespace@@3VNetworkId@@A	0x01918728	2	0	2 of 2 stretch votes
 ?ms_spaceLaunchConsentGroupInviter@GroupManagerNamespace@@3VNetworkId@@A	0x01918730	2	0	2 of 2 stretch votes
-?hash@?6??setTitle@PlayerObject@@QAEXABV?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@@Z@4IB	0x01918938	2	0	one vote, the only unknown between mapped symbols
-?hash@?6??setBiography@PlayerObject@@QAEXABV?$basic_string@_SV?$char_traits@_S@_STL@@V?$allocator@_S@2@@_STL@@_N@Z@4IB	0x01918968	2	0	one vote, the only unknown between mapped symbols
+?hash@?4??setTitle@PlayerObject@@QAEXABV?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@@Z@4IB	0x01918938	2	0	one vote, the only unknown between mapped symbols
+?hash@?4??setBiography@PlayerObject@@QAEXABV?$basic_string@_SV?$char_traits@_S@_STL@@V?$allocator@_S@2@@_STL@@_N@Z@4IB	0x01918968	2	0	one vote, the only unknown between mapped symbols
 ?bs@?1??send@TaskConnection@@UAEXABVGameNetworkMessage@@@Z@4VByteStream@Archive@@A	0x019196E8	2	0	2 of 2 stretch votes
 ?lagReportThreshold@?4??sendLagReport@ConnectionServerConnection@@AAEXXZ@4HB	0x01919704	2	0	one vote, the only unknown between mapped symbols
 ?ri@?1??onReceive@ConnectionServerConnection@@UAEXABVByteStream@Archive@@@Z@4VReadIterator@4@A	0x0191970C	2	0	2 of 2 stretch votes
@@ -3098,8 +3109,6 @@ symbol	va	strong	other_strong	weak_agree
 ?s_vertexBuffers@FullGeometrySkeletalAppearanceBatchRendererNamespace@@3V?$vector@PBVSystemVertexBuffer@@V?$allocator@PBVSystemVertexBuffer@@@_STL@@@_STL@@A	0x01924308	2	0	3 of 3 stretch votes
 ?s_installed@FullGeometrySkeletalAppearanceBatchRendererNamespace@@3_NA	0x01924314	2	0	one vote, the only unknown between mapped symbols
 ?cms_sharedOwnerDirectoryName@OwnerProxyShader@@0V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x0192433C	2	0	one vote, the only unknown between mapped symbols
-?cms_stitchedSkinInheritsFromSelf@OwnerProxyShader@@0_NA	0x01924351	2	0	one vote, the only unknown between mapped symbols
-?s_name@EditableMovementAnimationActionNamespace@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@A	0x019243A0	2	0	one vote, the only unknown between mapped symbols
 ?s_asynchronousLoadIff@SkeletalMeshGeneratorTemplateNamespace@@3PAVIff@@A	0x01924414	2	0	one vote, the only unknown between mapped symbols
 ?ms_crashReportInfo@SkeletalMeshGeneratorTemplateNamespace@@3PADA	0x01924418	2	0	4 of 4 stretch votes
 ?ms_occlusionZonesByName@?A0xe1bc8f2a@@3PAV?$vector@V?$shared_ptr@UOcclusionZone@?A0xe1bc8f2a@@@boost@@V?$allocator@V?$shared_ptr@UOcclusionZone@?A0xe1bc8f2a@@@boost@@@_STL@@@_STL@@A	0x019246C0	2	0	2 of 2 stretch votes
@@ -3341,6 +3350,7 @@ symbol	va	strong	other_strong	weak_agree
 ?ms_pendingRequests@AsynchronousLoaderNamespace@@3V?$deque@PAURequest@AsynchronousLoaderNamespace@@V?$allocator@PAURequest@AsynchronousLoaderNamespace@@@_STL@@@_STL@@A	0x0193C180	2	0	2 of 2 stretch votes
 ?ms_mutex@AsynchronousLoaderNamespace@@3VMutex@@A	0x0193C1A8	2	0	3 of 3 stretch votes
 ?ms_eventsPending@AsynchronousLoaderNamespace@@3VSemaphore@@A	0x0193C1C0	2	0	one vote, the only unknown between mapped symbols
+?ms_otherAdapterRects@OsNamespace@@3V?$vector@UtagRECT@@V?$allocator@UtagRECT@@@_STL@@@_STL@@A	0x0193C380	2	0	2 of 2 stretch votes
 ?ms_forceAllNonShared@MemoryBlockManagerNamespace@@3_NA	0x0194463C	2	0	2 of 2 stretch votes
 ?ms_debugDumpOnRemove@MemoryBlockManagerNamespace@@3_NA	0x0194463D	2	0	one vote, the only unknown between mapped symbols
 ?ms_memoryBlockManager64@PersistentCrcStringNamespace@@3PAVMemoryBlockManager@@A	0x01944678	2	0	2 of 2 stretch votes
@@ -3367,7 +3377,6 @@ symbol	va	strong	other_strong	weak_agree
 ?exceptionEnabled@FloatingPointUnit@@0PA_NA	0x019447C0	2	0	7 of 7 stretch votes
 ?rounding@FloatingPointUnit@@0W4Rounding@1@A	0x019447C8	2	0	2 of 2 stretch votes
 ?precision@FloatingPointUnit@@0W4Precision@1@A	0x019447CC	2	0	2 of 2 stretch votes
-?absorbedStringCount@CommandLine@@0HA	0x019447D8	2	0	one vote, the only unknown between mapped symbols
 ?ms_installed@ImageManipulation@@0_NA	0x01945814	2	0	one vote, the only unknown between mapped symbols
 ?ms_nextMipmapFunction@ImageManipulation@@0P6AXABVImage@@AAV2@@ZA	0x01945818	2	0	2 of 2 stretch votes
 ?captured@IoWinManager@@2PAVIoWin@@A	0x0194582C	2	0	2 of 2 stretch votes
@@ -3415,16 +3424,13 @@ symbol	va	strong	other_strong	weak_agree
 ?ms_passableMapList@ServerProceduralTerrainAppearanceCacheNamespace@@3PAV?$vector@PAV?$Array2d@_N@@V?$allocator@PAV?$Array2d@_N@@@_STL@@@_STL@@A	0x0194725C	2	0	2 of 2 stretch votes
 ?ms_installed@ServerProceduralTerrainAppearanceCacheNamespace@@3_NA	0x01947270	2	0	one vote, the only unknown between mapped symbols
 ?ms_userName@CurrentUserOptionManagerNamespace@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@A	0x01947284	2	0	2 of 2 stretch votes
-?m_cachedTableName@DataTableManager@@0V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@A	0x019472C8	2	0	2 of 2 stretch votes
-?m_cachedTable@DataTableManager@@0PAVDataTable@@A	0x019472D4	2	0	2 of 2 stretch votes
 ?m_errorChecking@DataTableManager@@0_NA	0x019472D8	2	0	one vote, the only unknown between mapped symbols
-?m_installed@DataTableManager@@0_NA	0x019472D9	2	0	3 of 3 stretch votes
+?m_installed@DataTableManager@@0_NA	0x019472D9	2	0	2 of 2 stretch votes
 ?ms_filenamesCurrentPos@CachedFileManagerNamespace@@3IA	0x019472F8	2	0	4 of 4 stretch votes
 ?ms_useCacheFile@ConfigSharedUtilityNamespace@@3PBDB	0x01947394	2	0	one vote, the only unknown between mapped symbols
 ?s_checkHud@SwgCuiManagerNamespace@@3_NA	0x019473BD	2	0	one vote, the only unknown between mapped symbols
 ?s_playerLoginNotificationSent@SwgCuiManagerNamespace@@3_NA	0x019473BE	2	0	one vote, the only unknown between mapped symbols
 ?s_handlingHudTypeChange@SwgCuiManagerNamespace@@3_NA	0x019473BF	2	0	one vote, the only unknown between mapped symbols
-?s_showingMotd@SwgCuiManagerNamespace@@3_NA	0x019473C0	2	0	one vote, the only unknown between mapped symbols
 ?s_showingEmptyPage@SwgCuiManagerNamespace@@3_NA	0x019473C1	2	0	one vote, the only unknown between mapped symbols
 ?pedestalTemplateName@?4??getPedestal@SwgCuiAvatarCreationHelper@@SAPAVTangibleObject@@XZ@4V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x01947568	2	0	one vote, the only unknown between mapped symbols
 ?creationFinished@Transceivers@SwgCuiAvatarCreationHelperNamespace@@3V?$Transceiver@_NUCreationFinished@Messages@SwgCuiAvatarCreationHelper@@@MessageDispatch@@A	0x0194784C	2	0	one vote, the only unknown between mapped symbols
@@ -3462,17 +3468,23 @@ symbol	va	strong	other_strong	weak_agree
 ?waypointsSingleWaypointMode@Settings@SwgCuiDataStorageNamespace@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x019611C8	2	0	2 of 2 stretch votes
 ?waypointsCurrentPlanetOnly@Settings@SwgCuiDataStorageNamespace@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x019611D4	2	0	2 of 2 stretch votes
 ?ScriptMessageButtonScript@Properties@SwgCuiHolocronNamespace@@3VUILowerString@@B	0x01962064	2	0	one vote, the only unknown between mapped symbols
+?Position@Properties@SwgCuiPlanetMapNamespace@@3VUILowerString@@B	0x0196406C	2	0	2 of 2 stretch votes
+?IsSubCategory@Properties@SwgCuiPlanetMapNamespace@@3VUILowerString@@B	0x01964074	2	0	2 of 2 stretch votes
+?IsCategory@Properties@SwgCuiPlanetMapNamespace@@3VUILowerString@@B	0x01964078	2	0	2 of 2 stretch votes
+?EntryId@Properties@SwgCuiPlanetMapNamespace@@3VUILowerString@@B	0x0196407C	2	0	2 of 2 stretch votes
+?EntryName@Properties@SwgCuiPlanetMapNamespace@@3VUILowerString@@B	0x01964080	2	0	2 of 2 stretch votes
+?SubCategory@Properties@SwgCuiPlanetMapNamespace@@3VUILowerString@@B	0x01964084	2	0	2 of 2 stretch votes
 ?hash_purchaseTicket@?N@??OnButtonPressed@SwgCuiTicketPurchase@@UAEXPAVUIWidget@@@Z@4IB	0x019645A0	2	0	one vote, the only unknown between mapped symbols
 ?ms_currentTimers@SwgCuiQuestJournalNamespace@@3V?$vector@PAVUIText@@V?$allocator@PAVUIText@@@_STL@@@_STL@@A	0x01967384	2	0	2 of 2 stretch votes
 ?Location@DataProperties@SwgCuiSpaceZoneMapNamespace@@3VUILowerString@@B	0x01968848	2	0	one vote, the only unknown between mapped symbols
-?ms_terminal@SwgCuiShipComponentManagementNamespace@@3VNetworkId@@A	0x01968B98	2	0	3 of 3 stretch votes
+?NetworkID@DataProperties@SwgCuiSpaceZoneMapNamespace@@3VUILowerString@@B	0x01968850	2	0	one vote, the only unknown between mapped symbols
 ?ms_currentComponent@SwgCuiShipComponentManagementNamespace@@3VNetworkId@@A	0x01968BA0	2	0	3 of 3 stretch votes
 ?ms_currentSlotIsDroid@SwgCuiShipComponentManagementNamespace@@3_NA	0x01968F60	2	0	one vote, the only unknown between mapped symbols
+?ms_rebuildingTree@SwgCuiShipComponentManagementNamespace@@3_NA	0x01968F69	2	0	one vote, the only unknown between mapped symbols
 ?ms_terminal@SwgCuiShipChooseNamespace@@3VNetworkId@@A	0x01968F80	2	0	2 of 2 stretch votes
 ?no_parking_data@CuiStringIdsShipChoose@@3VStringId@@B	0x01969014	2	0	one vote, the only unknown between mapped symbols
 ?ms_chipsWithUnknownStatus@SwgCuiDroidCommandNamespace@@3V?$set@VNetworkId@@U?$less@VNetworkId@@@_STL@@V?$allocator@VNetworkId@@@3@@_STL@@A	0x0196A7A0	2	0	2 of 2 stretch votes
 ?ms_chipsToAdd@SwgCuiDroidCommandNamespace@@3V?$vector@VNetworkId@@V?$allocator@VNetworkId@@@_STL@@@_STL@@A	0x0196A7B8	2	0	4 of 4 stretch votes
-?removed@CuiStringIdsDroidProgramming@@3VStringId@@B	0x0196A8DC	2	0	one vote, the only unknown between mapped symbols
 ?hash_boosterOn@?DN@??performAction@SwgCuiHudActionSpace@@UBE_NABV?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@ABV?$basic_string@_SV?$char_traits@_S@_STL@@V?$allocator@_S@2@@4@@Z@4IB	0x0196C16C	2	0	one vote, the only unknown between mapped symbols
 ?withdraw_prefix@?P@??updateStatusText@SwgCuiAuctionListBase@@AAEXXZ@4V?$basic_string@_SV?$char_traits@_S@_STL@@V?$allocator@_S@2@@_STL@@B	0x01970218	2	0	one vote by position in its own function, whose guard bits agree
 ?retrieve_prefix@?5??updateStatusText@SwgCuiAuctionListBase@@AAEXXZ@4V?$basic_string@_SV?$char_traits@_S@_STL@@V?$allocator@_S@2@@_STL@@B	0x01970224	2	0	one vote by position in its own function, whose guard bits agree
@@ -3717,6 +3729,7 @@ symbol	va	strong	other_strong	weak_agree
 ?DataSource@PropertyName@UIRadialMenu@@2VUILowerString@@B	0x01997DD8	2	0	4 of 4 stretch votes
 ?Icon@DataPropertyName@UIRadialMenu@@2VUILowerString@@B	0x01997DDC	2	0	one vote, the only unknown between mapped symbols
 ?Text@DataPropertyName@UIRadialMenu@@2VUILowerString@@B	0x01997DE0	2	0	one vote, the only unknown between mapped symbols
+?IsLabel@DataProperties@UIPopupMenu@@2VUILowerString@@B	0x01997E1C	2	0	one vote, the only unknown between mapped symbols
 ?SubMenu@DataProperties@UIPopupMenu@@2VUILowerString@@B	0x01997E24	2	0	one vote, the only unknown between mapped symbols
 ?LocalText@DataProperties@UIPopupMenu@@2VUILowerString@@B	0x01997E28	2	0	one vote, the only unknown between mapped symbols
 ?Text@DataProperties@UIPopupMenu@@2VUILowerString@@B	0x01997E2C	2	0	2 of 2 stretch votes
@@ -3818,6 +3831,11 @@ symbol	va	strong	other_strong	weak_agree
 ?SelectedRowCount@PropertyName@UITreeView@@2VUILowerString@@B	0x01998314	2	0	2 of 2 stretch votes
 ?SelectedRow@PropertyName@UITreeView@@2VUILowerString@@B	0x01998318	2	0	2 of 2 stretch votes
 ?ScrollWheelSelection@PropertyName@UITreeView@@2VUILowerString@@B	0x0199831C	2	0	2 of 2 stretch votes
+?Selectable@DataProperties@UITreeView@@2VUILowerString@@B	0x01998324	2	0	2 of 2 stretch votes
+?ColorIndex@DataProperties@UITreeView@@2VUILowerString@@B	0x01998328	2	0	2 of 2 stretch votes
+?Icon@DataProperties@UITreeView@@2VUILowerString@@B	0x01998330	2	0	2 of 2 stretch votes
+?Underline@DataProperties@UITreeView@@2VUILowerString@@B	0x01998334	2	0	2 of 2 stretch votes
+?Text@DataProperties@UITreeView@@2VUILowerString@@B	0x01998338	2	0	2 of 2 stretch votes
 ?Value@PropertyName@UISliderbar@@2VUILowerString@@B	0x01998340	2	0	2 of 2 stretch votes
 ?UpperLimitAllowedEnabled@PropertyName@UISliderbar@@2VUILowerString@@B	0x01998344	2	0	2 of 2 stretch votes
 ?UpperLimitAllowed@PropertyName@UISliderbar@@2VUILowerString@@B	0x01998348	2	0	2 of 2 stretch votes
@@ -4149,7 +4167,6 @@ symbol	va	strong	other_strong	weak_agree
 ?m_racialModifiers@PlayerCreationManager@@0V?$map@V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@V?$vector@HV?$allocator@H@_STL@@@2@U?$less@V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@@2@V?$allocator@U?$pair@$$CBV?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@V?$vector@HV?$allocator@H@_STL@@@2@@_STL@@@2@@_STL@@A	0x0199B1E0	2	0	4 of 4 stretch votes
 ?s_resourceAttribteNames@?1??getResourceAttributeName@Crafting@@YAABV?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@H@Z@4QBV34@B	0x0199B818	2	0	12 of 12 stretch votes
 ?empty@?1??getResourceAttributeName@Crafting@@YAABV?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@H@Z@4V34@B	0x0199B8A8	2	0	3 of 3 stretch votes
-?s_craftingTypeNames@?1??getCraftingTypeNames@Crafting@@YAXIAAV?$vector@V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@V?$allocator@V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@@2@@_STL@@@Z@4QBV?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@4@B	0x0199B938	2	0	32 of 32 stretch votes
 ?s_crcLookupEntryCount@AssetCustomizationManagerNamespace@@3HA	0x0199C05C	2	0	3 of 3 stretch votes
 ?s_crcLookupTable@AssetCustomizationManagerNamespace@@3PAUCrcLookupEntry@1@A	0x0199C060	2	0	3 of 3 stretch votes
 ?s_linkIndexEntryCount@AssetCustomizationManagerNamespace@@3HA	0x0199C064	2	0	3 of 3 stretch votes
@@ -4440,6 +4457,7 @@ symbol	va	strong	other_strong	weak_agree
 ?s_animationName@LogicalAnimationTableTemplateNamespace@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@A	0x01924234	2	0	2 of 2 votes between text anchors
 ?s_stateName@EditableAnimationStateNamespace@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@A	0x0192436C	2	0	2 of 2 votes between text anchors
 ?s_logicalName@EditableAnimationStateNamespace@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@A	0x01924378	2	0	one vote, the only unknown next to a string literal both functions use once
+?s_name@EditableMovementAnimationActionNamespace@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@A	0x019243A0	2	0	one vote, the only unknown next to a string literal both functions use once
 ?ms_installed@SkeletalMeshGeneratorTemplate@@0_NA	0x01924658	2	0	one vote, the only unknown next to a string literal both functions use once
 ?ms_meshConstructionHelper@?A0xabfd7828@@3PAVMeshConstructionHelper@@A	0x019246B4	2	0	one vote, the only unknown next to a string literal both functions use once
 ?s_actionName@ActionGeneratorSkeletalAnimationTemplateNamespace@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@A	0x019246D8	2	0	one vote, the only unknown next to a string literal both functions use once
@@ -4461,7 +4479,6 @@ symbol	va	strong	other_strong	weak_agree
 ?ms_cursorInterface@?A0xe4b28f41@@3PAVUICursorInterface@@A	0x01926128	2	0	2 of 2 votes between text anchors
 ?s_debugReportInstall@?A0xe4b28f41@@3_NA	0x01926134	2	0	one vote, the only unknown next to a string literal both functions use once
 ?s_debugReportInstallVerbose@?A0xe4b28f41@@3_NA	0x01926135	2	0	2 of 2 votes between text anchors
-?clusterStatusChanged@Transceivers@CuiLoginManagerNamespace@@3V?$Transceiver@_NUClusterStatusChanged@Messages@CuiLoginManager@@@MessageDispatch@@A	0x0192779C	2	0	one vote, the only unknown next to a string literal both functions use once
 ?attribs@?1??testSchematicGroup@CuiSkillManagerNamespace@@YAXABV?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@00_N@Z@4V?$basic_string@_SV?$char_traits@_S@_STL@@V?$allocator@_S@2@@4@A	0x01928240	2	0	3 of 3 votes between text anchors
 ?desc@?1??testSchematicGroup@CuiSkillManagerNamespace@@YAXABV?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@00_N@Z@4V?$basic_string@_SV?$char_traits@_S@_STL@@V?$allocator@_S@2@@4@A	0x0192824C	2	0	3 of 3 votes between text anchors
 ?header@?1??testSchematicGroup@CuiSkillManagerNamespace@@YAXABV?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@00_N@Z@4V?$basic_string@_SV?$char_traits@_S@_STL@@V?$allocator@_S@2@@4@A	0x01928258	2	0	3 of 3 votes between text anchors
@@ -4473,7 +4490,6 @@ symbol	va	strong	other_strong	weak_agree
 ?hash_duel@?1??requestDuel@CuiCombatManager@@SAXABVNetworkId@@@Z@4IB	0x01928620	2	0	one vote, the only unknown next to a string literal both functions use once
 ?combatSpamReceived@Transceivers@CuiCombatManagerNamespace@@3V?$Transceiver@ABU?$pair@V?$basic_string@_SV?$char_traits@_S@_STL@@V?$allocator@_S@2@@_STL@@H@_STL@@UCombatSpamReceived@Messages@CuiCombatManager@@@MessageDispatch@@A	0x0192863C	2	0	one vote, the only unknown next to a string literal both functions use once
 ?s_debugDifficulty@CuiCombatManagerNamespace@@3_NA	0x01929D64	2	0	2 of 2 votes between text anchors
-?hash_req@?L@??start@CuiConversationManager@@SAXABVNetworkId@@@Z@4IB	0x0192AE98	2	0	one vote, the only unknown next to a string literal both functions use once
 ?done@?BB@??respond@CuiConversationManager@@SA_NABVNetworkId@@H@Z@4_NA	0x0192B8FE	2	0	one vote, the only unknown next to a string literal both functions use once
 ?ms_overrideSpacePalette@?A0xdfa4f252@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@A	0x0192C46C	2	0	one vote, the only unknown next to a string literal both functions use once
 ?ms_useSwgMouseMap@?A0xdfa4f252@@3_NA	0x0192CDDF	2	0	one vote, the only unknown next to a string literal both functions use once
@@ -4586,20 +4602,12 @@ symbol	va	strong	other_strong	weak_agree
 ?ms_nextOob@SwgCuiPersistentMessageComposer@@0V?$basic_string@_SV?$char_traits@_S@_STL@@V?$allocator@_S@2@@_STL@@A	0x01963B90	2	0	2 of 2 votes between text anchors
 ?ms_nextBody@SwgCuiPersistentMessageComposer@@0V?$basic_string@_SV?$char_traits@_S@_STL@@V?$allocator@_S@2@@_STL@@A	0x01963B9C	2	0	2 of 2 votes between text anchors
 ?ms_nextSubject@SwgCuiPersistentMessageComposer@@0V?$basic_string@_SV?$char_traits@_S@_STL@@V?$allocator@_S@2@@_STL@@A	0x01963BA8	2	0	2 of 2 votes between text anchors
-?Position@Properties@SwgCuiPlanetMapNamespace@@3VUILowerString@@B	0x0196406C	2	0	2 of 2 votes between text anchors
-?EntryId@Properties@SwgCuiPlanetMapNamespace@@3VUILowerString@@B	0x0196407C	2	0	2 of 2 votes between text anchors
-?EntryName@Properties@SwgCuiPlanetMapNamespace@@3VUILowerString@@B	0x01964080	2	0	2 of 2 votes between text anchors
 ?pieFontLarge@SwgCuiResourceExtractionNamespace@@3V?$basic_string@_SV?$char_traits@_S@_STL@@V?$allocator@_S@2@@_STL@@B	0x01964184	2	0	2 of 2 votes between text anchors
 ?pieFontSmall@SwgCuiResourceExtractionNamespace@@3V?$basic_string@_SV?$char_traits@_S@_STL@@V?$allocator@_S@2@@_STL@@B	0x01964190	2	0	2 of 2 votes between text anchors
 ?prop_sizeSet@?1??performActivate@SwgCuiTicketPurchase@@MAEXXZ@4VUILowerString@@B	0x019645A8	2	0	one vote, the only unknown next to a string literal both functions use once
 ?IsOnHair@Properties@SwgCuiImageDesignerDesignerNamespace@@3VUILowerString@@B	0x01965584	2	0	one vote, the only unknown next to a string literal both functions use once
 ?ms_timeSinceUpdate@SwgCuiImageDesignerDesignerNamespace@@3MA	0x01965C8C	2	0	one vote, the only unknown next to a string literal both functions use once
 ?cms_newline@SwgCuiShipComponentDetailNamespace@@3V?$basic_string@_SV?$char_traits@_S@_STL@@V?$allocator@_S@2@@_STL@@B	0x0196833C	2	0	2 of 2 votes between text anchors
-?buffer@?1??updateBaseShipInformation@SwgCuiShipComponentManagement@@AAEXXZ@4PADA	0x01968A30	2	0	one vote, the only unknown next to a string literal both functions use once
-?cms_associateDroidControlDeviceWithShipCommandName@SwgCuiShipComponentManagementNamespace@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x01968ACC	2	0	one vote, the only unknown next to a string literal both functions use once
-?cms_loadItemOntoSlotCommandName@SwgCuiShipComponentManagementNamespace@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x01968AD8	2	0	one vote, the only unknown next to a string literal both functions use once
-?cms_repairCommandName@SwgCuiShipComponentManagementNamespace@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x01968AE4	2	0	one vote, the only unknown next to a string literal both functions use once
-?cms_uninstallCommandName@SwgCuiShipComponentManagementNamespace@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x01968AF0	2	0	one vote, the only unknown next to a string literal both functions use once
 ?cms_installCommandName@SwgCuiShipComponentManagementNamespace@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x01968AFC	2	0	one vote, the only unknown next to a string literal both functions use once
 ?ShipNetworkId@Properties@SwgCuiShipChooseNamespace@@3VUILowerString@@B	0x01968F7C	2	0	one vote, the only unknown next to a string literal both functions use once
 ?factoryObjectHash@?4??requestSplit@SwgCuiResourceSplitter@@AAEXXZ@4IB	0x0196AE94	2	0	one vote, the only unknown next to a string literal both functions use once
@@ -4622,11 +4630,6 @@ symbol	va	strong	other_strong	weak_agree
 ?hash_group_leave@?BB@??OnPopupMenuSelection@SwgCuiGroup@@UAEXPAVUIWidget@@@Z@4IB	0x01979444	2	0	one vote, the only unknown next to a string literal both functions use once
 ?buf@?1??updateRadar@SwgCuiGroundRadar@@QAEXABVVector@@PBVClientProceduralTerrainAppearance@@_N@Z@4PADA	0x0197A358	2	0	one vote, the only unknown next to a string literal both functions use once
 ?Text@TypeTree@DataProperties@SwgCuiSurveyNamespace@@3VUILowerString@@B	0x0197A760	2	0	one vote, the only unknown next to a string literal both functions use once
-?registeredCanBePickedUp@SwgCuiGroupLootLotteryNamespace@@3_NA	0x0197B578	2	0	one vote, the only unknown next to a string literal both functions use once
-?key@?7??loadSettings@SwgCuiChatWindow@@UAEXXZ@4PADA	0x0197B580	2	0	one vote, the only unknown next to a string literal both functions use once
-?key@?6??saveSettings@SwgCuiChatWindow@@UBEXXZ@4PADA	0x0197B600	2	0	one vote, the only unknown next to a string literal both functions use once
-?activeTab@Settings@SwgCuiChatWindowNamespace@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x0197B690	2	0	2 of 2 votes between text anchors
-?tabCount@Settings@SwgCuiChatWindowNamespace@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x0197B69C	2	0	2 of 2 votes between text anchors
 ?itemId@Settings@?A0x89791593@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x0198040C	2	0	2 of 2 votes between text anchors
 ?itemType@Settings@?A0x89791593@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x01980418	2	0	2 of 2 votes between text anchors
 ?itemStr@Settings@?A0x89791593@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x01980424	2	0	2 of 2 votes between text anchors
@@ -4643,13 +4646,6 @@ symbol	va	strong	other_strong	weak_agree
 ?count@?EL@??performParsing@SwgCuiCommandParserDefault@@UAE_NABVNetworkId@@ABV?$vector@V?$basic_string@_SV?$char_traits@_S@_STL@@V?$allocator@_S@2@@_STL@@V?$allocator@V?$basic_string@_SV?$char_traits@_S@_STL@@V?$allocator@_S@2@@_STL@@@2@@_STL@@ABV?$basic_string@_SV?$char_traits@_S@_STL@@V?$allocator@_S@2@@5@AAV65@PBVCommandParser@@@Z@4HA	0x0198AA08	2	0	one vote, the only unknown next to a string literal both functions use once
 ?buf@?1??loadTabSettings@Tab@SwgCuiChatWindow@@QAEXABV?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@H@Z@4PADA	0x0198C518	2	0	one vote, the only unknown next to a string literal both functions use once
 ?buf@?1??saveTabSettings@Tab@SwgCuiChatWindow@@QBEXABV?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@H@Z@4PADA	0x0198C598	2	0	one vote, the only unknown next to a string literal both functions use once
-?textPrefix@Settings@?A0xec7a722e@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x0198C618	2	0	2 of 2 votes between text anchors
-?saveUserAssignedNamePrefix@Settings@?A0xec7a722e@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x0198C624	2	0	2 of 2 votes between text anchors
-?userAssignedNamePrefix@Settings@?A0xec7a722e@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x0198C630	2	0	2 of 2 votes between text anchors
-?channelIsPublic@Settings@?A0xec7a722e@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x0198C63C	2	0	2 of 2 votes between text anchors
-?defaultChannelNamePrefix@Settings@?A0xec7a722e@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x0198C648	2	0	2 of 2 votes between text anchors
-?defaultChannelTypePrefix@Settings@?A0xec7a722e@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x0198C654	2	0	2 of 2 votes between text anchors
-?channelNamePrefix@Settings@?A0xec7a722e@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x0198C660	2	0	2 of 2 votes between text anchors
 ?channelIdPrefix@Settings@?A0xec7a722e@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x0198C66C	2	0	2 of 2 votes between text anchors
 ?tabIdPrefix@Settings@?A0xec7a722e@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x0198C678	2	0	2 of 2 votes between text anchors
 ?numChannelsPrefix@Settings@?A0xec7a722e@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x0198C684	2	0	2 of 2 votes between text anchors
@@ -4658,10 +4654,7 @@ symbol	va	strong	other_strong	weak_agree
 ?FontFaces@PropertyName@UITextStyleManager@@2VUILowerString@@B	0x01996D98	2	0	one vote, the only unknown next to a string literal both functions use once
 ?s_loadMap@?A0x2a4fd374@@3V?$map@VUILowerString@@ULoadInfo@?A0x2a4fd374@@U?$less@VUILowerString@@@_STL@@V?$allocator@U?$pair@$$CBVUILowerString@@ULoadInfo@?A0x2a4fd374@@@_STL@@@5@@_STL@@A	0x019976F4	2	0	one vote, the only unknown next to a string literal both functions use once
 ?paletteProp@?1??GetInstance@UIPalette@@SAPAV2@XZ@4VUILowerString@@B	0x01997C20	2	0	one vote, the only unknown next to a string literal both functions use once
-?IsLabel@DataProperties@UIPopupMenu@@2VUILowerString@@B	0x01997E1C	2	0	2 of 2 votes between text anchors
 ?DATA_DRAGTYPE@DataProperties@UITabbedPane@@2VUILowerString@@B	0x0199829C	2	0	one vote, the only unknown next to a string literal both functions use once
-?Icon@DataProperties@UITreeView@@2VUILowerString@@B	0x01998330	2	0	2 of 2 votes between text anchors
-?LocalText@DataProperties@UITreeView@@2VUILowerString@@B	0x0199833C	2	0	9 of 9 votes between text anchors
 ?buttonTypeNames@?1??FindPropertyInfo@UISliderbarStyle@@SA_NQBDAAW4PropertyType@2@AAW4ButtonType@2@@Z@4QBV?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x01998AE8	2	0	4 of 4 votes between text anchors
 ?prefixes@?1??FindPropertyInfo@UISliderbarStyle@@SA_NQBDAAW4PropertyType@2@AAW4ButtonType@2@@Z@4QBV?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x01998B30	2	0	one vote, the only unknown next to a string literal both functions use once
 ?ms_showDebugVehicleBoxes@?A0x8bdac9a8@@3_NA	0x01999064	2	0	one vote, the only unknown next to a string literal both functions use once
@@ -4687,7 +4680,7 @@ symbol	va	strong	other_strong	weak_agree
 ?pathScrubTime@@3MA	0x0199CB00	2	0	one vote, the only unknown next to a string literal both functions use once
 ?ms_parentLabel@SkillObject@@0V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x0199D058	2	0	2 of 2 votes between text anchors
 ?ms_prerequisiteSkillsLabel@SkillObject@@0V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x0199D114	2	0	one vote, the only unknown next to a string literal both functions use once
-?ms_skillLabel@SkillObject@@0V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x0199D12C	2	0	2 of 2 votes between text anchors
+?ms_skillLabel@SkillObject@@0V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x0199D12C	2	0	one vote, the only unknown next to a string literal both functions use once
 ?msgBuf@?BP@??clearBytesThisFrame@NetworkHandler@@SAXXZ@4PADA	0x0199D160	2	0	one vote, the only unknown next to a string literal both functions use once
 ?zeros@?BP@??clearBytesThisFrame@NetworkHandler@@SAXXZ@4U?$pair@HH@_STL@@A	0x0199D260	2	0	2 of 2 votes between text anchors
 ?reportMessages@?BM@??clearBytesThisFrame@NetworkHandler@@SAXXZ@4_NB	0x0199D268	2	0	one vote, the only unknown next to a string literal both functions use once

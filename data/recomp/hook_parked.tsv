@@ -64,3 +64,4 @@ va	name	failed_checks
 0x0055E250	Archive::AutoVariable<bool>::pack	unresolved call
 0x0055E270	Archive::AutoVariable<bool>::unpack	unresolved call
 0x0062CC50	PlayerCreatureController::setAutoFollowTarget	past the class
+0x006600E0	PlayerObject::endBaselines	field
