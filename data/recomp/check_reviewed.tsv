@@ -1,0 +1,51 @@
+va	name	evidence
+0x0041C920	Sound2dTemplate::create	2026-12-27 both bodies read side by side: same calls, order and arguments; the difference is inlining
+0x004321F0	CreatureObject::clientGrantSkill	2026-12-27 both bodies read side by side: same calls, order and arguments; the difference is inlining
+0x00432250	CreatureObject::clientRevokeSkill	2026-12-27 both bodies read side by side: same calls, order and arguments; the difference is inlining
+0x00432490	CreatureObject::hasCommand	2026-12-27 both bodies read side by side: same calls, order and arguments; the difference is inlining
+0x00432BC0	"CreatureObject::Callbacks::DefaultCallback<CreatureObject::Messages::AnimationMoodChanged	2026-12-27 both bodies read side by side: same calls, order and arguments; the difference is inlining
+0x004FA7D0	ObjectAttributeManager::getAttributes	2026-12-27 both bodies read side by side: same calls, order and arguments; the difference is inlining
+0x005243A0	ClientWaypointObjectNamespace::CallbackReceiverShowGroupWaypoints::performCallback	2026-12-27 both bodies read side by side: same calls, order and arguments; the difference is inlining
+0x0057F250	SpaceTargetBracketOverlayNamespace::createTargetBrackets	2026-12-27 both bodies read side by side: same calls, order and arguments; the difference is inlining
+0x005FEFE0	FireSetupActionTemplate::addMissedFire	2026-12-27 both bodies read side by side: same calls, order and arguments; the difference is inlining
+0x0063F560	TangibleObject::removeFromWorld	2026-12-27 both bodies read side by side: same calls, order and arguments; the difference is inlining
+0x0069D890	ResourceTypeManager::findTypeDisplayName	2026-12-27 both bodies read side by side: same calls, order and arguments; the difference is inlining
+0x006A7870	AuctionManagerClientData::constructLocalizedName	2026-12-27 both bodies read side by side: same calls, order and arguments; the difference is inlining
+0x006EF5A0	ShipObjectEffects::removeAllTargetingEffects	2026-12-27 both bodies read side by side: same calls, order and arguments; the difference is inlining
+0x00858A50	ClientDynamicRadialFloraManager::drawBuckets	2026-12-27 both bodies read side by side: same calls, order and arguments; the difference is inlining
+0x008F2DE0	CuiPersistentMessageManager::finishWritingEmailsToDisk	2026-12-27 both bodies read side by side: same calls, order and arguments; the difference is inlining
+0x00905480	CuiMessageQueueManager::executeCommandForObject	2026-12-27 both bodies read side by side: same calls, order and arguments; the difference is inlining
+0x00A28D40	CuiChatRoomManager::destroyRoom	2026-12-27 both bodies read side by side: same calls, order and arguments; the difference is inlining
+0x00A29740	CuiChatRoomManager::queryRoom	2026-12-27 both bodies read side by side: same calls, order and arguments; the difference is inlining
+0x00A2A7B0	CuiChatRoomManager::kick	2026-12-27 both bodies read side by side: same calls, order and arguments; the difference is inlining
+0x00C625F0	SwgCuiAvatarSelection::updateAvatarSelection	2026-12-27 both bodies read side by side: same calls, order and arguments; the difference is inlining
+0x00DC4D70	SwgCuiSpaceConversation::update	2026-12-27 both bodies read side by side: same calls, order and arguments; the difference is inlining
+0x00E55DF0	SwgCuiAvatarCustomizationBase::manageMorphSliderCallbacks	2026-12-27 both bodies read side by side: same calls, order and arguments; the difference is inlining
+0x00E73D80	SwgCuiInventoryInfo::connectToSelectionTransceiver	2026-12-27 both bodies read side by side: same calls, order and arguments; the difference is inlining
+0x01106E00	UIWidget::ProcessMessage	2026-12-27 both bodies read side by side: same calls, order and arguments; the difference is inlining
+0x01118CB0	UIRunner::setChildState	2026-12-27 both bodies read side by side: same calls, order and arguments; the difference is inlining
+0x011190B0	UIRunner::SetEffectors	2026-12-27 both bodies read side by side: same calls, order and arguments; the difference is inlining
+0x01170190	UITemplateCache::Add	2026-12-27 both bodies read side by side: same calls, order and arguments; the difference is inlining
+0x011FC280	ShipTargetingNamespace::smallestDistanceToObject	2026-12-27 both bodies read side by side: same calls, order and arguments; the difference is inlining
+0x011FC790	ShipTargeting::sweepForClosestShip	2026-12-27 both bodies read side by side: same calls, order and arguments; the difference is inlining
+0x012140A0	UIUtils::ParseTwoTokens	2026-12-27 both bodies read side by side: same calls, order and arguments; the difference is inlining
+0x012A55A0	CompositeExtent::copy	2026-12-27 both bodies read side by side: same calls, order and arguments; the difference is inlining
+0x012CDAF0	FileLogObserver::create	2026-12-27 both bodies read side by side: same calls, order and arguments; the difference is inlining
+0x012E0C70	PathNode::setPosition_p	2026-12-27 both bodies read side by side: same calls, order and arguments; the difference is inlining
+0x012E3C70	PathNode::hasSubgraph	2026-12-27 both bodies read side by side: same calls, order and arguments; the difference is inlining
+0x012E3C90	PathNode::isConcrete	2026-12-27 both bodies read side by side: same calls, order and arguments; the difference is inlining
+0x013D0160	CuiSharedPageManager::checkPageVisibility	2026-12-27 both bodies read side by side: same calls, order and arguments; the difference is inlining
+0x013DE490	CuiFontSizer::updateSample	2026-12-27 both bodies read side by side: same calls, order and arguments; the difference is inlining
+0x00FD7080	SwgCuiAllTargets::updateReticles	2026-12-27 both bodies read side by side: getCombatTarget is inlined in the original
+0x005F76B0	ThrowSwordAction::initializeScriptData	2026-12-27 both bodies read: same calls and arguments, the order of independent virtual calls differs
+0x00BCF4B0	SwgCuiStatusGround::updateTargetHam	2026-12-27 both bodies read: the original calls the other const form of asShipObject, both return the same pointer
+0x0085EA60	ClientProceduralTerrainAppearance::LevelOfDetail::selectActualLevelOfDetail	2026-12-27 both bodies read: our compiler inlined setDirty
+0x00DCA500	SwgCuiShipComponentDetail::performDeactivate	2026-12-27 both bodies read: our compiler inlined clearUI
+0x00558390	Archive::AutoDeltaVariableCallback<StringId,ClientObject::Callbacks::DefaultCallback<ClientObject::Callbacks::DummyMessagesStringId,StringId>,ClientObject>::set	2026-12-27 both bodies read: the string comparison is inlined in the original and a call in ours
+0x00F65F40	SwgCuiToolbar::createToolbarWidget	same virtual calls, blocks in another order
+0x004405E0	Archive::AutoDeltaVariableCallback::unpack	callback members read through one call less
+0x00440740	Archive::AutoDeltaVariableCallback::unpackDelta	callback members read through one call less
+0x0119BDC0	MessageQueueCombatAction::~MessageQueueCombatAction	the attacker member is destroyed by a call instead of inline
+0x00527420		virtual slot order only, read against the disassembly
+0x011FC450		virtual slot order only, read against the disassembly
+0x006DDD70		virtual slot order only, read against the disassembly

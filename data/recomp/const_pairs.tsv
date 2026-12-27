@@ -35,6 +35,8 @@ va	symbol	evidence
 0x005431E0	?pack@?$AutoDeltaMap@HKVShipObject@@@Archive@@UBEXPAVByteStream@2@@Z	virtual
 0x00543460	?unpack@?$AutoDeltaMap@HKVShipObject@@@Archive@@UAEXPAVReadIterator@2@@Z	virtual
 0x005435A0	?unpackDelta@?$AutoDeltaMap@HKVShipObject@@@Archive@@UAEXPAVReadIterator@2@@Z	virtual
+0x00543C10	?pack@?$AutoDeltaMap@HV?$basic_string@_SV?$char_traits@_S@_STL@@V?$allocator@_S@2@@_STL@@UDefaultObjectType@Archive@@@Archive@@UBEXPAVByteStream@2@@Z	virtual
+0x00543FA0	?unpackDelta@?$AutoDeltaMap@HV?$basic_string@_SV?$char_traits@_S@_STL@@V?$allocator@_S@2@@_STL@@UDefaultObjectType@Archive@@@Archive@@UAEXPAVReadIterator@2@@Z	virtual
 0x00544690	?pack@?$AutoDeltaMap@HVNetworkId@@UDefaultObjectType@Archive@@@Archive@@UBEXPAVByteStream@2@@Z	virtual
 0x00544A20	?unpackDelta@?$AutoDeltaMap@HVNetworkId@@UDefaultObjectType@Archive@@@Archive@@UAEXPAVReadIterator@2@@Z	virtual
 0x00554BC0	?asClientObject@ClientObject@@UAEPAV1@XZ	differs only in const
@@ -158,6 +160,8 @@ va	symbol	evidence
 0x0083E0B0	?getAnimation@PriorityBlendAnimation@TrackAnimationController@@MBEPBVSkeletalAnimation@@H@Z	differs only in const
 0x00842950	?getStaticFloraNode@StaticRadialNode@ClientStaticRadialFloraManager@@QAEPAVStaticFloraNode@2@XZ	differs only in const
 0x00842960	?getStaticFloraNode@StaticRadialNode@ClientStaticRadialFloraManager@@QBEPBVStaticFloraNode@2@XZ	differs only in const
+0x0084A510	?getLevelOfDetail@ClientProceduralTerrainAppearance@@AAEAAULevelOfDetail@1@XZ	differs only in const
+0x0084A520	?getLevelOfDetail@ClientProceduralTerrainAppearance@@ABEABULevelOfDetail@1@XZ	differs only in const
 0x0084DFD0	?getSpaceEnvironment@ClientSpaceTerrainAppearance@@QAEAAVSpaceEnvironment@@XZ	differs only in const
 0x0084DFE0	?getSpaceEnvironment@ClientSpaceTerrainAppearance@@QBEABVSpaceEnvironment@@XZ	differs only in const
 0x00865980	?getPlaneArray@PlaneArray@Primitive@ShaderSet@ClientProceduralTerrainAppearance@@QAEPAVPlane@@XZ	differs only in const
@@ -168,7 +172,9 @@ va	symbol	evidence
 0x0086B2F0	?asTextureRendererShaderPrimitive@TextureRendererShaderPrimitive@@UBEPBV1@XZ	differs only in const
 0x00A53A00	?getLastRenderObject@CuiWidget3dObjectListViewer@@QAEPAVObject@@XZ	differs only in const
 0x00A53AA0	?getLastRenderObject@CuiWidget3dObjectListViewer@@QBEPBVObject@@XZ	differs only in const
-0x00ABE710	?getVertex@PositionVertexIndexer@@QAEAAVVector@@H@Z	differs only in const
+0x00A7EAC0	?pack@?$AutoDeltaVector@V?$basic_string@_SV?$char_traits@_S@_STL@@V?$allocator@_S@2@@_STL@@UDefaultObjectType@Archive@@@Archive@@UBEXPAVByteStream@2@@Z	virtual
+0x00A7F6C0	?unpack@?$AutoDeltaVector@V?$basic_string@_SV?$char_traits@_S@_STL@@V?$allocator@_S@2@@_STL@@UDefaultObjectType@Archive@@@Archive@@UAEXPAVReadIterator@2@@Z	virtual
+0x00A7F8B0	?unpackDelta@?$AutoDeltaVector@V?$basic_string@_SV?$char_traits@_S@_STL@@V?$allocator@_S@2@@_STL@@UDefaultObjectType@Archive@@@Archive@@UAEXPAVReadIterator@2@@Z	virtual
 0x00B23300	?getAttachedObject@Object@@QAEPAV1@H@Z	differs only in const
 0x00B23320	?getAttachedObject@Object@@QBEPBV1@H@Z	differs only in const
 0x00B24480	?getSlottedContainerProperty@Object@@QAEPAVSlottedContainer@@XZ	differs only in const
@@ -177,6 +183,8 @@ va	symbol	evidence
 0x00B24630	?asClientObject@Object@@UBEPBVClientObject@@XZ	differs only in const
 0x00B24640	?asServerObject@Object@@UAEPAVServerObject@@XZ	differs only in const
 0x00B24650	?asServerObject@Object@@UBEPBVServerObject@@XZ	differs only in const
+0x00B2B0E0	?getAppearanceObject@CellProperty@@QAEPAVObject@@XZ	differs only in const
+0x00B2B0F0	?getAppearanceObject@CellProperty@@QBEPBVObject@@XZ	differs only in const
 0x00B2C6C0	?asSkeletalAppearance2@Appearance@@UAEPAVSkeletalAppearance2@@XZ	differs only in const
 0x00B2C6D0	?asSkeletalAppearance2@Appearance@@UBEPBVSkeletalAppearance2@@XZ	differs only in const
 0x00B2C6E0	?asComponentAppearance@Appearance@@UAEPAVComponentAppearance@@XZ	differs only in const
@@ -195,10 +203,14 @@ va	symbol	evidence
 0x00B2E740	?asSharedObjectTemplate@ObjectTemplate@@UBEPBVSharedObjectTemplate@@XZ	differs only in const
 0x00B3D350	?asShipController@Controller@@UAEPAVShipController@@XZ	differs only in const
 0x00B3D360	?asShipController@Controller@@UBEPBVShipController@@XZ	differs only in const
+0x00B41BF0	?getVolumeContainerParent@VolumeContainerNamespace@@YAPAVVolumeContainer@@AAV2@@Z	differs only in const
+0x00B41C20	?getVolumeContainerParent@VolumeContainerNamespace@@YAPBVVolumeContainer@@ABV2@@Z	differs only in const
 0x00B546B0	??AObjectWatcherList@@QAEPAVObject@@H@Z	differs only in const
 0x00B546D0	??AObjectWatcherList@@QBEPBVObject@@H@Z	differs only in const
 0x00B60AD0	?getNeighbor@Node@TerrainQuadTree@@QAEPAV12@H@Z	differs only in const
 0x00B60AE0	?getNeighbor@Node@TerrainQuadTree@@QBEPBV12@H@Z	differs only in const
+0x00B757A0	?getMultiFractal@Family@FractalGroup@@QAEAAVMultiFractal@@XZ	differs only in const
+0x00B757B0	?getMultiFractal@Family@FractalGroup@@QBEABVMultiFractal@@XZ	differs only in const
 0x00B7AD00	?getBitmap@Family@BitmapGroup@@QAEAAVImage@@XZ	differs only in const
 0x00B7AD10	?getBitmap@Family@BitmapGroup@@QBEABVImage@@XZ	differs only in const
 0x00B7B090	?getFamilyBitmap@BitmapGroup@@QAEPAVImage@@H@Z	differs only in const
@@ -238,12 +250,15 @@ va	symbol	evidence
 0x01290270	?getNeighbor@DoorObject@@UBEPBV1@XZ	differs only in const
 0x0129DB60	?find@MultiListHandle@@QAEPAVMultiListNode@@AAV1@@Z	differs only in const
 0x0129DBA0	?find@MultiListHandle@@QBEPBVMultiListNode@@ABV1@@Z	differs only in const
+0x0129DBE0	?getObject@MultiListHandle@@QAEPAVBaseClass@@XZ	differs only in const
+0x0129DBF0	?getObject@MultiListHandle@@QBEPBVBaseClass@@XZ	differs only in const
 0x0129DDA0	?getObject@MultiListNode@@QAEPAVBaseClass@@H@Z	differs only in const
 0x0129DDC0	?getObject@MultiListNode@@QBEPBVBaseClass@@H@Z	differs only in const
 0x012A45F0	?getMesh@MeshExtent@@QAEPAVCollisionMesh@@XZ	differs only in const
 0x012A4600	?getMesh@MeshExtent@@QBEPBVCollisionMesh@@XZ	differs only in const
 0x012A53D0	?getExtent@CompositeExtent@@UAEPAVBaseExtent@@H@Z	differs only in const
 0x012A5410	?getExtent@CompositeExtent@@UBEPBVBaseExtent@@H@Z	differs only in const
+0x012AF230	?getSkillData@SkillObject@@QAEAAUSkillData@1@XZ	differs only in const
 0x012B7490	?getUdpConnection@Connection@@QAEPAVUdpConnectionMT@@XZ	differs only in const
 0x012B74A0	?getUdpConnection@Connection@@QBEPBVUdpConnectionMT@@XZ	differs only in const
 0x012E1A80	?getNode@SimplePathGraph@@UAEPAVPathNode@@H@Z	differs only in const

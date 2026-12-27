@@ -1,6 +1,4 @@
 symbol	va	reason
-?ms_crossFadeEnabled@DetailAppearanceNamespace@@3_NA	0x0188F7B2	ours starts as zero, the original does not
-?ms_disable@SpaceTargetBracketOverlayNamespace@@3_NA	0x0187A200	ours starts as zero, the original does not
-?ms_processMessagePump@OsNamespace@@3_NA	0x018AD8C4	ours starts as zero, the original does not
+?cms_kill@AlterResult@@2MB	0x019459BC	ours starts non-zero, the original as zero, and a single vote
 ?ms_repeatChar@CuiConsoleHelper@@0_SA	0x0189F732	different initial value and a single vote
 ?s_cleanerTimer@MatchMakingManagerNamespace@@3MA	0x01915830	ours starts non-zero, the original as zero, and a single vote

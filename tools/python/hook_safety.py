@@ -208,5 +208,19 @@ def main():
     print('functions %d safe %d unsafe %d' % (len(defsec), len(safe), len(defsec) - len(safe)))
 
 
+_LIB_SCOPE = {}
+
+
+def own_scope(name):
+    """True when the function itself lives in the standard library, not only its arguments."""
+    if name not in _LIB_SCOPE:
+        import ctypes
+        b = ctypes.create_string_buffer(4096)
+        n = b.value.decode('latin1') if ctypes.WinDLL('dbghelp').UnDecorateSymbolName(
+            name.encode(), b, 4096, 0x1000) else name
+        _LIB_SCOPE[name] = n.startswith(('_STL::', 'std::', 'stlp_std::'))
+    return _LIB_SCOPE[name]
+
+
 if __name__ == '__main__':
     main()

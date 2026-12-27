@@ -56,10 +56,4 @@ va	name	failed_checks
 0x012CFAB0	ToolBugReporting::clearCrashReport	gate-review
 0x006E1880	onResetConfirmClosed	gate-review
 0x0059C1D0	WorldSnapshot::unload	gate-review
-0x0062CC50	PlayerCreatureController::setAutoFollowTarget	past the class
 0x006600E0	PlayerObject::endBaselines	field
-0x00528880	Archive::AutoDeltaVariable<_STL::basic_string<unsigned short,_STL::char_traits<unsigned short>,_STL::allocator<unsigned short>>>::unpack	unresolved call
-0x005288B0	Archive::AutoDeltaVariable<_STL::basic_string<unsigned short,_STL::char_traits<unsigned short>,_STL::allocator<unsigned short>>>::unpackDelta	unresolved call
-0x00543C90	Archive::AutoDeltaMap<int,_STL::basic_string<unsigned short,_STL::char_traits<unsigned short>,_STL::allocator<unsigned short>>,Archive::DefaultObjectType>::packDelta	unresolved call
-0x00A7EAC0	Archive::AutoDeltaVector<_STL::basic_string<unsigned short,_STL::char_traits<unsigned short>,_STL::allocator<unsigned short>>,Archive::DefaultObjectType>::pack	unresolved call
-0x00AEA860	Archive::AutoArray<_STL::basic_string<unsigned short,_STL::char_traits<unsigned short>,_STL::allocator<unsigned short>>>::pack	unresolved call

@@ -18,12 +18,14 @@
 
 #include "localizationArchive/StringIdArchive.h"
 #include "sharedFoundation/BitArray.h"
+#include "unicodeArchive/UnicodeArchive.h"
 #include "sharedFoundation/DynamicVariable.h"
 #include "sharedMath/Sphere.h"
 #include "sharedMathArchive/SphereArchive.h"
 #include "sharedFoundation/NetworkId.h"
 #include "sharedFoundation/NetworkIdArchive.h"
 #include "sharedGame/MatchMakingId.h"
+#include "sharedGame/PlayerQuestData.h"
 #include "sharedGame/ProsePackage.h"
 #include "sharedGame/ProsePackageArchive.h"
 #include "sharedGame/SuiCommand.h"
@@ -90,6 +92,7 @@ namespace Archive
 	RECOMP_BIND_ARCHIVE(StartingLocationData)
 	RECOMP_BIND_ARCHIVE(Sphere)
 	RECOMP_BIND_ARCHIVE(DynamicVariable)
+	RECOMP_BIND_ARCHIVE(PlayerQuestData)
 
 	// Plain types: the target copies the bytes in place.
 #define RECOMP_BIND_ARCHIVE_RAW(T) \
@@ -108,6 +111,10 @@ namespace Archive
 	template <> void get<std::string>(ReadIterator *s, std::string &v) { void (*f)(ReadIterator *, std::string &) = &Archive::get; f(s, v); }
 	template <> void put<std::string>(ByteStream *s, const std::string &v) { void (*f)(ByteStream *, const std::string &) = &Archive::put; f(s, v); }
 
+
+	// UnicodeArchive.h declares the pointer form itself.
+	template <> void get<Unicode::String>(ReadIterator *s, Unicode::String &v) { void (*f)(ReadIterator *, Unicode::String &) = &Archive::get; f(s, v); }
+	template <> void put<Unicode::String>(ByteStream *s, const Unicode::String &v) { void (*f)(ByteStream *, const Unicode::String &) = &Archive::put; f(s, v); }
 
 	// StringId declares the pointer form itself.
 	template <> void get<StringId>(ReadIterator *s, StringId &v) { void (*f)(ReadIterator *, StringId &) = &Archive::get; f(s, v); }

@@ -22,6 +22,8 @@ src = 'build/hooks/pairs.txt' if '--pairs' in sys.argv else 'build/hooks/hooks_s
 sizes = {}
 for r in csv.DictReader(open(inv, encoding='utf-8'), delimiter='\t'):
     sizes[int(r['entry'], 16)] = int(r['size'])
+for r in csv.DictReader(open('data/target/functions.csv', encoding='utf-8')):
+    sizes.setdefault(int(r['va'], 16), int(r['size']))
 want = {}
 for l in open(src):
     c = l.split()

@@ -70,6 +70,7 @@ def isflt(ins):
 def adduse(d,key,ins,o):
     """Add one use to d[key] = [kinds, memory operand sizes, used as a float, written]."""
     u=d.setdefault(key,[set(),set(),False,False])
+    if ins.id==X.X86_INS_LEA: u[0].add('imm')     # lea takes the address, like a constant does
     if o.type==X.X86_OP_IMM: u[0].add('imm')
     else:
         u[0].add('mem'); u[1].add(o.size)
@@ -107,6 +108,7 @@ REJ={}
 def badvalue(n,v,multi):
     """Why the initial value at v rules the mapping out, or None. `multi`: two or more votes."""
     if istext(v): return 'the original holds text there'
+    if re.match(rb'\.[?PAH_MNKJI]',obytes(v+8,2)): return 'a type descriptor of the original'
     if v==0x01908090: return 'the empty string every default text points to'
     if n not in LINIT: return None
     lb,rel=LINIT[n]; ob=obytes(v,len(lb)); idx=[i for i in range(len(lb)) if i not in rel]
@@ -436,14 +438,20 @@ if os.environ.get('GM_ANCHOR_DUMP'):
                 f.write('%s\t0x%08X\t0x%08X\t%d\t%s\t%s\n'%(n,v,va,k,show(t0),show(t1)))
 if os.environ.get('GM_STATE_DUMP'):
     import pickle
-    pickle.dump({'pairs':PAIRS,'lsig':LSIG,'osig':OSIG,'known':K,'taken':taken},open(os.environ['GM_STATE_DUMP'],'wb'))
-# Declaration order stage, see hook_data_order.py. GM_LINES names the symbol-to-line list.
+    pickle.dump({'pairs':PAIRS,'lsig':LSIG,'osig':OSIG,'known':K,'taken':taken,'linit':LINIT},open(os.environ['GM_STATE_DUMP'],'wb'))
+# Declaration order stage and elimination stage, see hook_data_order.py and hook_data_match.py. GM_LINES names the symbol-to-line list.
 M5={}
 LINES=os.environ.get('GM_LINES','build/lines.tsv')
 if os.path.exists(LINES):
     import hook_data_order as DO
-    M5=DO.run(DO.Order(DO.groups(LIB,LINES),PAIRS,LSIG,OSIG),K,taken,badvalue)
-    K.update({n:t[0] for n,t in M5.items()}); taken|={t[0] for t in M5.values()}
+    import hook_data_match as DM
+    ORD=DO.Order(DO.groups(LIB,LINES),PAIRS,LSIG,OSIG)
+    for turn in range(6):       # elimination and declaration order feed each other
+        got=DO.run(ORD,K,taken,badvalue)
+        for step in (0,1):
+            M5.update(got); K.update({n:t[0] for n,t in got.items()}); taken|={t[0] for t in got.values()}
+            if not step: got=DM.run(ORD,PAIRS,LSIG,OSIG,K,taken,badvalue)
+        if not got: break
 # A hand-placed symbol keeps its hand-placed address, and one address goes to one symbol:
 # the bind step drops every symbol of a shared address, so a weak wrong vote would unbind
 # a strong right one. Keep the claimant with at least three times the votes, else none.

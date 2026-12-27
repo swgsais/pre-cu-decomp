@@ -161,6 +161,10 @@ def main():
     with open(inv, encoding='utf-8') as f:
         for r in csv.DictReader(f, delimiter='\t'):
             sizes[int(r['entry'], 16)] = int(r['size'])
+    # functions the Ghidra inventory does not have (kind `unlisted`)
+    with open(os.path.join(REPO, 'data', 'target', 'functions.csv'), encoding='utf-8') as f:
+        for r in csv.DictReader(f):
+            sizes.setdefault(int(r['va'], 16), int(r['size']))
 
     # A function shorter than the 5-byte jump can still be hooked when every byte from its end
     # to va+5 is the linker's filler (0x90 in this image, or 0xCC) and no other function starts
@@ -240,6 +244,36 @@ def main():
                 if op.endswith('pair_manual.tsv'):
                     manual[c[1]] = int(c[0], 16)
 
+    # a class with a second base gets a small piece `sub ecx, N; jmp deleting destructor` per base.
+    # The registry calls it `X::deleting_destructor_adjustor`; class and N name exactly one symbol.
+    thunks = collections.defaultdict(list)
+    for s in syms:
+        m = re.match(r'\?\?_[EG](.+)@@[GOW](\d|[A-P]+@)AEPAXI@Z$', s)
+        if m:
+            k = 0
+            for ch in m[2].rstrip('@'):
+                k = k * 16 + ord(ch) - 65 if ch.isalpha() else int(ch) + 1
+            n = undecorate('??_G' + m[1] + '@@UAEPAXI@Z') or ''
+            thunks[nkey(n.replace("::`scalar deleting destructor'", '')), k].append(s)
+    if os.path.exists(exe):
+        for r in reg:
+            if r['name'].endswith('::deleting_destructor_adjustor'):
+                va = int(r['va'], 16)
+                b = img[va - base - rva + rawptr:][:6]
+                k = b[2] if b[:2] == bytes([0x83, 0xE9]) else struct.unpack_from('<I', b, 2)[0] if b[:2] == bytes([0x81, 0xE9]) else None
+                c = thunks.get((nkey(r['name'][:-len('::deleting_destructor_adjustor')]), k), [])
+                if len(c) == 1:
+                    ovl.setdefault(va, c[0])
+
+    # functions of unnamed namespaces, told apart by their source file (hook_unit_pairs.py)
+    up = os.path.join(REPO, 'data', 'recomp', 'unit_pairs.tsv')
+    if os.path.exists(up):
+        have, taken = set(syms), set(ovl.values())
+        for line in open(up, encoding='utf-8').read().splitlines()[1:]:
+            c = line.split('\t')
+            if len(c) >= 2 and c[1] in have and c[1] not in taken:
+                ovl.setdefault(int(c[0], 16), c[1])
+
     # pairs found by call-site votes (hook_call_pairs.py): kind `hook` resolves a registry row like
     # an overload pair, `reverse` only sends calls to the original, `bind` is for symbols the
     # library does not define
@@ -306,9 +340,9 @@ def main():
         c = byname.get(nkey(r['name']))
         va = int(r['va'], 16)
         reason = None
-        if not c:
+        if not c and va not in ovl:
             reason = 'no-symbol'
-        elif (len(c) > 1 or rc[nkey(r['name'])] > 1) and va not in ovl:
+        elif va not in ovl and (len(c) > 1 or rc[nkey(r['name'])] > 1):
             reason = 'ambiguous-overload'
         elif va not in sizes:
             reason = 'not-in-inventory'
@@ -316,7 +350,7 @@ def main():
             reason = 'denied-library'
         elif in_denied_class(r):
             reason = 'denied-class'
-        elif safe is not None and ovl.get(va, c[0]) not in safe:
+        elif safe is not None and (ovl.get(va) or c[0]) not in safe:
             reason = 'unsafe-touches-recompiled-globals'
         elif sizes[va] < 5 and va not in room:
             reason = 'smaller-than-5-bytes'
@@ -324,7 +358,7 @@ def main():
             skipped[reason] += 1
             why.append((r['va'], r['name'], reason, r['unit']))
         else:
-            hooks.append((va, ovl.get(va, c[0]), r['name']))
+            hooks.append((va, ovl.get(va) or c[0], r['name']))
     hooks.sort()
 
     bound, unbound, report = [], [], collections.Counter()

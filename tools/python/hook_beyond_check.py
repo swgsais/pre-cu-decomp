@@ -60,6 +60,8 @@ def main():
             c = cls(r[2])
             size = limit.get(c.replace(' ', ''))
             used = (top[c] & ~3) + 4
+            if size is not None and used > size + 4 and count[c] >= 3:
+                size = None          # the allocation read for this name is not this class
             # a class with an 8-byte aligned member can end in four bytes of padding that the
             # original never uses: 0x0069B510 read a later-era pointer from there
             end = used if size is None or (size - used == 4 and count[c] >= 3) else size

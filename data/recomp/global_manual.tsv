@@ -51,14 +51,14 @@ symbol	va	evidence
 ?ms_allowDefaultTemplateParams@SharedDraftSchematicObjectTemplate@@0_NA	0x018DDF90	byte with initial value 1, tested after a failed dynamic_cast in 14 paired members (for example getValueMax 0x011A3F5A)
 ?ms_radial@CuiRadialMenuManager@@0PAVUIRadialMenu@@A	0x01931D60	CuiRadialMenuManager::setRadial 0x0096C5A0 removes the callback from it, detaches it and stores the new menu in it (0x0096C5E3)
 ?s_harvesterId@?A0x7aef1c9d@@3VCachedNetworkId@@A	0x01933658	CuiResourceManager::setHarvester 0x0099D9F0 assigns the object to it with CachedNetworkId::operator= (0x0099D9FD)
-?chatRoomsEntered@?A0x74aaf14b@@3V?$vector@IV?$allocator@I@_STL@@@_STL@@A	0x01938F3C	begin and end at 0x01938F3C and 0x01938F40 read by CuiChatRoomManager::getEnteredRooms 0x00A28A50 and isRoomEntered 0x00A28B90; 8 paired users agree
+?chatRoomsEntered@?A0x74aaf14b@@3V?$vector@KV?$allocator@K@_STL@@@_STL@@A	0x01938F3C	begin and end at 0x01938F3C and 0x01938F40 read by CuiChatRoomManager::getEnteredRooms 0x00A28A50 and isRoomEntered 0x00A28B90; 8 paired users agree
 ?s_listener@?A0x32a81e1c@@3PAUListener@1@A	0x019335AC	16 of 18 paired CuiCraftManager users refer to it where ours refers to s_listener
 ?sGlobalHigh@?1??Clock@UdpMisc@@SA_JXZ@4HA	0x0199D600	UdpMisc::Clock 0x012C8C40 increments it when the tick count wraps
 ?sGlobalLow@?1??Clock@UdpMisc@@SA_JXZ@4IA	0x0199D604	UdpMisc::Clock 0x012C8C40 compares the tick count with it and stores the tick count in it
 ?s_mediators@?A0x0402d01f@@3PAV?$map@V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@PAVConstructorBase@CuiMediatorFactory@@VMediatorCompareNoCase@?A0x0402d01f@@V?$allocator@U?$pair@$$CBV?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@PAVConstructorBase@CuiMediatorFactory@@@_STL@@@2@@_STL@@A	0x0192614C	10 of 12 paired CuiMediatorFactory users refer to it where ours refers to s_mediators (for example deleteMediators 0x00883C80)
 ?s_indexPools@Sound2dNamespace@@3V?$vector@PAVIndexPool@@V?$allocator@PAVIndexPool@@@_STL@@@_STL@@A	0x019080B8	begin, end and end of storage at 0x019080B8..C0 used by getIndexPool 0x00418A50, initIndexPools 0x00418CA0 and clearIndexPools 0x00418E60
 ?ms_list@NotificationListManager@Object@@0V?$vector@PBVNotificationList@Object@@V?$allocator@PBVNotificationList@Object@@@_STL@@@_STL@@A	0x01946800	begin, end and end of storage at 0x01946800..08 used by addNotification 0x00B20A20, removeNotification 0x00B20BC0 and remove 0x00B209B0
-?modified@Transceivers@?A0x74aaf14b@@3V?$Transceiver@ABIUModified@Messages@CuiChatRoomManager@@@MessageDispatch@@A	0x019392FC	12 of 16 paired CuiChatRoomManager users refer to it where ours refers to Transceivers::modified
+?modified@Transceivers@?A0x74aaf14b@@3V?$Transceiver@ABKUModified@Messages@CuiChatRoomManager@@@MessageDispatch@@A	0x019392FC	12 of 16 paired CuiChatRoomManager users refer to it where ours refers to Transceivers::modified
 ?gs_testCounter@@3HA	0x0199CEEC	the only data CollisionDetect::resetTestCounter 0x012A09A0 refers to; incremented by both testSimpleSimple
 ?s_listener@?A0xd791da99@@3PAUListener@CuiRadialMenuManager@@A	0x01931D68	CuiRadialMenuManager::setRadial 0x0096C5A0 passes it to UIWidget::RemoveCallback and AddCallback
 ?ms_responses@CuiConversationManager@@0V?$vector@V?$basic_string@_SV?$char_traits@_S@_STL@@V?$allocator@_S@2@@_STL@@V?$allocator@V?$basic_string@_SV?$char_traits@_S@_STL@@V?$allocator@_S@2@@_STL@@@2@@_STL@@A	0x0192B8F0	setTarget 0x008E7CA0 clears the vector: begin at 0x0192B8F0, end at 0x0192B8F4, 12-byte elements
@@ -112,7 +112,58 @@ symbol	va	evidence
 ?s_averageTimerDelay@AudioNamespace@@3MA	0x01908078	Audio::alter 0x0040E030 statistics
 ?s_nextSoundId@AudioNamespace@@3HA	0x01867548	counter in getNextSoundId 0x00412920
 ?s_nextSampleId@AudioNamespace@@3HA	0x0186754C	counter in getNextSampleId 0x004128E0
-?s_questsByCrc@QuestManagerNamespace@@3V?$map@IPAVQuest@@U?$less@I@_STL@@V?$allocator@U?$pair@$$CBIPAVQuest@@@_STL@@@3@@_STL@@A	0x01998E08	static initialiser and QuestManager::getQuest
+?s_questsByCrc@QuestManagerNamespace@@3V?$map@KPAVQuest@@U?$less@K@_STL@@V?$allocator@U?$pair@$$CBKPAVQuest@@@_STL@@@3@@_STL@@A	0x01998E08	static initialiser and QuestManager::getQuest
 ?s_questsByName@QuestManagerNamespace@@3V?$map@PBVCrcString@@PAVQuest@@VLessPointerComparator@@V?$allocator@U?$pair@QBVCrcString@@PAVQuest@@@_STL@@@_STL@@@_STL@@A	0x01998DFC	static initialiser and QuestManager::getQuest
 ?s_combatAnimationStateId@GameNamespace@@3VAnimationStateNameId@@A	0x01908760	used by allowLookAtTarget 0x00422960
 ?s_cosHalfLookatConeAngle@GameNamespace@@3MA	0x0190875C	used by allowLookAtTarget 0x00422960
+?ms_targetingRangeSpace@ConfigClientGameNamespace@@3MA	0x01911150	ConfigClientGame::getTargetingRange 0x005034F0 returns it for a space scene
+?s_nebulaShellShaderPrimitives@NebulaManagerClientNamespace@@3V?$vector@PAVNebulaShellShaderPrimitive@@V?$allocator@PAVNebulaShellShaderPrimitive@@@_STL@@@_STL@@A	0x01912EDC	NebulaManagerClient MyAppearance::render 0x0052E7B0 walks this vector backwards
+?result@?1??getDescriptionStringId@ClientObject@@QBEABVStringId@@XZ@4V3@A	0x01913450	the static StringId that ClientObject::getDescriptionStringId 0x00557110 returns
+?$S2@?1??getDescriptionStringId@ClientObject@@QBEABVStringId@@XZ@4IA	0x0191346C	guard of the static in ClientObject::getDescriptionStringId 0x00557110
+?temporaryString@ThrowSwordActionNamespace@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@A	0x01916290	ThrowSwordAction getHardpointName 0x005F6F00 passes it to getStringVariable
+?ms_ribbonColor@ClientPathObjectNamespace@@3VVectorArgb@@A	0x019167D0	ClientPathObject::install 0x00620930 stores the colour there
+?ms_ribbonWidth@ClientPathObjectNamespace@@3MA	0x01881FF4	ClientPathObject::install 0x00620930, first float
+?ms_heightOffset@ClientPathObjectNamespace@@3MA	0x01881FF8	ClientPathObject::install 0x00620930, second float
+?ms_nodeAppearanceName@ClientPathObjectNamespace@@3VTemporaryCrcString@@A	0x019169E8	ClientPathObject::install 0x00620930, first name
+?ms_endAppearanceName@ClientPathObjectNamespace@@3VTemporaryCrcString@@A	0x019167E0	ClientPathObject::install 0x00620930, second name
+?s_logicalSaddleMapTable@SaddleManagerNamespace@@3V?$vector@PAVLogicalSaddleMapEntry@SaddleManagerNamespace@@V?$allocator@PAVLogicalSaddleMapEntry@SaddleManagerNamespace@@@_STL@@@_STL@@A	0x0191853C	SaddleManagerNamespace::remove 0x00646750, first vector
+?s_saddleAppearanceMapTable@SaddleManagerNamespace@@3V?$vector@PAVSaddleAppearanceMapEntry@SaddleManagerNamespace@@V?$allocator@PAVSaddleAppearanceMapEntry@SaddleManagerNamespace@@@_STL@@@_STL@@A	0x01918530	SaddleManagerNamespace::remove 0x00646750, second vector
+?s_riderPoseMapTable@SaddleManagerNamespace@@3V?$vector@PAVRiderPoseMapEntry@SaddleManagerNamespace@@V?$allocator@PAVRiderPoseMapEntry@SaddleManagerNamespace@@@_STL@@@_STL@@A	0x01918524	SaddleManagerNamespace::remove 0x00646750, third vector
+?s_guildAbbrevMap@GuildObjectNamespace@@3V?$map@HPBDU?$less@H@_STL@@V?$allocator@U?$pair@$$CBHPBD@_STL@@@2@@_STL@@A	0x0191D810	GuildObject::~GuildObject 0x0070B700 clears it first
+?s_guildAbbrevUnicodeMap@GuildObjectNamespace@@3V?$map@HV?$basic_string@_SV?$char_traits@_S@_STL@@V?$allocator@_S@2@@_STL@@U?$less@H@2@V?$allocator@U?$pair@$$CBHV?$basic_string@_SV?$char_traits@_S@_STL@@V?$allocator@_S@2@@_STL@@@_STL@@@2@@_STL@@A	0x0191D804	GuildObject::~GuildObject 0x0070B700 clears it second
+?s_vertexBuffers@FullGeometrySkeletalAppearanceBatchRendererNamespace@@3V?$vector@PBVSystemVertexBuffer@@V?$allocator@PBVSystemVertexBuffer@@@_STL@@@_STL@@A	0x01924308	getBufferCounts 0x007EB3A0, vertex count
+?s_indexBuffers@FullGeometrySkeletalAppearanceBatchRendererNamespace@@3V?$vector@PBVStaticIndexBuffer@@V?$allocator@PBVStaticIndexBuffer@@@_STL@@@_STL@@A	0x019242FC	getBufferCounts 0x007EB3A0, index count
+?qualify@CuiStringIdsSkill@@3VStringId@@B	0x0192847C	CuiSkillManager::updateExperience 0x008B01B0 localizes it
+?s_qualifiedSkills@CuiSkillManagerNamespace@@3V?$vector@PBVSkillObject@@V?$allocator@PBVSkillObject@@@_STL@@@_STL@@A	0x01928278	CuiSkillManager::updateExperience 0x008B01B0 appends to it
+?s_clientQualifiedForSkillHash@CuiSkillManagerNamespace@@3KB	0x01928274	CuiSkillManager::updateExperience 0x008B01B0 passes it to enqueueCommand
+?err_vendor_sell_invalid_price@CuiStringIdsAuction@@3VStringId@@B	0x0194FC18	SwgCuiAuctionSell::handleVendorOk 0x00C44870, first message
+?err_vendor_sell_no_item_selected@CuiStringIdsAuction@@3VStringId@@B	0x0194FBFC	SwgCuiAuctionSell::handleVendorOk 0x00C44870, second message
+?ms_itemToSellFromStock@AuctionManagerClient@@0VNetworkId@@A	0x019102E8	SwgCuiAuctionSell::handleVendorOk 0x00C44870 reads it as the stock item
+?s_craftingTypeNames@?1??getCraftingTypeNames@Crafting@@YAXKAAV?$vector@V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@V?$allocator@V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@@2@@_STL@@@Z@4QBV?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@4@B	0x0199B938	array built by Crafting::getCraftingTypeNames 0x0123EE50
+?$S1@?1??getCraftingTypeNames@Crafting@@YAXKAAV?$vector@V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@V?$allocator@V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@@2@@_STL@@@Z@4IA	0x0199BAB8	guard of the array in Crafting::getCraftingTypeNames 0x0123EE50
+?removing@Transceivers@?A0xe9eac0a0@@3V?$Transceiver@ABUPayload@Removing@Messages@ClientCommandQueue@@U234@@MessageDispatch@@A	0x0190A398	ClientCommandQueue::handleCommandRemoved 0x0046E720 adds and removes receivers on it
+?$S2@?1??getObjectById@NetworkIdManager@@SAPAVObject@@ABVNetworkId@@@Z@4IA	0x01946F5C	guard of the two statics in NetworkIdManager::getObjectById
+?instance@?1??getObjectById@NetworkIdManager@@SAPAVObject@@ABVNetworkId@@@Z@4AAV2@A	0x01946F58	static in NetworkIdManager::getObjectById
+?map@?1??getObjectById@NetworkIdManager@@SAPAVObject@@ABVNetworkId@@@Z@4AAV?$hash_map@VNetworkId@@PAVObject@@UHash@1@U?$equal_to@VNetworkId@@@_STL@@V?$allocator@U?$pair@$$CBVNetworkId@@PAVObject@@@_STL@@@5@@_STL@@A	0x01946F54	static in NetworkIdManager::getObjectById
+?$S1@?1??addObject@NetworkIdManager@@SAXAAVObject@@@Z@4IA	0x01946F68	guard of the two statics in NetworkIdManager::addObject
+?instance@?1??addObject@NetworkIdManager@@SAXAAVObject@@@Z@4AAV2@A	0x01946F64	static in NetworkIdManager::addObject
+?map@?1??addObject@NetworkIdManager@@SAXAAVObject@@@Z@4AAV?$hash_map@VNetworkId@@PAVObject@@UHash@1@U?$equal_to@VNetworkId@@@_STL@@V?$allocator@U?$pair@$$CBVNetworkId@@PAVObject@@@_STL@@@5@@_STL@@A	0x01946F60	static in NetworkIdManager::addObject
+?$S3@?1??removeObject@NetworkIdManager@@SAXABVObject@@@Z@4IA	0x01946F50	guard of the two statics in NetworkIdManager::removeObject
+?instance@?1??removeObject@NetworkIdManager@@SAXABVObject@@@Z@4AAV2@A	0x01946F4C	static in NetworkIdManager::removeObject
+?map@?1??removeObject@NetworkIdManager@@SAXABVObject@@@Z@4AAV?$hash_map@VNetworkId@@PAVObject@@UHash@1@U?$equal_to@VNetworkId@@@_STL@@V?$allocator@U?$pair@$$CBVNetworkId@@PAVObject@@@_STL@@@5@@_STL@@A	0x01946F48	static in NetworkIdManager::removeObject
+?ms_lastFrameSignature@ClientHeadTrackingNamespace@@3GA	0x019136F8	ClientHeadTracking functions 0x0056CC60 to 0x0056D0F0 use it there
+?ms_getData@ClientHeadTrackingNamespace@@3P6GHPAUTrackIrData@1@@ZA	0x019136FC	ClientHeadTracking functions 0x0056CC60 to 0x0056D0F0 use it there
+?ms_library@ClientHeadTrackingNamespace@@3PAUHINSTANCE__@@A	0x01913700	ClientHeadTracking functions 0x0056CC60 to 0x0056D0F0 use it there
+?ms_debugReport@ClientHeadTrackingNamespace@@3_NA	0x01913704	ClientHeadTracking functions 0x0056CC60 to 0x0056D0F0 use it there
+?ms_enabled@ClientHeadTrackingNamespace@@3_NA	0x01913705	ClientHeadTracking functions 0x0056CC60 to 0x0056D0F0 use it there
+?ms_supported@ClientHeadTrackingNamespace@@3_NA	0x01913706	ClientHeadTracking functions 0x0056CC60 to 0x0056D0F0 use it there
+?ms_installed@ClientHeadTrackingNamespace@@3_NA	0x01913707	ClientHeadTracking functions 0x0056CC60 to 0x0056D0F0 use it there
+?slot@PerThreadDataNamespace@@3KA	0x018ADD6C	PerThreadData::install 0x00AA4390 sets it
+?ms_lastAudioVideoRequest@FileStreamerThread@@0PCVRequest@1@C	0x0193C218	FileStreamerThread::submitRequest 0x00A9BE50 and processRead 0x00A9BF30 use it there
+?ms_firstAudioVideoRequest@FileStreamerThread@@0PCVRequest@1@C	0x0193C21C	FileStreamerThread::submitRequest 0x00A9BE50 and processRead 0x00A9BF30 use it there
+?ms_lastDataRequest@FileStreamerThread@@0PCVRequest@1@C	0x0193C220	FileStreamerThread::submitRequest 0x00A9BE50 and processRead 0x00A9BF30 use it there
+?ms_firstDataRequest@FileStreamerThread@@0PCVRequest@1@C	0x0193C224	FileStreamerThread::submitRequest 0x00A9BE50 and processRead 0x00A9BF30 use it there
+?ms_lastLowRequest@FileStreamerThread@@0PCVRequest@1@C	0x0193C228	FileStreamerThread::submitRequest 0x00A9BE50 and processRead 0x00A9BF30 use it there
+?ms_firstLowRequest@FileStreamerThread@@0PCVRequest@1@C	0x0193C22C	FileStreamerThread::submitRequest 0x00A9BE50 and processRead 0x00A9BF30 use it there
+?ms_queueCriticalSection@FileStreamerThread@@0VMutex@@A	0x0193C230	FileStreamerThread::submitRequest 0x00A9BE50 and processRead 0x00A9BF30 use it there
+?ms_eventsPending@FileStreamerThread@@0VSemaphore@@A	0x0193C248	FileStreamerThread::submitRequest 0x00A9BE50 and processRead 0x00A9BF30 use it there

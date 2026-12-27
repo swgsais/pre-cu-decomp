@@ -39,10 +39,12 @@ for l in open(mp,errors='replace'):
     m=re.match(r' (\d{4}):[0-9a-f]{8}\s+(\S+)\s+([0-9a-f]{8}) ',l)
     if m and m[1]!='0000': A.append((int(m[3],16),m[2]))
 A.sort(); addrs=sorted({a for a,_ in A}); nxt={a:(addrs[i+1] if i+1<len(addrs) else a+4) for i,a in enumerate(addrs)}
-TSIZE={'_N':1,'D':1,'E':1,'C':1,'F':2,'G':2,'H':4,'I':4,'J':4,'K':4,'M':4,'N':8,'_J':8,'_K':8,'W4':4,'P':4,'Q':4}
+TSIZE={'_N':1,'D':1,'E':1,'C':1,'F':2,'G':2,'H':4,'I':4,'J':4,'K':4,'M':4,'N':8,'_J':8,'_K':8,'W4':4}
+# an array has the decorated name of a pointer (`T x[7]` is `x@@3PAUT@@A`), so the name does not give its size
+PTR=re.compile(r'@@[0-3][PQ]')
 def tsize(name):      # size of a variable of a built-in type, from its decorated name
     if re.search(r'@@[0-3]VUILowerString@@[AB]$',name): return 4   # one 4-byte hash, see UILowerString.h
-    m=re.search(r'@@[0-3](_N|_J|_K|W4|[CDEFGHIJKMNPQ])',name)
+    m=re.search(r'@@[0-3](_N|_J|_K|W4|[CDEFGHIJKMN])',name)
     m=m or re.search(r'@4(_N|_J|_K|[CDEFGHIJKMN])[AB]$',name)     # a static of a function
     return TSIZE[m.group(1)] if m else 0x4000
 rows=[(G[s],4 if s in VT else 8 if s in TD else min(nxt[a]-a,tsize(s)),a,s) for a,s in A if s in G]
@@ -63,7 +65,7 @@ GUARD=re.compile(r'^\?\$S\d+@')
 # that runs at most 12 bytes into the next one is cut to the room it has.
 for i in range(len(rows)-1):
     v0,z0,a,s0=rows[i]; v1=rows[i+1][0]
-    if v0<v1<v0+z0<=v1+12 and s0 not in VT: rows[i]=(v0,v1-v0,a,s0)
+    if v0<v1<v0+z0 and (v0+z0<=v1+12 or PTR.search(s0)) and s0 not in VT: rows[i]=(v0,v1-v0,a,s0)
 for (v0,z0,_,s0),(v1,_,_,s1) in zip(rows,rows[1:]):
     if GUARD.match(s0): z0=1
     if v1<v0+z0 and s0 not in VT and s1 not in VT:

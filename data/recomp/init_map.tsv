@@ -771,5 +771,5 @@ symbol	va	text	how	same_text
 ?AutoSizePaletteCells@Properties@CuiHueObject@@2VUILowerString@@B	0x019B3210	AutoSizePaletteCells	vote	2
 ?weight@Properties@CuiAvatarCreationEmotes@@2VUILowerString@@B	0x019B6064	weight	vote	1
 ?percent@Properties@CuiAvatarCreationEmotes@@2VUILowerString@@B	0x019B6068	percent	vote	1
-?FontIndex@Properties@CuiFontSizer@@2VUILowerString@@B	0x019B700C	FontIndex	text	1
-?FontSize@Properties@CuiFontSizer@@2VUILowerString@@B	0x019B7010	FontSize	text	1
+?FontIndex@Properties@CuiFontSizer@@2VUILowerString@@B	0x019B700C	FontIndex	vote	1
+?FontSize@Properties@CuiFontSizer@@2VUILowerString@@B	0x019B7010	FontSize	vote	1

@@ -40,7 +40,7 @@ va	symbol	evidence
 0x00445C20	??1WearableEntry@@QAE@XZ	destructor
 0x00B94C60	?get@Archive@@YAXAAVReadIterator@1@AAVWearableEntry@@@Z	Called from AutoDeltaVector<WearableEntry,CreatureObject>::unpack 0x00441740 and unpackDelta 0x00441920. The put at 0x00B94CA0 is already paired.
 0x00B94CA0	?put@Archive@@YAXAAVByteStream@1@ABVWearableEntry@@@Z	writes four fields
-0x008E7CA0	?setTarget@CuiConversationManager@@SAXABVNetworkId@@I@Z	original takes two arguments (cdecl, no sound effect); reads [ebp+8] and [ebp+0xC] only
+0x008E7CA0	?setTarget@CuiConversationManager@@SAXABVNetworkId@@K@Z	original takes two arguments (cdecl, no sound effect); reads [ebp+8] and [ebp+0xC] only
 0x008E7E30	?onServerStopConversing@CuiConversationManager@@SAXABVNetworkId@@@Z	original takes one argument; calls setTarget with two at 0x008E7F5B
 0x008C9910	?getConMessage@CuiCombatManager@@SA_NABVCreatureObject@@AAV?$basic_string@_SV?$char_traits@_S@_STL@@V?$allocator@_S@2@@_STL@@@Z	two arguments; forwards to 0x008C9940
 0x008C9940	?getConMessage@CuiCombatManager@@SA_NABVCreatureObject@@AAUUIColor@@PAV?$basic_string@_SV?$char_traits@_S@_STL@@V?$allocator@_S@2@@_STL@@@Z	three arguments: reads [ebp+8], [ebp+0xC] (colour) and [ebp+0x10] (message pointer)
@@ -181,8 +181,8 @@ va	symbol	evidence
 0x00420080	?addDevice@DirectInputNamespace@@YAXPAVDevice@1@@Z	source order in directinput.cpp
 0x00432BC0	?modified@?$DefaultCallback@UAnimationMoodChanged@Messages@CreatureObject@@V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@@Callbacks@CreatureObject@@QBEXAAV3@ABV?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@1_N@Z	source order in creatureobject.cpp
 0x00432BE0	?modified@?$DefaultCallback@UAnimatingSkillData@Messages@CreatureObject@@V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@@Callbacks@CreatureObject@@QBEXAAV3@ABV?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@1_N@Z	source order in creatureobject.cpp
-0x00432EC0	?modified@?$DefaultCallback@UVisualPostureChanged@Messages@CreatureObject@@D@Callbacks@CreatureObject@@QBEXAAV3@ABD1_N@Z	source order in creatureobject.cpp
-0x004330F0	?modified@?$DefaultCallback@UServerPostureChanged@Messages@CreatureObject@@D@Callbacks@CreatureObject@@QBEXAAV3@ABD1_N@Z	source order in creatureobject.cpp
+0x00432EC0	?modified@?$DefaultCallback@UVisualPostureChanged@Messages@CreatureObject@@C@Callbacks@CreatureObject@@QBEXAAV3@ABC1_N@Z	source order in creatureobject.cpp
+0x004330F0	?modified@?$DefaultCallback@UServerPostureChanged@Messages@CreatureObject@@C@Callbacks@CreatureObject@@QBEXAAV3@ABC1_N@Z	source order in creatureobject.cpp
 0x004333A0	?modified@?$DefaultCallback@ULookAtTargetChanged@Messages@CreatureObject@@VCachedNetworkId@@@Callbacks@CreatureObject@@QBEXAAV3@ABVCachedNetworkId@@1_N@Z	source order in creatureobject.cpp
 0x004336D0	?modified@?$DefaultCallback@UGroupChanged@Messages@CreatureObject@@VCachedNetworkId@@@Callbacks@CreatureObject@@QBEXAAV3@ABVCachedNetworkId@@1_N@Z	source order in creatureobject.cpp
 0x004339A0	?modified@?$DefaultCallback@UPerformanceTypeChanged@Messages@CreatureObject@@H@Callbacks@CreatureObject@@QBEXAAV3@ABH1_N@Z	source order in creatureobject.cpp
@@ -230,7 +230,7 @@ va	symbol	evidence
 0x0063FF80	?modified@?$DefaultCallback@UDamageTaken@Messages@TangibleObject@@H@Callbacks@TangibleObject@@QBEXAAV3@ABH1_N@Z	source order in tangibleobject.cpp
 0x006C3B00	?modified@?$DefaultCallback@H@Callbacks@ClientMissionObject@@QBEXAAV3@ABH1_N@Z	source order in clientmissionobject.cpp
 0x00701C10	?modified@?$DefaultCallback@E@Callbacks@ManufactureSchematicObject@@QBEXAAV3@ABE1_N@Z	source order in manufactureschematicobject.cpp
-0x00701EA0	?modified@?$DefaultCallback@I@Callbacks@ManufactureSchematicObject@@QBEXAAV3@ABI1_N@Z	source order in manufactureschematicobject.cpp
+0x00701EA0	?modified@?$DefaultCallback@K@Callbacks@ManufactureSchematicObject@@QBEXAAV3@ABK1_N@Z	source order in manufactureschematicobject.cpp
 0x00714D90	?modified@?$DefaultCallback@UReady@Messages@ClientManufactureSchematicSynchronizedUi@@_N@Callbacks@ClientManufactureSchematicSynchronizedUi@@QBEXAAV3@AB_N1_N@Z	source order in clientmanufactureschematicsynchronizedui.cpp
 0x00714DB0	?modified@?$DefaultCallback@UIngredients@Messages@ClientManufactureSchematicSynchronizedUi@@E@Callbacks@ClientManufactureSchematicSynchronizedUi@@QBEXAAV3@ABE1_N@Z	source order in clientmanufactureschematicsynchronizedui.cpp
 0x00714DD0	?modified@?$DefaultCallback@UCustomization@Messages@ClientManufactureSchematicSynchronizedUi@@E@Callbacks@ClientManufactureSchematicSynchronizedUi@@QBEXAAV3@ABE1_N@Z	source order in clientmanufactureschematicsynchronizedui.cpp
@@ -241,7 +241,7 @@ va	symbol	evidence
 0x00725410	?modified@?$DefaultCallback@UExtractionRate@Messages@ClientInstallationSynchronizedUi@@M@Callbacks@ClientInstallationSynchronizedUi@@QBEXAAV3@ABM1_N@Z	source order in clientinstallationsynchronizedui.cpp
 0x007256B0	?modified@?$DefaultCallback@UExtractionRateMax@Messages@ClientInstallationSynchronizedUi@@H@Callbacks@ClientInstallationSynchronizedUi@@QBEXAAV3@ABH1_N@Z	source order in clientinstallationsynchronizedui.cpp
 0x00725950	?modified@?$DefaultCallback@UResourcePoolsModified@Messages@ClientInstallationSynchronizedUi@@E@Callbacks@ClientInstallationSynchronizedUi@@QBEXAAV3@ABE1_N@Z	source order in clientinstallationsynchronizedui.cpp
-0x00725BF0	?modified@?$DefaultCallback@UCondition@Messages@ClientInstallationSynchronizedUi@@D@Callbacks@ClientInstallationSynchronizedUi@@QBEXAAV3@ABD1_N@Z	source order in clientinstallationsynchronizedui.cpp
+0x00725BF0	?modified@?$DefaultCallback@UCondition@Messages@ClientInstallationSynchronizedUi@@C@Callbacks@ClientInstallationSynchronizedUi@@QBEXAAV3@ABC1_N@Z	source order in clientinstallationsynchronizedui.cpp
 0x00762BA0	??0ShaderImplementationPassStage@@QAE@AAVIff@@@Z	source order in shaderimplementation.cpp
 0x00763160	??0ShaderImplementationPassPixelShader@@QAE@AAVIff@@@Z	source order in shaderimplementation.cpp
 0x00766A50	?createDpvsPortal@RenderWorldNamespace@@YAPAVObject@DPVS@@PAVPortal@@@Z	source order in renderworld.cpp
@@ -252,12 +252,12 @@ va	symbol	evidence
 0x007EB3F0	?findEndBufferForCount@FullGeometrySkeletalAppearanceBatchRendererNamespace@@YAHHH@Z	source order in fullgeometryskeletalappearancebatchrenderer.cpp
 0x007EB460	?renderBuffers@FullGeometrySkeletalAppearanceBatchRendererNamespace@@YAX_NHH@Z	source order in fullgeometryskeletalappearancebatchrenderer.cpp
 0x008EFD30	?deleteAttachments@CuiPersistentMessageManagerNamespace@@YAXAAV?$vector@PAVAttachmentData@@V?$allocator@PAVAttachmentData@@@_STL@@@_STL@@@Z	source order in cuipersistentmessagemanager.cpp
-0x00AA7150	?createSubkey@RegistryKey@@QBEPAV1@PBDI@Z	source order in registrykey.cpp
+0x00AA7150	?createSubkey@RegistryKey@@QBEPAV1@PBDK@Z	source order in registrykey.cpp
 0x00AC9660	??0ObjControllerMessage@@QAE@AAVReadIterator@Archive@@@Z	source order in objectchannelmessages.cpp
 0x00ACA430	??0LoginClientId@@QAE@AAVReadIterator@Archive@@@Z	source order in clientloginmessages.cpp
-0x00ACA6E0	??0LoginClientToken@@QAE@QBEEIABV?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@@Z	source order in clientloginmessages.cpp
+0x00ACA6E0	??0LoginClientToken@@QAE@QBEEKABV?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@@Z	source order in clientloginmessages.cpp
 0x00ACA8F0	??0LoginClientToken@@QAE@AAVReadIterator@Archive@@@Z	source order in clientloginmessages.cpp
-0x00AD4FB0	??0SceneCreateObjectByCrc@@QAE@ABVNetworkId@@ABVTransform@@I_N@Z	source order in scenechannelmessages.cpp
+0x00AD4FB0	??0SceneCreateObjectByCrc@@QAE@ABVNetworkId@@ABVTransform@@K_N@Z	source order in scenechannelmessages.cpp
 0x00AD5490	??0SceneDestroyObject@@QAE@ABVNetworkId@@_N@Z	source order in scenechannelmessages.cpp
 0x00AD57C0	??0SceneEndBaselines@@QAE@ABVNetworkId@@@Z	source order in scenechannelmessages.cpp
 0x00AD58D0	??0SceneEndBaselines@@QAE@AAVReadIterator@Archive@@@Z	source order in scenechannelmessages.cpp
@@ -339,7 +339,7 @@ va	symbol	evidence
 0x011A36B0	??0_SchematicAttribute@SharedDraftSchematicObjectTemplate@@QAE@ABV?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@@Z	source order in shareddraftschematicobjecttemplate.cpp
 0x011A5640	??0SharedObjectTemplate@@QAE@ABV?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@@Z	source order in sharedobjecttemplate.cpp
 0x011A5870	??1SharedObjectTemplate@@UAE@XZ	source order in sharedobjecttemplate.cpp
-0x011F7A40	?getAttachmentsForShip@ShipComponentAttachmentManager@@SA_NIIPAPBV?$vector@U?$pair@IVPersistentCrcString@@@_STL@@V?$allocator@U?$pair@IVPersistentCrcString@@@_STL@@@2@@_STL@@@Z	source order in shipcomponentattachmentmanager.cpp
+0x011F7A40	?getAttachmentsForShip@ShipComponentAttachmentManager@@SA_NKKPAPBV?$vector@U?$pair@KVPersistentCrcString@@@_STL@@V?$allocator@U?$pair@KVPersistentCrcString@@@_STL@@@2@@_STL@@@Z	source order in shipcomponentattachmentmanager.cpp
 0x012290D0	??0_ConstStringCustomizationVariable@SharedTangibleObjectTemplate@@QAE@ABV?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@@Z	source order in sharedtangibleobjecttemplate.cpp
 0x01229560	??0_CustomizationVariableMapping@SharedTangibleObjectTemplate@@QAE@ABV?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@@Z	source order in sharedtangibleobjecttemplate.cpp
 0x012299F0	??0_PaletteColorCustomizationVariable@SharedTangibleObjectTemplate@@QAE@ABV?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@@Z	source order in sharedtangibleobjecttemplate.cpp
@@ -402,3 +402,822 @@ va	symbol	evidence
 0x01409790	?setItem@DynamicVariableList@@QAE_NABV?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@ABV?$vector@VVector@@V?$allocator@VVector@@@_STL@@@3@@Z	source order; stdvector<Vector>::fwd
 0x00AB77F0	??0PaletteArgb@@QAE@H@Z	argument compared with 0 / read as a vector; source order
 0x00AB7A00	??0PaletteArgb@@QAE@ABV?$vector@VPackedArgb@@V?$allocator@VPackedArgb@@@_STL@@@_STL@@@Z	argument compared with 0 / read as a vector; source order
+0x007682B0	?reverseProjectInViewportSpace@Camera@@QBE?BVVector@@HH@Z	integer overload next to the float overload
+0x009CA3D0	?recompute@CuiLoginManagerClusterPing@@ABEXXZ	body review
+0x00E422B0	?spawnStatMigration@SwgCuiHudWindowManager@@QAEXABVNetworkId@@@Z	source order between matched neighbours
+0x007AC130	?convertRgbToHsv@SwooshAppearanceTemplateNamespace@@YAXMMMAAM00@Z	body review
+0x007AC280	?getObjectColor@SwooshAppearanceTemplateNamespace@@YA_NABVObject@@AAVVectorArgb@@@Z	body review
+0x01123C00	?ClearSelection@UITextbox@@QAE_NXZ	source order and body review
+0x01191E80	??0LocalizedString@@QAE@XZ	source order and body review
+0x0080C950	?insertSet@OcclusionZoneSet@@QAEXABV1@@Z	source order and body review
+0x00618550	?leaveByHyperspace@RemoteShipController@@QAEXXZ	call site review
+0x0083F210	?fetchInitialAnimation@PhysicalTrackTemplate@TrackAnimationController@@QBEPAVSkeletalAnimation@@ABVTransformNameMap@@AAV2@@Z	registry row name
+0x0041EEE0	?getRangeData@JoystickDevice@DirectInputNamespace@@AAEXXZ	registry row name
+0x0040DA20	?playSound2d@@YA?AVSoundId@@PBVSoundTemplate@@QBVVector@@QBVCellProperty@@@Z	only unpaired function of this name in the same source file as registry row playSound2d
+0x0040DBF0	?playSound3d@@YA?AVSoundId@@PBVSoundTemplate@@ABVVector@@QBVCellProperty@@@Z	only unpaired function of this name in the same source file as registry row playSound3d
+0x0040DDB0	?attachSound@@YA?AVSoundId@@PBVSoundTemplate@@PBVObject@@PBD@Z	only unpaired function of this name in the same source file as registry row attachSound
+0x00410980	?isSample2d@@YA_NABVSampleId@@AAU?$_Rb_tree_iterator@U?$pair@$$CBVSampleId@@VSample2d@@@_STL@@U?$_Nonconst_traits@U?$pair@$$CBVSampleId@@VSample2d@@@_STL@@@2@@_STL@@@Z	only unpaired function of this name in the same source file as registry row isSample2d
+0x004109E0	?isSample3d@@YA_NABVSampleId@@AAU?$_Rb_tree_iterator@U?$pair@$$CBVSampleId@@VSample3d@@@_STL@@U?$_Nonconst_traits@U?$pair@$$CBVSampleId@@VSample3d@@@_STL@@@2@@_STL@@@Z	only unpaired function of this name in the same source file as registry row isSample3d
+0x00410A40	?isSampleStream@@YA_NABVSampleId@@AAU?$_Rb_tree_iterator@U?$pair@$$CBVSampleId@@VSampleStream@@@_STL@@U?$_Nonconst_traits@U?$pair@$$CBVSampleId@@VSampleStream@@@_STL@@@2@@_STL@@@Z	only unpaired function of this name in the same source file as registry row isSampleStream
+0x00410AA0	?enumerate3dProviders@@YAXXZ	only unpaired function of this name in the same source file as registry row enumerate3dProviders
+0x00411920	?open3dProvider@@YA_NABV?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@@Z	only unpaired function of this name in the same source file as registry row open3dProvider
+0x00411BC0	?fileOpenCallBack@@YGIPBDPAI@Z	only unpaired function of this name in the same source file as registry row fileOpenCallBack
+0x00411D50	?fileCloseCallBack@@YGXI@Z	only unpaired function of this name in the same source file as registry row fileCloseCallBack
+0x00411DE0	?fileSeekCallBack@@YGHIHI@Z	only unpaired function of this name in the same source file as registry row fileSeekCallBack
+0x00411EC0	?fileReadCallBack@@YGIIPAXI@Z	only unpaired function of this name in the same source file as registry row fileReadCallBack
+0x00412600	?getSampleTime@@YAXPBDPAEHAAM2@Z	only unpaired function of this name in the same source file as registry row getSampleTime
+0x004128E0	?getNextSampleId@@YAHXZ	only unpaired function of this name in the same source file as registry row getNextSampleId
+0x00412920	?getNextSoundId@@YAHXZ	only unpaired function of this name in the same source file as registry row getNextSoundId
+0x00412B30	?endOfSample2dCallBack@@YGXPAU_SAMPLE@@@Z	only unpaired function of this name in the same source file as registry row endOfSample2dCallBack
+0x00412B80	?endOfSample3dCallBack@@YGXPAU_H3DPOBJECT@@@Z	only unpaired function of this name in the same source file as registry row endOfSample3dCallBack
+0x00412BD0	?endOfSampleStreamCallBack@@YGXPAU_STREAM@@@Z	only unpaired function of this name in the same source file as registry row endOfSampleStreamCallBack
+0x0041E2C0	??0Device@DirectInputNamespace@@IAE@ABU_GUID@@H@Z	only unpaired function of this name in the same source file as registry row Device::Device
+0x0041E590	?setCooperativeLevel@KeyboardDevice@DirectInputNamespace@@AAEXXZ	only unpaired function of this name in the same source file as registry row KeyboardDevice::setCooperativeLevel
+0x0041E5E0	?loadTranslationTable@KeyboardDevice@DirectInputNamespace@@QAEXXZ	only unpaired function of this name in the same source file as registry row KeyboardDevice::loadTranslationTable
+0x0041EA00	?setScreenShotFunction@KeyboardDevice@DirectInputNamespace@@QAEXP6A_NXZ@Z	only unpaired function of this name in the same source file as registry row KeyboardDevice::setScreenShotFunction
+0x0041EA10	?setToggleWindowedModeFunction@KeyboardDevice@DirectInputNamespace@@QAEXP6AXXZ@Z	only unpaired function of this name in the same source file as registry row KeyboardDevice::setToggleWindowedModeFunction
+0x0041EA20	?setRequestDebugMenuFunction@KeyboardDevice@DirectInputNamespace@@QAEXP6AXXZ@Z	only unpaired function of this name in the same source file as registry row KeyboardDevice::setRequestDebugMenuFunction
+0x0041EB10	?setFullscreenWindowsKeyEnabled@KeyboardDevice@DirectInputNamespace@@QAEX_N@Z	only unpaired function of this name in the same source file as registry row KeyboardDevice::setFullscreenWindowsKeyEnabled
+0x0041EB50	?setWindowedWindowsKeyEnabled@KeyboardDevice@DirectInputNamespace@@QAEX_N@Z	only unpaired function of this name in the same source file as registry row KeyboardDevice::setWindowedWindowsKeyEnabled
+0x0041EE10	?setMouseScale@MouseDevice@DirectInputNamespace@@QAEXM_NM0M0@Z	only unpaired function of this name in the same source file as registry row MouseDevice::setMouseScale
+0x0041F9C0	?setJoystickTranslationDeadZone@JoystickDevice@DirectInputNamespace@@QAEXMMM@Z	only unpaired function of this name in the same source file as registry row JoystickDevice::setJoystickTranslationDeadZone
+0x0041FAD0	?setJoystickTranslationSaturation@JoystickDevice@DirectInputNamespace@@QAEXMMM@Z	only unpaired function of this name in the same source file as registry row JoystickDevice::setJoystickTranslationSaturation
+0x0041FC60	?setJoystickRotationDeadZone@JoystickDevice@DirectInputNamespace@@QAEXMMM@Z	only unpaired function of this name in the same source file as registry row JoystickDevice::setJoystickRotationDeadZone
+0x0041FD70	?setJoystickRotationSaturation@JoystickDevice@DirectInputNamespace@@QAEXMMM@Z	only unpaired function of this name in the same source file as registry row JoystickDevice::setJoystickRotationSaturation
+0x0041FEC0	?setJoystickSliderDeadZone@JoystickDevice@DirectInputNamespace@@QAEXHM@Z	only unpaired function of this name in the same source file as registry row JoystickDevice::setJoystickSliderDeadZone
+0x0041FF50	?setJoystickSliderSaturation@JoystickDevice@DirectInputNamespace@@QAEXHM@Z	only unpaired function of this name in the same source file as registry row JoystickDevice::setJoystickSliderSaturation
+0x00420510	??0InternalForceFeedbackEffect@DirectInputNamespace@@QAE@PAUIDirectInputEffect@@@Z	only unpaired function of this name in the same source file as registry row InternalForceFeedbackEffect::InternalForceFeedbackEffect
+0x0048A5C0	?nextStringParm@@YA?AV?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@ABV?$basic_string@_SV?$char_traits@_S@_STL@@V?$allocator@_S@2@@2@AAI@Z	only unpaired function of this name in the same source file as registry row nextStringParm
+0x0048A6F0	?nextIntParm@@YAHABV?$basic_string@_SV?$char_traits@_S@_STL@@V?$allocator@_S@2@@_STL@@AAI@Z	only unpaired function of this name in the same source file as registry row nextIntParm
+0x004CB3D0	?simulateHeaders@?A0x8e13b459@@YAXHAAV?$vector@UItemDataHeader@Auction@@V?$allocator@UItemDataHeader@Auction@@@_STL@@@_STL@@_N1H@Z	only unpaired function of this name in the same source file as registry row simulateHeaders
+0x00507150	?renderLight@@YAXQAVObject@@@Z	only unpaired function of this name in the same source file as registry row renderLight
+0x00536610	?remove@ShipObjectNamespace@@YAXXZ	only unpaired function of this name in the same source file as registry row ShipObject::remove
+0x00588060	??0Data@ShipTargetAppearanceManagerNamespace@@QAE@XZ	only unpaired function of this name in the same source file as registry row Data::Data
+0x005882D0	??1Data@ShipTargetAppearanceManagerNamespace@@QAE@XZ	only unpaired function of this name in the same source file as registry row Data::~Data
+0x00596A30	??0ProjectileData@ProjectileManagerNamespace@@QAE@XZ	only unpaired function of this name in the same source file as registry row ProjectileData::ProjectileData
+0x00596C60	??1ProjectileData@ProjectileManagerNamespace@@QAE@XZ	only unpaired function of this name in the same source file as registry row ProjectileData::~ProjectileData
+0x00596E30	?preload@ProjectileData@ProjectileManagerNamespace@@QAEXXZ	only unpaired function of this name in the same source file as registry row ProjectileData::preload
+0x00597220	?createMissHitData@ProjectileData@ProjectileManagerNamespace@@QBE?BUMissHitData@ShipProjectile@@XZ	only unpaired function of this name in the same source file as registry row ProjectileData::createMissHitData
+0x0059D920	?compareNodesForCreate@@YA_NQBVNode@WorldSnapshotReaderWriter@@0@Z	only unpaired function of this name in the same source file as registry row compareNodesForCreate
+0x0059D950	?compareNodesForDelete@@YA_NQBVNode@WorldSnapshotReaderWriter@@0@Z	only unpaired function of this name in the same source file as registry row compareNodesForDelete
+0x005E10F0	?reset@?A0x07746276@@YAXXZ	only unpaired function of this name in the same source file as registry row reset
+0x005F11E0	?receiveMessage@Listener@?A0xb11f5446@@UAEXABVEmitter@MessageDispatch@@ABVMessageBase@4@@Z	only unpaired function of this name in the same source file as registry row Listener::receiveMessage
+0x006A8010	?receiveMessage@Listener@?A0xd27596a6@@UAEXABVEmitter@MessageDispatch@@ABVMessageBase@4@@Z	only unpaired function of this name in the same source file as registry row Listener::receiveMessage
+0x008ABDA0	?receiveMessage@Listener@?A0x1cbe1d11@@UAEXABVEmitter@MessageDispatch@@ABVMessageBase@4@@Z	only unpaired function of this name in the same source file as registry row Listener::receiveMessage
+0x008D8DB0	?receiveMessage@Listener@?A0x04ccb6d8@@UAEXABVEmitter@MessageDispatch@@ABVMessageBase@4@@Z	only unpaired function of this name in the same source file as registry row Listener::receiveMessage
+0x00900550	?receiveMessage@Listener@?A0xba72e1e9@@UAEXABVEmitter@MessageDispatch@@ABVMessageBase@4@@Z	only unpaired function of this name in the same source file as registry row Listener::receiveMessage
+0x00989810	?receiveMessage@Listener@?A0x32a81e1c@@UAEXABVEmitter@MessageDispatch@@ABVMessageBase@4@@Z	only unpaired function of this name in the same source file as registry row Listener::receiveMessage
+0x0099D290	?receiveMessage@Listener@?A0x7aef1c9d@@UAEXABVEmitter@MessageDispatch@@ABVMessageBase@4@@Z	only unpaired function of this name in the same source file as registry row Listener::receiveMessage
+0x00A6E9C0	?receiveMessage@Listener@?A0xc599f06f@@UAEXABVEmitter@MessageDispatch@@ABVMessageBase@4@@Z	only unpaired function of this name in the same source file as registry row Listener::receiveMessage
+0x00602750	?remove@TrackingProjectileNamespace@@YAXXZ	only unpaired function of this name in the same source file as registry row TrackingProjectile::remove
+0x00609110	??0LightObject@ClientDataFileNamespace@@QAE@XZ	only unpaired function of this name in the same source file as registry row ClientDataFileNamespace::LightObject
+0x00612880	?debugReport@?A0x402b6243@@YAXXZ	only unpaired function of this name in the same source file as registry row debugReport
+0x00614AB0	?remove@ShipObjectDestructionNamespace@@YAXXZ	only unpaired function of this name in the same source file as registry row ShipObjectDestruction::remove
+0x00617A70	?remove@PlayerShipTurretControllerNamespace@@YAXXZ	only unpaired function of this name in the same source file as registry row PlayerShipTurretController::remove
+0x0063ED30	?TestObjectAndChildrenForChair@@YAXVVector@@AAVObject@@AAPAVTangibleObject@@AAM@Z	only unpaired function of this name in the same source file as registry row TestObjectAndChildrenForChair
+0x00A02940	??1TypeInfo@?A0x76fbcf42@@QAE@XZ	only unpaired function of this name in the same source file as registry row TypeInfo::~TypeInfo
+0x006D5EC0	?shouldBeInvisibleInFirstPerson@?A0x96c4f6ca@@YA_NQBVCreatureObject@@@Z	only unpaired function of this name in the same source file as registry row shouldBeInvisibleInFirstPerson
+0x006DBA20	?angleClamp2Pi@?A0x6780aa21@@YAMM@Z	only unpaired function of this name in the same source file as registry row angleClamp2Pi
+0x013CA7C0	?angleClamp2Pi@?A0x36cfe152@@YAMM@Z	only unpaired function of this name in the same source file as registry row angleClamp2Pi
+0x006E0B20	?findData@?A0xf14f6205@@YAPAUData@1@ABV?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@@Z	only unpaired function of this name in the same source file as registry row findData
+0x006E0EF0	?install@?A0xf14f6205@@YAXXZ	only unpaired function of this name in the same source file as registry row install
+0x011B1EB0	?install@?A0xdb44cd2e@@YAXXZ	only unpaired function of this name in the same source file as registry row install
+0x0124BF10	?install@?A0xf27cd266@@YAXXZ	only unpaired function of this name in the same source file as registry row install
+0x012DE1B0	?install@?A0x8fc16ea2@@YAXXZ	only unpaired function of this name in the same source file as registry row install
+0x012DE4B0	?install@?A0x170b564c@@YAXXZ	only unpaired function of this name in the same source file as registry row install
+0x012DE830	?install@?A0x9b10bc49@@YAXXZ	only unpaired function of this name in the same source file as registry row install
+0x012DF260	?install@?A0x7bed578c@@YAXXZ	only unpaired function of this name in the same source file as registry row install
+0x006E1880	?onResetConfirmClosed@?A0xf14f6205@@YAXABVCuiMessageBox@@@Z	only unpaired function of this name in the same source file as registry row onResetConfirmClosed
+0x006E20F0	?toPath@PlayerId@?A0xf14f6205@@QBE?AV?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@XZ	only unpaired function of this name in the same source file as registry row PlayerId::toPath
+0x00754C70	?remove@GraphicsNamespace@@YAXXZ	only unpaired function of this name in the same source file as registry row Graphics::remove
+0x0075A530	?TextureFetch@@YAXPBVTexture@@@Z	only unpaired function of this name in the same source file as registry row TextureFetch
+0x0075A540	?TextureRelease@@YAXPBVTexture@@@Z	only unpaired function of this name in the same source file as registry row TextureRelease
+0x00766320	?getObjectDebugInformation@@YA?BV?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@ABVObject@@@Z	only unpaired function of this name in the same source file as registry row getObjectDebugInformation
+0x00791F80	?remove@InteriorEnvironmentBlockManagerNamespace@@YAXXZ	only unpaired function of this name in the same source file as registry row InteriorEnvironmentBlockManager::remove
+0x00793C10	?getNumberOfVertices@ShadowBlobShaderPrimitive@ShadowBlobManagerNamespace@@QBEHXZ	only unpaired function of this name in the same source file as registry row ShadowBlobShaderPrimitive::getNumberOfVertices
+0x00793C30	?addVertex@ShadowBlobShaderPrimitive@ShadowBlobManagerNamespace@@QAEXABVVector@@MM@Z	only unpaired function of this name in the same source file as registry row ShadowBlobShaderPrimitive::addVertex
+0x00798270	?remove@BeamAppearanceTemplateNamespace@@YAXXZ	only unpaired function of this name in the same source file as registry row BeamAppearanceTemplate::remove
+0x008197A0	??1KeyframeEvaluator@?A0x2887c9eb@@QAE@XZ	only unpaired function of this name in the same source file as registry row KeyframeEvaluator::~KeyframeEvaluator
+0x008197B0	?evaluate@KeyframeEvaluator@?A0x2887c9eb@@QBEMM@Z	only unpaired function of this name in the same source file as registry row KeyframeEvaluator::evaluate
+0x00819990	?evaluateCurrentTime@KeyframeRotationOperation@?A0x2887c9eb@@UBEXMAAVQuaternion@@@Z	only unpaired function of this name in the same source file as registry row KeyframeRotationOperation::evaluateCurrentTime
+0x00819DA0	?CreateTranslationOperation_SSS@@YAPAVVectorOperation@KeyframeSkeletalAnimation@@PBX0@Z	only unpaired function of this name in the same source file as registry row CreateTranslationOperation_SSS
+0x00822900	?CreateTranslationOperation_SSS@@YAPAVVectorOperation@CompressedKeyframeAnimation@@PBX0@Z	only unpaired function of this name in the same source file as registry row CreateTranslationOperation_SSS
+0x00819DD0	?CreateTranslationOperation_KSS@@YAPAVVectorOperation@KeyframeSkeletalAnimation@@PBX0@Z	only unpaired function of this name in the same source file as registry row CreateTranslationOperation_KSS
+0x00822930	?CreateTranslationOperation_KSS@@YAPAVVectorOperation@CompressedKeyframeAnimation@@PBX0@Z	only unpaired function of this name in the same source file as registry row CreateTranslationOperation_KSS
+0x00819E00	?CreateTranslationOperation_SKS@@YAPAVVectorOperation@KeyframeSkeletalAnimation@@PBX0@Z	only unpaired function of this name in the same source file as registry row CreateTranslationOperation_SKS
+0x00822960	?CreateTranslationOperation_SKS@@YAPAVVectorOperation@CompressedKeyframeAnimation@@PBX0@Z	only unpaired function of this name in the same source file as registry row CreateTranslationOperation_SKS
+0x00819E30	?CreateTranslationOperation_KKS@@YAPAVVectorOperation@KeyframeSkeletalAnimation@@PBX0@Z	only unpaired function of this name in the same source file as registry row CreateTranslationOperation_KKS
+0x00822990	?CreateTranslationOperation_KKS@@YAPAVVectorOperation@CompressedKeyframeAnimation@@PBX0@Z	only unpaired function of this name in the same source file as registry row CreateTranslationOperation_KKS
+0x00819E60	?CreateTranslationOperation_SSK@@YAPAVVectorOperation@KeyframeSkeletalAnimation@@PBX0@Z	only unpaired function of this name in the same source file as registry row CreateTranslationOperation_SSK
+0x008229C0	?CreateTranslationOperation_SSK@@YAPAVVectorOperation@CompressedKeyframeAnimation@@PBX0@Z	only unpaired function of this name in the same source file as registry row CreateTranslationOperation_SSK
+0x00819E90	?CreateTranslationOperation_KSK@@YAPAVVectorOperation@KeyframeSkeletalAnimation@@PBX0@Z	only unpaired function of this name in the same source file as registry row CreateTranslationOperation_KSK
+0x008229F0	?CreateTranslationOperation_KSK@@YAPAVVectorOperation@CompressedKeyframeAnimation@@PBX0@Z	only unpaired function of this name in the same source file as registry row CreateTranslationOperation_KSK
+0x00819EC0	?CreateTranslationOperation_SKK@@YAPAVVectorOperation@KeyframeSkeletalAnimation@@PBX0@Z	only unpaired function of this name in the same source file as registry row CreateTranslationOperation_SKK
+0x00822A20	?CreateTranslationOperation_SKK@@YAPAVVectorOperation@CompressedKeyframeAnimation@@PBX0@Z	only unpaired function of this name in the same source file as registry row CreateTranslationOperation_SKK
+0x00819EF0	?CreateTranslationOperation_KKK@@YAPAVVectorOperation@KeyframeSkeletalAnimation@@PBX0@Z	only unpaired function of this name in the same source file as registry row CreateTranslationOperation_KKK
+0x00822A50	?CreateTranslationOperation_KKK@@YAPAVVectorOperation@CompressedKeyframeAnimation@@PBX0@Z	only unpaired function of this name in the same source file as registry row CreateTranslationOperation_KKK
+0x00837C30	?getTextureCoordinates@MeshConstructionHelper@@QBEXPBUPerShaderData@1@ABUVertexData@1@HAAM222@Z	only unpaired function of this name in the same source file as registry row getTextureCoordinates
+0x00837DA0	?getTriListTriangle@MeshConstructionHelper@@QBEXPBUPerShaderData@1@ABUTriListHeader@1@HAAH22@Z	only unpaired function of this name in the same source file as registry row getTriListTriangle
+0x00837FD0	?addAffectedShaderTemplate@MeshConstructionHelper@@QAEXPAUPerTextureRendererData@1@KPAUPerShaderData@1@@Z	only unpaired function of this name in the same source file as registry row addAffectedShaderTemplate
+0x008381D0	?getPerTextureRendererData@MeshConstructionHelper@@QBEPBUPerTextureRendererData@1@H@Z	only unpaired function of this name in the same source file as registry row getPerTextureRendererData
+0x0083D770	??1TrackTemplate@TrackAnimationController@@UAE@XZ	only unpaired function of this name in the same source file as registry row TrackTemplate::~TrackTemplate
+0x0083D890	?alterSingleCycle@AddAnimation@TrackAnimationController@@UAE_NMAAPAVSkeletalAnimation@@AAM@Z	only unpaired function of this name in the same source file as registry row AddAnimation::alterSingleCycle
+0x0083D950	?evaluateTransformComponents@AddAnimation@TrackAnimationController@@UAEXHAAVQuaternion@@AAVVector@@@Z	only unpaired function of this name in the same source file as registry row AddAnimation::evaluateTransformComponents
+0x0083DAE0	?getTransformPriority@AddAnimation@TrackAnimationController@@UBEHH@Z	only unpaired function of this name in the same source file as registry row AddAnimation::getTransformPriority
+0x0083DB40	?getLocomotionPriority@AddAnimation@TrackAnimationController@@UBEHXZ	only unpaired function of this name in the same source file as registry row AddAnimation::getLocomotionPriority
+0x0083DB90	?getScaledLocomotion@AddAnimation@TrackAnimationController@@UBEXAAVQuaternion@@AAVVector@@@Z	only unpaired function of this name in the same source file as registry row AddAnimation::getScaledLocomotion
+0x0083DCD0	?getCycleScaledLocomotionDistance@AddAnimation@TrackAnimationController@@UBEMXZ	only unpaired function of this name in the same source file as registry row AddAnimation::getCycleScaledLocomotionDistance
+0x0083DD80	?getMessageCount@AddAnimation@TrackAnimationController@@UBEHXZ	only unpaired function of this name in the same source file as registry row AddAnimation::getMessageCount
+0x0083DDB0	?getMessageName@AddAnimation@TrackAnimationController@@UBEABVCrcLowerString@@H@Z	only unpaired function of this name in the same source file as registry row AddAnimation::getMessageName
+0x0083DE90	??1AddAnimation@TrackAnimationController@@EAE@XZ	only unpaired function of this name in the same source file as registry row AddAnimation::~AddAnimation
+0x0083F0F0	??1PhysicalTrackTemplate@TrackAnimationController@@UAE@XZ	only unpaired function of this name in the same source file as registry row PhysicalTrackTemplate::~PhysicalTrackTemplate
+0x00840C30	?remove@Cache@ClientProceduralTerrainAppearance@@SAXXZ	only unpaired function of this name in the same source file as registry row Cache::remove
+0x00840C40	?createColorMap@Cache@ClientProceduralTerrainAppearance@@SAPAV?$Array2d@VPackedRgb@@@@HH@Z	only unpaired function of this name in the same source file as registry row Cache::createColorMap
+0x00840C70	?destroyColorMap@Cache@ClientProceduralTerrainAppearance@@SAXPAV?$Array2d@VPackedRgb@@@@@Z	only unpaired function of this name in the same source file as registry row Cache::destroyColorMap
+0x00840D80	?createShaderMap@Cache@ClientProceduralTerrainAppearance@@SAPAV?$Array2d@UInfo@ShaderGroup@@@@HH@Z	only unpaired function of this name in the same source file as registry row Cache::createShaderMap
+0x00840DB0	?destroyShaderMap@Cache@ClientProceduralTerrainAppearance@@SAXPAV?$Array2d@UInfo@ShaderGroup@@@@@Z	only unpaired function of this name in the same source file as registry row Cache::destroyShaderMap
+0x00840EC0	?createFloraMap@Cache@ClientProceduralTerrainAppearance@@SAPAV?$Array2d@UInfo@FloraGroup@@@@HH@Z	only unpaired function of this name in the same source file as registry row Cache::createFloraMap
+0x00840EF0	?destroyFloraMap@Cache@ClientProceduralTerrainAppearance@@SAXPAV?$Array2d@UInfo@FloraGroup@@@@@Z	only unpaired function of this name in the same source file as registry row Cache::destroyFloraMap
+0x00841000	?createRadialMap@Cache@ClientProceduralTerrainAppearance@@SAPAV?$Array2d@UInfo@RadialGroup@@@@HH@Z	only unpaired function of this name in the same source file as registry row Cache::createRadialMap
+0x00841030	?destroyRadialMap@Cache@ClientProceduralTerrainAppearance@@SAXPAV?$Array2d@UInfo@RadialGroup@@@@@Z	only unpaired function of this name in the same source file as registry row Cache::destroyRadialMap
+0x00841140	?createEnvironmentMap@Cache@ClientProceduralTerrainAppearance@@SAPAV?$Array2d@UInfo@EnvironmentGroup@@@@HH@Z	only unpaired function of this name in the same source file as registry row Cache::createEnvironmentMap
+0x00841170	?destroyEnvironmentMap@Cache@ClientProceduralTerrainAppearance@@SAXPAV?$Array2d@UInfo@EnvironmentGroup@@@@@Z	only unpaired function of this name in the same source file as registry row Cache::destroyEnvironmentMap
+0x00841280	?createNormalMap@Cache@ClientProceduralTerrainAppearance@@SAPAV?$Array2d@VVector@@@@HH@Z	only unpaired function of this name in the same source file as registry row Cache::createNormalMap
+0x008412B0	?destroyNormalMap@Cache@ClientProceduralTerrainAppearance@@SAXPAV?$Array2d@VVector@@@@@Z	only unpaired function of this name in the same source file as registry row Cache::destroyNormalMap
+0x00841510	?lock@Cache@ClientProceduralTerrainAppearance@@SAXXZ	only unpaired function of this name in the same source file as registry row Cache::lock
+0x00841530	?unlock@Cache@ClientProceduralTerrainAppearance@@SAXXZ	only unpaired function of this name in the same source file as registry row Cache::unlock
+0x00841550	?garbageCollect@Cache@ClientProceduralTerrainAppearance@@SAXXZ	only unpaired function of this name in the same source file as registry row Cache::garbageCollect
+0x008567E0	?_plane_cull@@YA_NVPlane@@QBVVector@@H@Z	only unpaired function of this name in the same source file as registry row _plane_cull
+0x00863B30	?retriangulate@@YAXAAV?$vector@VVector@@V?$allocator@VVector@@@_STL@@@_STL@@AAV?$vector@HV?$allocator@H@_STL@@@2@M@Z	only unpaired function of this name in the same source file as registry row retriangulate
+0x00864930	?findOrAdd@@YAHAAV?$vector@VVector@@V?$allocator@VVector@@@_STL@@@_STL@@ABVVector@@@Z	only unpaired function of this name in the same source file as registry row findOrAdd
+0x0086B480	?drawScene@BlueprintTextureRendererCamera@?A0x662af6a3@@MBEXXZ	only unpaired function of this name in the same source file as registry row BlueprintTextureRendererCamera::drawScene
+0x0086B530	?execute@ClearFrameBufferRenderCommand@?A0x662af6a3@@UBEXABVBlueprintTextureRendererTemplate@@ABV?$vector@HV?$allocator@H@_STL@@@_STL@@AAV?$vector@PAVShader@@V?$allocator@PAVShader@@@_STL@@@5@@Z	only unpaired function of this name in the same source file as registry row ClearFrameBufferRenderCommand::execute
+0x0086B660	??1ShaderRenderSetCommand@?A0x662af6a3@@UAE@XZ	only unpaired function of this name in the same source file as registry row ShaderRenderSetCommand::~ShaderRenderSetCommand
+0x0086B720	?execute@ShaderRenderSetCommand@?A0x662af6a3@@UBEXABVBlueprintTextureRendererTemplate@@ABV?$vector@HV?$allocator@H@_STL@@@_STL@@AAV?$vector@PAVShader@@V?$allocator@PAVShader@@@_STL@@@5@@Z	only unpaired function of this name in the same source file as registry row ShaderRenderSetCommand::execute
+0x0086B7B0	?load_0001@ShaderRenderSetCommand@?A0x662af6a3@@QAEXPAVIff@@@Z	only unpaired function of this name in the same source file as registry row ShaderRenderSetCommand::load_0001
+0x0086BA50	?execute@TriListIndexedRenderCommand@?A0x662af6a3@@UBEXABVBlueprintTextureRendererTemplate@@ABV?$vector@HV?$allocator@H@_STL@@@_STL@@AAV?$vector@PAVShader@@V?$allocator@PAVShader@@@_STL@@@5@@Z	only unpaired function of this name in the same source file as registry row TriListIndexedRenderCommand::execute
+0x0086BBA0	?execute@TriFanRenderCommand@?A0x662af6a3@@UBEXABVBlueprintTextureRendererTemplate@@ABV?$vector@HV?$allocator@H@_STL@@@_STL@@AAV?$vector@PAVShader@@V?$allocator@PAVShader@@@_STL@@@5@@Z	only unpaired function of this name in the same source file as registry row TriFanRenderCommand::execute
+0x0086C380	?getCamera@ParallelProjectionCameraSetup@?A0x662af6a3@@UBEPBVCamera@@ABVTexture@@ABV?$vector@HV?$allocator@H@_STL@@@_STL@@H@Z	only unpaired function of this name in the same source file as registry row ParallelProjectionCameraSetup::getCamera
+0x0086C910	?load_0001@TrueAlwaysCondition@?A0x662af6a3@@QBEXPAVIff@@@Z	only unpaired function of this name in the same source file as registry row TrueAlwaysCondition::load_0001
+0x0086C9E0	?evaluate@FalseAlwaysCondition@?A0x662af6a3@@UBE_NABV?$vector@HV?$allocator@H@_STL@@@_STL@@@Z	only unpaired function of this name in the same source file as registry row FalseAlwaysCondition::evaluate
+0x0086CAE0	??1OrCondition@?A0x662af6a3@@UAE@XZ	only unpaired function of this name in the same source file as registry row OrCondition::~OrCondition
+0x0086CAF0	?load_0001@OrCondition@?A0x662af6a3@@QAEXPAVIff@@AAVBlueprintTextureRendererTemplate@@@Z	only unpaired function of this name in the same source file as registry row OrCondition::load_0001
+0x0086CD10	?evaluate@OrCondition@?A0x662af6a3@@UBE_NABV?$vector@HV?$allocator@H@_STL@@@_STL@@@Z	only unpaired function of this name in the same source file as registry row OrCondition::evaluate
+0x0086CDA0	??1AndCondition@?A0x662af6a3@@UAE@XZ	only unpaired function of this name in the same source file as registry row AndCondition::~AndCondition
+0x0086CE50	?load_0001@AndCondition@?A0x662af6a3@@QAEXPAVIff@@AAVBlueprintTextureRendererTemplate@@@Z	only unpaired function of this name in the same source file as registry row AndCondition::load_0001
+0x0086D070	?evaluate@AndCondition@?A0x662af6a3@@UBE_NABV?$vector@HV?$allocator@H@_STL@@@_STL@@@Z	only unpaired function of this name in the same source file as registry row AndCondition::evaluate
+0x0086D0B0	?create_0001@Condition@?A0x662af6a3@@SAPAV12@PAVIff@@AAVBlueprintTextureRendererTemplate@@@Z	only unpaired function of this name in the same source file as registry row Condition::create_0001
+0x0086D310	?execute@NoOperation@?A0x662af6a3@@UBEXABVBlueprintTextureRendererTemplate@@ABV?$vector@HV?$allocator@H@_STL@@@_STL@@AAV?$vector@PAVShader@@V?$allocator@PAVShader@@@_STL@@@5@@Z	only unpaired function of this name in the same source file as registry row NoOperation::execute
+0x0086D370	??1SetShaderConstantTextureOperation@?A0x662af6a3@@UAE@XZ	only unpaired function of this name in the same source file as registry row SetShaderConstantTextureOperation::~SetShaderConstantTextureOperation
+0x0086D3F0	?execute@SetShaderConstantTextureOperation@?A0x662af6a3@@UBEXABVBlueprintTextureRendererTemplate@@ABV?$vector@HV?$allocator@H@_STL@@@_STL@@AAV?$vector@PAVShader@@V?$allocator@PAVShader@@@_STL@@@5@@Z	only unpaired function of this name in the same source file as registry row SetShaderConstantTextureOperation::execute
+0x0086D480	??1SetShaderTexture1dOperation@?A0x662af6a3@@UAE@XZ	only unpaired function of this name in the same source file as registry row SetShaderTexture1dOperation::~SetShaderTexture1dOperation
+0x0086D5E0	?execute@SetShaderTexture1dOperation@?A0x662af6a3@@UBEXABVBlueprintTextureRendererTemplate@@ABV?$vector@HV?$allocator@H@_STL@@@_STL@@AAV?$vector@PAVShader@@V?$allocator@PAVShader@@@_STL@@@5@@Z	only unpaired function of this name in the same source file as registry row SetShaderTexture1dOperation::execute
+0x0086D6A0	??1SetShaderTexture2dOperation@?A0x662af6a3@@UAE@XZ	only unpaired function of this name in the same source file as registry row SetShaderTexture2dOperation::~SetShaderTexture2dOperation
+0x0086D6B0	?load_0001@SetShaderTexture2dOperation@?A0x662af6a3@@QAEXPAVIff@@AAVBlueprintTextureRendererTemplate@@@Z	only unpaired function of this name in the same source file as registry row SetShaderTexture2dOperation::load_0001
+0x0086D8B0	?execute@SetShaderTexture2dOperation@?A0x662af6a3@@UBEXABVBlueprintTextureRendererTemplate@@ABV?$vector@HV?$allocator@H@_STL@@@_STL@@AAV?$vector@PAVShader@@V?$allocator@PAVShader@@@_STL@@@5@@Z	only unpaired function of this name in the same source file as registry row SetShaderTexture2dOperation::execute
+0x0086D980	??1SetShaderTextureFactorOperation@?A0x662af6a3@@UAE@XZ	only unpaired function of this name in the same source file as registry row SetShaderTextureFactorOperation::~SetShaderTextureFactorOperation
+0x0086DAC0	?execute@SetShaderTextureFactorOperation@?A0x662af6a3@@UBEXABVBlueprintTextureRendererTemplate@@ABV?$vector@HV?$allocator@H@_STL@@@_STL@@AAV?$vector@PAVShader@@V?$allocator@PAVShader@@@_STL@@@5@@Z	only unpaired function of this name in the same source file as registry row SetShaderTextureFactorOperation::execute
+0x0086DB40	??1SetShaderTextureFactorAlphaOperation@?A0x662af6a3@@UAE@XZ	only unpaired function of this name in the same source file as registry row SetShaderTextureFactorAlphaOperation::~SetShaderTextureFactorAlphaOperation
+0x0086DB50	?load_0001@SetShaderTextureFactorAlphaOperation@?A0x662af6a3@@QAEXPAVIff@@AAVBlueprintTextureRendererTemplate@@@Z	only unpaired function of this name in the same source file as registry row SetShaderTextureFactorAlphaOperation::load_0001
+0x0086DCE0	?execute@SetShaderTextureFactorAlphaOperation@?A0x662af6a3@@UBEXABVBlueprintTextureRendererTemplate@@ABV?$vector@HV?$allocator@H@_STL@@@_STL@@AAV?$vector@PAVShader@@V?$allocator@PAVShader@@@_STL@@@5@@Z	only unpaired function of this name in the same source file as registry row SetShaderTextureFactorAlphaOperation::execute
+0x0086DD70	??1SetShaderTextureFactorFromPaletteOperation@?A0x662af6a3@@UAE@XZ	only unpaired function of this name in the same source file as registry row SetShaderTextureFactorFromPaletteOperation::~SetShaderTextureFactorFromPaletteOperation
+0x0086DDE0	?load_0001@SetShaderTextureFactorFromPaletteOperation@?A0x662af6a3@@QAEXPAVIff@@AAVBlueprintTextureRendererTemplate@@@Z	only unpaired function of this name in the same source file as registry row SetShaderTextureFactorFromPaletteOperation::load_0001
+0x0086DF70	?execute@SetShaderTextureFactorFromPaletteOperation@?A0x662af6a3@@UBEXABVBlueprintTextureRendererTemplate@@ABV?$vector@HV?$allocator@H@_STL@@@_STL@@AAV?$vector@PAVShader@@V?$allocator@PAVShader@@@_STL@@@5@@Z	only unpaired function of this name in the same source file as registry row SetShaderTextureFactorFromPaletteOperation::execute
+0x0086DFC0	?create_0001@PrepareOperation@?A0x662af6a3@@SAPAV12@PAVIff@@AAVBlueprintTextureRendererTemplate@@@Z	only unpaired function of this name in the same source file as registry row PrepareOperation::create_0001
+0x00880090	?receiveMessage@NetworkStatusManager@?A0xe4b28f41@@UAEXABVEmitter@MessageDispatch@@ABVMessageBase@4@@Z	only unpaired function of this name in the same source file as registry row NetworkStatusManager::receiveMessage
+0x008D8C30	?onMessageBoxConfirmDelete@?A0x04ccb6d8@@YAXABVCuiMessageBox@@@Z	only unpaired function of this name in the same source file as registry row onMessageBoxConfirmDelete
+0x00900380	?sendReplyRetell@?A0xba72e1e9@@YA_NABVCuiInstantMessageManagerElement@@ABV?$basic_string@_SV?$char_traits@_S@_STL@@V?$allocator@_S@2@@_STL@@AAV34@@Z	only unpaired function of this name in the same source file as registry row sendReplyRetell
+0x00905140	?performActionForObject@ActionListener@?A0x7a93d002@@UAE_NABVUIBaseObject@@@Z	only unpaired function of this name in the same source file as registry row ActionListener::performActionForObject
+0x00905160	?constructTooltipForObject@ActionListener@?A0x7a93d002@@UAE_NABVUIBaseObject@@AAV?$basic_string@_SV?$char_traits@_S@_STL@@V?$allocator@_S@2@@_STL@@@Z	only unpaired function of this name in the same source file as registry row ActionListener::constructTooltipForObject
+0x00929550	?onMessageBoxVendorStartWaiting@?A0x90d0d65b@@YAXABVCuiMessageBox@@@Z	only unpaired function of this name in the same source file as registry row onMessageBoxVendorStartWaiting
+0x00929590	?onMessageBoxAuctionStartWaiting@?A0x90d0d65b@@YAXABVCuiMessageBox@@@Z	only unpaired function of this name in the same source file as registry row onMessageBoxAuctionStartWaiting
+0x00929840	?onCreateAuctionResponse@MyCallback@?A0x90d0d65b@@QAEXABU?$pair@VNetworkId@@U?$pair@HV?$basic_string@_SV?$char_traits@_S@_STL@@V?$allocator@_S@2@@_STL@@@_STL@@@_STL@@@Z	only unpaired function of this name in the same source file as registry row MyCallback::onCreateAuctionResponse
+0x00929860	?onItemRetrieved@MyCallback@?A0x90d0d65b@@QAEXABU?$pair@VNetworkId@@U?$pair@HV?$basic_string@_SV?$char_traits@_S@_STL@@V?$allocator@_S@2@@_STL@@@_STL@@@_STL@@@Z	only unpaired function of this name in the same source file as registry row MyCallback::onItemRetrieved
+0x00929880	?onAcceptBid@MyCallback@?A0x90d0d65b@@QAEXABU?$pair@VNetworkId@@U?$pair@HV?$basic_string@_SV?$char_traits@_S@_STL@@V?$allocator@_S@2@@_STL@@@_STL@@@_STL@@@Z	only unpaired function of this name in the same source file as registry row MyCallback::onAcceptBid
+0x009298A0	?onWithdraw@MyCallback@?A0x90d0d65b@@QAEXABU?$pair@VNetworkId@@U?$pair@HV?$basic_string@_SV?$char_traits@_S@_STL@@V?$allocator@_S@2@@_STL@@@_STL@@@_STL@@@Z	only unpaired function of this name in the same source file as registry row MyCallback::onWithdraw
+0x009298C0	?onVendorOwnerResponse@MyCallback@?A0x90d0d65b@@QAEXABU?$pair@VNetworkId@@U?$pair@U?$pair@HH@_STL@@V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@2@@_STL@@@_STL@@@Z	only unpaired function of this name in the same source file as registry row MyCallback::onVendorOwnerResponse
+0x0092A070	?onMessageBoxClosed@MyCallback@?A0x90d0d65b@@QAEXABVCuiMessageBox@@@Z	only unpaired function of this name in the same source file as registry row MyCallback::onMessageBoxClosed
+0x0093EE90	?fixFilename@?A0x1b642fb1@@YAXAAV?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@@Z	only unpaired function of this name in the same source file as registry row fixFilename
+0x0093F1F0	?onPlayerSetup@MyCallback@?A0x1b642fb1@@QAEXABVCreatureObject@@@Z	only unpaired function of this name in the same source file as registry row MyCallback::onPlayerSetup
+0x0093F200	?onContainerContentsChanged@MyCallback@?A0x1b642fb1@@QAEXABU?$pair@PAVClientObject@@PAV1@@_STL@@@Z	only unpaired function of this name in the same source file as registry row MyCallback::onContainerContentsChanged
+0x00952AB0	?renderBubble@?A0x0066cf4f@@YAXAAVUICanvas@@AAVUITextStyle@@ABUElement@BubbleStack@CuiChatBubbleManager@@ABUUIPoint@@_NAAUUIRect@@@Z	only unpaired function of this name in the same source file as registry row renderBubble
+0x00969470	??0CanBeManipulatedManager@CuiRadialMenuManagerNamespace@@QAE@XZ	only unpaired function of this name in the same source file as registry row CanBeManipulatedManager::CanBeManipulatedManager
+0x00969480	??1CanBeManipulatedManager@CuiRadialMenuManagerNamespace@@QAE@XZ	only unpaired function of this name in the same source file as registry row CanBeManipulatedManager::~CanBeManipulatedManager
+0x009694F0	?canBeManipulated@CanBeManipulatedManager@CuiRadialMenuManagerNamespace@@QBE_NPBVObject@@@Z	only unpaired function of this name in the same source file as registry row CanBeManipulatedManager::canBeManipulated
+0x00969530	?registerCanBeManipulated@CanBeManipulatedManager@CuiRadialMenuManagerNamespace@@QAEXP6A_NPBVObject@@@Z@Z	only unpaired function of this name in the same source file as registry row CanBeManipulatedManager::registerCanBeManipulated
+0x0096A130	?setupCombatMenu@?A0xd791da99@@YAXAAVCuiMenuInfoHelper@@ABVTangibleObject@@@Z	only unpaired function of this name in the same source file as registry row setupCombatMenu
+0x00989A40	?onManfSchemReady@MyCallback@?A0x32a81e1c@@QAEXABVManufactureSchematicObject@@@Z	only unpaired function of this name in the same source file as registry row MyCallback::onManfSchemReady
+0x0098BD90	?cancelRequest@Listener@?A0x32a81e1c@@QAEXABQAVCuiMessageBox@@@Z	only unpaired function of this name in the same source file as registry row Listener::cancelRequest
+0x0099D470	?receiveResourcePoolData@MyCallback@?A0x7aef1c9d@@QAEXABVMessageQueueHarvesterResourceData@@@Z	only unpaired function of this name in the same source file as registry row MyCallback::receiveResourcePoolData
+0x009A0E70	?CohenSutherlandClip@?A0xfa96ecba@@YA_NAAM000ABUUIRect@@@Z	only unpaired function of this name in the same source file as registry row CohenSutherlandClip
+0x009B51F0	?handleProc@@YAHPAUHWND__@@IIJ@Z	only unpaired function of this name in the same source file as registry row handleProc
+0x009B5540	?InitializeImm@@YAXXZ	only unpaired function of this name in the same source file as registry row InitializeImm
+0x009B58F0	?SetupImeApi@@YAXXZ	only unpaired function of this name in the same source file as registry row SetupImeApi
+0x009B5B10	?GetImeId@@YAKI@Z	only unpaired function of this name in the same source file as registry row GetImeId
+0x009B5DB0	?ResetCompositionString@@YAXXZ	only unpaired function of this name in the same source file as registry row ResetCompositionString
+0x009B5FF0	?HandleIMEComposition@@YAXJ@Z	only unpaired function of this name in the same source file as registry row HandleIMEComposition
+0x009B6310	?HandleChangeCandidateList@@YAXXZ	only unpaired function of this name in the same source file as registry row HandleChangeCandidateList
+0x009B6640	?IoWinIMEFunction@@YA_NH@Z	only unpaired function of this name in the same source file as registry row IoWinIMEFunction
+0x009E9EB0	?getInputValueString@InputNameCollection@?A0xb8aa81b9@@QBE_NABUBindInfo@InputMap@@AAV?$basic_string@_SV?$char_traits@_S@_STL@@V?$allocator@_S@2@@_STL@@@Z	only unpaired function of this name in the same source file as registry row InputNameCollection::getInputValueString
+0x009EA5F0	?loadInputNames_0000@InputNameCollection@?A0xb8aa81b9@@QAEXAAVIff@@@Z	only unpaired function of this name in the same source file as registry row InputNameCollection::loadInputNames_0000
+0x009F72B0	?countOccurances@?A0xe9d7b09e@@YAIABV?$basic_string@_SV?$char_traits@_S@_STL@@V?$allocator@_S@2@@_STL@@_S@Z	only unpaired function of this name in the same source file as registry row countOccurances
+0x009FF390	?findEmoticonInfo@?A0xa3a1222e@@YA?BKABV?$basic_string@_SV?$char_traits@_S@_STL@@V?$allocator@_S@2@@_STL@@@Z	only unpaired function of this name in the same source file as registry row findEmoticonInfo
+0x00A000F0	?computeTimeout@?A0x6fbb5fa5@@YAMI@Z	only unpaired function of this name in the same source file as registry row computeTimeout
+0x00A00540	?makeLabels@?A0xcdc71e34@@YAXABUObjectMenuRequestData@@AAV?$basic_string@_SV?$char_traits@_S@_STL@@V?$allocator@_S@2@@_STL@@1HH@Z	only unpaired function of this name in the same source file as registry row makeLabels
+0x00A02A00	??4TypeInfo@?A0x76fbcf42@@QAEAAU01@ABU01@@Z	only unpaired function of this name in the same source file as registry row TypeInfo::operator=
+0x00A08D10	?findTypeInfo@MenuInfoTypes@Cui@@YAPBUTypeInfo@?A0x76fbcf42@@W4Type@12@H@Z	only unpaired function of this name in the same source file as registry row Cui::MenuInfoTypes::findTypeInfo
+0x00A0A010	?isAlphabeticOnly@?A0x87352bd3@@YA_NABV?$basic_string@_SV?$char_traits@_S@_STL@@V?$allocator@_S@2@@_STL@@@Z	only unpaired function of this name in the same source file as registry row isAlphabeticOnly
+0x00A49B50	?getFilename@PlayerId@?A0xc90319f3@@QBE_NAAV?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@@Z	only unpaired function of this name in the same source file as registry row PlayerId::getFilename
+0x00A49E30	?load_0000@InventoryState@?A0xc90319f3@@QAE_NAAVIff@@ABVPlayerId@2@@Z	only unpaired function of this name in the same source file as registry row InventoryState::load_0000
+0x00A4A370	?save@InventoryState@?A0xc90319f3@@QAEXABVPlayerId@2@@Z	only unpaired function of this name in the same source file as registry row InventoryState::save
+0x00A68B50	?setAvatarInList@?A0xbbb440f9@@YA_NABVCuiChatAvatarId@@_NAAV?$vector@VCuiChatAvatarId@@V?$allocator@VCuiChatAvatarId@@@_STL@@@_STL@@@Z	only unpaired function of this name in the same source file as registry row setAvatarInList
+0x00A68CD0	?findAvatarInList@?A0xbbb440f9@@YA_NABVCuiChatAvatarId@@AAV2@ABV?$vector@VCuiChatAvatarId@@V?$allocator@VCuiChatAvatarId@@@_STL@@@_STL@@@Z	only unpaired function of this name in the same source file as registry row findAvatarInList
+0x00A89470	?sortByNameLess@@YA_NABUFlag@DebugFlags@@0@Z	only unpaired function of this name in the same source file as registry row sortByNameLess
+0x00A89510	?sortByReportPriorityLess@@YA_NABUFlag@DebugFlags@@0@Z	only unpaired function of this name in the same source file as registry row sortByReportPriorityLess
+0x00A89CB0	?loadSymbolsForDllCallback@DebugHelpNamespace@@YGHPADKKPAX@Z	only unpaired function of this name in the same source file as registry row DebugHelpNamespace::loadSymbolsForDllCallback
+0x00A8D850	??0VisibleExpandableEntry@ProfilerNamespace@@QAE@PBD@Z	only unpaired function of this name in the same source file as registry row VisibleExpandableEntry::VisibleExpandableEntry
+0x00A8D870	??1VisibleExpandableEntry@ProfilerNamespace@@QAE@XZ	only unpaired function of this name in the same source file as registry row VisibleExpandableEntry::~VisibleExpandableEntry
+0x00A8D940	?markAllChildrenInvisible@VisibleExpandableEntry@ProfilerNamespace@@QAEXXZ	only unpaired function of this name in the same source file as registry row VisibleExpandableEntry::markAllChildrenInvisible
+0x00A8D960	?findOrAddExpandableChild@VisibleExpandableEntry@ProfilerNamespace@@QAEPAV12@PBD@Z	only unpaired function of this name in the same source file as registry row VisibleExpandableEntry::findOrAddExpandableChild
+0x00A8DA90	?pruneInvisibleChildren@VisibleExpandableEntry@ProfilerNamespace@@QAE_NXZ	only unpaired function of this name in the same source file as registry row VisibleExpandableEntry::pruneInvisibleChildren
+0x00AA1DA0	?InternalFatal@@YAXPBDPAD@Z	only unpaired function of this name in the same source file as registry row InternalFatal
+0x00AA1E70	?formatMessage@@YAXPADHHPBD10@Z	only unpaired function of this name in the same source file as registry row formatMessage
+0x00AAF900	??RCommandComparator@?A0xfac35809@@QBE_NPBVCommand@InputMap@@0@Z	only unpaired function of this name in the same source file as registry row CommandComparator::operator()
+0x00AB0AC0	?load_buttons@?A0xb8916da2@@YAXABVInputMap@@AAVIff@@AAKAAPAUButton@Shifts@2@@Z	only unpaired function of this name in the same source file as registry row load_buttons
+0x00AB8FC0	?xf_matrix_3x4@@YAXPAMPBM1@Z	only unpaired function of this name in the same source file as registry row xf_matrix_3x4
+0x00AB9280	?sse_xf_matrix_3x4@@YAXPAMPBM1@Z	only unpaired function of this name in the same source file as registry row sse_xf_matrix_3x4
+0x00AB9EE0	?validate@@YA_N_NABVVector@@1@Z	only unpaired function of this name in the same source file as registry row validate
+0x00AC1700	??0SystemAllocation@MemoryManagerNamespace@@QAE@H@Z	only unpaired function of this name in the same source file as registry row SystemAllocation::SystemAllocation
+0x00AC1770	??1SystemAllocation@MemoryManagerNamespace@@QAE@XZ	only unpaired function of this name in the same source file as registry row SystemAllocation::~SystemAllocation
+0x00AC1780	?getSize@SystemAllocation@MemoryManagerNamespace@@QAEHXZ	only unpaired function of this name in the same source file as registry row SystemAllocation::getSize
+0x00AC1790	?getNext@SystemAllocation@MemoryManagerNamespace@@QAEPAV12@XZ	only unpaired function of this name in the same source file as registry row SystemAllocation::getNext
+0x00AC17A0	?setNext@SystemAllocation@MemoryManagerNamespace@@QAEXPAV12@@Z	only unpaired function of this name in the same source file as registry row SystemAllocation::setNext
+0x00AC17B0	?getFirstMemoryBlock@SystemAllocation@MemoryManagerNamespace@@QAEPAVBlock@2@XZ	only unpaired function of this name in the same source file as registry row SystemAllocation::getFirstMemoryBlock
+0x00AC17C0	?getLastMemoryBlock@SystemAllocation@MemoryManagerNamespace@@QAEPAVBlock@2@XZ	only unpaired function of this name in the same source file as registry row SystemAllocation::getLastMemoryBlock
+0x00B8A4F0	?computeColor@@YA?BVPackedRgb@@ABV1@0W4TerrainGeneratorOperation@@M@Z	only unpaired function of this name in the same source file as registry row computeColor
+0x00B8ACA0	?getPixel@@YA?BVPackedRgb@@PBVImage@@HH@Z	only unpaired function of this name in the same source file as registry row getPixel
+0x00B91BF0	?getDelimStr@@YA?AV?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@ABV12@DD@Z	only unpaired function of this name in the same source file as registry row getDelimStr
+0x00B9DD60	?installMemoryBlockManager@Node@LocationManagerNamespace@@CAXXZ	only unpaired function of this name in the same source file as registry row Node::installMemoryBlockManager
+0x00B9DDD0	?removeMemoryBlockManager@Node@LocationManagerNamespace@@CAXXZ	only unpaired function of this name in the same source file as registry row Node::removeMemoryBlockManager
+0x00B9DE20	??3Node@LocationManagerNamespace@@SAXPAX@Z	only unpaired function of this name in the same source file as registry row Node::operator delete
+0x00B9DE40	?install@Node@LocationManagerNamespace@@SAXXZ	only unpaired function of this name in the same source file as registry row Node::install
+0x00B9DE50	?remove@Node@LocationManagerNamespace@@SAXXZ	only unpaired function of this name in the same source file as registry row Node::remove
+0x00B9DE60	??0Node@LocationManagerNamespace@@QAE@ABVNetworkId@@@Z	only unpaired function of this name in the same source file as registry row Node::Node
+0x00B9DE90	??1Node@LocationManagerNamespace@@QAE@XZ	only unpaired function of this name in the same source file as registry row Node::~Node
+0x00B9DEA0	?getSphere@Node@LocationManagerNamespace@@QBE?BVSphere@@XZ	only unpaired function of this name in the same source file as registry row Node::getSphere
+0x00B9DF00	?setSphere@Node@LocationManagerNamespace@@QAEXHHH@Z	only unpaired function of this name in the same source file as registry row Node::setSphere
+0x00B9DF20	?getSpatialSubdivisionHandle@Node@LocationManagerNamespace@@QAEPAVSpatialSubdivisionHandle@@XZ	only unpaired function of this name in the same source file as registry row Node::getSpatialSubdivisionHandle
+0x00B9DF30	?setSpatialSubdivisionHandle@Node@LocationManagerNamespace@@QAEXPAVSpatialSubdivisionHandle@@@Z	only unpaired function of this name in the same source file as registry row Node::setSpatialSubdivisionHandle
+0x00C79A70	?markServerRecommended@?A0x05494203@@YAXAAVUIData@@_N@Z	only unpaired function of this name in the same source file as registry row markServerRecommended
+0x00CC8770	?setupDataSourceObject@?A0x741f59ad@@YAXAAVUIDataSourceBase@@ABVCuiChatRoomDataNode@@ABV?$basic_string@_SV?$char_traits@_S@_STL@@V?$allocator@_S@2@@_STL@@@Z	only unpaired function of this name in the same source file as registry row setupDataSourceObject
+0x00CC8A40	?populateDataSource@?A0x741f59ad@@YAXAAVUIDataSourceContainer@@ABVCuiChatRoomDataNode@@ABV?$basic_string@_SV?$char_traits@_S@_STL@@V?$allocator@_S@2@@_STL@@@Z	only unpaired function of this name in the same source file as registry row populateDataSource
+0x00CEBFE0	?performCallback@InputSchemeCallbackReceiver@SwgCuiControlsMenu@@UAEXXZ	only unpaired function of this name in the same source file as registry row SwgCuiControlsMenu::performCallback
+0x00D67EF0	?constructIncludedBody@?A0x8ce14543@@YAXABV?$basic_string@_SV?$char_traits@_S@_STL@@V?$allocator@_S@2@@_STL@@AAV23@@Z	only unpaired function of this name in the same source file as registry row constructIncludedBody
+0x00D6DA00	?onAttach@MyCallback@?A0xfe2d983a@@QAEXABVClientObject@@@Z	only unpaired function of this name in the same source file as registry row MyCallback::onAttach
+0x00E8D560	??0ColumnData@ColumnInfo@?A0xd92f624f@@QAE@XZ	only unpaired function of this name in the same source file as registry row ColumnInfo::ColumnData::ColumnData
+0x010CAE90	??0ColumnData@ColumnInfo@?A0x5ff4897d@@QAE@XZ	only unpaired function of this name in the same source file as registry row ColumnInfo::ColumnData::ColumnData
+0x010CAF80	?install@ColumnInfo@?A0x5ff4897d@@YAXXZ	only unpaired function of this name in the same source file as registry row ColumnInfo::install
+0x010DDB80	?install@ColumnInfo@?A0x5fba4a78@@YAXXZ	only unpaired function of this name in the same source file as registry row ColumnInfo::install
+0x00E8D830	?findColumnId@ColumnInfo@?A0xd92f624f@@YA?AW4Id@12@W4Type@TableModel@SwgCuiMissionBrowser@@H@Z	only unpaired function of this name in the same source file as registry row ColumnInfo::findColumnId
+0x010CB1D0	?findColumnId@ColumnInfo@?A0x5ff4897d@@YA?AW4Id@12@HH@Z	only unpaired function of this name in the same source file as registry row ColumnInfo::findColumnId
+0x010DE150	?findColumnId@ColumnInfo@?A0x5fba4a78@@YA?AW4Id@12@W4Type@SwgCuiAuctionPaneTypes@@H@Z	only unpaired function of this name in the same source file as registry row ColumnInfo::findColumnId
+0x00F02430	?loadRadarMinMaxRangeList@?A0x44eed7a4@@YAXXZ	only unpaired function of this name in the same source file as registry row loadRadarMinMaxRangeList
+0x00F026F0	?updateRadarMinMaxRange@?A0x44eed7a4@@YAXXZ	only unpaired function of this name in the same source file as registry row updateRadarMinMaxRange
+0x00FE5620	?getIdsFromPopup@?A0x536ffcc0@@YA?AV?$vector@VNetworkId@@V?$allocator@VNetworkId@@@_STL@@@_STL@@AAVUIPopupMenu@@@Z	only unpaired function of this name in the same source file as registry row getIdsFromPopup
+0x01041800	?getChannelIdFromList@?A0x9eea893f@@YA_NAAVUIList@@AAUChannelId@SwgCuiChatWindow@@@Z	only unpaired function of this name in the same source file as registry row getChannelIdFromList
+0x010A9460	?getAccuracyForPosture@?A0xa29c84da@@YAMABVCreatureObject@@PBM_N2@Z	only unpaired function of this name in the same source file as registry row getAccuracyForPosture
+0x010A9560	?computeAccuracy@?A0xa29c84da@@YA_NABVCreatureObject@@ABVTangibleObject@@MAAM@Z	only unpaired function of this name in the same source file as registry row computeAccuracy
+0x010BD450	?updateSubTypeTreeLabels@?A0xb2df1fa7@@YAXAAVUIDataSourceContainer@@H@Z	only unpaired function of this name in the same source file as registry row updateSubTypeTreeLabels
+0x010BDB50	?updateTypeTreeLabels@?A0xb2df1fa7@@YAXAAVUIDataSourceContainer@@_N@Z	only unpaired function of this name in the same source file as registry row updateTypeTreeLabels
+0x010DE310	?findPositionOnSamePlanet@?A0x5fba4a78@@YA_NABV?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@AAH1@Z	only unpaired function of this name in the same source file as registry row findPositionOnSamePlanet
+0x01190210	?getValidString@?A0xc04bf9dd@@YAABV?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@XZ	only unpaired function of this name in the same source file as registry row getValidString
+0x011AA6C0	?customizationDataModifiedCallback@?A0x8bdac9a8@@YAXABVCustomizationData@@PBX@Z	only unpaired function of this name in the same source file as registry row customizationDataModifiedCallback
+0x0125BB60	?transformBoxPoints@?A0xea9953bc@@YA_NABVBoxExtent@@ABVTransform@@PAVVector@@ABV4@@Z	only unpaired function of this name in the same source file as registry row transformBoxPoints
+0x012AA570	?ensureProperSkillName@?A0x2064e768@@YA_NABV?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@@Z	only unpaired function of this name in the same source file as registry row ensureProperSkillName
+0x012BC470	?networkThreadFunc@@YAXXZ	only unpaired function of this name in the same source file as registry row networkThreadFunc
+0x012C9960	?growIncoming@@YAXH@Z	only unpaired function of this name in the same source file as registry row growIncoming
+0x012C9BE0	?growOutgoing@@YAXH@Z	only unpaired function of this name in the same source file as registry row growOutgoing
+0x013BCE80	?updateFromSlider@?A0x9cdef14d@@YAMABVUISliderbar@@AAVUITextbox@@W4Type@CuiVehicleProto@@@Z	only unpaired function of this name in the same source file as registry row updateFromSlider
+0x013BD050	?setProperty@?A0x9cdef14d@@YAXAAVCreatureObject@@AAVVehicleHoverDynamics@@W4Type@CuiVehicleProto@@M@Z	only unpaired function of this name in the same source file as registry row setProperty
+0x013BD080	?getMotorAndVehicle@?A0x9cdef14d@@YA_NABVNetworkId@@AAPAVCreatureObject@@AAPAVObject@@@Z	only unpaired function of this name in the same source file as registry row getMotorAndVehicle
+0x0041B780	?alter@SoundObject3d@@QAEXXZ	only function of this class and name in the library, registry row SoundObject3d::alter
+0x006B4EF0	??0TypeToAttrib@?A0x7f065f58@@QAE@XZ	only function of this class and name in the library, registry row TypeToAttrib::TypeToAttrib
+0x006B4F80	??1TypeToAttrib@?A0x7f065f58@@QAE@XZ	only function of this class and name in the library, registry row TypeToAttrib::~TypeToAttrib
+0x00940790	??1CharacterListInfo@?A0x1b642fb1@@QAE@XZ	only function of this class and name in the library, registry row CharacterListInfo::~CharacterListInfo
+0x00A4A0A0	??1InventoryState@?A0xc90319f3@@QAE@XZ	only function of this class and name in the library, registry row InventoryState::~InventoryState
+0x00A4BA10	??0InventoryState@?A0xc90319f3@@QAE@ABV01@@Z	only function of this class and name in the library, registry row InventoryState::InventoryState
+0x00A90270	??0Node@CallStackCollectorNamespace@@QAE@PBD@Z	only function of this class and name in the library, registry row CallStackCollectorNamespace::Node::Node
+0x00A90480	?getName@Node@CallStackCollectorNamespace@@QBEPAVCrcString@@XZ	only function of this class and name in the library, registry row CallStackCollectorNamespace::Node::getName
+0x00A90490	?addCallStack@Node@CallStackCollectorNamespace@@QAEXPAK@Z	only function of this class and name in the library, registry row CallStackCollectorNamespace::Node::addCallStack
+0x00A90AB0	?remove@CallStackCollectorNamespace@@YAXXZ	only function of this class and name in the library, registry row CallStackCollectorNamespace::remove
+0x00A90AD0	?clear@CallStackCollectorNamespace@@YAXXZ	only function of this class and name in the library, registry row CallStackCollectorNamespace::clear
+0x00A90B70	?debugReport@CallStackCollectorNamespace@@YAXXZ	only function of this class and name in the library, registry row CallStackCollectorNamespace::debugReport
+0x011AC920	??1CdLookupData@?A0x8bdac9a8@@QAE@XZ	only function of this class and name in the library, registry row CdLookupData::~CdLookupData
+0x0124C170	??1RadialMenuInfo@?A0xf27cd266@@QAE@XZ	only function of this class and name in the library, registry row RadialMenuInfo::~RadialMenuInfo
+0x00900F00	??1MessageInfo@?A0xba72e1e9@@QAE@XZ	only function of this class and name in the library, registry row MessageInfo::~MessageInfo
+0x012A2A30	?getHeightAt@FloorTri@@QBEMMM@Z	body review
+0x012697C0	?getFloorTri@FloorLocator@@QBEABVFloorTri@@XZ	body review
+0x012A2A50	?getOnDiskSize_0001@FloorTri@@SAHXZ	body review
+0x01264220	?objectWarped@Footprint@@QAEXXZ	source order between matched neighbours
+0x00E66370	?onRetrieveRequested@SwgCuiAuctionListBase@@QAEXABVNetworkId@@@Z	source order between matched neighbours
+0x00E66380	?onItemRetrieved@SwgCuiAuctionListBase@@QAEXABU?$pair@VNetworkId@@U?$pair@HV?$basic_string@_SV?$char_traits@_S@_STL@@V?$allocator@_S@2@@_STL@@@_STL@@@_STL@@@Z	source order between matched neighbours
+0x00E66390	?onWithdrawRequested@SwgCuiAuctionListBase@@QAEXABVNetworkId@@@Z	source order between matched neighbours
+0x00E663A0	?onWithdrawn@SwgCuiAuctionListBase@@QAEXABU?$pair@VNetworkId@@U?$pair@HV?$basic_string@_SV?$char_traits@_S@_STL@@V?$allocator@_S@2@@_STL@@@_STL@@@_STL@@@Z	source order between matched neighbours
+0x008413C0	?createPassableMap@Cache@ClientProceduralTerrainAppearance@@SAPAV?$Array2d@_N@@HH@Z	call from ClientChunk::create
+0x008413F0	?destroyPassableMap@Cache@ClientProceduralTerrainAppearance@@SAXPAV?$Array2d@_N@@@Z	call from the ClientChunk destructor
+0x012B3E40	?flushAndConfirmAll@NetworkHandler@@SAXXZ	body review
+0x00B2BDB0	?getAccessAllowed@CellProperty@@QBE_NXZ	body review
+0x00EE00D0	?onMemberShipsChanged@SwgCuiSpaceGroup@@QAEXABVGroupObject@@@Z	source order between matched neighbours
+0x00EE00E0	?onMemberShipAdded@SwgCuiSpaceGroup@@QAEXABU?$pair@PAVGroupObject@@PBVGroupShipFormationMember@@@_STL@@@Z	source order between matched neighbours
+0x00EE00F0	?onMemberShipRemoved@SwgCuiSpaceGroup@@QAEXABU?$pair@PAVGroupObject@@PBVGroupShipFormationMember@@@_STL@@@Z	source order between matched neighbours
+0x010A9C20	?getRotation@SwgCuiReticle@@QBEMXZ	body review
+0x012C0920	?OnConnectComplete@UdpConnectionHandler@@UAEXPAVUdpConnection@@@Z	source order between matched neighbours, same body
+0x012C0930	?OnTerminated@UdpConnectionHandler@@UAEXPAVUdpConnection@@@Z	source order between matched neighbours, same body
+0x012C0950	?OnPacketCorrupt@UdpConnectionHandler@@UAEXPAVUdpConnection@@PBEHW4UdpCorruptionReason@@@Z	source order between matched neighbours, same body
+0x012C0960	?OnConnectRequest@UdpManagerHandler@@UAEXPAVUdpConnection@@@Z	source order between matched neighbours, same body
+0x012C1380	?GetErrorCondition@UdpManager@@QBE?AW4ErrorCondition@1@XZ	source order between matched neighbours, same body
+0x012C4A20	?FlagPortUnreachable@UdpConnection@@IAEXXZ	source order between matched neighbours, same body
+0x012C84F0	?AddRef@LogicalPacket@@UBEXXZ	source order between matched neighbours, same body
+0x012C8520	?GetRefCount@LogicalPacket@@UBEHXZ	source order between matched neighbours, same body
+0x012C8530	?IsInternalPacket@LogicalPacket@@UBE_NXZ	source order between matched neighbours, same body
+0x012C8630	?GetDataPtr@SimpleLogicalPacket@@UAEPAXXZ	source order between matched neighbours, same body
+0x012C8640	?GetDataPtr@SimpleLogicalPacket@@UBEPBXXZ	source order between matched neighbours, same body
+0x012C8650	?GetDataLen@SimpleLogicalPacket@@UBEHXZ	source order between matched neighbours, same body
+0x012C8810	?GetDataPtr@GroupLogicalPacket@@UAEPAXXZ	source order between matched neighbours, same body
+0x012C8820	?GetDataPtr@GroupLogicalPacket@@UBEPBXXZ	source order between matched neighbours, same body
+0x012C8830	?GetDataLen@GroupLogicalPacket@@UBEHXZ	source order between matched neighbours, same body
+0x012C8840	?SetDataLen@GroupLogicalPacket@@UAEXH@Z	source order between matched neighbours, same body
+0x012C8850	?IsInternalPacket@GroupLogicalPacket@@UBE_NXZ	source order between matched neighbours, same body
+0x012C89B0	?GetDataPtr@PooledLogicalPacket@@UAEPAXXZ	source order between matched neighbours, same body
+0x012C89C0	?GetDataPtr@PooledLogicalPacket@@UBEPBXXZ	source order between matched neighbours, same body
+0x012C89D0	?GetDataLen@PooledLogicalPacket@@UBEHXZ	source order between matched neighbours, same body
+0x012C8B90	?GetDataPtr@WrappedLogicalPacket@@UAEPAXXZ	source order between matched neighbours, same body
+0x012C8BA0	?GetDataPtr@WrappedLogicalPacket@@UBEPBXXZ	source order between matched neighbours, same body
+0x012C8BB0	?GetDataLen@WrappedLogicalPacket@@UBEHXZ	source order between matched neighbours, same body
+0x012C8BC0	?SetDataLen@WrappedLogicalPacket@@UAEXH@Z	source order between matched neighbours, same body
+0x007DFD70	??2LogicalAnimationTableTemplate@@SAPAXIPAX@Z	source order between matched neighbours, same body
+0x007DFEF0	??2AnimationEntry@LogicalAnimationTableTemplate@@SAPAXIPAX@Z	source order between matched neighbours, same body
+0x007C7590	??2SkeletalAppearance2@@SAPAXIPAX@Z	source order between matched neighbours, same body
+0x00466570	??2StringVariableFiller@ClientCombatPlaybackManager@@SAPAXIPAX@Z	source order between matched neighbours, same body
+0x00466B10	??2IntVariableFiller@ClientCombatPlaybackManager@@SAPAXIPAX@Z	source order between matched neighbours, same body
+0x00466E10	??1ScriptSelector@ClientCombatPlaybackManager@@UAE@XZ	source order between matched neighbours, same body
+0x0118A640	??1OnDirtyCallbackBase@Archive@@UAE@XZ	source order between matched neighbours, same body
+0x007FC040	??2PerShaderData@SkeletalMeshGeneratorTemplate@@SAPAXIPAX@Z	source order between matched neighbours, same body
+0x007707C0	?getVertexBufferSortKey@LocalShaderPrimitiveTemplate@ShaderPrimitiveSetTemplate@@QBEHXZ	source order between matched neighbours, same body
+0x00846BB0	?getFogDensity@GroundEnvironment@@QBEMXZ	source order between matched neighbours, same body
+0x00846BE0	?getTime@GroundEnvironment@@QBEMXZ	source order between matched neighbours, same body
+0x00846CE0	?getPaused@GroundEnvironment@@QBE_NXZ	source order between matched neighbours, same body
+0x00613220	?getInteriorLayout@ClientBuildingObjectTemplate@@QBEPBVInteriorLayoutReaderWriter@@XZ	source order between matched neighbours, same body
+0x0084A460	?setRenderRunTimeRules@ClientProceduralTerrainAppearance@@SAX_N@Z	source order between matched neighbours, same body
+0x0084A470	?getRenderRunTimeRules@ClientProceduralTerrainAppearance@@SA_NXZ	source order between matched neighbours, same body
+0x0084A480	?setRenderOverlappingRunTimeRules@ClientProceduralTerrainAppearance@@SAX_N@Z	source order between matched neighbours, same body
+0x0084A490	?getRenderOverlappingRunTimeRules@ClientProceduralTerrainAppearance@@SA_NXZ	source order between matched neighbours, same body
+0x00611910	?getInteriorLayout@ClientShipObjectTemplate@@QBEPBVInteriorLayoutReaderWriter@@XZ	source order between matched neighbours, same body
+0x007991C0	?getRadarShape@ComponentAppearanceTemplate@@QBEPBVIndexedTriangleList@@XZ	source order between matched neighbours, same body
+0x008255D0	?getMessageCount@CompressedKeyframeAnimationTemplate@@QBEHXZ	source order between matched neighbours, same body
+0x00AD7A00	?getProjectileIndex@CreateProjectileMessage@@QBEHXZ	source order between matched neighbours, same body
+0x00AD7A10	?getTargetedComponent@CreateProjectileMessage@@QBEHXZ	source order between matched neighbours, same body
+0x007998B0	?getRadarShape@DetailAppearanceTemplate@@QBEPBVIndexedTriangleList@@XZ	source order between matched neighbours, same body
+0x007998C0	?getTestShape@DetailAppearanceTemplate@@QBEPBVIndexedTriangleList@@XZ	source order between matched neighbours, same body
+0x007998D0	?getWriteShape@DetailAppearanceTemplate@@QBEPBVIndexedTriangleList@@XZ	source order between matched neighbours, same body
+0x0041EB00	?getFullscreenWindowsKeyEnabled@KeyboardDevice@DirectInputNamespace@@QBE_NXZ	source order between matched neighbours, same body
+0x0041EB40	?getWindowedWindowsKeyEnabled@KeyboardDevice@DirectInputNamespace@@QBE_NXZ	source order between matched neighbours, same body
+0x007E56A0	??2Skeleton@@SAPAXIPAX@Z	source order between matched neighbours, same body
+0x0081C770	?getMessageCount@KeyframeSkeletalAnimationTemplate@@QBEHXZ	source order between matched neighbours, same body
+0x0085E310	?getThreshold@LevelOfDetail@ClientProceduralTerrainAppearance@@SAMXZ	source order between matched neighbours, same body
+0x0085E340	?getForceHighThreshold@LevelOfDetail@ClientProceduralTerrainAppearance@@SAMXZ	source order between matched neighbours, same body
+0x007951F0	??2RibbonTrailAppearance@@SAPAXIPAX@Z	source order between matched neighbours, same body
+0x0078D8C0	?setShowExtrudedEdges@ShadowVolume@@SAX_N@Z	source order between matched neighbours, same body
+0x0078D8D0	?getShowExtrudedEdges@ShadowVolume@@SA_NXZ	source order between matched neighbours, same body
+0x00817940	??2MaskedPriorityAnimationFactory@ProxySkeletalAnimationTemplate@@SAPAXIPAX@Z	source order between matched neighbours, same body
+0x00817A30	??2UniformPriorityAnimationFactory@ProxySkeletalAnimationTemplate@@SAPAXIPAX@Z	source order between matched neighbours, same body
+0x00796C40	?getSphere@MeshAppearanceTemplate@@QBEABVSphere@@XZ	source order between matched neighbours, same body
+0x00B60C30	?getNumberOfChunks@TerrainQuadTree@@QBEHXZ	source order between matched neighbours, same body
+0x01235EF0	??1OutOfBandBase@@UAE@XZ	source order between matched neighbours, same body
+0x01235F00	?getPosition@OutOfBandBase@@QBE?BHXZ	source order between matched neighbours, same body
+0x012E3DA0	??2PathSearchNode@@SAPAXIPAX@Z	source order between matched neighbours, same body
+0x00865950	??2PlaneArray@Primitive@ShaderSet@ClientProceduralTerrainAppearance@@SAPAXIPAX@Z	source order between matched neighbours, same body
+0x00865A50	??2ShaderSet@ClientProceduralTerrainAppearance@@SAPAXIPAX@Z	source order between matched neighbours, same body
+0x00866D60	??2Primitive@ShaderSet@ClientProceduralTerrainAppearance@@SAPAXIPAX@Z	source order between matched neighbours, same body
+0x00AD4FA0	?getHyperspace@SceneCreateObjectByName@@QBE_NXZ	source order between matched neighbours, same body
+0x00AD5480	?getHyperspace@SceneCreateObjectByCrc@@QBE_NXZ	source order between matched neighbours, same body
+0x0053B910	?getSlideDampener@ShipObject@@QBEMXZ	source order between matched neighbours, same body
+0x0041C860	??1Sound2dTemplate@@UAE@XZ	source order between matched neighbours, same body
+0x0041C870	?getTag@Sound2dTemplate@@SAABKXZ	source order between matched neighbours, same body
+0x00D02B30	?onDoneAssembling@SwgCuiCraftAssembly@@AAEXABH@Z	source order between matched neighbours, same body
+0x00CA6310	?onMissionAbort@SwgCuiMissionDetails@@AAEXABVMessageQueueNetworkId@@@Z	source order between matched neighbours, same body
+0x00EA54A0	?getClientHeadTrackingDefault@SwgCuiOptControlsNamespace@@YA_NXZ	source order between matched neighbours, same body
+0x00B4A3E0	??2TrackingDynamics@@SAPAXIPAX@Z	source order between matched neighbours, same body
+0x0115F280	??1UISystemDependancies@@QAE@XZ	source order between matched neighbours, same body
+0x011246E0	?GetMaximumCharacters@UITextbox@@QBEHXZ	source order between matched neighbours, same body
+0x00522240	??2ManagedParticleSystem@ClientEffectManager@@SAPAXIPAX@Z	source order between matched neighbours, same body
+0x00695960	?getShipActualAccelerationRate@ShipObject@@QBEMXZ	source order between matched neighbours, same body
+0x00754F20	?getBrightness@Graphics@@SAMXZ	source order between matched neighbours, same body
+0x00754F30	?getContrast@Graphics@@SAMXZ	source order between matched neighbours, same body
+0x00754F40	?getGamma@Graphics@@SAMXZ	source order between matched neighbours, same body
+0x009119B0	?getVariableTargetingReticlePercentageMinimumSize@CuiPreferences@@SAMXZ	source order between matched neighbours, same body
+0x012C6180	?EncryptUserSupplied@UdpConnection@@AAEHPAEPBEH@Z	source order between matched neighbours, body review
+0x012C61B0	?DecryptUserSupplied@UdpConnection@@AAEHPAEPBEH@Z	source order between matched neighbours, body review
+0x012C61E0	?EncryptUserSupplied2@UdpConnection@@AAEHPAEPBEH@Z	source order between matched neighbours, body review
+0x012C6210	?DecryptUserSupplied2@UdpConnection@@AAEHPAEPBEH@Z	source order between matched neighbours, body review
+0x012C6240	?EncryptXorBuffer@UdpConnection@@AAEHPAEPBEH@Z	source order between matched neighbours, body review
+0x012C62B0	?DecryptXorBuffer@UdpConnection@@AAEHPAEPBEH@Z	source order between matched neighbours, body review
+0x012C8480	??0PhysicalPacket@UdpReliableChannel@@QAE@XZ	source order between matched neighbours, body review
+0x008492A0	?setDynamicNearFloraDistance@ClientProceduralTerrainAppearance@@SAXM@Z	source order between matched neighbours, body review
+0x00849300	?setStaticNonCollidableFloraDistance@ClientProceduralTerrainAppearance@@SAXM@Z	source order between matched neighbours, body review
+0x00824240	??RLessNameComparator@TransformInfo@CompressedKeyframeAnimationTemplate@@QBE_NPBV12@0@Z	source order between matched neighbours, body review
+0x00824260	??RLessNameComparator@TransformInfo@CompressedKeyframeAnimationTemplate@@QBE_NPBVCrcString@@PBV12@@Z	source order between matched neighbours, body review
+0x00824280	??RLessNameComparator@TransformInfo@CompressedKeyframeAnimationTemplate@@QBE_NPBV12@PBVCrcString@@@Z	source order between matched neighbours, body review
+0x01263FA0	?addToWorld@Footprint@@QAEXXZ	source order between matched neighbours, body review
+0x005FC460	?getHardpointName@GrenadeLobActionTemplate@@QBE_NABVPlaybackScript@@AAVCrcLowerString@@@Z	source order between matched neighbours, body review
+0x00795E90	?isAlive@LocalShaderPrimitive@TrailAppearance@@QBE_NXZ	source order between matched neighbours, body review
+0x00795EC0	?getLength@LocalShaderPrimitive@TrailAppearance@@QBEMXZ	source order between matched neighbours, body review
+0x00AC1920	??1MemoryManager@@QAE@XZ	source order between matched neighbours, body review
+0x007A8490	?removeMemoryBlockManager@ParticleEffectAppearance@@CAXXZ	source order between matched neighbours, body review
+0x007B5F40	?removeMemoryBlockManager@ParticleEmitterGroup@@CAXXZ	source order between matched neighbours, body review
+0x00B53920	?isPassageAllowed@Portal@@QBE_NXZ	source order between matched neighbours, body review
+0x00B5B500	??1Semaphore@@QAE@XZ	source order between matched neighbours, body review
+0x012BA0D0	??1WinsockStartupObject@@QAE@XZ	source order between matched neighbours, body review
+0x00EA53B0	?getPilotMouseModeCockpitCamera@SwgCuiOptControlsNamespace@@YA_NXZ	source order between matched neighbours, body review
+0x01175D60	?GetImageStyle@UITreeViewStyle@@QAEPAVUIImageStyle@@W4ImageStyleType@1@@Z	source order between matched neighbours, body review
+0x00754F50	?getDefaultBrightness@Graphics@@SAMXZ	source order between matched neighbours, body review
+0x00754F60	?getDefaultContrast@Graphics@@SAMXZ	source order between matched neighbours, body review
+0x00754F70	?getDefaultGamma@Graphics@@SAMXZ	source order between matched neighbours, body review
+0x00A9FDE0	?install@Os@@SAXPAUHWND__@@_N@Z	source order between matched neighbours, body review
+0x009108E0	?setObjectNameRange@CuiPreferences@@SAXM@Z	source order between matched neighbours, body review
+0x009108F0	?setHudOpacity@CuiPreferences@@SAXM@Z	source order between matched neighbours, body review
+0x00910DF0	?getAllowTargetAnything@CuiPreferences@@SA_NXZ	source order between matched neighbours, body review
+0x00911690	?setSystemMessageDuration@CuiPreferences@@SAXM@Z	source order between matched neighbours, body review
+0x00911730	?setRotateInventoryObjects@CuiPreferences@@SAX_N@Z	source order between matched neighbours, body review
+0x00911800	?setJoystickDeadZone@CuiPreferences@@SAXM@Z	source order between matched neighbours, body review
+0x009119C0	?getVariableTargetingReticlePercentageMaximumSize@CuiPreferences@@SAMXZ	source order between matched neighbours, body review
+0x00911BA0	?setJoystickSensitivity@CuiPreferences@@SAXM@Z	source order between matched neighbours, body review
+0x00911BE0	?setPovHatPanSpeed@CuiPreferences@@SAXM@Z	source order between matched neighbours, body review
+0x00911C00	?setCockpitCameraSnapSpeed@CuiPreferences@@SAXM@Z	source order between matched neighbours, body review
+0x00911C20	?setCockpitCameraYOffset@CuiPreferences@@SAXM@Z	source order between matched neighbours, body review
+0x00911C40	?setCockpitCameraZoomMultiplier@CuiPreferences@@SAXM@Z	source order between matched neighbours, body review
+0x00AA4650	?_threadRemove@PerThreadDataNamespace@@YAXPAUData@1@@Z	source order between matched neighbours, body review
+0x009E9A50	?isChatProse@CuiChatManager@@SA_NXZ	source order between matched neighbours, body review
+0x010CEEC0	?Clone@BlipPane@SwgCuiSpaceRadarSpherical@@UBEPAVUIBaseObject@@XZ	same slot of the same virtual function table
+0x010F2E10	?Destroy@UIBaseObject@@UAEXXZ	same slot of the same virtual function table
+0x010CEED0	?GetStyle@BlipPane@SwgCuiSpaceRadarSpherical@@UBEPAVUIStyle@@XZ	same slot of the same virtual function table
+0x010CC710	?Clone@BlipPane@SwgCuiSpaceRadarSpherical2@@UBEPAVUIBaseObject@@XZ	same slot of the same virtual function table
+0x010CC720	?GetStyle@BlipPane@SwgCuiSpaceRadarSpherical2@@UBEPAVUIStyle@@XZ	same slot of the same virtual function table
+0x0058B6C0	?receiveMessage@?$Transceiver@ABU?$pair@W4GroupType@ShipWeaponGroupManager@@H@_STL@@UWeaponGroupChanged@Messages@ShipWeaponGroupManager@@@MessageDispatch@@MAEXABU?$pair@W4GroupType@ShipWeaponGroupManager@@H@_STL@@@Z	same slot of the same virtual function table
+0x00EE67D0	?receiveMessage@?$OwnedTransceiver@ABU?$pair@W4GroupType@ShipWeaponGroupManager@@H@_STL@@VSwgCuiSpaceFlyOutPage@@UWeaponGroupChanged@Messages@ShipWeaponGroupManager@@@MessageDispatch@@UAEXABU?$pair@W4GroupType@ShipWeaponGroupManager@@H@_STL@@@Z	same slot of the same virtual function table
+0x01068570	?performActivate@KnownIssues@SwgCuiService@@UAEXXZ	same slot of the same virtual function table
+0x00EBEB90	?Clone@TableModel@SwgCuiResourceExtraction_SetResource@@UBEPAVUIBaseObject@@XZ	same slot of the same virtual function table
+0x00EB49C0	?Clone@TableModel@SwgCuiResourceExtraction_Hopper@@UBEPAVUIBaseObject@@XZ	same slot of the same virtual function table
+0x00E8D9B0	?Clone@TableModel@SwgCuiMissionBrowser@@UBEPAVUIBaseObject@@XZ	same slot of the same virtual function table
+0x00FFFCD0	?Clone@WaypointPane@SwgCuiGroundRadar@@UBEPAVUIBaseObject@@XZ	same slot of the same virtual function table
+0x00FFFCE0	?GetStyle@WaypointPane@SwgCuiGroundRadar@@UBEPAVUIStyle@@XZ	same slot of the same virtual function table
+0x00FFD6F0	?Clone@BlipPane@SwgCuiGroundRadar@@UBEPAVUIBaseObject@@XZ	same slot of the same virtual function table
+0x00FFD700	?GetStyle@BlipPane@SwgCuiGroundRadar@@UBEPAVUIStyle@@XZ	same slot of the same virtual function table
+0x00BCC6E0	?getTypeId@?$Constructor@VSwgCuiControlsMenu@@@CuiMediatorFactory@@UBEABVtype_info@@XZ	same slot of the same virtual function table
+0x00BCD160	?getTypeId@?$Constructor@VSwgCuiSkills2@@@CuiMediatorFactory@@UBEABVtype_info@@XZ	same slot of the same virtual function table
+0x00E9DDB0	?getTotalVolume@SwgCuiContainerProvider@@UBEHXZ	same slot of the same virtual function table
+0x00E9DDC0	?getCurrentVolume@SwgCuiContainerProvider@@UBEHXZ	same slot of the same virtual function table
+0x00E9DDD0	?getTotalVolumeLimitedByParents@SwgCuiContainerProvider@@UBEHXZ	same slot of the same virtual function table
+0x00E9DDE0	?applyStates@SwgCuiContainerProvider@@UAEXXZ	same slot of the same virtual function table
+0x00B9F780	?findInRange@?$SphereTree@PAVNode@LocationManagerNamespace@@VNodeSphereExtentAccessor@2@@@UBEXABVVector@@MABV?$SpatialSubdivisionFilter@PAVNode@LocationManagerNamespace@@@@AAV?$vector@PAVNode@LocationManagerNamespace@@V?$allocator@PAVNode@LocationManagerNamespace@@@_STL@@@_STL@@@Z	same slot of the same virtual function table
+0x00BA01B0	?findOnSegment@?$SphereTree@PAVNode@LocationManagerNamespace@@VNodeSphereExtentAccessor@2@@@UBEXABVVector@@0AAV?$vector@PAVNode@LocationManagerNamespace@@V?$allocator@PAVNode@LocationManagerNamespace@@@_STL@@@_STL@@@Z	same slot of the same virtual function table
+0x00B9F140	?findInRange@?$SphereTree@PAVNode@LocationManagerNamespace@@VNodeSphereExtentAccessor@2@@@UBEXABVCapsule@@ABV?$SpatialSubdivisionFilter@PAVNode@LocationManagerNamespace@@@@AAV?$vector@PAVNode@LocationManagerNamespace@@V?$allocator@PAVNode@LocationManagerNamespace@@@_STL@@@_STL@@@Z	same slot of the same virtual function table
+0x00B9F350	?findInRange@?$SphereTree@PAVNode@LocationManagerNamespace@@VNodeSphereExtentAccessor@2@@@UBEXABVCapsule@@AAV?$vector@PAVNode@LocationManagerNamespace@@V?$allocator@PAVNode@LocationManagerNamespace@@@_STL@@@_STL@@@Z	same slot of the same virtual function table
+0x00B9F980	?findInRange@?$SphereTree@PAVNode@LocationManagerNamespace@@VNodeSphereExtentAccessor@2@@@UBEXABVVector@@MAAV?$vector@PAVNode@LocationManagerNamespace@@V?$allocator@PAVNode@LocationManagerNamespace@@@_STL@@@_STL@@AAH@Z	same slot of the same virtual function table
+0x00B9FF90	?findOnSegment@?$SphereTree@PAVNode@LocationManagerNamespace@@VNodeSphereExtentAccessor@2@@@UBEXABVVector@@0ABV?$SpatialSubdivisionFilter@PAVNode@LocationManagerNamespace@@@@AAV?$vector@PAVNode@LocationManagerNamespace@@V?$allocator@PAVNode@LocationManagerNamespace@@@_STL@@@_STL@@@Z	same slot of the same virtual function table
+0x00B6F540	?isDay@TerrainAppearance@@UBE_NXZ	same slot of the same virtual function table
+0x00B80E20	?findInRange@?$SphereTree@PBVChunk@ProceduralTerrainAppearance@@VChunkSphereExtentAccessor@ServerProceduralTerrainAppearance@@@@UBEXABVVector@@MABV?$SpatialSubdivisionFilter@PBVChunk@ProceduralTerrainAppearance@@@@AAV?$vector@PBVChunk@ProceduralTerrainAppearance@@V?$allocator@PBVChunk@ProceduralTerrainAppearance@@@_STL@@@_STL@@@Z	same slot of the same virtual function table
+0x00B81860	?findOnSegment@?$SphereTree@PBVChunk@ProceduralTerrainAppearance@@VChunkSphereExtentAccessor@ServerProceduralTerrainAppearance@@@@UBEXABVVector@@0AAV?$vector@PBVChunk@ProceduralTerrainAppearance@@V?$allocator@PBVChunk@ProceduralTerrainAppearance@@@_STL@@@_STL@@@Z	same slot of the same virtual function table
+0x00B80700	?findInRange@?$SphereTree@PBVChunk@ProceduralTerrainAppearance@@VChunkSphereExtentAccessor@ServerProceduralTerrainAppearance@@@@UBEXABVCapsule@@ABV?$SpatialSubdivisionFilter@PBVChunk@ProceduralTerrainAppearance@@@@AAV?$vector@PBVChunk@ProceduralTerrainAppearance@@V?$allocator@PBVChunk@ProceduralTerrainAppearance@@@_STL@@@_STL@@@Z	same slot of the same virtual function table
+0x00B80910	?findInRange@?$SphereTree@PBVChunk@ProceduralTerrainAppearance@@VChunkSphereExtentAccessor@ServerProceduralTerrainAppearance@@@@UBEXABVCapsule@@AAV?$vector@PBVChunk@ProceduralTerrainAppearance@@V?$allocator@PBVChunk@ProceduralTerrainAppearance@@@_STL@@@_STL@@@Z	same slot of the same virtual function table
+0x00B81020	?findInRange@?$SphereTree@PBVChunk@ProceduralTerrainAppearance@@VChunkSphereExtentAccessor@ServerProceduralTerrainAppearance@@@@UBEXABVVector@@MAAV?$vector@PBVChunk@ProceduralTerrainAppearance@@V?$allocator@PBVChunk@ProceduralTerrainAppearance@@@_STL@@@_STL@@AAH@Z	same slot of the same virtual function table
+0x00B81630	?findOnSegment@?$SphereTree@PBVChunk@ProceduralTerrainAppearance@@VChunkSphereExtentAccessor@ServerProceduralTerrainAppearance@@@@UBEXABVVector@@0ABV?$SpatialSubdivisionFilter@PBVChunk@ProceduralTerrainAppearance@@@@AAV?$vector@PBVChunk@ProceduralTerrainAppearance@@V?$allocator@PBVChunk@ProceduralTerrainAppearance@@@_STL@@@_STL@@@Z	same slot of the same virtual function table
+0x00B4D7A0	?findInRange@?$SphereTree@PBVNoBuildEntry@LotManager@@VNoBuildEntrySphereExtentAccessor@2@@@UBEXABVVector@@MABV?$SpatialSubdivisionFilter@PBVNoBuildEntry@LotManager@@@@AAV?$vector@PBVNoBuildEntry@LotManager@@V?$allocator@PBVNoBuildEntry@LotManager@@@_STL@@@_STL@@@Z	same slot of the same virtual function table
+0x00B4DB90	?findInRange@?$SphereTree@PBVNoBuildEntry@LotManager@@VNoBuildEntrySphereExtentAccessor@2@@@UBEXABVVector@@MAAV?$vector@PBVNoBuildEntry@LotManager@@V?$allocator@PBVNoBuildEntry@LotManager@@@_STL@@@_STL@@@Z	same slot of the same virtual function table
+0x00B4E1D0	?findOnSegment@?$SphereTree@PBVNoBuildEntry@LotManager@@VNoBuildEntrySphereExtentAccessor@2@@@UBEXABVVector@@0AAV?$vector@PBVNoBuildEntry@LotManager@@V?$allocator@PBVNoBuildEntry@LotManager@@@_STL@@@_STL@@@Z	same slot of the same virtual function table
+0x00B4D160	?findInRange@?$SphereTree@PBVNoBuildEntry@LotManager@@VNoBuildEntrySphereExtentAccessor@2@@@UBEXABVCapsule@@ABV?$SpatialSubdivisionFilter@PBVNoBuildEntry@LotManager@@@@AAV?$vector@PBVNoBuildEntry@LotManager@@V?$allocator@PBVNoBuildEntry@LotManager@@@_STL@@@_STL@@@Z	same slot of the same virtual function table
+0x00B4D370	?findInRange@?$SphereTree@PBVNoBuildEntry@LotManager@@VNoBuildEntrySphereExtentAccessor@2@@@UBEXABVCapsule@@AAV?$vector@PBVNoBuildEntry@LotManager@@V?$allocator@PBVNoBuildEntry@LotManager@@@_STL@@@_STL@@@Z	same slot of the same virtual function table
+0x00B4D5A0	?findInRange@?$SphereTree@PBVNoBuildEntry@LotManager@@VNoBuildEntrySphereExtentAccessor@2@@@UBEXABVVector@@MABV?$SpatialSubdivisionFilter@PBVNoBuildEntry@LotManager@@@@AAV?$vector@PBVNoBuildEntry@LotManager@@V?$allocator@PBVNoBuildEntry@LotManager@@@_STL@@@_STL@@AAH@Z	same slot of the same virtual function table
+0x00B4D9A0	?findInRange@?$SphereTree@PBVNoBuildEntry@LotManager@@VNoBuildEntrySphereExtentAccessor@2@@@UBEXABVVector@@MAAV?$vector@PBVNoBuildEntry@LotManager@@V?$allocator@PBVNoBuildEntry@LotManager@@@_STL@@@_STL@@AAH@Z	same slot of the same virtual function table
+0x00B4DFB0	?findOnSegment@?$SphereTree@PBVNoBuildEntry@LotManager@@VNoBuildEntrySphereExtentAccessor@2@@@UBEXABVVector@@0ABV?$SpatialSubdivisionFilter@PBVNoBuildEntry@LotManager@@@@AAV?$vector@PBVNoBuildEntry@LotManager@@V?$allocator@PBVNoBuildEntry@LotManager@@@_STL@@@_STL@@@Z	same slot of the same virtual function table
+0x011D78A0	?findInRange@?$SphereTree@PBVNebula@@VNebulaSphereAccessor@NebulaManagerNamespace@@@@UBEXABVVector@@MABV?$SpatialSubdivisionFilter@PBVNebula@@@@AAV?$vector@PBVNebula@@V?$allocator@PBVNebula@@@_STL@@@_STL@@@Z	same slot of the same virtual function table
+0x011D82D0	?findOnSegment@?$SphereTree@PBVNebula@@VNebulaSphereAccessor@NebulaManagerNamespace@@@@UBEXABVVector@@0AAV?$vector@PBVNebula@@V?$allocator@PBVNebula@@@_STL@@@_STL@@@Z	same slot of the same virtual function table
+0x011D7170	?findInRange@?$SphereTree@PBVNebula@@VNebulaSphereAccessor@NebulaManagerNamespace@@@@UBEXABVCapsule@@ABV?$SpatialSubdivisionFilter@PBVNebula@@@@AAV?$vector@PBVNebula@@V?$allocator@PBVNebula@@@_STL@@@_STL@@@Z	same slot of the same virtual function table
+0x011D7380	?findInRange@?$SphereTree@PBVNebula@@VNebulaSphereAccessor@NebulaManagerNamespace@@@@UBEXABVCapsule@@AAV?$vector@PBVNebula@@V?$allocator@PBVNebula@@@_STL@@@_STL@@@Z	same slot of the same virtual function table
+0x011D7AA0	?findInRange@?$SphereTree@PBVNebula@@VNebulaSphereAccessor@NebulaManagerNamespace@@@@UBEXABVVector@@MAAV?$vector@PBVNebula@@V?$allocator@PBVNebula@@@_STL@@@_STL@@AAH@Z	same slot of the same virtual function table
+0x011D80B0	?findOnSegment@?$SphereTree@PBVNebula@@VNebulaSphereAccessor@NebulaManagerNamespace@@@@UBEXABVVector@@0ABV?$SpatialSubdivisionFilter@PBVNebula@@@@AAV?$vector@PBVNebula@@V?$allocator@PBVNebula@@@_STL@@@_STL@@@Z	same slot of the same virtual function table
+0x011EA2E0	?findInRange@?$SphereTree@PAVSphere@@VAsteroidDataSphereExtentAccessor@AsteroidGenerationManager@@@@UBEXABVVector@@MABV?$SpatialSubdivisionFilter@PAVSphere@@@@AAV?$vector@PAVSphere@@V?$allocator@PAVSphere@@@_STL@@@_STL@@@Z	same slot of the same virtual function table
+0x011EAD20	?findOnSegment@?$SphereTree@PAVSphere@@VAsteroidDataSphereExtentAccessor@AsteroidGenerationManager@@@@UBEXABVVector@@0AAV?$vector@PAVSphere@@V?$allocator@PAVSphere@@@_STL@@@_STL@@@Z	same slot of the same virtual function table
+0x011E9CB0	?findInRange@?$SphereTree@PAVSphere@@VAsteroidDataSphereExtentAccessor@AsteroidGenerationManager@@@@UBEXABVCapsule@@ABV?$SpatialSubdivisionFilter@PAVSphere@@@@AAV?$vector@PAVSphere@@V?$allocator@PAVSphere@@@_STL@@@_STL@@@Z	same slot of the same virtual function table
+0x011E9EC0	?findInRange@?$SphereTree@PAVSphere@@VAsteroidDataSphereExtentAccessor@AsteroidGenerationManager@@@@UBEXABVCapsule@@AAV?$vector@PAVSphere@@V?$allocator@PAVSphere@@@_STL@@@_STL@@@Z	same slot of the same virtual function table
+0x011EA4E0	?findInRange@?$SphereTree@PAVSphere@@VAsteroidDataSphereExtentAccessor@AsteroidGenerationManager@@@@UBEXABVVector@@MAAV?$vector@PAVSphere@@V?$allocator@PAVSphere@@@_STL@@@_STL@@AAH@Z	same slot of the same virtual function table
+0x011EAAF0	?findOnSegment@?$SphereTree@PAVSphere@@VAsteroidDataSphereExtentAccessor@AsteroidGenerationManager@@@@UBEXABVVector@@0ABV?$SpatialSubdivisionFilter@PAVSphere@@@@AAV?$vector@PAVSphere@@V?$allocator@PAVSphere@@@_STL@@@_STL@@@Z	same slot of the same virtual function table
+0x01282C60	?findInRange@?$SphereTree@PAVCollisionProperty@@VCollisionSphereAccessor@@@@UBEXABVVector@@MABV?$SpatialSubdivisionFilter@PAVCollisionProperty@@@@AAV?$vector@PAVCollisionProperty@@V?$allocator@PAVCollisionProperty@@@_STL@@@_STL@@@Z	same slot of the same virtual function table
+0x01283690	?findOnSegment@?$SphereTree@PAVCollisionProperty@@VCollisionSphereAccessor@@@@UBEXABVVector@@0AAV?$vector@PAVCollisionProperty@@V?$allocator@PAVCollisionProperty@@@_STL@@@_STL@@@Z	same slot of the same virtual function table
+0x01282530	?findInRange@?$SphereTree@PAVCollisionProperty@@VCollisionSphereAccessor@@@@UBEXABVCapsule@@ABV?$SpatialSubdivisionFilter@PAVCollisionProperty@@@@AAV?$vector@PAVCollisionProperty@@V?$allocator@PAVCollisionProperty@@@_STL@@@_STL@@@Z	same slot of the same virtual function table
+0x01282740	?findInRange@?$SphereTree@PAVCollisionProperty@@VCollisionSphereAccessor@@@@UBEXABVCapsule@@AAV?$vector@PAVCollisionProperty@@V?$allocator@PAVCollisionProperty@@@_STL@@@_STL@@@Z	same slot of the same virtual function table
+0x01282E60	?findInRange@?$SphereTree@PAVCollisionProperty@@VCollisionSphereAccessor@@@@UBEXABVVector@@MAAV?$vector@PAVCollisionProperty@@V?$allocator@PAVCollisionProperty@@@_STL@@@_STL@@AAH@Z	same slot of the same virtual function table
+0x01283470	?findOnSegment@?$SphereTree@PAVCollisionProperty@@VCollisionSphereAccessor@@@@UBEXABVVector@@0ABV?$SpatialSubdivisionFilter@PAVCollisionProperty@@@@AAV?$vector@PAVCollisionProperty@@V?$allocator@PAVCollisionProperty@@@_STL@@@_STL@@@Z	same slot of the same virtual function table
+0x01285140	?findInRange@?$SphereTree@PAVFloor@@VFloorSphereAccessor@@@@UBEXABVVector@@MABV?$SpatialSubdivisionFilter@PAVFloor@@@@AAV?$vector@PAVFloor@@V?$allocator@PAVFloor@@@_STL@@@_STL@@@Z	same slot of the same virtual function table
+0x01285B60	?findOnSegment@?$SphereTree@PAVFloor@@VFloorSphereAccessor@@@@UBEXABVVector@@0AAV?$vector@PAVFloor@@V?$allocator@PAVFloor@@@_STL@@@_STL@@@Z	same slot of the same virtual function table
+0x01284A40	?findInRange@?$SphereTree@PAVFloor@@VFloorSphereAccessor@@@@UBEXABVCapsule@@ABV?$SpatialSubdivisionFilter@PAVFloor@@@@AAV?$vector@PAVFloor@@V?$allocator@PAVFloor@@@_STL@@@_STL@@@Z	same slot of the same virtual function table
+0x01284C40	?findInRange@?$SphereTree@PAVFloor@@VFloorSphereAccessor@@@@UBEXABVCapsule@@AAV?$vector@PAVFloor@@V?$allocator@PAVFloor@@@_STL@@@_STL@@@Z	same slot of the same virtual function table
+0x01285340	?findInRange@?$SphereTree@PAVFloor@@VFloorSphereAccessor@@@@UBEXABVVector@@MAAV?$vector@PAVFloor@@V?$allocator@PAVFloor@@@_STL@@@_STL@@AAH@Z	same slot of the same virtual function table
+0x01285930	?findOnSegment@?$SphereTree@PAVFloor@@VFloorSphereAccessor@@@@UBEXABVVector@@0ABV?$SpatialSubdivisionFilter@PAVFloor@@@@AAV?$vector@PAVFloor@@V?$allocator@PAVFloor@@@_STL@@@_STL@@@Z	same slot of the same virtual function table
+0x009C35A0	?Clone@TextureCanvas@CuiLayer@@UBEPAVUIBaseObject@@XZ	same slot of the same virtual function table
+0x0083F240	?hasTrackIndexResolver@PhysicalTrackTemplate@TrackAnimationController@@UBE_NXZ	same slot of the same virtual function table
+0x0083F250	?getTrackIndexResolverIndex@PhysicalTrackTemplate@TrackAnimationController@@UBEHXZ	same slot of the same virtual function table
+0x0083F260	?getPhysicalTrackIndex@PhysicalTrackTemplate@TrackAnimationController@@UBEHXZ	same slot of the same virtual function table
+0x0083D930	?startNewCycle@AddAnimation@TrackAnimationController@@UAEXXZ	same slot of the same virtual function table
+0x0083D940	?getTransformCount@AddAnimation@TrackAnimationController@@UBEHXZ	same slot of the same virtual function table
+0x0083DD30	?getFrameCount@AddAnimation@TrackAnimationController@@UBEHXZ	same slot of the same virtual function table
+0x0083DD40	?getRecordedFramesPerSecond@AddAnimation@TrackAnimationController@@UBEMXZ	same slot of the same virtual function table
+0x0083DD50	?setPlaybackFramesPerSecond@AddAnimation@TrackAnimationController@@UAEXM@Z	same slot of the same virtual function table
+0x0083DD60	?getPlaybackFramesPerSecond@AddAnimation@TrackAnimationController@@UBEMXZ	same slot of the same virtual function table
+0x0083DE00	?getSignaledMessages@AddAnimation@TrackAnimationController@@UBEXAAV?$vector@HV?$allocator@H@_STL@@@_STL@@AAV?$vector@MV?$allocator@M@_STL@@@4@@Z	same slot of the same virtual function table
+0x0083DE80	?resolveSkeletalAnimation@AddAnimation@TrackAnimationController@@UAEPAVSkeletalAnimation@@XZ	same slot of the same virtual function table
+0x0083DD70	?setFrameNumber@AddAnimation@TrackAnimationController@@UAEXM@Z	same slot of the same virtual function table
+0x008235E0	?evaluateCurrentTime@?$KeyframeTranslationOperation@VStaticEvaluator@CompressedKeyframeAnimationNamespace@@V12@V12@@CompressedKeyframeAnimationNamespace@@UBEXMAAVVector@@@Z	same slot of the same virtual function table
+0x01337302	?getTime@Services@LibraryDefs@DPVS@@UAEMXZ	same slot of the same virtual function table
+0x006404A0	?getPvpFlags@TangibleObject@@UBEKXZ	same slot of the same virtual function table
+0x006404B0	?getPvpFaction@TangibleObject@@UBEKXZ	same slot of the same virtual function table
+0x00664A10	?pack@?$AutoDeltaVariable@W4CraftingStage@Crafting@@@Archive@@UBEXPAVByteStream@2@@Z	same slot of the same virtual function table
+0x00664A80	?unpack@?$AutoDeltaVariable@W4CraftingStage@Crafting@@@Archive@@UAEXPAVReadIterator@2@@Z	same slot of the same virtual function table
+0x006649F0	?clearDelta@?$AutoDeltaVariable@W4CraftingStage@Crafting@@@Archive@@UAEXXZ	same slot of the same virtual function table
+0x00664A00	?isDirty@?$AutoDeltaVariable@W4CraftingStage@Crafting@@@Archive@@UAE_NXZ	same slot of the same virtual function table
+0x00664A30	?packDelta@?$AutoDeltaVariable@W4CraftingStage@Crafting@@@Archive@@UAEXPAVByteStream@2@@Z	same slot of the same virtual function table
+0x00664AB0	?unpackDelta@?$AutoDeltaVariable@W4CraftingStage@Crafting@@@Archive@@UAEXPAVReadIterator@2@@Z	same slot of the same virtual function table
+0x00664A50	?set@?$AutoDeltaVariable@W4CraftingStage@Crafting@@@Archive@@UAEXABW4CraftingStage@Crafting@@@Z	same slot of the same virtual function table
+0x0059EE10	?findInRange@?$SphereTree@PBVNode@WorldSnapshotReaderWriter@@VNodeSphereExtentAccessor@WorldSnapshotNamespace@@@@UBEXABVVector@@MABV?$SpatialSubdivisionFilter@PBVNode@WorldSnapshotReaderWriter@@@@AAV?$vector@PBVNode@WorldSnapshotReaderWriter@@V?$allocator@PBVNode@WorldSnapshotReaderWriter@@@_STL@@@_STL@@@Z	same slot of the same virtual function table
+0x0059F250	?findInRange@?$SphereTree@PBVNode@WorldSnapshotReaderWriter@@VNodeSphereExtentAccessor@WorldSnapshotNamespace@@@@UBEXABVVector@@MAAV?$vector@PBVNode@WorldSnapshotReaderWriter@@V?$allocator@PBVNode@WorldSnapshotReaderWriter@@@_STL@@@_STL@@@Z	same slot of the same virtual function table
+0x0059F890	?findOnSegment@?$SphereTree@PBVNode@WorldSnapshotReaderWriter@@VNodeSphereExtentAccessor@WorldSnapshotNamespace@@@@UBEXABVVector@@0AAV?$vector@PBVNode@WorldSnapshotReaderWriter@@V?$allocator@PBVNode@WorldSnapshotReaderWriter@@@_STL@@@_STL@@@Z	same slot of the same virtual function table
+0x0059E6E0	?findInRange@?$SphereTree@PBVNode@WorldSnapshotReaderWriter@@VNodeSphereExtentAccessor@WorldSnapshotNamespace@@@@UBEXABVCapsule@@ABV?$SpatialSubdivisionFilter@PBVNode@WorldSnapshotReaderWriter@@@@AAV?$vector@PBVNode@WorldSnapshotReaderWriter@@V?$allocator@PBVNode@WorldSnapshotReaderWriter@@@_STL@@@_STL@@@Z	same slot of the same virtual function table
+0x0059E8F0	?findInRange@?$SphereTree@PBVNode@WorldSnapshotReaderWriter@@VNodeSphereExtentAccessor@WorldSnapshotNamespace@@@@UBEXABVCapsule@@AAV?$vector@PBVNode@WorldSnapshotReaderWriter@@V?$allocator@PBVNode@WorldSnapshotReaderWriter@@@_STL@@@_STL@@@Z	same slot of the same virtual function table
+0x0059EC10	?findInRange@?$SphereTree@PBVNode@WorldSnapshotReaderWriter@@VNodeSphereExtentAccessor@WorldSnapshotNamespace@@@@UBEXABVVector@@MABV?$SpatialSubdivisionFilter@PBVNode@WorldSnapshotReaderWriter@@@@AAV?$vector@PBVNode@WorldSnapshotReaderWriter@@V?$allocator@PBVNode@WorldSnapshotReaderWriter@@@_STL@@@_STL@@AAH@Z	same slot of the same virtual function table
+0x0059F060	?findInRange@?$SphereTree@PBVNode@WorldSnapshotReaderWriter@@VNodeSphereExtentAccessor@WorldSnapshotNamespace@@@@UBEXABVVector@@MAAV?$vector@PBVNode@WorldSnapshotReaderWriter@@V?$allocator@PBVNode@WorldSnapshotReaderWriter@@@_STL@@@_STL@@AAH@Z	same slot of the same virtual function table
+0x0059F670	?findOnSegment@?$SphereTree@PBVNode@WorldSnapshotReaderWriter@@VNodeSphereExtentAccessor@WorldSnapshotNamespace@@@@UBEXABVVector@@0ABV?$SpatialSubdivisionFilter@PBVNode@WorldSnapshotReaderWriter@@@@AAV?$vector@PBVNode@WorldSnapshotReaderWriter@@V?$allocator@PBVNode@WorldSnapshotReaderWriter@@@_STL@@@_STL@@@Z	same slot of the same virtual function table
+0x00563DC0	?findInRange@?$SphereTree@PAVObject@@VObjectSphereExtentAccessor@ClientWorldNamespace@@@@UBEXABVVector@@MABV?$SpatialSubdivisionFilter@PAVObject@@@@AAV?$vector@PAVObject@@V?$allocator@PAVObject@@@_STL@@@_STL@@@Z	same slot of the same virtual function table
+0x00564800	?findOnSegment@?$SphereTree@PAVObject@@VObjectSphereExtentAccessor@ClientWorldNamespace@@@@UBEXABVVector@@0AAV?$vector@PAVObject@@V?$allocator@PAVObject@@@_STL@@@_STL@@@Z	same slot of the same virtual function table
+0x00563790	?findInRange@?$SphereTree@PAVObject@@VObjectSphereExtentAccessor@ClientWorldNamespace@@@@UBEXABVCapsule@@ABV?$SpatialSubdivisionFilter@PAVObject@@@@AAV?$vector@PAVObject@@V?$allocator@PAVObject@@@_STL@@@_STL@@@Z	same slot of the same virtual function table
+0x005639A0	?findInRange@?$SphereTree@PAVObject@@VObjectSphereExtentAccessor@ClientWorldNamespace@@@@UBEXABVCapsule@@AAV?$vector@PAVObject@@V?$allocator@PAVObject@@@_STL@@@_STL@@@Z	same slot of the same virtual function table
+0x00563FC0	?findInRange@?$SphereTree@PAVObject@@VObjectSphereExtentAccessor@ClientWorldNamespace@@@@UBEXABVVector@@MAAV?$vector@PAVObject@@V?$allocator@PAVObject@@@_STL@@@_STL@@AAH@Z	same slot of the same virtual function table
+0x005645D0	?findOnSegment@?$SphereTree@PAVObject@@VObjectSphereExtentAccessor@ClientWorldNamespace@@@@UBEXABVVector@@0ABV?$SpatialSubdivisionFilter@PAVObject@@@@AAV?$vector@PAVObject@@V?$allocator@PAVObject@@@_STL@@@_STL@@@Z	same slot of the same virtual function table
+0x004AFA80	?findInRange@?$SphereTree@PAVClientRegionSphere@ClientRegionManager@@VClientRegionSphereExtentAccessor@2@@@UBEXABVVector@@MABV?$SpatialSubdivisionFilter@PAVClientRegionSphere@ClientRegionManager@@@@AAV?$vector@PAVClientRegionSphere@ClientRegionManager@@V?$allocator@PAVClientRegionSphere@ClientRegionManager@@@_STL@@@_STL@@@Z	same slot of the same virtual function table
+0x004B0510	?findOnSegment@?$SphereTree@PAVClientRegionSphere@ClientRegionManager@@VClientRegionSphereExtentAccessor@2@@@UBEXABVVector@@0AAV?$vector@PAVClientRegionSphere@ClientRegionManager@@V?$allocator@PAVClientRegionSphere@ClientRegionManager@@@_STL@@@_STL@@@Z	same slot of the same virtual function table
+0x004AF310	?findInRange@?$SphereTree@PAVClientRegionSphere@ClientRegionManager@@VClientRegionSphereExtentAccessor@2@@@UBEXABVCapsule@@ABV?$SpatialSubdivisionFilter@PAVClientRegionSphere@ClientRegionManager@@@@AAV?$vector@PAVClientRegionSphere@ClientRegionManager@@V?$allocator@PAVClientRegionSphere@ClientRegionManager@@@_STL@@@_STL@@@Z	same slot of the same virtual function table
+0x004AF670	?findInRange@?$SphereTree@PAVClientRegionSphere@ClientRegionManager@@VClientRegionSphereExtentAccessor@2@@@UBEXABVCapsule@@AAV?$vector@PAVClientRegionSphere@ClientRegionManager@@V?$allocator@PAVClientRegionSphere@ClientRegionManager@@@_STL@@@_STL@@@Z	same slot of the same virtual function table
+0x004AFC80	?findInRange@?$SphereTree@PAVClientRegionSphere@ClientRegionManager@@VClientRegionSphereExtentAccessor@2@@@UBEXABVVector@@MAAV?$vector@PAVClientRegionSphere@ClientRegionManager@@V?$allocator@PAVClientRegionSphere@ClientRegionManager@@@_STL@@@_STL@@AAH@Z	same slot of the same virtual function table
+0x004B0290	?findOnSegment@?$SphereTree@PAVClientRegionSphere@ClientRegionManager@@VClientRegionSphereExtentAccessor@2@@@UBEXABVVector@@0ABV?$SpatialSubdivisionFilter@PAVClientRegionSphere@ClientRegionManager@@@@AAV?$vector@PAVClientRegionSphere@ClientRegionManager@@V?$allocator@PAVClientRegionSphere@ClientRegionManager@@@_STL@@@_STL@@@Z	same slot of the same virtual function table
+0x00702180	?modified@?$AppearanceCallback@V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@@Callbacks@ManufactureSchematicObject@@QBEXAAV3@ABV?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@1_N@Z	third call of the original set, unpack and unpackDelta
+0x00414FC0	??1?$ConstWatcher@VObject@@@@UAE@XZ	called by the deleting destructor in the vtable of this class
+0x00439850	??1?$AutoDeltaVariable@H@Archive@@UAE@XZ	called by the deleting destructor in the vtable of this class
+0x00440100	??1?$AutoDeltaVariableCallback@HU?$DefaultCallback@UPerformanceTypeChanged@Messages@CreatureObject@@H@Callbacks@CreatureObject@@V3@@Archive@@UAE@XZ	called by the deleting destructor in the vtable of this class
+0x005454F0	??1?$AutoDeltaVariableCallback@HU?$DefaultCallback@ULookAtTargetSlotChanged@Messages@ShipObject@@H@Callbacks@ShipObject@@V3@@Archive@@UAE@XZ	called by the deleting destructor in the vtable of this class
+0x00558910	??1?$AutoDeltaVariableCallback@HU?$DefaultCallback@UCashBalance@Messages@ClientObject@@H@Callbacks@ClientObject@@V3@@Archive@@UAE@XZ	called by the deleting destructor in the vtable of this class
+0x00558A10	??1?$AutoDeltaVariableCallback@HU?$DefaultCallback@UBankBalance@Messages@ClientObject@@H@Callbacks@ClientObject@@V3@@Archive@@UAE@XZ	called by the deleting destructor in the vtable of this class
+0x006412D0	??1?$AutoDeltaVariableCallback@HU?$DefaultCallback@UDamageTaken@Messages@TangibleObject@@H@Callbacks@TangibleObject@@V3@@Archive@@UAE@XZ	called by the deleting destructor in the vtable of this class
+0x006413D0	??1?$AutoDeltaVariableCallback@HU?$DefaultCallback@UMaxHitPointsModified@Messages@TangibleObject@@H@Callbacks@TangibleObject@@V3@@Archive@@UAE@XZ	called by the deleting destructor in the vtable of this class
+0x00643300	??1?$AutoDeltaVariableCallback@HU?$DefaultCallback@UConditionModified@Messages@TangibleObject@@H@Callbacks@TangibleObject@@V3@@Archive@@UAE@XZ	called by the deleting destructor in the vtable of this class
+0x006648E0	??1?$AutoDeltaVariableCallback@HU?$DefaultCallback@UExperienceChanged@Messages@PlayerObject@@H@Callbacks@PlayerObject@@V3@@Archive@@UAE@XZ	called by the deleting destructor in the vtable of this class
+0x00665270	??1?$AutoDeltaVariableCallback@HUSpokenLanguageChanged@Callbacks@PlayerObject@@V3@@Archive@@UAE@XZ	called by the deleting destructor in the vtable of this class
+0x006664E0	??1?$AutoDeltaVariableCallback@HUJediStateChanged@Callbacks@PlayerObject@@V3@@Archive@@UAE@XZ	called by the deleting destructor in the vtable of this class
+0x006C54E0	??1?$AutoDeltaVariableCallback@HU?$DefaultCallback@H@Callbacks@ClientMissionObject@@V3@@Archive@@UAE@XZ	called by the deleting destructor in the vtable of this class
+0x007296D0	??1?$AutoDeltaVariableCallback@HU?$DefaultCallback@UExtractionRateMax@Messages@ClientInstallationSynchronizedUi@@H@Callbacks@ClientInstallationSynchronizedUi@@V3@@Archive@@UAE@XZ	called by the deleting destructor in the vtable of this class
+0x007298F0	??1?$AutoDeltaVariableCallback@HU?$DefaultCallback@UHopperMax@Messages@ClientInstallationSynchronizedUi@@H@Callbacks@ClientInstallationSynchronizedUi@@V3@@Archive@@UAE@XZ	called by the deleting destructor in the vtable of this class
+0x00439A80	??1?$AutoDeltaVariable@M@Archive@@UAE@XZ	called by the deleting destructor in the vtable of this class
+0x0043E870	??1?$AutoDeltaVariableCallback@MU?$DefaultCallback@UScaleFactorChanged@Messages@CreatureObject@@M@Callbacks@CreatureObject@@V3@@Archive@@UAE@XZ	called by the deleting destructor in the vtable of this class
+0x005587F0	??1?$AutoDeltaVariableCallback@MU?$DefaultCallback@UComplexityChange@Messages@ClientObject@@M@Callbacks@ClientObject@@V3@@Archive@@UAE@XZ	called by the deleting destructor in the vtable of this class
+0x007295B0	??1?$AutoDeltaVariableCallback@MU?$DefaultCallback@UExtractionRate@Messages@ClientInstallationSynchronizedUi@@M@Callbacks@ClientInstallationSynchronizedUi@@V3@@Archive@@UAE@XZ	called by the deleting destructor in the vtable of this class
+0x007297D0	??1?$AutoDeltaVariableCallback@MU?$DefaultCallback@UHopper@Messages@ClientInstallationSynchronizedUi@@M@Callbacks@ClientInstallationSynchronizedUi@@V3@@Archive@@UAE@XZ	called by the deleting destructor in the vtable of this class
+0x00439B80	??1?$AutoDeltaVariable@V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@@Archive@@UAE@XZ	called by the deleting destructor in the vtable of this class
+0x0043C6E0	??1?$AutoDeltaVariableCallback@V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@U?$DefaultCallback@UAnimationMoodChanged@Messages@CreatureObject@@V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@@Callbacks@CreatureObject@@V5@@Archive@@UAE@XZ	called by the deleting destructor in the vtable of this class
+0x00440400	??1?$AutoDeltaVariableCallback@V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@U?$DefaultCallback@UAnimatingSkillData@Messages@CreatureObject@@V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@@Callbacks@CreatureObject@@V5@@Archive@@UAE@XZ	called by the deleting destructor in the vtable of this class
+0x00441EA0	??1?$AutoDeltaVariableCallback@V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@U?$DefaultCallback@UAlternateAppearanceSharedObjectTemplateNameChanged@Messages@CreatureObject@@V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@@Callbacks@CreatureObject@@V5@@Archive@@UAE@XZ	called by the deleting destructor in the vtable of this class
+0x00528DB0	??1?$AutoDeltaVariableCallback@V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@U?$DefaultCallback@V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@UDummy@Callbacks@ClientWaypointObject@@@Callbacks@ClientWaypointObject@@V5@@Archive@@UAE@XZ	called by the deleting destructor in the vtable of this class
+0x00529270	??1?$AutoDeltaVariableCallback@V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@U?$DefaultCallback@V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@UColorChangeDummy@Callbacks@ClientWaypointObject@@@Callbacks@ClientWaypointObject@@V5@@Archive@@UAE@XZ	called by the deleting destructor in the vtable of this class
+0x00640E60	??1?$AutoDeltaVariableCallback@V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@U?$DefaultCallback@UAppearanceData@Messages@TangibleObject@@V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@@Callbacks@TangibleObject@@V5@@Archive@@UAE@XZ	called by the deleting destructor in the vtable of this class
+0x007039B0	??1?$AutoDeltaVariableCallback@V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@U?$AppearanceCallback@V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@@Callbacks@ManufactureSchematicObject@@V5@@Archive@@UAE@XZ	called by the deleting destructor in the vtable of this class
+0x00703E70	??1?$AutoDeltaVariableCallback@V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@U?$AppearanceDataCallback@V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@@Callbacks@ManufactureSchematicObject@@V5@@Archive@@UAE@XZ	called by the deleting destructor in the vtable of this class
+0x0043A180	??1?$AutoDeltaVariable@E@Archive@@UAE@XZ	called by the deleting destructor in the vtable of this class
+0x0043C5E0	??1?$AutoDeltaVariableCallback@EU?$DefaultCallback@UMoodChanged@Messages@CreatureObject@@E@Callbacks@CreatureObject@@V3@@Archive@@UAE@XZ	called by the deleting destructor in the vtable of this class
+0x00440370	??1?$AutoDeltaVariableCallback@EU?$DefaultCallback@URankChanged@Messages@CreatureObject@@E@Callbacks@CreatureObject@@V3@@Archive@@UAE@XZ	called by the deleting destructor in the vtable of this class
+0x00704360	??1?$AutoDeltaVariableCallback@EU?$DefaultCallback@E@Callbacks@ManufactureSchematicObject@@V3@@Archive@@UAE@XZ	called by the deleting destructor in the vtable of this class
+0x0071B060	??1?$AutoDeltaVariableCallback@EU?$DefaultCallback@UIngredients@Messages@ClientManufactureSchematicSynchronizedUi@@E@Callbacks@ClientManufactureSchematicSynchronizedUi@@V3@@Archive@@UAE@XZ	called by the deleting destructor in the vtable of this class
+0x0071C960	??1?$AutoDeltaVariableCallback@EU?$DefaultCallback@UCustomization@Messages@ClientManufactureSchematicSynchronizedUi@@E@Callbacks@ClientManufactureSchematicSynchronizedUi@@V3@@Archive@@UAE@XZ	called by the deleting destructor in the vtable of this class
+0x00726640	??1?$AutoDeltaVariableCallback@EU?$DefaultCallback@UResourcePoolsModified@Messages@ClientInstallationSynchronizedUi@@E@Callbacks@ClientInstallationSynchronizedUi@@V3@@Archive@@UAE@XZ	called by the deleting destructor in the vtable of this class
+0x007294B0	??1?$AutoDeltaVariableCallback@EU?$DefaultCallback@UActive@Messages@ClientInstallationSynchronizedUi@@E@Callbacks@ClientInstallationSynchronizedUi@@V3@@Archive@@UAE@XZ	called by the deleting destructor in the vtable of this class
+0x007299F0	??1?$AutoDeltaVariableCallback@EU?$DefaultCallback@UHopper@Messages@ClientInstallationSynchronizedUi@@M@Callbacks@ClientInstallationSynchronizedUi@@V3@@Archive@@UAE@XZ	called by the deleting destructor in the vtable of this class
+0x0043A2D0	??1?$AutoDeltaVariableCallback@CU?$DefaultCallback@UVisualPostureChanged@Messages@CreatureObject@@C@Callbacks@CreatureObject@@V3@@Archive@@UAE@XZ	called by the deleting destructor in the vtable of this class
+0x0043A450	??1?$AutoDeltaVariableCallback@CU?$DefaultCallback@UServerPostureChanged@Messages@CreatureObject@@C@Callbacks@CreatureObject@@V3@@Archive@@UAE@XZ	called by the deleting destructor in the vtable of this class
+0x0072AFA0	??1?$AutoDeltaVariableCallback@CU?$DefaultCallback@UCondition@Messages@ClientInstallationSynchronizedUi@@C@Callbacks@ClientInstallationSynchronizedUi@@V3@@Archive@@UAE@XZ	called by the deleting destructor in the vtable of this class
+0x0043CD60	??1?$AutoDeltaVariable@VCachedNetworkId@@@Archive@@UAE@XZ	called by the deleting destructor in the vtable of this class
+0x0043CFB0	??1?$AutoDeltaVariableCallback@VCachedNetworkId@@U?$DefaultCallback@ULookAtTargetChanged@Messages@CreatureObject@@VCachedNetworkId@@@Callbacks@CreatureObject@@V4@@Archive@@UAE@XZ	called by the deleting destructor in the vtable of this class
+0x0043F850	??1?$AutoDeltaVariableCallback@VCachedNetworkId@@U?$DefaultCallback@UGroupChanged@Messages@CreatureObject@@VCachedNetworkId@@@Callbacks@CreatureObject@@V4@@Archive@@UAE@XZ	called by the deleting destructor in the vtable of this class
+0x00545180	??1?$AutoDeltaVariableCallback@VCachedNetworkId@@U?$DefaultCallback@ULookAtTargetChanged@Messages@ShipObject@@VCachedNetworkId@@@Callbacks@ShipObject@@V4@@Archive@@UAE@XZ	called by the deleting destructor in the vtable of this class
+0x0043FBC0	??1?$AutoDeltaVariable@U?$pair@VNetworkId@@V1@@_STL@@@Archive@@UAE@XZ	called by the deleting destructor in the vtable of this class
+0x0043FDD0	??1?$AutoDeltaVariableCallback@U?$pair@VNetworkId@@V1@@_STL@@U?$DefaultCallback@UGroupInviterChanged@Messages@CreatureObject@@U?$pair@VNetworkId@@V1@@_STL@@@Callbacks@CreatureObject@@V5@@Archive@@UAE@XZ	called by the deleting destructor in the vtable of this class
+0x00440200	??1?$AutoDeltaVariable@VNetworkId@@@Archive@@UAE@XZ	called by the deleting destructor in the vtable of this class
+0x00544F40	??1?$AutoDeltaVariableCallback@VNetworkId@@U?$DefaultCallback@UDroidPcdChanged@Messages@ShipObject@@VNetworkId@@@Callbacks@ShipObject@@V4@@Archive@@UAE@XZ	called by the deleting destructor in the vtable of this class
+0x00680440	??1?$AutoDeltaVariableCallback@VNetworkId@@ULootMasterChanged@Callbacks@GroupObject@@V4@@Archive@@UAE@XZ	called by the deleting destructor in the vtable of this class
+0x0070AA00	??1?$AutoDeltaVariableCallback@VNetworkId@@U?$DefaultCallback@VNetworkId@@@Callbacks@ResourceContainerObject@@V4@@Archive@@UAE@XZ	called by the deleting destructor in the vtable of this class
+0x00729270	??1?$AutoDeltaVariableCallback@VNetworkId@@U?$DefaultCallback@UResourcePool@Messages@ClientInstallationSynchronizedUi@@VNetworkId@@@Callbacks@ClientInstallationSynchronizedUi@@V4@@Archive@@UAE@XZ	called by the deleting destructor in the vtable of this class
+0x00442350	??1?$AutoDeltaVariable@_N@Archive@@UAE@XZ	called by the deleting destructor in the vtable of this class
+0x00528910	??1?$AutoDeltaVariableCallback@_NU?$DefaultCallback@_NUDummy@Callbacks@ClientWaypointObject@@@Callbacks@ClientWaypointObject@@V3@@Archive@@UAE@XZ	called by the deleting destructor in the vtable of this class
+0x0070B3C0	??1?$AutoDeltaVariableCallback@_NUInstallationActive@Callbacks@InstallationObject@@V3@@Archive@@UAE@XZ	called by the deleting destructor in the vtable of this class
+0x0071CA90	??1?$AutoDeltaVariableCallback@_NU?$DefaultCallback@UReady@Messages@ClientManufactureSchematicSynchronizedUi@@_N@Callbacks@ClientManufactureSchematicSynchronizedUi@@V3@@Archive@@UAE@XZ	called by the deleting destructor in the vtable of this class
+0x00528440	??1?$AutoDeltaVariable@V?$basic_string@_SV?$char_traits@_S@_STL@@V?$allocator@_S@2@@_STL@@@Archive@@UAE@XZ	called by the deleting destructor in the vtable of this class
+0x00557AF0	??1?$AutoDeltaVariableCallback@V?$basic_string@_SV?$char_traits@_S@_STL@@V?$allocator@_S@2@@_STL@@U?$DefaultCallback@UNameChanged@Messages@ClientObject@@V?$basic_string@_SV?$char_traits@_S@_STL@@V?$allocator@_S@2@@_STL@@@Callbacks@ClientObject@@V5@@Archive@@UAE@XZ	called by the deleting destructor in the vtable of this class
+0x00542D00	??1?$AutoDeltaVariable@K@Archive@@UAE@XZ	called by the deleting destructor in the vtable of this class
+0x00680340	??1?$AutoDeltaVariableCallback@KUFormationNameCrcChanged@Callbacks@GroupObject@@V3@@Archive@@UAE@XZ	called by the deleting destructor in the vtable of this class
+0x00680680	??1?$AutoDeltaVariableCallback@KULootRuleChanged@Callbacks@GroupObject@@V3@@Archive@@UAE@XZ	called by the deleting destructor in the vtable of this class
+0x007038B0	??1?$AutoDeltaVariableCallback@KU?$DefaultCallback@K@Callbacks@ManufactureSchematicObject@@V3@@Archive@@UAE@XZ	called by the deleting destructor in the vtable of this class
+0x005455F0	??1?$AutoDeltaVariable@VBitArray@@@Archive@@UAE@XZ	called by the deleting destructor in the vtable of this class
+0x00545750	??1?$AutoDeltaVariableCallback@VBitArray@@U?$DefaultCallback@UTargetableSlotBitfieldChanged@Messages@ShipObject@@VBitArray@@@Callbacks@ShipObject@@V4@@Archive@@UAE@XZ	called by the deleting destructor in the vtable of this class
+0x00665470	??1?$AutoDeltaVariableCallback@VBitArray@@U?$DefaultCallback@UCompletedQuestsChanged@Messages@PlayerObject@@VBitArray@@@Callbacks@PlayerObject@@V4@@Archive@@UAE@XZ	called by the deleting destructor in the vtable of this class
+0x00665710	??1?$AutoDeltaVariableCallback@VBitArray@@U?$DefaultCallback@UActiveQuestsChanged@Messages@PlayerObject@@VBitArray@@@Callbacks@PlayerObject@@V4@@Archive@@UAE@XZ	called by the deleting destructor in the vtable of this class
+0x005582E0	??1?$AutoDeltaVariableCallback@VStringId@@U?$DefaultCallback@UDummyMessagesStringId@Callbacks@ClientObject@@VStringId@@@Callbacks@ClientObject@@V4@@Archive@@UAE@XZ	called by the deleting destructor in the vtable of this class
+0x00559DA0	??1?$AutoDeltaVariable@VStringId@@@Archive@@UAE@XZ	called by the deleting destructor in the vtable of this class
+0x00664B40	??1?$AutoDeltaVariable@VMatchMakingId@@@Archive@@UAE@XZ	called by the deleting destructor in the vtable of this class
+0x00664C50	??1?$AutoDeltaVariableCallback@VMatchMakingId@@UMatchMakingCharacterIdChanged@Callbacks@PlayerObject@@V4@@Archive@@UAE@XZ	called by the deleting destructor in the vtable of this class
+0x006C55E0	??1?$AutoDeltaVariable@VWaypoint@@@Archive@@UAE@XZ	called by the deleting destructor in the vtable of this class
+0x006C5740	??1?$AutoDeltaVariableCallback@VWaypoint@@U?$DefaultCallback@VWaypoint@@@Callbacks@ClientMissionObject@@V4@@Archive@@UAE@XZ	called by the deleting destructor in the vtable of this class
+0x00FFF4C0	??1?$ConstWatcher@VClientObject@@@@UAE@XZ	called by the deleting destructor in the vtable of this class
+0x004B20E0	?findInRange@?$SphereTreeNode@PAVClientRegionSphere@ClientRegionManager@@VClientRegionSphereExtentAccessor@2@@@QBEXABVCapsule@@ABV?$SpatialSubdivisionFilter@PAVClientRegionSphere@ClientRegionManager@@@@AAV?$vector@PAVClientRegionSphere@ClientRegionManager@@V?$allocator@PAVClientRegionSphere@ClientRegionManager@@@_STL@@@_STL@@@Z	overload by capsule math, filter call and test counter
+0x004B2340	?findInRange@?$SphereTreeNode@PAVClientRegionSphere@ClientRegionManager@@VClientRegionSphereExtentAccessor@2@@@QBEXABVCapsule@@AAV?$vector@PAVClientRegionSphere@ClientRegionManager@@V?$allocator@PAVClientRegionSphere@ClientRegionManager@@@_STL@@@_STL@@@Z	overload by capsule math, filter call and test counter
+0x004B25D0	?findInRange@?$SphereTreeNode@PAVClientRegionSphere@ClientRegionManager@@VClientRegionSphereExtentAccessor@2@@@QBEXABVSphere@@ABV?$SpatialSubdivisionFilter@PAVClientRegionSphere@ClientRegionManager@@@@AAV?$vector@PAVClientRegionSphere@ClientRegionManager@@V?$allocator@PAVClientRegionSphere@ClientRegionManager@@@_STL@@@_STL@@@Z	overload by capsule math, filter call and test counter
+0x004B27F0	?findInRange@?$SphereTreeNode@PAVClientRegionSphere@ClientRegionManager@@VClientRegionSphereExtentAccessor@2@@@QBEXABVSphere@@AAV?$vector@PAVClientRegionSphere@ClientRegionManager@@V?$allocator@PAVClientRegionSphere@ClientRegionManager@@@_STL@@@_STL@@AAH@Z	overload by capsule math, filter call and test counter
+0x004B29F0	?findInRange@?$SphereTreeNode@PAVClientRegionSphere@ClientRegionManager@@VClientRegionSphereExtentAccessor@2@@@QBEXABVSphere@@AAV?$vector@PAVClientRegionSphere@ClientRegionManager@@V?$allocator@PAVClientRegionSphere@ClientRegionManager@@@_STL@@@_STL@@@Z	overload by capsule math, filter call and test counter
+0x00566250	?findInRange@?$SphereTreeNode@PAVObject@@VObjectSphereExtentAccessor@ClientWorldNamespace@@@@QBEXABVCapsule@@ABV?$SpatialSubdivisionFilter@PAVObject@@@@AAV?$vector@PAVObject@@V?$allocator@PAVObject@@@_STL@@@_STL@@@Z	overload by capsule math, filter call and test counter
+0x005664B0	?findInRange@?$SphereTreeNode@PAVObject@@VObjectSphereExtentAccessor@ClientWorldNamespace@@@@QBEXABVCapsule@@AAV?$vector@PAVObject@@V?$allocator@PAVObject@@@_STL@@@_STL@@@Z	overload by capsule math, filter call and test counter
+0x00566730	?findInRange@?$SphereTreeNode@PAVObject@@VObjectSphereExtentAccessor@ClientWorldNamespace@@@@QBEXABVSphere@@ABV?$SpatialSubdivisionFilter@PAVObject@@@@AAV?$vector@PAVObject@@V?$allocator@PAVObject@@@_STL@@@_STL@@@Z	overload by capsule math, filter call and test counter
+0x00566950	?findInRange@?$SphereTreeNode@PAVObject@@VObjectSphereExtentAccessor@ClientWorldNamespace@@@@QBEXABVSphere@@AAV?$vector@PAVObject@@V?$allocator@PAVObject@@@_STL@@@_STL@@AAH@Z	overload by capsule math, filter call and test counter
+0x00566B50	?findInRange@?$SphereTreeNode@PAVObject@@VObjectSphereExtentAccessor@ClientWorldNamespace@@@@QBEXABVSphere@@AAV?$vector@PAVObject@@V?$allocator@PAVObject@@@_STL@@@_STL@@@Z	overload by capsule math, filter call and test counter
+0x005A0F90	?findInRange@?$SphereTreeNode@PBVNode@WorldSnapshotReaderWriter@@VNodeSphereExtentAccessor@WorldSnapshotNamespace@@@@QBEXABVCapsule@@ABV?$SpatialSubdivisionFilter@PBVNode@WorldSnapshotReaderWriter@@@@AAV?$vector@PBVNode@WorldSnapshotReaderWriter@@V?$allocator@PBVNode@WorldSnapshotReaderWriter@@@_STL@@@_STL@@@Z	overload by capsule math, filter call and test counter
+0x005A1210	?findInRange@?$SphereTreeNode@PBVNode@WorldSnapshotReaderWriter@@VNodeSphereExtentAccessor@WorldSnapshotNamespace@@@@QBEXABVCapsule@@AAV?$vector@PBVNode@WorldSnapshotReaderWriter@@V?$allocator@PBVNode@WorldSnapshotReaderWriter@@@_STL@@@_STL@@@Z	overload by capsule math, filter call and test counter
+0x005A1460	?findInRange@?$SphereTreeNode@PBVNode@WorldSnapshotReaderWriter@@VNodeSphereExtentAccessor@WorldSnapshotNamespace@@@@QBEXABVSphere@@ABV?$SpatialSubdivisionFilter@PBVNode@WorldSnapshotReaderWriter@@@@AAV?$vector@PBVNode@WorldSnapshotReaderWriter@@V?$allocator@PBVNode@WorldSnapshotReaderWriter@@@_STL@@@_STL@@@Z	overload by capsule math, filter call and test counter
+0x005A16A0	?findInRange@?$SphereTreeNode@PBVNode@WorldSnapshotReaderWriter@@VNodeSphereExtentAccessor@WorldSnapshotNamespace@@@@QBEXABVSphere@@AAV?$vector@PBVNode@WorldSnapshotReaderWriter@@V?$allocator@PBVNode@WorldSnapshotReaderWriter@@@_STL@@@_STL@@AAH@Z	overload by capsule math, filter call and test counter
+0x005A18B0	?findInRange@?$SphereTreeNode@PBVNode@WorldSnapshotReaderWriter@@VNodeSphereExtentAccessor@WorldSnapshotNamespace@@@@QBEXABVSphere@@AAV?$vector@PBVNode@WorldSnapshotReaderWriter@@V?$allocator@PBVNode@WorldSnapshotReaderWriter@@@_STL@@@_STL@@@Z	overload by capsule math, filter call and test counter
+0x00B4F860	?findInRange@?$SphereTreeNode@PBVNoBuildEntry@LotManager@@VNoBuildEntrySphereExtentAccessor@2@@@QBEXABVCapsule@@ABV?$SpatialSubdivisionFilter@PBVNoBuildEntry@LotManager@@@@AAV?$vector@PBVNoBuildEntry@LotManager@@V?$allocator@PBVNoBuildEntry@LotManager@@@_STL@@@_STL@@@Z	overload by capsule math, filter call and test counter
+0x00B4FAE0	?findInRange@?$SphereTreeNode@PBVNoBuildEntry@LotManager@@VNoBuildEntrySphereExtentAccessor@2@@@QBEXABVCapsule@@AAV?$vector@PBVNoBuildEntry@LotManager@@V?$allocator@PBVNoBuildEntry@LotManager@@@_STL@@@_STL@@@Z	overload by capsule math, filter call and test counter
+0x00B4FD30	?findInRange@?$SphereTreeNode@PBVNoBuildEntry@LotManager@@VNoBuildEntrySphereExtentAccessor@2@@@QBEXABVSphere@@ABV?$SpatialSubdivisionFilter@PBVNoBuildEntry@LotManager@@@@AAV?$vector@PBVNoBuildEntry@LotManager@@V?$allocator@PBVNoBuildEntry@LotManager@@@_STL@@@_STL@@@Z	overload by capsule math, filter call and test counter
+0x00B4FF70	?findInRange@?$SphereTreeNode@PBVNoBuildEntry@LotManager@@VNoBuildEntrySphereExtentAccessor@2@@@QBEXABVSphere@@AAV?$vector@PBVNoBuildEntry@LotManager@@V?$allocator@PBVNoBuildEntry@LotManager@@@_STL@@@_STL@@AAH@Z	overload by capsule math, filter call and test counter
+0x00B50180	?findInRange@?$SphereTreeNode@PBVNoBuildEntry@LotManager@@VNoBuildEntrySphereExtentAccessor@2@@@QBEXABVSphere@@AAV?$vector@PBVNoBuildEntry@LotManager@@V?$allocator@PBVNoBuildEntry@LotManager@@@_STL@@@_STL@@@Z	overload by capsule math, filter call and test counter
+0x00B82FD0	?findInRange@?$SphereTreeNode@PBVChunk@ProceduralTerrainAppearance@@VChunkSphereExtentAccessor@ServerProceduralTerrainAppearance@@@@QBEXABVCapsule@@ABV?$SpatialSubdivisionFilter@PBVChunk@ProceduralTerrainAppearance@@@@AAV?$vector@PBVChunk@ProceduralTerrainAppearance@@V?$allocator@PBVChunk@ProceduralTerrainAppearance@@@_STL@@@_STL@@@Z	overload by capsule math, filter call and test counter
+0x00B83290	?findInRange@?$SphereTreeNode@PBVChunk@ProceduralTerrainAppearance@@VChunkSphereExtentAccessor@ServerProceduralTerrainAppearance@@@@QBEXABVCapsule@@AAV?$vector@PBVChunk@ProceduralTerrainAppearance@@V?$allocator@PBVChunk@ProceduralTerrainAppearance@@@_STL@@@_STL@@@Z	overload by capsule math, filter call and test counter
+0x00B83510	?findInRange@?$SphereTreeNode@PBVChunk@ProceduralTerrainAppearance@@VChunkSphereExtentAccessor@ServerProceduralTerrainAppearance@@@@QBEXABVSphere@@ABV?$SpatialSubdivisionFilter@PBVChunk@ProceduralTerrainAppearance@@@@AAV?$vector@PBVChunk@ProceduralTerrainAppearance@@V?$allocator@PBVChunk@ProceduralTerrainAppearance@@@_STL@@@_STL@@@Z	overload by capsule math, filter call and test counter
+0x00B83730	?findInRange@?$SphereTreeNode@PBVChunk@ProceduralTerrainAppearance@@VChunkSphereExtentAccessor@ServerProceduralTerrainAppearance@@@@QBEXABVSphere@@AAV?$vector@PBVChunk@ProceduralTerrainAppearance@@V?$allocator@PBVChunk@ProceduralTerrainAppearance@@@_STL@@@_STL@@AAH@Z	overload by capsule math, filter call and test counter
+0x00B83930	?findInRange@?$SphereTreeNode@PBVChunk@ProceduralTerrainAppearance@@VChunkSphereExtentAccessor@ServerProceduralTerrainAppearance@@@@QBEXABVSphere@@AAV?$vector@PBVChunk@ProceduralTerrainAppearance@@V?$allocator@PBVChunk@ProceduralTerrainAppearance@@@_STL@@@_STL@@@Z	overload by capsule math, filter call and test counter
+0x00BA1D60	?findInRange@?$SphereTreeNode@PAVNode@LocationManagerNamespace@@VNodeSphereExtentAccessor@2@@@QBEXABVCapsule@@ABV?$SpatialSubdivisionFilter@PAVNode@LocationManagerNamespace@@@@AAV?$vector@PAVNode@LocationManagerNamespace@@V?$allocator@PAVNode@LocationManagerNamespace@@@_STL@@@_STL@@@Z	overload by capsule math, filter call and test counter
+0x00BA1FE0	?findInRange@?$SphereTreeNode@PAVNode@LocationManagerNamespace@@VNodeSphereExtentAccessor@2@@@QBEXABVCapsule@@AAV?$vector@PAVNode@LocationManagerNamespace@@V?$allocator@PAVNode@LocationManagerNamespace@@@_STL@@@_STL@@@Z	overload by capsule math, filter call and test counter
+0x00BA2230	?findInRange@?$SphereTreeNode@PAVNode@LocationManagerNamespace@@VNodeSphereExtentAccessor@2@@@QBEXABVSphere@@ABV?$SpatialSubdivisionFilter@PAVNode@LocationManagerNamespace@@@@AAV?$vector@PAVNode@LocationManagerNamespace@@V?$allocator@PAVNode@LocationManagerNamespace@@@_STL@@@_STL@@@Z	overload by capsule math, filter call and test counter
+0x00BA2470	?findInRange@?$SphereTreeNode@PAVNode@LocationManagerNamespace@@VNodeSphereExtentAccessor@2@@@QBEXABVSphere@@AAV?$vector@PAVNode@LocationManagerNamespace@@V?$allocator@PAVNode@LocationManagerNamespace@@@_STL@@@_STL@@AAH@Z	overload by capsule math, filter call and test counter
+0x011D9D80	?findInRange@?$SphereTreeNode@PBVNebula@@VNebulaSphereAccessor@NebulaManagerNamespace@@@@QBEXABVCapsule@@ABV?$SpatialSubdivisionFilter@PBVNebula@@@@AAV?$vector@PBVNebula@@V?$allocator@PBVNebula@@@_STL@@@_STL@@@Z	overload by capsule math, filter call and test counter
+0x011DA040	?findInRange@?$SphereTreeNode@PBVNebula@@VNebulaSphereAccessor@NebulaManagerNamespace@@@@QBEXABVCapsule@@AAV?$vector@PBVNebula@@V?$allocator@PBVNebula@@@_STL@@@_STL@@@Z	overload by capsule math, filter call and test counter
+0x011DA2D0	?findInRange@?$SphereTreeNode@PBVNebula@@VNebulaSphereAccessor@NebulaManagerNamespace@@@@QBEXABVSphere@@ABV?$SpatialSubdivisionFilter@PBVNebula@@@@AAV?$vector@PBVNebula@@V?$allocator@PBVNebula@@@_STL@@@_STL@@@Z	overload by capsule math, filter call and test counter
+0x011DA4F0	?findInRange@?$SphereTreeNode@PBVNebula@@VNebulaSphereAccessor@NebulaManagerNamespace@@@@QBEXABVSphere@@AAV?$vector@PBVNebula@@V?$allocator@PBVNebula@@@_STL@@@_STL@@AAH@Z	overload by capsule math, filter call and test counter
+0x011DA6F0	?findInRange@?$SphereTreeNode@PBVNebula@@VNebulaSphereAccessor@NebulaManagerNamespace@@@@QBEXABVSphere@@AAV?$vector@PBVNebula@@V?$allocator@PBVNebula@@@_STL@@@_STL@@@Z	overload by capsule math, filter call and test counter
+0x011ED020	?findInRange@?$SphereTreeNode@PAVSphere@@VAsteroidDataSphereExtentAccessor@AsteroidGenerationManager@@@@QBEXABVCapsule@@ABV?$SpatialSubdivisionFilter@PAVSphere@@@@AAV?$vector@PAVSphere@@V?$allocator@PAVSphere@@@_STL@@@_STL@@@Z	overload by capsule math, filter call and test counter
+0x011ED280	?findInRange@?$SphereTreeNode@PAVSphere@@VAsteroidDataSphereExtentAccessor@AsteroidGenerationManager@@@@QBEXABVCapsule@@AAV?$vector@PAVSphere@@V?$allocator@PAVSphere@@@_STL@@@_STL@@@Z	overload by capsule math, filter call and test counter
+0x011ED500	?findInRange@?$SphereTreeNode@PAVSphere@@VAsteroidDataSphereExtentAccessor@AsteroidGenerationManager@@@@QBEXABVSphere@@ABV?$SpatialSubdivisionFilter@PAVSphere@@@@AAV?$vector@PAVSphere@@V?$allocator@PAVSphere@@@_STL@@@_STL@@@Z	overload by capsule math, filter call and test counter
+0x011ED720	?findInRange@?$SphereTreeNode@PAVSphere@@VAsteroidDataSphereExtentAccessor@AsteroidGenerationManager@@@@QBEXABVSphere@@AAV?$vector@PAVSphere@@V?$allocator@PAVSphere@@@_STL@@@_STL@@AAH@Z	overload by capsule math, filter call and test counter
+0x012872A0	?findInRange@?$SphereTreeNode@PAVCollisionProperty@@VCollisionSphereAccessor@@@@QBEXABVCapsule@@ABV?$SpatialSubdivisionFilter@PAVCollisionProperty@@@@AAV?$vector@PAVCollisionProperty@@V?$allocator@PAVCollisionProperty@@@_STL@@@_STL@@@Z	overload by capsule math, filter call and test counter
+0x01287510	?findInRange@?$SphereTreeNode@PAVCollisionProperty@@VCollisionSphereAccessor@@@@QBEXABVCapsule@@AAV?$vector@PAVCollisionProperty@@V?$allocator@PAVCollisionProperty@@@_STL@@@_STL@@@Z	overload by capsule math, filter call and test counter
+0x012877A0	?findInRange@?$SphereTreeNode@PAVCollisionProperty@@VCollisionSphereAccessor@@@@QBEXABVSphere@@ABV?$SpatialSubdivisionFilter@PAVCollisionProperty@@@@AAV?$vector@PAVCollisionProperty@@V?$allocator@PAVCollisionProperty@@@_STL@@@_STL@@@Z	overload by capsule math, filter call and test counter
+0x012879D0	?findInRange@?$SphereTreeNode@PAVCollisionProperty@@VCollisionSphereAccessor@@@@QBEXABVSphere@@AAV?$vector@PAVCollisionProperty@@V?$allocator@PAVCollisionProperty@@@_STL@@@_STL@@AAH@Z	overload by capsule math, filter call and test counter
+0x01287BE0	?findInRange@?$SphereTreeNode@PAVCollisionProperty@@VCollisionSphereAccessor@@@@QBEXABVSphere@@AAV?$vector@PAVCollisionProperty@@V?$allocator@PAVCollisionProperty@@@_STL@@@_STL@@@Z	overload by capsule math, filter call and test counter
+0x01288E70	?findInRange@?$SphereTreeNode@PAVFloor@@VFloorSphereAccessor@@@@QBEXABVCapsule@@ABV?$SpatialSubdivisionFilter@PAVFloor@@@@AAV?$vector@PAVFloor@@V?$allocator@PAVFloor@@@_STL@@@_STL@@@Z	overload by capsule math, filter call and test counter
+0x012890C0	?findInRange@?$SphereTreeNode@PAVFloor@@VFloorSphereAccessor@@@@QBEXABVCapsule@@AAV?$vector@PAVFloor@@V?$allocator@PAVFloor@@@_STL@@@_STL@@@Z	overload by capsule math, filter call and test counter
+0x01289340	?findInRange@?$SphereTreeNode@PAVFloor@@VFloorSphereAccessor@@@@QBEXABVSphere@@ABV?$SpatialSubdivisionFilter@PAVFloor@@@@AAV?$vector@PAVFloor@@V?$allocator@PAVFloor@@@_STL@@@_STL@@@Z	overload by capsule math, filter call and test counter
+0x01289560	?findInRange@?$SphereTreeNode@PAVFloor@@VFloorSphereAccessor@@@@QBEXABVSphere@@AAV?$vector@PAVFloor@@V?$allocator@PAVFloor@@@_STL@@@_STL@@AAH@Z	overload by capsule math, filter call and test counter
+0x01289750	?findInRange@?$SphereTreeNode@PAVFloor@@VFloorSphereAccessor@@@@QBEXABVSphere@@AAV?$vector@PAVFloor@@V?$allocator@PAVFloor@@@_STL@@@_STL@@@Z	overload by capsule math, filter call and test counter
+0x00709530	??0Command@?$AutoDeltaMap@VStringId@@MUDefaultObjectType@Archive@@@Archive@@QAE@ABU012@@Z	same argument bytes and calls among the overloads
+0x00706F40	?erase@?$AutoDeltaMap@VStringId@@MUDefaultObjectType@Archive@@@Archive@@QAE?AU?$_Rb_tree_iterator@U?$pair@$$CBVStringId@@M@_STL@@U?$_Const_traits@U?$pair@$$CBVStringId@@M@_STL@@@2@@_STL@@ABVStringId@@@Z	same argument bytes and calls among the overloads
+0x014087D0	??0?$AutoDeltaMap@V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@VDynamicVariable@@UDefaultObjectType@Archive@@@Archive@@QAE@XZ	same argument bytes and calls among the overloads
+0x0044CBD0	?erase@?$AutoDeltaMap@V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@U?$pair@HH@2@VCreatureObject@@@Archive@@QAE?AU?$_Rb_tree_iterator@U?$pair@$$CBV?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@U?$pair@HH@2@@_STL@@U?$_Const_traits@U?$pair@$$CBV?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@U?$pair@HH@2@@_STL@@@2@@_STL@@ABV?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@4@@Z	same argument bytes and calls among the overloads
+0x006744A0	??0Command@?$AutoDeltaMap@V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@HVPlayerObject@@@Archive@@QAE@ABU012@@Z	same argument bytes and calls among the overloads
+0x00670A80	?erase@?$AutoDeltaMap@V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@HVPlayerObject@@@Archive@@QAE?AU?$_Rb_tree_iterator@U?$pair@$$CBV?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@H@_STL@@U?$_Const_traits@U?$pair@$$CBV?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@H@_STL@@@2@@_STL@@ABV?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@4@@Z	same argument bytes and calls among the overloads
+0x0054C510	??0?$AutoDeltaMap@HVNetworkId@@UDefaultObjectType@Archive@@@Archive@@QAE@XZ	same argument bytes and calls among the overloads
+0x0054C2E0	??0?$AutoDeltaMap@HV?$basic_string@_SV?$char_traits@_S@_STL@@V?$allocator@_S@2@@_STL@@UDefaultObjectType@Archive@@@Archive@@QAE@XZ	same argument bytes and calls among the overloads
+0x005530A0	??0Command@?$AutoDeltaMap@HV?$basic_string@_SV?$char_traits@_S@_STL@@V?$allocator@_S@2@@_STL@@UDefaultObjectType@Archive@@@Archive@@QAE@ABU012@@Z	same argument bytes and calls among the overloads
+0x0054C380	?erase@?$AutoDeltaMap@HV?$basic_string@_SV?$char_traits@_S@_STL@@V?$allocator@_S@2@@_STL@@UDefaultObjectType@Archive@@@Archive@@QAE?AU?$_Rb_tree_iterator@U?$pair@$$CBHV?$basic_string@_SV?$char_traits@_S@_STL@@V?$allocator@_S@2@@_STL@@@_STL@@U?$_Const_traits@U?$pair@$$CBHV?$basic_string@_SV?$char_traits@_S@_STL@@V?$allocator@_S@2@@_STL@@@_STL@@@2@@_STL@@ABH@Z	same argument bytes and calls among the overloads
+0x0054BD00	??0?$AutoDeltaMap@HMUDefaultObjectType@Archive@@@Archive@@QAE@XZ	same argument bytes and calls among the overloads
+0x0054C020	??0?$AutoDeltaMap@HHUDefaultObjectType@Archive@@@Archive@@QAE@XZ	same argument bytes and calls among the overloads
+0x0054C0A0	??0?$AutoDeltaMap@HKUDefaultObjectType@Archive@@@Archive@@QAE@XZ	same argument bytes and calls among the overloads
+0x00670C70	?erase@?$AutoDeltaMap@KVPlayerQuestData@@VPlayerObject@@@Archive@@QAE?AU?$_Rb_tree_iterator@U?$pair@$$CBKVPlayerQuestData@@@_STL@@U?$_Const_traits@U?$pair@$$CBKVPlayerQuestData@@@_STL@@@2@@_STL@@ABK@Z	same argument bytes and calls among the overloads
+0x00666210	??0?$AutoDeltaPackedMap@KVPlayerQuestData@@VPlayerObject@@@Archive@@QAE@XZ	same argument bytes and calls among the overloads
+0x00665370	??1?$AutoDeltaVariable@C@Archive@@UAE@XZ	same argument bytes and calls among the overloads
+0x007228F0	??0Command@?$AutoDeltaVector@VStringId@@UDefaultObjectType@Archive@@@Archive@@QAE@ABU012@@Z	same argument bytes and calls among the overloads
+0x00722BA0	??0Command@?$AutoDeltaVector@V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@UDefaultObjectType@Archive@@@Archive@@QAE@ABU012@@Z	same argument bytes and calls among the overloads
+0x007328F0	??0Command@?$AutoDeltaVector@V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@VClientInstallationSynchronizedUi@@@Archive@@QAE@ABU012@@Z	same argument bytes and calls among the overloads
+0x006743D0	??0Command@?$AutoDeltaVector@V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@VPlayerObject@@@Archive@@QAE@ABU012@@Z	same argument bytes and calls among the overloads
+0x00722A00	??0Command@?$AutoDeltaVector@V?$vector@VNetworkId@@V?$allocator@VNetworkId@@@_STL@@@_STL@@VClientManufactureSchematicSynchronizedUi@@@Archive@@QAE@ABU012@@Z	same argument bytes and calls among the overloads
+0x00722B10	??0Command@?$AutoDeltaVector@V?$vector@HV?$allocator@H@_STL@@@_STL@@UDefaultObjectType@Archive@@@Archive@@QAE@ABU012@@Z	same argument bytes and calls among the overloads
+0x008240B0	??0RealKeyData@CompressedKeyframeAnimationTemplate@@QAE@MM@Z	same argument bytes and calls among the overloads
+0x00AFAFC0	??0ConnectPlayerResponseMessage@@QAE@J@Z	same argument bytes and calls among the overloads
+0x00AFB0F0	??0ConnectPlayerResponseMessage@@QAE@AAVReadIterator@Archive@@@Z	same argument bytes and calls among the overloads
+0x00AD2C60	??0CreateNebulaLightningMessage@@QAE@ABVNebulaLightningData@@@Z	same argument bytes and calls among the overloads
+0x00AD2D80	??0CreateNebulaLightningMessage@@QAE@AAVReadIterator@Archive@@@Z	same argument bytes and calls among the overloads
+0x0098D940	?getCraftingStationHopperInput@CuiCraftManager@@SAPAVClientObject@@XZ	same argument bytes and calls among the overloads
+0x00895F00	??0ButtonInfo@CuiMessageBox@@QAE@W4GenericButtonType@1@_N1@Z	same argument bytes and calls among the overloads
+0x008A2770	??0TextInfo@CuiTextManager@@QAE@ABU01@@Z	same argument bytes and calls among the overloads
+0x00FD8860	??0Customization@CustomizationManager@@QAE@ABU01@@Z	same argument bytes and calls among the overloads
+0x00B290A0	?fetch@?$DataResourceList@VObjectTemplate@@@@SAPBVObjectTemplate@@AAVIff@@@Z	same argument bytes and calls among the overloads
+0x00ACFCC0	??0GetAuctionDetails@@QAE@ABVNetworkId@@@Z	same argument bytes and calls among the overloads
+0x00ACFE00	??0GetAuctionDetails@@QAE@AAVReadIterator@Archive@@@Z	same argument bytes and calls among the overloads
+0x013F4A10	??0GuildRequestMessage@@QAE@ABVNetworkId@@@Z	same argument bytes and calls among the overloads
+0x013F4B50	??0GuildRequestMessage@@QAE@AAVReadIterator@Archive@@@Z	same argument bytes and calls among the overloads
+0x00AD5DA0	??0HyperspaceMessage@@QAE@ABVNetworkId@@@Z	same argument bytes and calls among the overloads
+0x00AD5EE0	??0HyperspaceMessage@@QAE@AAVReadIterator@Archive@@@Z	same argument bytes and calls among the overloads
+0x0081B2D0	??0QuaternionKeyData@KeyframeSkeletalAnimationTemplate@@QAE@MABVQuaternion@@@Z	same argument bytes and calls among the overloads
+0x0081B2B0	??0RealKeyData@KeyframeSkeletalAnimationTemplate@@QAE@MM@Z	same argument bytes and calls among the overloads
+0x00B16A80	??0TokenData@MessageQueueMissionDetailsResponseData@@QAE@ABU01@@Z	same argument bytes and calls among the overloads
+0x00B201A0	??0NotificationList@Object@@QAE@ABV01@ABVObjectNotification@@_N@Z	same argument bytes and calls among the overloads
+0x013ECB30	??0OrientedBox@@QAE@ABVYawedBox@@@Z	same argument bytes and calls among the overloads
+0x01222150	??0SharedImageDesignerManagerSession@@QAE@ABV0@@Z	same argument bytes and calls among the overloads
+0x00BA2AB0	?findOnSegment@?$SphereTreeNode@PAVNode@LocationManagerNamespace@@VNodeSphereExtentAccessor@2@@@QBEXABVVector@@0AAV?$vector@PAVNode@LocationManagerNamespace@@V?$allocator@PAVNode@LocationManagerNamespace@@@_STL@@@_STL@@@Z	same argument bytes and calls among the overloads
+0x00B505B0	?findOnSegment@?$SphereTreeNode@PBVNoBuildEntry@LotManager@@VNoBuildEntrySphereExtentAccessor@2@@@QBEXABVVector@@0AAV?$vector@PBVNoBuildEntry@LotManager@@V?$allocator@PBVNoBuildEntry@LotManager@@@_STL@@@_STL@@@Z	same argument bytes and calls among the overloads
+0x00B83D20	?findOnSegment@?$SphereTreeNode@PBVChunk@ProceduralTerrainAppearance@@VChunkSphereExtentAccessor@ServerProceduralTerrainAppearance@@@@QBEXABVVector@@0AAV?$vector@PBVChunk@ProceduralTerrainAppearance@@V?$allocator@PBVChunk@ProceduralTerrainAppearance@@@_STL@@@_STL@@@Z	same argument bytes and calls among the overloads
+0x011EDD10	?findOnSegment@?$SphereTreeNode@PAVSphere@@VAsteroidDataSphereExtentAccessor@AsteroidGenerationManager@@@@QBEXABVVector@@0AAV?$vector@PAVSphere@@V?$allocator@PAVSphere@@@_STL@@@_STL@@@Z	same argument bytes and calls among the overloads
+0x01199160	??0SurveyMessage@@QAE@AAVReadIterator@Archive@@@Z	same argument bytes and calls among the overloads
+0x01198F50	??0SurveyMessage@@QAE@ABV?$vector@USurvey_DataItem@@V?$allocator@USurvey_DataItem@@@_STL@@@_STL@@@Z	same argument bytes and calls among the overloads
+0x01401CF0	??0DieRoll@?$TemplateBase@V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@ABV12@@@QAE@ABU01@@Z	same argument bytes and calls among the overloads
+0x01401BE0	??0Range@?$TemplateBase@V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@ABV12@@@QAE@ABU01@@Z	same argument bytes and calls among the overloads
+0x013FE450	?setValue@?$TemplateBase@HH@@IAEXABH0@Z	same argument bytes and calls among the overloads
+0x00519810	?setPosition_p@Transform@@QAEXABVVector@@@Z	same argument bytes and calls among the overloads
+0x00CDB370	??0UIColor@@QAE@XZ	same argument bytes and calls among the overloads
+0x00413760	??0Vector@@QAE@MMM@Z	same argument bytes and calls among the overloads
+0x00BB81F0	??4?$Watcher@VCreatureObject@@@@QAEAAV0@PAVCreatureObject@@@Z	same argument bytes and calls among the overloads
+0x0097B810	??0?$ConstWatcher@VClientMissionObject@@@@QAE@PBVClientMissionObject@@@Z	reads its argument as a pointer
+0x00E8F2E0	??4?$ConstWatcher@VClientMissionObject@@@@QAEAAV0@PBVClientMissionObject@@@Z	reads its argument as a pointer
+0x004BDFB0	??0?$ConstWatcher@VClientWaypointObject@@@@QAE@ABV0@@Z	reads its argument as a copy
+0x00D46890	??4?$ConstWatcher@VClientWaypointObject@@@@QAEAAV0@PBVClientWaypointObject@@@Z	reads its argument as a pointer
+0x00414F60	??0?$ConstWatcher@VObject@@@@QAE@PBVObject@@@Z	reads its argument as a pointer
+0x0060D150	??0?$ConstWatcher@VObject@@@@QAE@ABV0@@Z	reads its argument as a copy
+0x0051FEE0	??4?$ConstWatcher@VObject@@@@QAEAAV0@PBVObject@@@Z	reads its argument as a pointer
+0x006C5F10	??0?$Watcher@VClientMissionObject@@@@QAE@ABV0@@Z	reads its argument as a copy
+0x00590730	??0?$Watcher@VClientObject@@@@QAE@PAVClientObject@@@Z	reads its argument as a pointer
+0x00A4BBC0	??0?$Watcher@VClientObject@@@@QAE@ABV0@@Z	reads its argument as a copy
+0x00E871D0	??4?$Watcher@VClientObject@@@@QAEAAV0@PAVClientObject@@@Z	reads its argument as a pointer
+0x004BD980	??0?$Watcher@VClientWaypointObject@@@@QAE@ABV0@@Z	reads its argument as a copy
+0x00BB8190	??0?$Watcher@VCreatureObject@@@@QAE@PAVCreatureObject@@@Z	reads its argument as a pointer
+0x00409BC0	??0?$Watcher@VObject@@@@QAE@PAVObject@@@Z	reads its argument as a pointer
+0x004B6960	??0?$Watcher@VObject@@@@QAE@ABV0@@Z	reads its argument as a copy
+0x004B69C0	??4?$Watcher@VObject@@@@QAEAAV0@PAVObject@@@Z	reads its argument as a pointer
+0x007A7AF0	??0?$Watcher@VParticleAttachment@@@@QAE@ABV0@@Z	reads its argument as a copy
+0x00E58790	??0?$Watcher@VTangibleObject@@@@QAE@ABV0@@Z	reads its argument as a copy
+0x00D18B20	??4?$Watcher@VTangibleObject@@@@QAEAAV0@PAVTangibleObject@@@Z	reads its argument as a pointer
+0x00431B40	?modified@?$DefaultCallback@UIncapacityChanged@Messages@CreatureObject@@H@Callbacks@CreatureObject@@QBEXAAV3@ABH1_N@Z	callback specialisation, registry uses the typedef name
+0x00431DD0	?modified@?$DefaultCallback@UGroupInviterChanged@Messages@CreatureObject@@U?$pair@VNetworkId@@V1@@_STL@@@Callbacks@CreatureObject@@QBEXAAV3@ABU?$pair@VNetworkId@@V1@@_STL@@1_N@Z	callback specialisation, registry uses the typedef name
+0x00432CA0	?modified@?$DefaultCallback@UStatesChanged@Messages@CreatureObject@@_K@Callbacks@CreatureObject@@QBEXAAV3@AB_K1_N@Z	callback specialisation, registry uses the typedef name
+0x00526C00	?modified@?$DefaultCallback@_NUDummy@Callbacks@ClientWaypointObject@@@Callbacks@ClientWaypointObject@@QBEXAAV3@AB_N1_N@Z	callback specialisation, registry uses the typedef name
+0x00526E20	?modified@?$DefaultCallback@VVector@@UDummy@Callbacks@ClientWaypointObject@@@Callbacks@ClientWaypointObject@@QBEXAAV3@ABVVector@@1_N@Z	callback specialisation, registry uses the typedef name
+0x005270D0	?modified@?$DefaultCallback@V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@UColorChangeDummy@Callbacks@ClientWaypointObject@@@Callbacks@ClientWaypointObject@@QBEXAAV3@ABV?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@1_N@Z	callback specialisation, registry uses the typedef name
+0x00527380	?modified@?$DefaultCallback@V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@UDummy@Callbacks@ClientWaypointObject@@@Callbacks@ClientWaypointObject@@QBEXAAV3@ABV?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@1_N@Z	callback specialisation, registry uses the typedef name
+0x00702550	?modified@?$AppearanceDataCallback@V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@@Callbacks@ManufactureSchematicObject@@QBEXAAV3@ABV?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@1_N@Z	callback specialisation, registry uses the typedef name
+0x0070A9E0	?modified@?$DefaultCallback@VNetworkId@@@Callbacks@ResourceContainerObject@@QBEXAAV3@ABVNetworkId@@1_N@Z	callback specialisation, registry uses the typedef name
+0x0059A830	??2SlotCustomizationVariable@@SAPAXI@Z	allocates from the block manager
+0x0059A840	??2SlotCustomizationVariable@@SAPAXIPAX@Z	returns its second argument
+0x0059A850	??3SlotCustomizationVariable@@SAXPAX@Z	frees to the block manager
+0x00AC8C40	??0ParametersMessage@@QAE@H@Z	callers and argument type
+0x00AC8D70	??0ParametersMessage@@QAE@AAVReadIterator@Archive@@@Z	callers and argument type
+0x00AEED90	??0MessageQueueCombatSpam@@QAE@ABVNetworkId@@00HABVStringId@@E@Z	callers and argument type
+0x00A93400	?stripTreeFileSearchPathFromFile@TreeFile@@SA_NPBDPADH@Z	callers and argument type
+0x00B1C620	?get@Archive@@YAXAAVReadIterator@1@AAVMessageQueueDraftSlotsData@@@Z	callers and argument type
+0x00B1C870	?put@Archive@@YAXAAVByteStream@1@ABVMessageQueueDraftSlotsData@@@Z	callers and argument type
+0x00B1E160	?get@Archive@@YAXAAVReadIterator@1@AAVMessageQueueMissionListResponse@@@Z	callers and argument type
+0x00B1F720	?put@Archive@@YAXAAVByteStream@1@ABVMessageQueueDraftSlotsDataOption@@@Z	callers and argument type
+0x00B1EF90	?put@Archive@@YAXAAVByteStream@1@ABUMessageQueueMissionDetailsResponseData@@@Z	callers and argument type
+0x013F95D0	?put@Archive@@YAXAAVByteStream@1@ABVStartingLocationData@@@Z	callers and argument type
+0x01199C20	?put@Archive@@YAXPAVByteStream@1@ABUResourceList_DataItem@@@Z	callers and argument type
+0x00AEEF00	??0MessageQueueCombatSpam@@QAE@ABVNetworkId@@00HABV?$basic_string@_SV?$char_traits@_S@_STL@@V?$allocator@_S@2@@_STL@@E@Z	callers and argument type
+0x00A93540	?stripTreeFileSearchPathFromFile@TreeFile@@SA_NABV?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@AAV23@@Z	callers and argument type
+0x0056AE60	?fetch@?$DataResourceList@VClientDataFile@@@@SAPBVClientDataFile@@PBD@Z	callers and argument type
+0x0056B040	?fetch@?$DataResourceList@VClientDataFile@@@@SAPBVClientDataFile@@ABV?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@@Z	callers and argument type
+0x00B28B20	?fetch@?$DataResourceList@VObjectTemplate@@@@SAPBVObjectTemplate@@PBD@Z	callers and argument type
+0x00B28CB0	?fetch@?$DataResourceList@VObjectTemplate@@@@SAPBVObjectTemplate@@ABV?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@@Z	callers and argument type
+0x004CB730	??0ItemDataHeader@Auction@@QAE@ABU01@@Z	same argument bytes and calls among the overloads
+0x013F2E90	??0EditAppearanceMessage@@QAE@ABVNetworkId@@@Z	same argument bytes and calls among the overloads
+0x013F3030	??0EditAppearanceMessage@@QAE@AAVReadIterator@Archive@@@Z	same argument bytes and calls among the overloads
+0x013F2C50	??0EditStatsMessage@@QAE@ABVNetworkId@@@Z	same argument bytes and calls among the overloads
+0x013F2D80	??0EditStatsMessage@@QAE@AAVReadIterator@Archive@@@Z	same argument bytes and calls among the overloads
+0x00520E80	??0?$GenericValueTypeMessage@V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@@@QAE@AAVReadIterator@Archive@@@Z	same argument bytes and calls among the overloads
+0x010B8FF0	??$connect@ABVSwgCuiAuctionFilter@@VSwgCuiAuctionListView@@UChanged@Messages@1@@Callback@MessageDispatch@@QAEXAAV?$Transceiver@ABVSwgCuiAuctionFilter@@UChanged@Messages@1@@1@AAVSwgCuiAuctionListView@@P83@AEXABVSwgCuiAuctionFilter@@@Z@Z	same argument bytes and calls among the overloads
+0x00FE7A10	??$connect@ABVSwgCuiAuctionListView@@VSwgCuiAuctionListPane@@UDoubleClick@Messages@1@@Callback@MessageDispatch@@QAEXAAV?$Transceiver@ABVSwgCuiAuctionListView@@UDoubleClick@Messages@1@@1@AAVSwgCuiAuctionListPane@@P83@AEXABVSwgCuiAuctionListView@@@Z@Z	same argument bytes and calls among the overloads
+0x00FE7BF0	??$connect@ABVSwgCuiAuctionListView@@VSwgCuiAuctionListPane@@USelectionChanged@Messages@1@@Callback@MessageDispatch@@QAEXAAV?$Transceiver@ABVSwgCuiAuctionListView@@USelectionChanged@Messages@1@@1@AAVSwgCuiAuctionListPane@@P83@AEXABVSwgCuiAuctionListView@@@Z@Z	same argument bytes and calls among the overloads
+0x00FE7DD0	??$connect@ABU?$pair@PBVSwgCuiAuctionListView@@U?$pair@VNetworkId@@UUIPoint@@@_STL@@@_STL@@VSwgCuiAuctionListPane@@UContextRequest@Messages@SwgCuiAuctionListView@@@Callback@MessageDispatch@@QAEXAAV?$Transceiver@ABU?$pair@PBVSwgCuiAuctionListView@@U?$pair@VNetworkId@@UUIPoint@@@_STL@@@_STL@@UContextRequest@Messages@SwgCuiAuctionListView@@@1@AAVSwgCuiAuctionListPane@@P83@AEXABU?$pair@PBVSwgCuiAuctionListView@@U?$pair@VNetworkId@@UUIPoint@@@_STL@@@_STL@@@Z@Z	same argument bytes and calls among the overloads
+0x00FEC110	??$connect@ABU?$pair@HPAVClientObject@@@_STL@@VSwgCuiInventoryContainerDetails@@UType@CuiContainerSelectionChanged@@@Callback@MessageDispatch@@QAEXAAV?$Transceiver@ABU?$pair@HPAVClientObject@@@_STL@@UType@CuiContainerSelectionChanged@@@1@AAVSwgCuiInventoryContainerDetails@@P83@AEXABU?$pair@HPAVClientObject@@@_STL@@@Z@Z	same argument bytes and calls among the overloads
+0x00FEE520	??$connect@ABU?$pair@HPAVClientObject@@@_STL@@VSwgCuiInventoryContainerIcons@@UType@CuiContainerSelectionChanged@@@Callback@MessageDispatch@@QAEXAAV?$Transceiver@ABU?$pair@HPAVClientObject@@@_STL@@UType@CuiContainerSelectionChanged@@@1@AAVSwgCuiInventoryContainerIcons@@P83@AEXABU?$pair@HPAVClientObject@@@_STL@@@Z@Z	same argument bytes and calls among the overloads
+0x00FEBF30	??$connect@AB_NVSwgCuiInventoryContainerDetails@@UListReset@Messages@SwgCuiInventoryContainer@@@Callback@MessageDispatch@@QAEXAAV?$Transceiver@AB_NUListReset@Messages@SwgCuiInventoryContainer@@@1@AAVSwgCuiInventoryContainerDetails@@P83@AEXAB_N@Z@Z	same argument bytes and calls among the overloads
+0x00FEE340	??$connect@AB_NVSwgCuiInventoryContainerIcons@@UListReset@Messages@SwgCuiInventoryContainer@@@Callback@MessageDispatch@@QAEXAAV?$Transceiver@AB_NUListReset@Messages@SwgCuiInventoryContainer@@@1@AAVSwgCuiInventoryContainerIcons@@P83@AEXAB_N@Z@Z	same argument bytes and calls among the overloads
+0x00AEF030	??0MessageQueueCombatSpam@@QAE@ABV0@@Z	same argument bytes and calls among the overloads
+0x00AD3AE0	??0NewbieTutorialRequest@@QAE@ABV?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@@Z	same argument bytes and calls among the overloads
+0x00AD3C60	??0NewbieTutorialRequest@@QAE@AAVReadIterator@Archive@@@Z	same argument bytes and calls among the overloads
+0x013F3320	??0OpenHolocronToPageMessage@@QAE@ABV?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@@Z	same argument bytes and calls among the overloads
+0x013F34A0	??0OpenHolocronToPageMessage@@QAE@AAVReadIterator@Archive@@@Z	same argument bytes and calls among the overloads
+0x013ECA60	??0OrientedBox@@QAE@ABVAxialBox@@@Z	same argument bytes and calls among the overloads
+0x00AD65D0	??0PackedPosition@@QAE@XZ	same argument bytes and calls among the overloads
+0x00B9F580	?findInRange@?$SphereTree@PAVNode@LocationManagerNamespace@@VNodeSphereExtentAccessor@2@@@UBEXABVVector@@MABV?$SpatialSubdivisionFilter@PAVNode@LocationManagerNamespace@@@@AAV?$vector@PAVNode@LocationManagerNamespace@@V?$allocator@PAVNode@LocationManagerNamespace@@@_STL@@@_STL@@AAH@Z	same argument bytes and calls among the overloads
+0x00B9FB70	?findInRange@?$SphereTree@PAVNode@LocationManagerNamespace@@VNodeSphereExtentAccessor@2@@@UBEXABVVector@@MAAV?$vector@PAVNode@LocationManagerNamespace@@V?$allocator@PAVNode@LocationManagerNamespace@@@_STL@@@_STL@@@Z	same argument bytes and calls among the overloads
+0x01289B40	?findOnSegment@?$SphereTreeNode@PAVFloor@@VFloorSphereAccessor@@@@QBEXABVVector@@0AAV?$vector@PAVFloor@@V?$allocator@PAVFloor@@@_STL@@@_STL@@@Z	same argument bytes and calls among the overloads
+0x005A1CE0	?findOnSegment@?$SphereTreeNode@PBVNode@WorldSnapshotReaderWriter@@VNodeSphereExtentAccessor@WorldSnapshotNamespace@@@@QBEXABVVector@@0AAV?$vector@PBVNode@WorldSnapshotReaderWriter@@V?$allocator@PBVNode@WorldSnapshotReaderWriter@@@_STL@@@_STL@@@Z	same argument bytes and calls among the overloads
+0x0057ECD0	?setPosition@VertexBufferWriteIterator@@QAEXABVVector@@@Z	same argument bytes and calls among the overloads
