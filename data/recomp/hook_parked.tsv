@@ -22,13 +22,12 @@ va	name	failed_checks
 0x0125FF00	CollisionProperty::attachList	register
 0x00AECDB0	Archive::AutoArray<LoginClusterStatus_ClusterData>::unpack	gate
 0x00AF1110	Archive::AutoVariable<ChatAvatarId>::deleting_destructor	gate
-0x0041F340	DirectInputNamespace::JoystickDevice::JoystickDevice	gate
+0x0041F340	DirectInputNamespace::JoystickDevice::JoystickDevice	gate+past the class
 0x00436D90	CreatureObject::addedToContainer	gate: calls our later-era checkWearing
 0x00437450	CreatureObject::checkWearing	gate: later-era body; our SkeletalAppearance2::isWearing reads a worn-object list the target lays out differently
 
 0x007C5400	ParticleEmitterGroupDescription::isInfiniteLooping	gate
 0x007C5460	ParticleEmitterGroupDescription::load	gate
-0x00794F20	RibbonTrailAppearance::LocalShaderPrimitive::kill	gate
 0x007A9960	LightningAppearance::LocalShaderPrimitive::prepareToView	gate
 0x007C7860	SkeletalAppearance2::SkeletalAppearance2	gate
 0x007C84C0	SkeletalAppearance2::~SkeletalAppearance2	gate

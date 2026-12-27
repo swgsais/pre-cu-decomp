@@ -114,3 +114,5 @@ symbol	va	evidence
 ?s_nextSampleId@AudioNamespace@@3HA	0x0186754C	counter in getNextSampleId 0x004128E0
 ?s_questsByCrc@QuestManagerNamespace@@3V?$map@IPAVQuest@@U?$less@I@_STL@@V?$allocator@U?$pair@$$CBIPAVQuest@@@_STL@@@3@@_STL@@A	0x01998E08	static initialiser and QuestManager::getQuest
 ?s_questsByName@QuestManagerNamespace@@3V?$map@PBVCrcString@@PAVQuest@@VLessPointerComparator@@V?$allocator@U?$pair@QBVCrcString@@PAVQuest@@@_STL@@@_STL@@@_STL@@A	0x01998DFC	static initialiser and QuestManager::getQuest
+?s_combatAnimationStateId@GameNamespace@@3VAnimationStateNameId@@A	0x01908760	used by allowLookAtTarget 0x00422960
+?s_cosHalfLookatConeAngle@GameNamespace@@3MA	0x0190875C	used by allowLookAtTarget 0x00422960

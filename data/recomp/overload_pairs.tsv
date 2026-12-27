@@ -597,6 +597,8 @@ va	symbol	evidence
 0x00B16460	??0MessageQueueMissionGenericResponse@@QAE@ABVNetworkId@@_NE@Z	only member of its name group with ret 12
 0x00B16760	??0MessageQueueMissionDetailsResponse@@QAE@XZ	only member of its name group with ret 0
 0x00B16800	??0MessageQueueMissionDetailsResponse@@QAE@ABUMessageQueueMissionDetailsResponseData@@E@Z	only member of its name group with ret 8
+0x00B23670	?detachFromObject@Object@@QAEX_N@Z	only member of its name group with ret 4
+0x00B237B0	?detachFromObject@Object@@UAEXXZ	only member of its name group with ret 0
 0x00B23CB0	?addProperty@Object@@QAEXAAVProperty@@@Z	only member of its name group with ret 4
 0x00B23CD0	?addProperty@Object@@QAEXAAVProperty@@_N@Z	only member of its name group with ret 8
 0x00B24060	?lookAt_p@Object@@QAEXABVVector@@@Z	only member of its name group with ret 4

@@ -108,3 +108,6 @@ va	symbol	evidence
 0x0113A370	?AddRowSelection@UIList@@QAEXJ@Z	Original ends with ret 4 and reads one argument. ?AddRowSelection@UIList@@QAEXJ_N@Z stays unpaired.
 0x0113A430	?RemoveRowSelection@UIList@@QAEXJ@Z	Original ends with ret 4 and reads one argument. ?RemoveRowSelection@UIList@@QAEXJ_N@Z stays unpaired.
 0x00953060	?Translate@UICanvas@@QAEXJJ@Z	Original ends with ret 8 and loads two integers from [ebp+8] and [ebp+0xC] with fild; UIList::Render pushes scrollLocation.y and .x before calling it at 0x01139857. It is Translate(UIScalar x, UIScalar y), not the UIPoin
+0x00B237B0	?detachFromObject@Object@@UAEXXZ	virtual slot 0x38; calls 0x00B23670 with 0
+0x00B23670	?detachFromObject@Object@@QAEX_N@Z	called by 0x00B237B0 with 0 and by the destructor with 1
+0x00571CB0	?rotate_p2l@Transform@@QBE?BVVector@@ABV2@@Z	callers pass the result of Object::getTransform_o2w in ecx; one source and one result vector
