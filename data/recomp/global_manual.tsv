@@ -94,3 +94,23 @@ symbol	va	evidence
 ?Fixed@PieInnerRadiusTypeNames@UIPie@@2V?$basic_string@_SV?$char_traits@_S@_STL@@V?$allocator@_S@2@@_STL@@B	0x01997F84	returned by 0x011360E0 for 1
 ?Proportional@PieInnerRadiusTypeNames@UIPie@@2V?$basic_string@_SV?$char_traits@_S@_STL@@V?$allocator@_S@2@@_STL@@B	0x01997F78	returned by 0x011360E0 for 2
 ?Absolute@PieInnerRadiusTypeNames@UIPie@@2V?$basic_string@_SV?$char_traits@_S@_STL@@V?$allocator@_S@2@@_STL@@B	0x01997F6C	returned by 0x011360E0 otherwise
+?s_3dProviderMap@AudioNamespace@@3V?$map@IVProviderData@AudioNamespace@@U?$less@I@_STL@@V?$allocator@U?$pair@$$CBIVProviderData@AudioNamespace@@@_STL@@@4@@_STL@@A	0x01908000	map header used by enumerate3dProviders 0x00410AA0
+?s_utilitySoundList@AudioNamespace@@3V?$vector@PAVSound2@@V?$allocator@PAVSound2@@@_STL@@@_STL@@A	0x01908010	vector begin/end/capacity in the prioritized sound pass
+?s_queuedSamplesToStartList@AudioNamespace@@3V?$list@PAVSound2@@V?$allocator@PAVSound2@@@_STL@@@_STL@@A	0x0190800C	list header in Audio::alter
+?s_musicOffsetMap@AudioNamespace@@3V?$map@PBVCrcString@@HVLessPointerComparator@@V?$allocator@U?$pair@QBVCrcString@@H@_STL@@@_STL@@@_STL@@A	0x01907FF0	map header in clearMusicOffsets 0x0040BC30
+?s_fileMap@AudioNamespace@@3V?$map@IPAVAbstractFile@@U?$less@I@_STL@@V?$allocator@U?$pair@$$CBIPAVAbstractFile@@@_STL@@@3@@_STL@@A	0x01907FA8	map header in the file callbacks
+?s_nextFileHandle@AudioNamespace@@3IA	0x01908040	counter in the file open callback
+?s_centerBucket@AudioNamespace@@3V?$list@PAVSound2@@V?$allocator@PAVSound2@@@_STL@@@_STL@@A	0x01907F1C	bucket list of the queued sound pass
+?s_frontBucket@AudioNamespace@@3V?$map@PBVCrcString@@USoundBucketData@AudioNamespace@@VLessPointerComparator@@V?$allocator@U?$pair@QBVCrcString@@USoundBucketData@AudioNamespace@@@_STL@@@_STL@@@_STL@@A	0x01907EF8	bucket map of the queued sound pass
+?s_backBucket@AudioNamespace@@3V?$map@PBVCrcString@@USoundBucketData@AudioNamespace@@VLessPointerComparator@@V?$allocator@U?$pair@QBVCrcString@@USoundBucketData@AudioNamespace@@@_STL@@@_STL@@@_STL@@A	0x01907EEC	bucket map of the queued sound pass
+?s_leftBucket@AudioNamespace@@3V?$map@PBVCrcString@@USoundBucketData@AudioNamespace@@VLessPointerComparator@@V?$allocator@U?$pair@QBVCrcString@@USoundBucketData@AudioNamespace@@@_STL@@@_STL@@@_STL@@A	0x01907F10	bucket map of the queued sound pass
+?s_rightBucket@AudioNamespace@@3V?$map@PBVCrcString@@USoundBucketData@AudioNamespace@@VLessPointerComparator@@V?$allocator@U?$pair@QBVCrcString@@USoundBucketData@AudioNamespace@@@_STL@@@_STL@@@_STL@@A	0x01907F04	bucket map of the queued sound pass
+?s_timerHighestDelay@AudioNamespace@@3HA	0x01908060	Audio::alter 0x0040E030 statistics
+?s_timerCurrentDelay@AudioNamespace@@3HA	0x01908064	Audio::alter 0x0040E030 statistics
+?s_digitalLatency@AudioNamespace@@3HA	0x01908068	Audio::alter 0x0040E030 statistics
+?s_digitalCpuPercent@AudioNamespace@@3HA	0x0190806C	Audio::alter 0x0040E030 statistics
+?s_averageTimerDelay@AudioNamespace@@3MA	0x01908078	Audio::alter 0x0040E030 statistics
+?s_nextSoundId@AudioNamespace@@3HA	0x01867548	counter in getNextSoundId 0x00412920
+?s_nextSampleId@AudioNamespace@@3HA	0x0186754C	counter in getNextSampleId 0x004128E0
+?s_questsByCrc@QuestManagerNamespace@@3V?$map@IPAVQuest@@U?$less@I@_STL@@V?$allocator@U?$pair@$$CBIPAVQuest@@@_STL@@@3@@_STL@@A	0x01998E08	static initialiser and QuestManager::getQuest
+?s_questsByName@QuestManagerNamespace@@3V?$map@PBVCrcString@@PAVQuest@@VLessPointerComparator@@V?$allocator@U?$pair@QBVCrcString@@PAVQuest@@@_STL@@@_STL@@@_STL@@A	0x01998DFC	static initialiser and QuestManager::getQuest

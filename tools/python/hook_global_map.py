@@ -107,6 +107,7 @@ REJ={}
 def badvalue(n,v,multi):
     """Why the initial value at v rules the mapping out, or None. `multi`: two or more votes."""
     if istext(v): return 'the original holds text there'
+    if v==0x01908090: return 'the empty string every default text points to'
     if n not in LINIT: return None
     lb,rel=LINIT[n]; ob=obytes(v,len(lb)); idx=[i for i in range(len(lb)) if i not in rel]
     if not idx: return None

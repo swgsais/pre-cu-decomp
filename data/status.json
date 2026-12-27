@@ -1,12 +1,12 @@
 {
   "schemaVersion": 1,
-  "registryRows": 162424,
+  "registryRows": 162430,
   "byStatus": {
     "unmapped": 0,
-    "named": 129422,
-    "source-matched": 45,
+    "named": 129407,
+    "source-matched": 44,
     "divergent": 18,
-    "reconstructed": 32939,
+    "reconstructed": 32961,
     "verified": 0
   },
   "ghidraFunctions": 315545,
@@ -21,8 +21,8 @@
   "provisionalNamePctOfNonTrivial": 71.206,
   "anyNamePctOfNonTrivial": 99.056,
   "byConfidence": {
-    "tentative": 23542,
-    "strong": 109737,
+    "tentative": 23540,
+    "strong": 109745,
     "confirmed": 29145
   },
   "byEvidence": {
