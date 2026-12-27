@@ -695,6 +695,8 @@ va	symbol	evidence
 0x00C7CBA0	?updatePositions@SwgCuiDebugInfoPage@@ABEXPBVObject@@PAVUIText@@1@Z	only member of its name group with ret 12
 0x00C7CDC0	?updatePositions@SwgCuiDebugInfoPage@@AAEXXZ	only member of its name group with ret 0
 0x00D85260	?update@SwgCuiTicketPurchase@@AAEXXZ	only member of its name group with ret 0
+0x00D85400	?updateArriveLocationNames@SwgCuiTicketPurchase@@AAEXPBVUIComboBox@@PAV2@@Z	only member of its name group with ret 8
+0x00D854E0	?updateArriveLocationNames@SwgCuiTicketPurchase@@AAEXPBVUIComboBox@@PAV2@_NABV?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@@Z	only member of its name group with ret 16
 0x00D855D0	?update@SwgCuiTicketPurchase@@UAEXM@Z	only member of its name group with ret 4
 0x00E55DF0	?manageMorphSliderCallbacks@SwgCuiAvatarCustomizationBase@@AAEX_N@Z	only member of its name group with ret 4
 0x00E55E30	?manageMorphSliderCallbacks@SwgCuiAvatarCustomizationBase@@AAEXAAV?$vector@PAVUISliderbar@@V?$allocator@PAVUISliderbar@@@_STL@@@_STL@@AAV?$vector@PAVUIPage@@V?$allocator@PAVUIPage@@@_STL@@@3@_N@Z	only member of its name group with ret 12
@@ -799,6 +801,8 @@ va	symbol	evidence
 0x0119C140	?setDefenderPosture@MessageQueueCombatAction@@QAEXABVNetworkId@@DH@Z	only member of its name group with ret 12
 0x011B9F00	??0MapResult@WearableAppearanceMap@@QAE@ABV01@@Z	only member of its name group with ret 4
 0x011B9F50	??0MapResult@WearableAppearanceMap@@AAE@_N0PBVCrcString@@@Z	only member of its name group with ret 12
+0x011BB300	??0Command@@QAE@XZ	only member of its name group with ret 0
+0x011BB4A0	??0Command@@QAE@ABV0@@Z	only member of its name group with ret 4
 0x011D8550	?findClosest@?$SphereTree@PBVNebula@@VNebulaSphereAccessor@NebulaManagerNamespace@@@@UBE_NABVVector@@MAAPBVNebula@@AAM2AAH@Z	only member of its name group with ret 24
 0x011D86B0	?findClosest@?$SphereTree@PBVNebula@@VNebulaSphereAccessor@NebulaManagerNamespace@@@@UBE_NABVVector@@MAAPBVNebula@@AAM2@Z	only member of its name group with ret 20
 0x011D8800	?findClosest2d@?$SphereTree@PBVNebula@@VNebulaSphereAccessor@NebulaManagerNamespace@@@@UBE_NABVVector@@MAAPBVNebula@@AAM2AAH@Z	only member of its name group with ret 24

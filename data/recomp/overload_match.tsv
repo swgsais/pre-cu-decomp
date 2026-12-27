@@ -1,6 +1,8 @@
 va	symbol	evidence
 0x00402B70	??2StopActionTemplate@@SAPAXI@Z	refers to the same things: 2 shared, similarity 1.00
+0x00402B80	??2StopActionTemplate@@SAPAXIPAX@Z	last unpaired row and symbol of its name group
 0x00404030	??2PlaybackScriptTemplate@@SAPAXIPAX@Z	last unpaired row and symbol of its name group
+0x00407550	??2PlaybackScript@@SAPAXIPAX@Z	last unpaired row and symbol of its name group
 0x00407A20	?getActor@PlaybackScript@@QAEPAVObject@@H@Z	last unpaired row and symbol of its name group
 0x0040D610	?playSound@Audio@@SAXAAVSoundId@@PBVVector@@QBVCellProperty@@@Z	refers to the same things: 4 shared, similarity 0.67
 0x0040D6A0	?restartSound@Audio@@SAXAAVSoundId@@PBVVector@@M@Z	refers to the same things: 5 shared, similarity 1.00
@@ -8,6 +10,8 @@ va	symbol	evidence
 0x00410690	?attachSound@Audio@@KA?AVSoundId@@AAVIff@@PBVObject@@PBD@Z	refers to the same things: 6 shared, similarity 1.00
 0x00410790	?detachSound@Audio@@SAXABVObject@@M@Z	last unpaired row and symbol of its name group, similarity 0.30
 0x00412040	?getCurrentSoundTime@Audio@@SA_NABVSoundId@@AAH@Z	last unpaired row and symbol of its name group, similarity 1.00
+0x00421ED0	?fetch@ForceFeedbackEffectTemplateList@@SAPBVForceFeedbackEffectTemplate@@ABV?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@_N@Z	refers to the same things: 6 shared, similarity 0.50
+0x00422060	?fetch@ForceFeedbackEffectTemplateList@@SAPBVForceFeedbackEffectTemplate@@PBV2@@Z	refers to the same things: 2 shared, similarity 1.00
 0x00424EB0	?debugPrintUi@Game@@SAXABV?$basic_string@_SV?$char_traits@_S@_STL@@V?$allocator@_S@2@@_STL@@@Z	last unpaired row and symbol of its name group
 0x00431970	?getEquippedObject@CreatureObject@@QAEPAVClientObject@@QBD@Z	last unpaired row and symbol of its name group, similarity 1.00
 0x00431A10	?getInventoryObject@CreatureObject@@QBEPBVClientObject@@XZ	last unpaired row and symbol of its name group
@@ -19,6 +23,7 @@ va	symbol	evidence
 0x004387C0	?getRiderDriverCreature@CreatureObject@@QBEPBV1@XZ	last unpaired row and symbol of its name group
 0x00466560	??2StringVariableFiller@ClientCombatPlaybackManager@@SAPAXI@Z	refers to the same things: 2 shared, similarity 1.00
 0x00466850	??2FloatVariableFiller@ClientCombatPlaybackManager@@SAPAXI@Z	refers to the same things: 2 shared, similarity 1.00
+0x00466860	??2FloatVariableFiller@ClientCombatPlaybackManager@@SAPAXIPAX@Z	last unpaired row and symbol of its name group
 0x00466B00	??2IntVariableFiller@ClientCombatPlaybackManager@@SAPAXI@Z	refers to the same things: 2 shared, similarity 1.00
 0x004AF890	?findInRange@?$SphereTree@PAVClientRegionSphere@ClientRegionManager@@VClientRegionSphereExtentAccessor@2@@@UBEXABVVector@@MABV?$SpatialSubdivisionFilter@PAVClientRegionSphere@ClientRegionManager@@@@AAV?$vector@PAVClientRegionSphere@ClientRegionManager@@V?$allocator@PAVClientRegionSphere@ClientRegionManager@@@_STL@@@_STL@@AAH@Z	refers to the same things: 3 shared, similarity 0.60
 0x004AFE70	?findInRange@?$SphereTree@PAVClientRegionSphere@ClientRegionManager@@VClientRegionSphereExtentAccessor@2@@@UBEXABVVector@@MAAV?$vector@PAVClientRegionSphere@ClientRegionManager@@V?$allocator@PAVClientRegionSphere@ClientRegionManager@@@_STL@@@_STL@@@Z	refers to the same things: 3 shared, similarity 0.60
@@ -27,7 +32,7 @@ va	symbol	evidence
 0x004B9A50	?getPlayerWaypoints@PlanetMapManagerClient@@SAXAAV?$vector@V?$Watcher@VClientWaypointObject@@@@V?$allocator@V?$Watcher@VClientWaypointObject@@@@@_STL@@@_STL@@@Z	last unpaired row and symbol of its name group
 0x004CBFB0	?findAuction@AuctionManagerClient@@SAPAVAuctionManagerClientData@@AAV?$vector@VAuctionManagerClientData@@V?$allocator@VAuctionManagerClientData@@@_STL@@@_STL@@ABVNetworkId@@@Z	last unpaired row and symbol of its name group
 0x004D2EE0	?localizeLocation@AuctionManagerClient@@SA_NABV?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@AAV?$basic_string@_SV?$char_traits@_S@_STL@@V?$allocator@_S@2@@3@11@Z	refers to the same things: 7 shared, similarity 0.50
-0x00519830	??0GroundScene@@QAE@PBD0PAVCreatureObject@@@Z	refers to the same things: 29 shared, similarity 0.85
+0x00519830	??0GroundScene@@QAE@PBD0PAVCreatureObject@@@Z	refers to the same things: 30 shared, similarity 0.86
 0x0051A4B0	?getCamera@GroundScene@@QBEPBVGameCamera@@H@Z	last unpaired row and symbol of its name group
 0x00526070	?createClientWaypoint@ClientWaypointObject@@SAPAV1@ABV?$basic_string@_SV?$char_traits@_S@_STL@@V?$allocator@_S@2@@_STL@@V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@3@ABVVector@@ABV43@_NPBD44@Z	refers to the same things: 17 shared, similarity 0.68
 0x005263B0	?createClientWaypoint@ClientWaypointObject@@SAPAV1@ABVClientObject@@@Z	refers to the same things: 10 shared, similarity 0.91
@@ -50,8 +55,11 @@ va	symbol	evidence
 0x005F4240	?createClientEffect@ClientEffectTemplateList@@SAPAVClientEffect@@ABVCrcLowerString@@PBVCellProperty@@ABVVector@@2@Z	refers to the same things: 3 shared, similarity 1.00
 0x005F4280	?createClientEffect@ClientEffectTemplateList@@SAPAVClientEffect@@ABVCrcLowerString@@PAVObject@@0@Z	refers to the same things: 3 shared, similarity 1.00
 0x005F42C0	?createClientEffect@ClientEffectTemplateList@@SAPAVClientEffect@@ABVCrcLowerString@@PAVObject@@ABVTransform@@@Z	refers to the same things: 2 shared, similarity 1.00
+0x005F54B0	??2UseLightningAction@@SAPAXIPAX@Z	last unpaired row and symbol of its name group
 0x005F6580	??2UseLightningActionTemplate@@SAPAXI@Z	refers to the same things: 2 shared, similarity 1.00
+0x005F6590	??2UseLightningActionTemplate@@SAPAXIPAX@Z	last unpaired row and symbol of its name group
 0x005F8130	??2ThrowSwordActionTemplate@@SAPAXI@Z	refers to the same things: 2 shared, similarity 1.00
+0x005F8140	??2ThrowSwordActionTemplate@@SAPAXIPAX@Z	last unpaired row and symbol of its name group
 0x005F8790	??2TemporaryAttachedObjectAction@@SAPAXIPAX@Z	last unpaired row and symbol of its name group
 0x005F8BF0	??2TemporaryAttachedObjectActionTemplate@@SAPAXI@Z	refers to the same things: 2 shared, similarity 1.00
 0x005F8C00	??2TemporaryAttachedObjectActionTemplate@@SAPAXIPAX@Z	last unpaired row and symbol of its name group
@@ -59,6 +67,8 @@ va	symbol	evidence
 0x005FA670	??2PlayParticleSystemActionTemplate@@SAPAXIPAX@Z	last unpaired row and symbol of its name group
 0x005FAB60	??2PlayParticleSystemAction@@SAPAXIPAX@Z	last unpaired row and symbol of its name group
 0x005FC020	??2HardpointTargetActionTemplate@@SAPAXI@Z	refers to the same things: 2 shared, similarity 1.00
+0x005FC030	??2HardpointTargetActionTemplate@@SAPAXIPAX@Z	last unpaired row and symbol of its name group
+0x005FCE70	??2FireProjectileAction@@SAPAXIPAX@Z	last unpaired row and symbol of its name group
 0x00603380	??2ClientDataFile@@SAPAXI@Z	refers to the same things: 2 shared, similarity 1.00
 0x00603390	??2ClientDataFile@@SAPAXIPAX@Z	last unpaired row and symbol of its name group
 0x0061B120	?receiveTransform@PlayerShipController@@QAEXABVShipUpdateTransformCollisionMessage@@@Z	refers to the same things: 8 shared, similarity 1.00
@@ -69,6 +79,7 @@ va	symbol	evidence
 0x0063F6C0	?changeAppearance@TangibleObject@@QAEXABVSharedTangibleObjectTemplate@@@Z	refers to the same things: 18 shared, similarity 1.00
 0x0063F900	?fetchCustomizationData@TangibleObject@@QBEPBVCustomizationData@@XZ	refers to the same things: 2 shared, similarity 1.00
 0x0064C0E0	??2BladeInfo@LightsaberCollisionManagerNamespace@@SAPAXI@Z	refers to the same things: 2 shared, similarity 1.00
+0x0064C0F0	??2BladeInfo@LightsaberCollisionManagerNamespace@@SAPAXIPAX@Z	last unpaired row and symbol of its name group
 0x0064DDF0	??2LightsaberAppearance@@SAPAXIPAX@Z	last unpaired row and symbol of its name group
 0x0064F880	??2LightsaberAppearanceTemplate@@SAPAXI@Z	refers to the same things: 2 shared, similarity 1.00
 0x0064F890	??2LightsaberAppearanceTemplate@@SAPAXIPAX@Z	last unpaired row and symbol of its name group
@@ -79,7 +90,9 @@ va	symbol	evidence
 0x006997F0	?createClientEffect@ClientEffectTemplate@@QBEPAVClientEffect@@PAVObject@@ABVTransform@@@Z	last unpaired row and symbol of its name group, similarity 1.00
 0x006D98B0	?rotateTranslate_w2o@Object@@QBE?BVVector@@ABV2@@Z	last unpaired row and symbol of its name group, similarity 1.00
 0x006E3F30	??0CommTrigger@AutoCommManagerNamespace@@QAE@XZ	refers to the same things: 2 shared, similarity 1.00
+0x006E7A20	??2NebulaVisualQuad@@SAPAXIPAX@Z	last unpaired row and symbol of its name group
 0x006E7F70	??2NebulaShellShaderPrimitive@@SAPAXI@Z	refers to the same things: 2 shared, similarity 1.00
+0x006E7F80	??2NebulaShellShaderPrimitive@@SAPAXIPAX@Z	last unpaired row and symbol of its name group
 0x00701BB0	?getIngredient@ManufactureSchematicObject@@QBE_NHAAUIngredientSlot@Crafting@@@Z	last unpaired row and symbol of its name group
 0x00702EB0	?setCustomizationInfo@ManufactureSchematicObject@@QAE_NHH@Z	last unpaired row and symbol of its name group, similarity 1.00
 0x007110A0	?create@ShipComponentDataManager@@SAPAVShipComponentData@@ABVTangibleObject@@@Z	refers to the same things: 6 shared, similarity 0.86
@@ -123,6 +136,7 @@ va	symbol	evidence
 0x00793A70	??2ShadowBlobShaderPrimitive@ShadowBlobManagerNamespace@@SAPAXI@Z	refers to the same things: 2 shared, similarity 1.00
 0x00793A80	??2ShadowBlobShaderPrimitive@ShadowBlobManagerNamespace@@SAPAXIPAX@Z	last unpaired row and symbol of its name group
 0x00794510	??2LocalShaderPrimitive@RibbonTrailAppearance@@SAPAXI@Z	refers to the same things: 2 shared, similarity 1.00
+0x00794520	??2LocalShaderPrimitive@RibbonTrailAppearance@@SAPAXIPAX@Z	last unpaired row and symbol of its name group
 0x007951E0	??2RibbonTrailAppearance@@SAPAXI@Z	refers to the same things: 2 shared, similarity 1.00
 0x007956D0	??2LocalShaderPrimitive@TrailAppearance@@SAPAXI@Z	refers to the same things: 2 shared, similarity 1.00
 0x007956E0	??2LocalShaderPrimitive@TrailAppearance@@SAPAXIPAX@Z	last unpaired row and symbol of its name group
@@ -130,6 +144,7 @@ va	symbol	evidence
 0x00795F90	??2TrailAppearance@@SAPAXIPAX@Z	last unpaired row and symbol of its name group
 0x00796330	?asynchronousLoadCallback@MeshAppearanceTemplate@@CAXPAX@Z	last unpaired row and symbol of its name group, similarity 1.00
 0x00797380	??2MarkerAppearanceTemplate@@SAPAXI@Z	refers to the same things: 2 shared, similarity 1.00
+0x00797390	??2MarkerAppearanceTemplate@@SAPAXIPAX@Z	last unpaired row and symbol of its name group
 0x007A1570	??2LocalShaderPrimitive@ParticleEmitter@@SAPAXI@Z	refers to the same things: 2 shared, similarity 1.00
 0x007A1580	??2LocalShaderPrimitive@ParticleEmitter@@SAPAXIPAX@Z	last unpaired row and symbol of its name group
 0x007A18F0	??2ParticleEmitter@@SAPAXI@Z	refers to the same things: 2 shared, similarity 1.00
@@ -137,6 +152,7 @@ va	symbol	evidence
 0x007A84D0	??2ParticleEffectAppearance@@SAPAXIPAX@Z	last unpaired row and symbol of its name group
 0x007B5530	??2ParticleAttachment@@SAPAXIPAX@Z	last unpaired row and symbol of its name group
 0x007B5F70	??2ParticleEmitterGroup@@SAPAXI@Z	refers to the same things: 2 shared, similarity 1.00
+0x007B5F80	??2ParticleEmitterGroup@@SAPAXIPAX@Z	last unpaired row and symbol of its name group
 0x007C17E0	?getIteratorBegin@ColorRamp@@QAE?AU?$_List_iterator@VColorRampControlPoint@@U?$_Nonconst_traits@VColorRampControlPoint@@@_STL@@@_STL@@XZ	last unpaired row and symbol of its name group
 0x007C74B0	?getDisplayLodShaderPrimitives@SkeletalAppearance2@@AAEAAV?$vector@PAVShaderPrimitive@@V?$allocator@PAVShaderPrimitive@@@_STL@@@_STL@@XZ	last unpaired row and symbol of its name group
 0x007C9910	?getAttachedAppearance@SkeletalAppearance2@@QBEPBVAppearance@@H@Z	last unpaired row and symbol of its name group
@@ -146,25 +162,37 @@ va	symbol	evidence
 0x007D06D0	??2LookAtTransformModifier@@SAPAXIPAX@Z	last unpaired row and symbol of its name group
 0x007D16B0	?fetch@MeshGeneratorTemplateList@@SAPBVMeshGeneratorTemplate@@AAVIff@@@Z	refers to the same things: 7 shared, similarity 0.78
 0x007D1930	?fetch@MeshGeneratorTemplateList@@CAPBVMeshGeneratorTemplate@@ABVCrcString@@_N@Z	refers to the same things: 22 shared, similarity 1.00
+0x007D2FC0	??2AnimationEnvironment@@SAPAXIPAX@Z	last unpaired row and symbol of its name group
 0x007D7C20	?getAnimationController@TransformAnimationResolver@@QBEPBVTransformAnimationController@@H@Z	last unpaired row and symbol of its name group
 0x007D8E90	??2TargetPitchTransformModifier@@SAPAXI@Z	refers to the same things: 2 shared, similarity 1.00
 0x007D8EA0	??2TargetPitchTransformModifier@@SAPAXIPAX@Z	last unpaired row and symbol of its name group
 0x007DFEE0	??2AnimationEntry@LogicalAnimationTableTemplate@@SAPAXI@Z	refers to the same things: 2 shared, similarity 1.00
+0x007E3AE0	??2CallbackAnimationNotification@@SAPAXIPAX@Z	last unpaired row and symbol of its name group
 0x007E3F10	??2ChannelData@AnimationNotification@@SAPAXI@Z	refers to the same things: 2 shared, similarity 1.00
+0x007E3F20	??2ChannelData@AnimationNotification@@SAPAXIPAX@Z	last unpaired row and symbol of its name group
 0x007E47E0	?getChannel@AnimationNotification@@AAEPAVChannelData@1@H@Z	refers to the same things: 11 shared, similarity 0.79
 0x007E4910	?getChannel@AnimationNotification@@ABEPBVChannelData@1@H@Z	last unpaired row and symbol of its name group
 0x007E4B40	??2Hardpoint@Skeleton@@SAPAXI@Z	refers to the same things: 2 shared, similarity 1.00
+0x007E4B50	??2Hardpoint@Skeleton@@SAPAXIPAX@Z	last unpaired row and symbol of its name group
 0x007E4E50	??2Segment@Skeleton@@SAPAXI@Z	refers to the same things: 2 shared, similarity 1.00
+0x007E4E60	??2Segment@Skeleton@@SAPAXIPAX@Z	last unpaired row and symbol of its name group
+0x007EC7F0	??2OwnerProxyShader@@SAPAXIPAX@Z	last unpaired row and symbol of its name group
 0x007ED600	??0EditableAnimationStateHierarchyTemplate@@QAE@XZ	refers to the same things: 6 shared, similarity 1.00
 0x007EDFA0	??0EditableAnimationStateHierarchyTemplate@@AAE@ABVCrcString@@AAVIff@@@Z	refers to the same things: 14 shared, similarity 1.00
+0x007EFC50	??2EditableAnimationState@@SAPAXIPAX@Z	last unpaired row and symbol of its name group
 0x007EFFA0	??0EditableAnimationState@@QAE@ABVAnimationStateNameId@@AAVEditableAnimationStateHierarchyTemplate@@@Z	refers to the same things: 6 shared, similarity 1.00
 0x007F6A30	??2EditableMovementAnimationAction@@SAPAXI@Z	refers to the same things: 2 shared, similarity 1.00
+0x007F6A40	??2EditableMovementAnimationAction@@SAPAXIPAX@Z	last unpaired row and symbol of its name group
 0x007F6E20	??0EditableMovementAnimationAction@@QAE@ABVCrcLowerString@@AAVEditableAnimationStateHierarchyTemplate@@@Z	refers to the same things: 4 shared, similarity 0.80
+0x007F7510	??2EditableBasicAnimationAction@@SAPAXIPAX@Z	last unpaired row and symbol of its name group
 0x007F7A10	??0EditableBasicAnimationAction@@QAE@ABVCrcLowerString@@AAVEditableAnimationStateHierarchyTemplate@@@Z	refers to the same things: 5 shared, similarity 0.56
 0x007F81D0	??2ShowAttachedObjectActionTemplate@@SAPAXI@Z	refers to the same things: 2 shared, similarity 1.00
+0x007F81E0	??2ShowAttachedObjectActionTemplate@@SAPAXIPAX@Z	last unpaired row and symbol of its name group
 0x007F8630	??2ShowAttachedObjectAction@@SAPAXIPAX@Z	last unpaired row and symbol of its name group
 0x007F8DD0	??2LodMeshGeneratorTemplate@@SAPAXI@Z	refers to the same things: 2 shared, similarity 1.00
+0x007F8DE0	??2LodMeshGeneratorTemplate@@SAPAXIPAX@Z	last unpaired row and symbol of its name group
 0x007F9A10	??2SkeletalMeshGeneratorTemplate@@SAPAXI@Z	refers to the same things: 2 shared, similarity 1.00
+0x007F9A20	??2SkeletalMeshGeneratorTemplate@@SAPAXIPAX@Z	last unpaired row and symbol of its name group
 0x007FC030	??2PerShaderData@SkeletalMeshGeneratorTemplate@@SAPAXI@Z	refers to the same things: 2 shared, similarity 1.00
 0x007FDBC0	?asynchronousLoadCallback@SkeletalMeshGeneratorTemplate@@CAXPAX@Z	last unpaired row and symbol of its name group, similarity 1.00
 0x00807800	??2SoftwareBlendSkeletalShaderPrimitive@@SAPAXIPAX@Z	last unpaired row and symbol of its name group
@@ -173,6 +201,7 @@ va	symbol	evidence
 0x00815230	??2PriorityBlendAnimation@@SAPAXI@Z	refers to the same things: 2 shared, similarity 1.00
 0x00815240	??2PriorityBlendAnimation@@SAPAXIPAX@Z	last unpaired row and symbol of its name group
 0x00815550	??2PriorityBlendAnimationTemplate@@SAPAXI@Z	refers to the same things: 2 shared, similarity 1.00
+0x00815560	??2PriorityBlendAnimationTemplate@@SAPAXIPAX@Z	last unpaired row and symbol of its name group
 0x00817A20	??2UniformPriorityAnimationFactory@ProxySkeletalAnimationTemplate@@SAPAXI@Z	refers to the same things: 2 shared, similarity 1.00
 0x00819390	??2StaticQuaternionOperation@KeyframeSkeletalAnimation@@SAPAXI@Z	refers to the same things: 2 shared, similarity 1.00
 0x008193A0	??2StaticQuaternionOperation@KeyframeSkeletalAnimation@@SAPAXIPAX@Z	last unpaired row and symbol of its name group
@@ -185,7 +214,9 @@ va	symbol	evidence
 0x00822130	??2StaticVectorOperation@CompressedKeyframeAnimation@@SAPAXI@Z	refers to the same things: 2 shared, similarity 1.00
 0x00822140	??2StaticVectorOperation@CompressedKeyframeAnimation@@SAPAXIPAX@Z	last unpaired row and symbol of its name group
 0x008241D0	??2TransformInfo@CompressedKeyframeAnimationTemplate@@SAPAXI@Z	refers to the same things: 2 shared, similarity 1.00
+0x008241E0	??2TransformInfo@CompressedKeyframeAnimationTemplate@@SAPAXIPAX@Z	last unpaired row and symbol of its name group
 0x00829E70	??2LodSkeletonTemplate@@SAPAXI@Z	refers to the same things: 2 shared, similarity 1.00
+0x00829E80	??2LodSkeletonTemplate@@SAPAXIPAX@Z	last unpaired row and symbol of its name group
 0x00830130	?getTrack@TrackAnimationController@@ABEABVTrack@1@ABVAnimationTrackId@@@Z	last unpaired row and symbol of its name group
 0x00834C80	??0EditableAnimationStateLink@@QAE@AAVEditableAnimationStateHierarchyTemplate@@AAVIff@@H@Z	last unpaired row and symbol of its name group, similarity 0.35
 0x00834DC0	??0EditableAnimationStateLink@@QAE@AAVEditableAnimationStateHierarchyTemplate@@ABVXmlTreeNode@@H@Z	refers to the same things: 7 shared, similarity 0.88
@@ -194,14 +225,17 @@ va	symbol	evidence
 0x008440D0	??0LocalShaderPrimitive@SkyBoxAppearance@@QAE@ABV1@PBVTexture@@@Z	refers to the same things: 10 shared, similarity 0.91
 0x008445D0	??0SkyBoxAppearance@@QAE@PBDM@Z	last unpaired row and symbol of its name group, similarity 0.40
 0x00851A00	??2LocalShaderPrimitive@StarAppearance@@SAPAXI@Z	refers to the same things: 2 shared, similarity 1.00
+0x00851A10	??2LocalShaderPrimitive@StarAppearance@@SAPAXIPAX@Z	last unpaired row and symbol of its name group
 0x008581F0	??2DynamicRadialNode@ClientDynamicRadialFloraManager@@SAPAXI@Z	refers to the same things: 2 shared, similarity 1.00
+0x00858200	??2DynamicRadialNode@ClientDynamicRadialFloraManager@@SAPAXIPAX@Z	last unpaired row and symbol of its name group
 0x0085A390	??2ClearFloraEntry@ClientRadialFloraManager@@SAPAXI@Z	refers to the same things: 2 shared, similarity 1.00
+0x0085A3A0	??2ClearFloraEntry@ClientRadialFloraManager@@SAPAXIPAX@Z	last unpaired row and symbol of its name group
 0x00865940	??2PlaneArray@Primitive@ShaderSet@ClientProceduralTerrainAppearance@@SAPAXI@Z	refers to the same things: 2 shared, similarity 1.00
 0x00865A40	??2ShaderSet@ClientProceduralTerrainAppearance@@SAPAXI@Z	refers to the same things: 2 shared, similarity 1.00
 0x00866D50	??2Primitive@ShaderSet@ClientProceduralTerrainAppearance@@SAPAXI@Z	refers to the same things: 2 shared, similarity 1.00
 0x0086A350	?fetch@TextureRendererList@@SAPBVTextureRendererTemplate@@PBD@Z	refers to the same things: 3 shared, similarity 1.00
 0x0086A3B0	?fetch@TextureRendererList@@SAPBVTextureRendererTemplate@@PAVIff@@@Z	refers to the same things: 2 shared, similarity 0.67
-0x008A8810	?canSee@CuiObjectTextManager@@SA_NABVVector@@PBVCellProperty@@ABVObject@@AAM@Z	last unpaired row and symbol of its name group, similarity 0.42
+0x008A8810	?canSee@CuiObjectTextManager@@SA_NABVVector@@PBVCellProperty@@ABVObject@@AAM@Z	last unpaired row and symbol of its name group, similarity 0.44
 0x008ADD90	?process@CuiStringVariablesManager@@SAXABVStringId@@ABVCuiStringVariablesData@@AAV?$basic_string@_SV?$char_traits@_S@_STL@@V?$allocator@_S@2@@_STL@@@Z	last unpaired row and symbol of its name group, similarity 0.40
 0x008B0750	?setSelectedProfession@CuiSkillManager@@SAXABV?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@@Z	refers to the same things: 11 shared, similarity 1.00
 0x008B0860	?setSelectedProfession@CuiSkillManager@@SAXPBVSkillObject@@@Z	refers to the same things: 5 shared, similarity 0.50
@@ -259,6 +293,7 @@ va	symbol	evidence
 0x00AA5AC0	?load@CrcStringTable@@QAEXAAVIff@@@Z	refers to the same things: 5 shared, similarity 1.00
 0x00AA5C90	?lookUp@CrcStringTable@@QBE?BVConstCharCrcString@@PBD@Z	last unpaired row and symbol of its name group, similarity 0.50
 0x00AA68D0	??0BitArray@@QAE@XZ	last unpaired row and symbol of its name group, similarity 0.50
+0x00AA7E80	??2StaticCallbackEntry@@SAPAXIPAX@Z	last unpaired row and symbol of its name group
 0x00AB77F0	??0PaletteArgb@@QAE@ABV?$vector@VPackedArgb@@V?$allocator@VPackedArgb@@@_STL@@@_STL@@@Z	refers to the same things: 2 shared, similarity 1.00
 0x00AB7A00	??0PaletteArgb@@QAE@H@Z	last unpaired row and symbol of its name group, similarity 0.50
 0x00AB7B40	?getEntry@PaletteArgb@@QAEAAVPackedArgb@@H@Z	refers to the same things: 3 shared, similarity 1.00
@@ -266,10 +301,11 @@ va	symbol	evidence
 0x00ABBAB0	??0AxialBox@@QAE@ABVRange@@00@Z	last unpaired row and symbol of its name group
 0x00AC0F30	?getOptimalCompressionFormat@CompressedQuaternion@@SAXABV?$vector@VQuaternion@@V?$allocator@VQuaternion@@@_STL@@@_STL@@AAE11@Z	refers to the same things: 3 shared, similarity 1.00
 0x00AC1380	?expand@CompressedQuaternion@@QBE?AVQuaternion@@EEE@Z	refers to the same things: 2 shared, similarity 1.00
-0x00AC2270	?report@MemoryManagerNamespace@@YAXPBVAllocatedBlock@1@_N@Z	refers to the same things: 10 shared, similarity 1.00
+0x00AC2270	?report@MemoryManagerNamespace@@YAXPBVAllocatedBlock@1@_N@Z	refers to the same things: 11 shared, similarity 1.00
 0x00AC4D30	??0MessageBase@MessageDispatch@@QAE@QBD@Z	last unpaired row and symbol of its name group, similarity 0.33
 0x00AC5030	?connectToMessage@Receiver@MessageDispatch@@QAEXABVMessageBase@2@@Z	refers to the same things: 2 shared, similarity 1.00
 0x00ACE250	??2MessageQueueSitOnObject@@SAPAXI@Z	refers to the same things: 2 shared, similarity 1.00
+0x00ACE260	??2MessageQueueSitOnObject@@SAPAXIPAX@Z	last unpaired row and symbol of its name group
 0x00AD02F0	??0AuctionQueryHeadersMessage@@QAE@AAVReadIterator@Archive@@@Z	refers to the same things: 14 shared, similarity 0.82
 0x00AD0C70	??0CreateAuctionMessage@@QAE@AAVReadIterator@Archive@@@Z	refers to the same things: 13 shared, similarity 0.76
 0x00AD1180	??0CreateImmediateAuctionMessage@@QAE@AAVReadIterator@Archive@@@Z	refers to the same things: 13 shared, similarity 0.76
@@ -277,64 +313,116 @@ va	symbol	evidence
 0x00AD2510	??0NewbieTutorialResponse@@QAE@AAVReadIterator@Archive@@@Z	refers to the same things: 9 shared, similarity 0.69
 0x00AD33D0	??0CreateClientPathMessage@@QAE@ABV?$vector@VVector@@V?$allocator@VVector@@@_STL@@@_STL@@@Z	last unpaired row and symbol of its name group, similarity 0.40
 0x00AD41D0	??2MessageQueueDataTransformWithParent@@SAPAXI@Z	refers to the same things: 2 shared, similarity 1.00
+0x00AD41E0	??2MessageQueueDataTransformWithParent@@SAPAXIPAX@Z	last unpaired row and symbol of its name group
 0x00AD4710	??2MessageQueueDataTransform@@SAPAXI@Z	refers to the same things: 2 shared, similarity 1.00
+0x00AD4720	??2MessageQueueDataTransform@@SAPAXIPAX@Z	last unpaired row and symbol of its name group
 0x00ADA510	??0UpdateTransformWithParentMessage@@QAE@AAVReadIterator@Archive@@@Z	refers to the same things: 12 shared, similarity 0.75
 0x00ADAC80	??0UpdateTransformMessage@@QAE@AAVReadIterator@Archive@@@Z	refers to the same things: 12 shared, similarity 0.75
 0x00ADB0A0	??2DeltasMessage@@SAPAXI@Z	refers to the same things: 2 shared, similarity 1.00
+0x00ADE2C0	??2MessageQueueNetworkId@@SAPAXIPAX@Z	last unpaired row and symbol of its name group
 0x00AE0260	??0GetCommentsMessage@@QAE@AAVReadIterator@Archive@@@Z	refers to the same things: 9 shared, similarity 0.75
 0x00AE2DB0	??2MessageQueueSecureTrade@@SAPAXI@Z	refers to the same things: 2 shared, similarity 1.00
+0x00AE2DC0	??2MessageQueueSecureTrade@@SAPAXIPAX@Z	last unpaired row and symbol of its name group
+0x00AE33D0	??2MessageQueueTeleportAck@@SAPAXIPAX@Z	last unpaired row and symbol of its name group
 0x00AE34B0	??0MessageQueueTeleportAck@@QAE@ABV0@@Z	refers to the same things: 2 shared, similarity 1.00
+0x00AE3670	??2MessageQueueCommandQueueRemove@@SAPAXIPAX@Z	last unpaired row and symbol of its name group
+0x00AE3AE0	??2MessageQueueCommandQueueEnqueue@@SAPAXIPAX@Z	last unpaired row and symbol of its name group
 0x00AE8650	??0CreateAuctionResponseMessage@@QAE@AAVReadIterator@Archive@@@Z	refers to the same things: 9 shared, similarity 0.69
+0x00AEC160	??2MessageQueueCraftFillSlot@@SAPAXIPAX@Z	last unpaired row and symbol of its name group
 0x00AEC770	??0LoginClusterStatus@@QAE@ABV?$vector@ULoginClusterStatus_ClusterData@@V?$allocator@ULoginClusterStatus_ClusterData@@@_STL@@@_STL@@@Z	refers to the same things: 6 shared, similarity 0.50
 0x00AEECC0	??2MessageQueueCombatSpam@@SAPAXI@Z	refers to the same things: 2 shared, similarity 1.00
+0x00AEECD0	??2MessageQueueCombatSpam@@SAPAXIPAX@Z	last unpaired row and symbol of its name group
 0x00AEF030	??0MessageQueueCombatSpam@@QAE@ABV0@@Z	refers to the same things: 3 shared, similarity 0.75
 0x00AEF250	??2MessageQueueSpatialChat@@SAPAXI@Z	refers to the same things: 2 shared, similarity 1.00
+0x00AEF260	??2MessageQueueSpatialChat@@SAPAXIPAX@Z	last unpaired row and symbol of its name group
 0x00AF1D40	??0ChatDeletePersistentMessage@@QAE@AAVReadIterator@Archive@@@Z	refers to the same things: 9 shared, similarity 0.75
 0x00AF3180	??2MessageQueueObjectMenuRequest@@SAPAXI@Z	refers to the same things: 2 shared, similarity 1.00
+0x00AF3190	??2MessageQueueObjectMenuRequest@@SAPAXIPAX@Z	last unpaired row and symbol of its name group
 0x00AF3DC0	??2MessageQueueSocial@@SAPAXI@Z	refers to the same things: 2 shared, similarity 1.00
+0x00AF3DD0	??2MessageQueueSocial@@SAPAXIPAX@Z	last unpaired row and symbol of its name group
 0x00AF3FC0	??0PopulateMissionBrowserMessage@@QAE@ABV?$vector@VNetworkId@@V?$allocator@VNetworkId@@@_STL@@@_STL@@@Z	refers to the same things: 8 shared, similarity 0.50
 0x00AF47B0	??2MessageQueueMissionListRequest@@SAPAXI@Z	refers to the same things: 2 shared, similarity 1.00
+0x00AF47C0	??2MessageQueueMissionListRequest@@SAPAXIPAX@Z	last unpaired row and symbol of its name group
 0x00AF4B50	??2MessageQueueMissionDetailsRequest@@SAPAXI@Z	refers to the same things: 2 shared, similarity 1.00
+0x00AF4B60	??2MessageQueueMissionDetailsRequest@@SAPAXIPAX@Z	last unpaired row and symbol of its name group
+0x00AF4ED0	??2MessageQueueMissionGenericRequest@@SAPAXIPAX@Z	last unpaired row and symbol of its name group
 0x00AF52B0	??2MessageQueueCraftEmptySlot@@SAPAXI@Z	refers to the same things: 2 shared, similarity 1.00
+0x00AF52C0	??2MessageQueueCraftEmptySlot@@SAPAXIPAX@Z	last unpaired row and symbol of its name group
 0x00AF5660	??2MessageQueueCraftCustomization@@SAPAXI@Z	refers to the same things: 2 shared, similarity 1.00
+0x00AF5670	??2MessageQueueCraftCustomization@@SAPAXIPAX@Z	last unpaired row and symbol of its name group
 0x00AF5CD0	??2MessageQueueCraftExperiment@@SAPAXI@Z	refers to the same things: 2 shared, similarity 1.00
+0x00AF5CE0	??2MessageQueueCraftExperiment@@SAPAXIPAX@Z	last unpaired row and symbol of its name group
 0x00AF6290	??2MessageQueueResourceEmptyHopper@@SAPAXI@Z	refers to the same things: 2 shared, similarity 1.00
+0x00AF62A0	??2MessageQueueResourceEmptyHopper@@SAPAXIPAX@Z	last unpaired row and symbol of its name group
 0x00AF68E0	??2MessageQueueDraftSchematics@@SAPAXI@Z	refers to the same things: 2 shared, similarity 1.00
+0x00AF68F0	??2MessageQueueDraftSchematics@@SAPAXIPAX@Z	last unpaired row and symbol of its name group
 0x00AF6FC0	??2MessageQueueDraftSlots@@SAPAXI@Z	refers to the same things: 2 shared, similarity 1.00
+0x00AF6FD0	??2MessageQueueDraftSlots@@SAPAXIPAX@Z	last unpaired row and symbol of its name group
 0x00AFB5F0	??0ChatEnterRoomById@@QAE@AAVReadIterator@Archive@@@Z	refers to the same things: 9 shared, similarity 0.75
 0x00AFCFC0	??0ChatInviteAvatarToRoom@@QAE@AAVReadIterator@Archive@@@Z	refers to the same things: 12 shared, similarity 0.75
 0x00B01F50	??0SuiForceClosePage@@QAE@XZ	refers to the same things: 3 shared, similarity 0.60
 0x00B05EA0	??0ChatOnInviteToRoom@@QAE@AAVReadIterator@Archive@@@Z	refers to the same things: 12 shared, similarity 0.80
+0x00B0ADC0	??2ImageDesignChangeMessage@@SAPAXIPAX@Z	last unpaired row and symbol of its name group
 0x00B0ED50	??2MessageQueueQuestTaskTimerMessage@@SAPAXI@Z	refers to the same things: 2 shared, similarity 1.00
+0x00B0ED60	??2MessageQueueQuestTaskTimerMessage@@SAPAXIPAX@Z	last unpaired row and symbol of its name group
 0x00B0F360	??2MessageQueueQuestTaskCounterMessage@@SAPAXI@Z	refers to the same things: 2 shared, similarity 1.00
+0x00B0F370	??2MessageQueueQuestTaskCounterMessage@@SAPAXIPAX@Z	last unpaired row and symbol of its name group
+0x00B0F9A0	??2DroidCommandProgrammingMessage@@SAPAXIPAX@Z	last unpaired row and symbol of its name group
 0x00B105F0	??2MessageQueueShipHit@@SAPAXI@Z	refers to the same things: 2 shared, similarity 1.00
+0x00B10600	??2MessageQueueShipHit@@SAPAXIPAX@Z	last unpaired row and symbol of its name group
 0x00B10700	??0MessageQueueShipHit@@QAE@XZ	refers to the same things: 2 shared, similarity 1.00
 0x00B10A40	??2MessageQueueUpdateShipOnCollision@@SAPAXI@Z	refers to the same things: 2 shared, similarity 1.00
+0x00B10A50	??2MessageQueueUpdateShipOnCollision@@SAPAXIPAX@Z	last unpaired row and symbol of its name group
 0x00B10F50	??2ImageDesignStartMessage@@SAPAXI@Z	refers to the same things: 2 shared, similarity 1.00
+0x00B10F60	??2ImageDesignStartMessage@@SAPAXIPAX@Z	last unpaired row and symbol of its name group
 0x00B114C0	??2MessageQueueNetworkIdAndTransform@@SAPAXI@Z	refers to the same things: 2 shared, similarity 1.00
+0x00B114D0	??2MessageQueueNetworkIdAndTransform@@SAPAXIPAX@Z	last unpaired row and symbol of its name group
 0x00B11E80	??2MessageQueuePosture@@SAPAXI@Z	refers to the same things: 2 shared, similarity 1.00
+0x00B11E90	??2MessageQueuePosture@@SAPAXIPAX@Z	last unpaired row and symbol of its name group
 0x00B12170	??2MessageQueueStringList@@SAPAXI@Z	refers to the same things: 2 shared, similarity 1.00
+0x00B12180	??2MessageQueueStringList@@SAPAXIPAX@Z	last unpaired row and symbol of its name group
 0x00B125D0	??2MessageQueueString@@SAPAXI@Z	refers to the same things: 2 shared, similarity 1.00
+0x00B125E0	??2MessageQueueString@@SAPAXIPAX@Z	last unpaired row and symbol of its name group
 0x00B12A90	??2MessageQueueStopNpcConversation@@SAPAXI@Z	refers to the same things: 2 shared, similarity 1.00
+0x00B12AA0	??2MessageQueueStopNpcConversation@@SAPAXIPAX@Z	last unpaired row and symbol of its name group
 0x00B12D20	??2MessageQueueStartNpcConversation@@SAPAXI@Z	refers to the same things: 2 shared, similarity 1.00
+0x00B12D30	??2MessageQueueStartNpcConversation@@SAPAXIPAX@Z	last unpaired row and symbol of its name group
 0x00B131D0	??2MessageQueueShowFlyText@@SAPAXI@Z	refers to the same things: 2 shared, similarity 1.00
+0x00B131E0	??2MessageQueueShowFlyText@@SAPAXIPAX@Z	last unpaired row and symbol of its name group
 0x00B13570	??2MessageQueueResourceWeights@@SAPAXI@Z	refers to the same things: 2 shared, similarity 1.00
+0x00B13580	??2MessageQueueResourceWeights@@SAPAXIPAX@Z	last unpaired row and symbol of its name group
 0x00B14AD0	??2MessageQueueOpponentInfo@@SAPAXI@Z	refers to the same things: 2 shared, similarity 1.00
+0x00B14AE0	??2MessageQueueOpponentInfo@@SAPAXIPAX@Z	last unpaired row and symbol of its name group
 0x00B14E90	??2MessageQueueNpcConversationMessage@@SAPAXI@Z	refers to the same things: 2 shared, similarity 1.00
+0x00B14EA0	??2MessageQueueNpcConversationMessage@@SAPAXIPAX@Z	last unpaired row and symbol of its name group
 0x00B151F0	??2MessageQueueNetworkIdPair@@SAPAXI@Z	refers to the same things: 2 shared, similarity 1.00
+0x00B15200	??2MessageQueueNetworkIdPair@@SAPAXIPAX@Z	last unpaired row and symbol of its name group
 0x00B15500	??2MessageQueueMissionListResponse@@SAPAXI@Z	refers to the same things: 2 shared, similarity 1.00
+0x00B15510	??2MessageQueueMissionListResponse@@SAPAXIPAX@Z	last unpaired row and symbol of its name group
 0x00B16310	??2MessageQueueMissionGenericResponse@@SAPAXI@Z	refers to the same things: 2 shared, similarity 1.00
+0x00B16320	??2MessageQueueMissionGenericResponse@@SAPAXIPAX@Z	last unpaired row and symbol of its name group
 0x00B166D0	??2MessageQueueMissionDetailsResponse@@SAPAXI@Z	refers to the same things: 2 shared, similarity 1.00
+0x00B166E0	??2MessageQueueMissionDetailsResponse@@SAPAXIPAX@Z	last unpaired row and symbol of its name group
 0x00B17620	??2MessageQueueMissionCreateRequest@@SAPAXI@Z	refers to the same things: 2 shared, similarity 1.00
+0x00B17630	??2MessageQueueMissionCreateRequest@@SAPAXIPAX@Z	last unpaired row and symbol of its name group
 0x00B17A50	??2MessageQueueHarvesterResourceData@@SAPAXI@Z	refers to the same things: 2 shared, similarity 1.00
+0x00B17A60	??2MessageQueueHarvesterResourceData@@SAPAXIPAX@Z	last unpaired row and symbol of its name group
 0x00B18E20	??2MessageQueueGenericString@@SAPAXI@Z	refers to the same things: 2 shared, similarity 1.00
+0x00B18E30	??2MessageQueueGenericString@@SAPAXIPAX@Z	last unpaired row and symbol of its name group
 0x00B19180	??2MessageQueueGenericResponse@@SAPAXI@Z	refers to the same things: 2 shared, similarity 1.00
+0x00B19190	??2MessageQueueGenericResponse@@SAPAXIPAX@Z	last unpaired row and symbol of its name group
 0x00B19340	??2MessageQueueGenericIntResponse@@SAPAXI@Z	refers to the same things: 2 shared, similarity 1.00
+0x00B19350	??2MessageQueueGenericIntResponse@@SAPAXIPAX@Z	last unpaired row and symbol of its name group
 0x00B19510	??2MessageQueueGeneric@@SAPAXI@Z	refers to the same things: 2 shared, similarity 1.00
+0x00B19520	??2MessageQueueGeneric@@SAPAXIPAX@Z	last unpaired row and symbol of its name group
 0x00B197C0	??2MessageQueueDraftSlotsQueryResponse@@SAPAXI@Z	refers to the same things: 2 shared, similarity 1.00
+0x00B197D0	??2MessageQueueDraftSlotsQueryResponse@@SAPAXIPAX@Z	last unpaired row and symbol of its name group
 0x00B1A700	??2MessageQueueCraftSelectSchematic@@SAPAXI@Z	refers to the same things: 2 shared, similarity 1.00
+0x00B1A710	??2MessageQueueCraftSelectSchematic@@SAPAXIPAX@Z	last unpaired row and symbol of its name group
 0x00B1A960	??2MessageQueueCraftRequestSession@@SAPAXI@Z	refers to the same things: 2 shared, similarity 1.00
+0x00B1A970	??2MessageQueueCraftRequestSession@@SAPAXIPAX@Z	last unpaired row and symbol of its name group
 0x00B1AC50	??2MessageQueueCraftIngredients@@SAPAXI@Z	refers to the same things: 2 shared, similarity 1.00
+0x00B1AC60	??2MessageQueueCraftIngredients@@SAPAXIPAX@Z	last unpaired row and symbol of its name group
 0x00B1F6D0	?get@Archive@@YAXAAVReadIterator@1@AAVMessageQueueDraftSlotsDataOption@@@Z	refers to the same things: 2 shared, similarity 1.00
 0x00B1F770	?get@Archive@@YAXAAVReadIterator@1@AAVMessageQueueMissionListResponseData@@@Z	refers to the same things: 4 shared, similarity 1.00
 0x00B1F820	?put@Archive@@YAXAAVByteStream@1@ABVMessageQueueMissionListResponseData@@@Z	refers to the same things: 3 shared, similarity 1.00
@@ -372,6 +460,7 @@ va	symbol	evidence
 0x00B4C5B0	?canPlace@LotManager@@QBE_NABVRectangle2d@@@Z	refers to the same things: 4 shared, similarity 1.00
 0x00B54710	?getObject@ObjectWatcherList@@QBEPBVObject@@H@Z	last unpaired row and symbol of its name group
 0x00B57460	??2RemoteDirectory@CustomizationData@@SAPAXI@Z	refers to the same things: 2 shared, similarity 1.00
+0x00B57470	??2RemoteDirectory@CustomizationData@@SAPAXIPAX@Z	last unpaired row and symbol of its name group
 0x00B57810	??2LocalDirectory@CustomizationData@@SAPAXIPAX@Z	last unpaired row and symbol of its name group
 0x00B5C330	?getWater@TerrainObject@@QBE_NABVRectangle2d@@@Z	last unpaired row and symbol of its name group
 0x00B5CBC0	?getTime@TerrainObject@@QBEMXZ	last unpaired row and symbol of its name group
@@ -381,15 +470,19 @@ va	symbol	evidence
 0x00B6E160	?hasFamily@EnvironmentGroup@@QBE_NH@Z	last unpaired row and symbol of its name group
 0x00B75B90	?getFamilyMultiFractal@FractalGroup@@QAEPAVMultiFractal@@H@Z	last unpaired row and symbol of its name group
 0x00B7D4C0	??2ServerChunk@ServerProceduralTerrainAppearance@@SAPAXI@Z	refers to the same things: 2 shared, similarity 1.00
+0x00B7D4D0	??2ServerChunk@ServerProceduralTerrainAppearance@@SAPAXIPAX@Z	last unpaired row and symbol of its name group
 0x00B80C20	?findInRange@?$SphereTree@PBVChunk@ProceduralTerrainAppearance@@VChunkSphereExtentAccessor@ServerProceduralTerrainAppearance@@@@UBEXABVVector@@MABV?$SpatialSubdivisionFilter@PBVChunk@ProceduralTerrainAppearance@@@@AAV?$vector@PBVChunk@ProceduralTerrainAppearance@@V?$allocator@PBVChunk@ProceduralTerrainAppearance@@@_STL@@@_STL@@AAH@Z	refers to the same things: 3 shared, similarity 0.50
 0x00B81210	?findInRange@?$SphereTree@PBVChunk@ProceduralTerrainAppearance@@VChunkSphereExtentAccessor@ServerProceduralTerrainAppearance@@@@UBEXABVVector@@MAAV?$vector@PBVChunk@ProceduralTerrainAppearance@@V?$allocator@PBVChunk@ProceduralTerrainAppearance@@@_STL@@@_STL@@@Z	refers to the same things: 3 shared, similarity 0.50
 0x00B8DA90	?registerOption@LocalMachineOptionManager@@SAXAAV?$basic_string@_SV?$char_traits@_S@_STL@@V?$allocator@_S@2@@_STL@@PBD1@Z	refers to the same things: 2 shared, similarity 1.00
 0x00B8E450	?getFloatValue@DataTable@@QBEMABV?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@H@Z	last unpaired row and symbol of its name group
+0x00B91A50	?getTrim@Unicode@@YA?BV?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@ABV23@PBD@Z	last unpaired row and symbol of its name group, similarity 1.00
 0x00B91EB0	??0DataTableColumnType@@QAE@ABV0@@Z	refers to the same things: 3 shared, similarity 0.75
 0x00B94E70	??0FileName@@QAE@PBD00@Z	refers to the same things: 2 shared, similarity 0.67
 0x00B95030	?stripPathAndExt@FileName@@SAXPADH@Z	last unpaired row and symbol of its name group
+0x00B95650	??2Callback@@SAPAXIPAX@Z	last unpaired row and symbol of its name group
 0x00B967D0	?load@InteriorLayoutReaderWriter@@AAEXAAVIff@@@Z	refers to the same things: 5 shared, similarity 1.00
 0x00B96F80	??2Node@WorldSnapshotReaderWriter@@SAPAXI@Z	refers to the same things: 2 shared, similarity 1.00
+0x00B96F90	??2Node@WorldSnapshotReaderWriter@@SAPAXIPAX@Z	last unpaired row and symbol of its name group
 0x00B97D90	?load@WorldSnapshotReaderWriter@@QAE_NPBD@Z	last unpaired row and symbol of its name group, similarity 0.38
 0x00B98060	?load@WorldSnapshotReaderWriter@@QAEXAAVIff@@@Z	refers to the same things: 5 shared, similarity 0.83
 0x00B98120	?save@WorldSnapshotReaderWriter@@QBE_NPBD@Z	last unpaired row and symbol of its name group, similarity 0.30
@@ -426,20 +519,25 @@ va	symbol	evidence
 0x01106080	?GetWorldLocation@UIWidget@@QBEXAAUUIPoint@@@Z	last unpaired row and symbol of its name group
 0x0110C470	?GetParentWidget@UIWidget@@QBEPBV1@XZ	last unpaired row and symbol of its name group
 0x0110D100	?GetDeformer@UIWidget@@QBEPAVUIDeformer@@XZ	last unpaired row and symbol of its name group
+0x0110E390	??2UIText@@SAPAXIPAX@Z	last unpaired row and symbol of its name group
+0x011143D0	??2UIButton@@SAPAXIPAX@Z	last unpaired row and symbol of its name group
 0x0111B4C0	?Render@UIImageStyle@@QBEXAAVUIImageFrame@@AAVUICanvas@@ABUUIPoint@@@Z	refers to the same things: 3 shared, similarity 1.00
 0x0111B690	?Render@UIImageStyle@@QBEXAAVUIImageFrame@@AAVUICanvas@@ABUUIPoint@@2@Z	refers to the same things: 3 shared, similarity 1.00
 0x01129F00	?AddPopupDataSourceItem@UIRadialMenu@@SAPAVUIDataSource@@PAVUIDataSourceContainer@@ABV?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@ABV?$basic_string@_SV?$char_traits@_S@_STL@@V?$allocator@_S@2@@5@_NM@Z	refers to the same things: 8 shared, similarity 1.00
 0x0112BCA0	?AddItem@UIPopupMenu@@QAEPAVUIDataSource@@ABV?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@0@Z	refers to the same things: 8 shared, similarity 0.50
 0x01130DD0	?GetRectangleStyles@UIWidgetStyle@@QBEABVUIWidgetRectangleStyles@@XZ	last unpaired row and symbol of its name group
+0x01133100	??2UIData@@SAPAXIPAX@Z	last unpaired row and symbol of its name group
 0x01143000	?GetCellDataLogical@UITableModelDefault@@QBEPBVUIData@@HH@Z	last unpaired row and symbol of its name group, similarity 1.00
 0x01143B70	?ClearData@UITableModelDefault@@SAXAAVUIDataSourceContainer@@@Z	last unpaired row and symbol of its name group
 0x01150360	?GetDataAtIndex@UIComboBox@@QBEPBVUIData@@J@Z	last unpaired row and symbol of its name group, similarity 1.00
+0x01168510	??2UIImageFragment@@SAPAXIPAX@Z	last unpaired row and symbol of its name group
 0x01175CB0	?GetDefaultImage@UITreeViewStyle@@QAEAAVUIImage@@PAVUIImageStyle@@@Z	refers to the same things: 2 shared, similarity 1.00
 0x0118AEA0	??0ByteStream@Archive@@QAE@PAVReadIterator@1@@Z	refers to the same things: 3 shared, similarity 1.00
 0x0118E390	?fetchStringTable@LocalizationManager@@QAEXPBVLocalizedStringTable@@@Z	last unpaired row and symbol of its name group
 0x01193560	?tokenize@Unicode@@YA_NABV?$basic_string@_SV?$char_traits@_S@_STL@@V?$allocator@_S@2@@_STL@@AAV?$vector@V?$basic_string@_SV?$char_traits@_S@_STL@@V?$allocator@_S@2@@_STL@@V?$allocator@V?$basic_string@_SV?$char_traits@_S@_STL@@V?$allocator@_S@2@@_STL@@@2@@3@QBV23@2@Z	last unpaired row and symbol of its name group, similarity 1.00
 0x01198D30	??0ProsePackage@@QAE@ABV0@@Z	last unpaired row and symbol of its name group, similarity 1.00
 0x0119B550	??2MessageQueueCombatDamage@@SAPAXI@Z	refers to the same things: 2 shared, similarity 1.00
+0x0119B560	??2MessageQueueCombatDamage@@SAPAXIPAX@Z	last unpaired row and symbol of its name group
 0x0119BC20	??2MessageQueueCombatAction@@SAPAXI@Z	refers to the same things: 2 shared, similarity 1.00
 0x0119BC30	??2MessageQueueCombatAction@@SAPAXIPAX@Z	last unpaired row and symbol of its name group
 0x0119D5C0	?getQuest@QuestManager@@SAPBVQuest@@ABV?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@@Z	refers to the same things: 2 shared, similarity 0.67
@@ -506,7 +604,9 @@ va	symbol	evidence
 0x0128C5E0	?DistancePointPoint@Distance3d@@YAMABVVector@@0@Z	last unpaired row and symbol of its name group
 0x0128DAF0	?ProjectAxis@Distance3d@@YA?AVRange@@ABVLine3d@@ABVAxialBox@@@Z	refers to the same things: 4 shared, similarity 1.00
 0x01291700	??2BoxTreeNode@@SAPAXI@Z	refers to the same things: 2 shared, similarity 1.00
+0x01291710	??2BoxTreeNode@@SAPAXIPAX@Z	last unpaired row and symbol of its name group
 0x01291840	??0BoxTreeNode@@QAE@PAV0@0@Z	refers to the same things: 2 shared, similarity 1.00
+0x01293C00	??2SimpleExtent@@SAPAXIPAX@Z	last unpaired row and symbol of its name group
 0x01297220	?rightTangent@Collision3d@@YAXABVVector@@ABV?$vector@VVector@@V?$allocator@VVector@@@_STL@@@_STL@@AAH@Z	refers to the same things: 3 shared, similarity 0.60
 0x012972E0	?rightTangent@Collision3d@@YAXABV?$vector@VVector@@V?$allocator@VVector@@@_STL@@@_STL@@0AAH1@Z	refers to the same things: 3 shared, similarity 0.50
 0x01298C10	?CalcAvoidanceThetas_Point@Collision3d@@YA?AVRangeLoop@@ABVVector@@0@Z	refers to the same things: 2 shared, similarity 1.00
@@ -522,7 +622,7 @@ va	symbol	evidence
 0x0129CE80	?TestTriTri@Containment3d@@YA?AW4ContainmentResult@@ABVTriangle3d@@0M@Z	refers to the same things: 2 shared, similarity 1.00
 0x0129CFA0	?EncloseABox@Containment3d@@YA?AVAxialBox@@ABVSegment3d@@@Z	last unpaired row and symbol of its name group, similarity 1.00
 0x0129E840	?resolveCollisions@CollisionResolve@@KA?AW4ResolutionResult@@PAVCollisionProperty@@ABUMoveSegment@@ABV?$vector@PAVCollisionProperty@@V?$allocator@PAVCollisionProperty@@@_STL@@@_STL@@@Z	refers to the same things: 7 shared, similarity 0.64
-0x0129E9D0	?resolveCollisions@CollisionResolve@@KA?AW4ResolutionResult@@PBVCellProperty@@PAVSimpleExtent@@AAV?$vector@PAVFloorContactShape@@V?$allocator@PAVFloorContactShape@@@_STL@@@_STL@@ABUMoveSegment@@PAV?$vector@UObstacleInfo@@V?$allocator@UObstacleInfo@@@_STL@@@6@AAV?$vector@UCellPosition@@V?$allocator@UCellPosition@@@_STL@@@6@PAVFootprint@@@Z	refers to the same things: 11 shared, similarity 0.85
+0x0129E9D0	?resolveCollisions@CollisionResolve@@KA?AW4ResolutionResult@@PBVCellProperty@@PAVSimpleExtent@@AAV?$vector@PAVFloorContactShape@@V?$allocator@PAVFloorContactShape@@@_STL@@@_STL@@ABUMoveSegment@@PAV?$vector@UObstacleInfo@@V?$allocator@UObstacleInfo@@@_STL@@@6@AAV?$vector@UCellPosition@@V?$allocator@UCellPosition@@@_STL@@@6@PAVFootprint@@@Z	refers to the same things: 11 shared, similarity 0.79
 0x012A0A00	?testObjects@CollisionDetect@@SA?AVDetectResult@@PBVObject@@0@Z	last unpaired row and symbol of its name group, similarity 0.40
 0x012A0C70	?testSphereExtent@CollisionDetect@@SA?AVDetectResult@@ABVSphere@@PBVBaseExtent@@@Z	refers to the same things: 4 shared, similarity 1.00
 0x012A0D00	?testSphereExtent@CollisionDetect@@SA?AVDetectResult@@ABVSphere@@ABVVector@@PBVBaseExtent@@@Z	refers to the same things: 3 shared, similarity 1.00
