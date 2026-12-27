@@ -434,6 +434,16 @@ if os.environ.get('GM_ANCHOR_DUMP'):
         for n,(v,why) in sorted(M4.items(),key=lambda x:x[1]):
             for va,t0,t1,k in EV4.get((n,v),[]):
                 f.write('%s\t0x%08X\t0x%08X\t%d\t%s\t%s\n'%(n,v,va,k,show(t0),show(t1)))
+if os.environ.get('GM_STATE_DUMP'):
+    import pickle
+    pickle.dump({'pairs':PAIRS,'lsig':LSIG,'osig':OSIG,'known':K,'taken':taken},open(os.environ['GM_STATE_DUMP'],'wb'))
+# Declaration order stage, see hook_data_order.py. GM_LINES names the symbol-to-line list.
+M5={}
+LINES=os.environ.get('GM_LINES','build/lines.tsv')
+if os.path.exists(LINES):
+    import hook_data_order as DO
+    M5=DO.run(DO.Order(DO.groups(LIB,LINES),PAIRS,LSIG,OSIG),K,taken,badvalue)
+    K.update({n:t[0] for n,t in M5.items()}); taken|={t[0] for t in M5.values()}
 # A hand-placed symbol keeps its hand-placed address, and one address goes to one symbol:
 # the bind step drops every symbol of a shared address, so a weak wrong vote would unbind
 # a strong right one. Keep the claimant with at least three times the votes, else none.
@@ -460,7 +470,7 @@ with open(OUT,'w',newline='\n') as f:
     for n,c in votes.items():
         if n in M: continue
         (v,k),=c.most_common(1)
-        if k==1 and len(c)==1 and weak[n][v]>=1 and n not in M2 and n not in M3 and n not in M4 and v not in taken and not badvalue(n,v,False): f.write('%s\t0x%08X\t1\t0\t%d\n'%(n,v,weak[n][v])); one+=1
+        if k==1 and len(c)==1 and weak[n][v]>=1 and n not in M2 and n not in M3 and n not in M4 and n not in M5 and v not in taken and not badvalue(n,v,False): f.write('%s\t0x%08X\t1\t0\t%d\n'%(n,v,weak[n][v])); one+=1
     for n,(v,k,t) in sorted(M2.items(),key=lambda x:x[1]):
         f.write('%s\t0x%08X\t%d\t0\tshared by %d of %d users\n'%(n,v,max(k,2),k,t))
     for n,v in sorted(MG.items(),key=lambda x:x[1]):
@@ -468,6 +478,8 @@ with open(OUT,'w',newline='\n') as f:
     for n,(v,why) in sorted(M3.items(),key=lambda x:x[1]):
         f.write('%s\t0x%08X\t2\t0\t%s\n'%(n,v,why))
     for n,(v,why) in sorted(M4.items(),key=lambda x:x[1]):
+        f.write('%s\t0x%08X\t2\t0\t%s\n'%(n,v,why))
+    for n,(v,why) in sorted(M5.items(),key=lambda x:x[1]):
         f.write('%s\t0x%08X\t2\t0\t%s\n'%(n,v,why))
 print('mapped strong',len(M),'single vote with weak support',one,'symbols with any vote',len(votes),'distinct data symbols',len({n for _,_,_,U in PAIRS for n,_ in U}))
 with open(os.path.splitext(OUT)[0]+'_rejected.tsv','w',newline='\n') as f:

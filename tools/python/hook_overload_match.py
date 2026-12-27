@@ -35,6 +35,7 @@ sizes={int(r['va'],16):int(r['size']) for r in csv.DictReader(open('data/target/
 DATA=[(base+s.VirtualAddress,base+s.VirtualAddress+max(s.Misc_VirtualSize,s.SizeOfRawData)) for s in pe.sections if not s.Characteristics&0x20]
 indata=lambda a:any(lo<=a<hi for lo,hi in DATA)
 md=capstone.Cs(capstone.CS_ARCH_X86,capstone.CS_MODE_32); md.detail=True
+import os; sys.path.insert(0,os.path.dirname(os.path.abspath(__file__))); from gen_hooks import plain_ctor
 nkey=lambda n:n.replace(' ','').replace('unsignedshort','char16_t')   # as in gen_hooks.py
 rows=list(csv.DictReader(open('symbols/functions.csv',encoding='utf-8')))
 reg=collections.defaultdict(list)
@@ -44,7 +45,7 @@ syms=[l.split()[1] for l in open(SYMS) if re.match(r'\s+[0-9A-F]{5,8} \?',l)]
 by=collections.defaultdict(set)
 for s in set(syms):
     n=und(s)
-    if n: by[nkey(n)].add(s)
+    if n: by[nkey(plain_ctor(n))].add(s)
 bad=set(open('data/recomp/pair_bad.txt').read().split())
 P={}
 for l in open('build/hooks/pairs.txt'):

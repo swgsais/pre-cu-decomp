@@ -122,3 +122,283 @@ va	symbol	evidence
 0x012332A0	??0PlayerQuestData@@QAE@_N@Z	one byte argument stored at +8
 0x012332E0	??0PlayerQuestData@@QAE@ABVNetworkId@@@Z	one NetworkId reference
 0x01233320	??0PlayerQuestData@@QAE@ABVNetworkId@@GG@Z	NetworkId reference and two 16-bit values
+0x0125F030	?get@Archive@@YAXAAVReadIterator@1@AAVSuiCommand@@@Z	calls SuiCommand::get
+0x0125F050	?put@Archive@@YAXAAVByteStream@1@ABVSuiCommand@@@Z	calls SuiCommand::put
+0x0125F220	?get@Archive@@YAXAAVReadIterator@1@AAVProsePackageParticipant@@@Z	NetworkId, StringId and wide string at +0, +8, +24
+0x0125F250	?put@Archive@@YAXAAVByteStream@1@ABVProsePackageParticipant@@@Z	NetworkId, StringId and wide string at +0, +8, +24
+0x008838C0	??$GetCodeDataObject@VUIEffector@@@UIPage@@QBEPAVUIEffector@@PBVUIData@@W4UITypeID@@AAPAV1@PBD_N@Z	removes 20 argument bytes
+0x009C2DB0	??$getCodeDataObject@VUIButton@@@CuiMediator@@QBEPAVUIButton@@PBVUIData@@W4UITypeID@@AAPAV1@PBD_N@Z	removes 20 argument bytes
+0x009C2EA0	??$getCodeDataObject@VUICheckbox@@@CuiMediator@@QBEPAVUICheckbox@@PBVUIData@@W4UITypeID@@AAPAV1@PBD_N@Z	removes 20 argument bytes
+0x009C2F90	??$getCodeDataObject@VUIWidget@@@CuiMediator@@QBEPAVUIWidget@@PBVUIData@@W4UITypeID@@AAPAV1@PBD_N@Z	removes 20 argument bytes
+0x009C3080	??$getCodeDataObject@VUIDataSource@@@CuiMediator@@QBEPAVUIDataSource@@PBVUIData@@W4UITypeID@@AAPAV1@PBD_N@Z	removes 20 argument bytes
+0x00A68210	??$getCodeDataObject@VUIText@@@CuiMediator@@QBEPAVUIText@@PBVUIData@@W4UITypeID@@AAPAV1@PBD_N@Z	removes 20 argument bytes
+0x00BD0DB0	??$getCodeDataObject@VUIVolumePage@@@CuiMediator@@QBEPAVUIVolumePage@@PBVUIData@@W4UITypeID@@AAPAV1@PBD_N@Z	removes 20 argument bytes
+0x00BD0EA0	??$getCodeDataObject@VUIPage@@@CuiMediator@@QBEPAVUIPage@@PBVUIData@@W4UITypeID@@AAPAV1@PBD_N@Z	removes 20 argument bytes
+0x00BD3440	??$getCodeDataObject@VUIEffector@@@CuiMediator@@QBEPAVUIEffector@@PBVUIData@@W4UITypeID@@AAPAV1@PBD_N@Z	removes 20 argument bytes
+0x00BE1770	??$getCodeDataObject@VUIListbox@@@CuiMediator@@QBEPAVUIListbox@@PBVUIData@@W4UITypeID@@AAPAV1@PBD_N@Z	removes 20 argument bytes
+0x00BEEE40	??$getCodeDataObject@VUIList@@@CuiMediator@@QBEPAVUIList@@PBVUIData@@W4UITypeID@@AAPAV1@PBD_N@Z	removes 20 argument bytes
+0x00BFA310	??$getCodeDataObject@VUIComposite@@@CuiMediator@@QBEPAVUIComposite@@PBVUIData@@W4UITypeID@@AAPAV1@PBD_N@Z	removes 20 argument bytes
+0x00C07560	??$getCodeDataObject@VUITextbox@@@CuiMediator@@QBEPAVUITextbox@@PBVUIData@@W4UITypeID@@AAPAV1@PBD_N@Z	removes 20 argument bytes
+0x00C67B50	??$getCodeDataObject@VUIComboBox@@@CuiMediator@@QBEPAVUIComboBox@@PBVUIData@@W4UITypeID@@AAPAV1@PBD_N@Z	removes 20 argument bytes
+0x00C67C40	??$getCodeDataObject@VUITable@@@CuiMediator@@QBEPAVUITable@@PBVUIData@@W4UITypeID@@AAPAV1@PBD_N@Z	removes 20 argument bytes
+0x00C75AB0	??$getCodeDataObject@VUITabbedPane@@@CuiMediator@@QBEPAVUITabbedPane@@W4UITypeID@@AAPAV1@PBD_N@Z	removes 16 argument bytes
+0x00C75AD0	??$getCodeDataObject@VUICheckbox@@@CuiMediator@@QBEPAVUICheckbox@@W4UITypeID@@AAPAV1@PBD_N@Z	removes 16 argument bytes
+0x00C75AF0	??$getCodeDataObject@VUIWidget@@@CuiMediator@@QBEPAVUIWidget@@W4UITypeID@@AAPAV1@PBD_N@Z	removes 16 argument bytes
+0x00C75B10	??$getCodeDataObject@VUIPage@@@CuiMediator@@QBEPAVUIPage@@W4UITypeID@@AAPAV1@PBD_N@Z	removes 16 argument bytes
+0x00C76950	??$getCodeDataObject@VUITabbedPane@@@CuiMediator@@QBEPAVUITabbedPane@@PBVUIData@@W4UITypeID@@AAPAV1@PBD_N@Z	removes 20 argument bytes
+0x00CCA870	??$getCodeDataObject@VUITreeView@@@CuiMediator@@QBEPAVUITreeView@@PBVUIData@@W4UITypeID@@AAPAV1@PBD_N@Z	removes 20 argument bytes
+0x00CCA960	??$getCodeDataObject@VUISliderbar@@@CuiMediator@@QBEPAVUISliderbar@@PBVUIData@@W4UITypeID@@AAPAV1@PBD_N@Z	removes 20 argument bytes
+0x00D2E400	??$getCodeDataObject@VUIRunner@@@CuiMediator@@QBEPAVUIRunner@@PBVUIData@@W4UITypeID@@AAPAV1@PBD_N@Z	removes 20 argument bytes
+0x00D46240	??$getCodeDataObject@VUIOpacityEffector@@@CuiMediator@@QBEPAVUIOpacityEffector@@PBVUIData@@W4UITypeID@@AAPAV1@PBD_N@Z	removes 20 argument bytes
+0x00D58260	??$getCodeDataObject@VUIButton@@@CuiMediator@@QBEPAVUIButton@@W4UITypeID@@AAPAV1@PBD_N@Z	removes 16 argument bytes
+0x00D58280	??$getCodeDataObject@VUITreeView@@@CuiMediator@@QBEPAVUITreeView@@W4UITypeID@@AAPAV1@PBD_N@Z	removes 16 argument bytes
+0x00D582A0	??$getCodeDataObject@VUIComposite@@@CuiMediator@@QBEPAVUIComposite@@W4UITypeID@@AAPAV1@PBD_N@Z	removes 16 argument bytes
+0x00D582C0	??$getCodeDataObject@VUIText@@@CuiMediator@@QBEPAVUIText@@W4UITypeID@@AAPAV1@PBD_N@Z	removes 16 argument bytes
+0x00D582E0	??$getCodeDataObject@VUIImage@@@CuiMediator@@QBEPAVUIImage@@W4UITypeID@@AAPAV1@PBD_N@Z	removes 16 argument bytes
+0x00D59D40	??$getCodeDataObject@VUIButton@@@CuiMediator@@QBEXW4UITypeID@@AAPAVUIButton@@PBD@Z	removes 12 argument bytes
+0x00D77260	??$getCodeDataObject@VUISliderbar@@@CuiMediator@@QBEPAVUISliderbar@@W4UITypeID@@AAPAV1@PBD_N@Z	removes 16 argument bytes
+0x00D77280	??$getCodeDataObject@VUIColorEffector@@@CuiMediator@@QBEPAVUIColorEffector@@W4UITypeID@@AAPAV1@PBD_N@Z	removes 16 argument bytes
+0x00D78D70	??$getCodeDataObject@VUIColorEffector@@@CuiMediator@@QBEPAVUIColorEffector@@PBVUIData@@W4UITypeID@@AAPAV1@PBD_N@Z	removes 20 argument bytes
+0x00DC61D0	??$getCodeDataObject@VUIPopupMenu@@@CuiMediator@@QBEPAVUIPopupMenu@@PBVUIData@@W4UITypeID@@AAPAV1@PBD_N@Z	removes 20 argument bytes
+0x00EE6C50	??$GetCodeDataObject@VUIText@@@UIPage@@QBEPAVUIText@@W4UITypeID@@AAPAV1@PBD_N@Z	removes 16 argument bytes
+0x00FACB40	??$getCodeDataObject@VUIComboBox@@@CuiMediator@@QBEPAVUIComboBox@@W4UITypeID@@AAPAV1@PBD_N@Z	removes 16 argument bytes
+0x00FB7600	??$getCodeDataObject@VUIVolumePage@@@CuiMediator@@QBEPAVUIVolumePage@@W4UITypeID@@AAPAV1@PBD_N@Z	removes 16 argument bytes
+0x00FD4BA0	??$getCodeDataObject@VUITable@@@CuiMediator@@QBEPAVUITable@@W4UITypeID@@AAPAV1@PBD_N@Z	removes 16 argument bytes
+0x00FD4BC0	??$getCodeDataObject@VUIImageStyle@@@CuiMediator@@QBEPAVUIImageStyle@@W4UITypeID@@AAPAV1@PBD_N@Z	removes 16 argument bytes
+0x00FD4E10	??$getCodeDataObject@VUIImageStyle@@@CuiMediator@@QBEPAVUIImageStyle@@PBVUIData@@W4UITypeID@@AAPAV1@PBD_N@Z	removes 20 argument bytes
+0x00FF9080	??$getCodeDataObject@VUIEllipse@@@CuiMediator@@QBEXW4UITypeID@@AAPAVUIEllipse@@PBD@Z	removes 12 argument bytes
+0x00FF90C0	??$getCodeDataObject@VUIEllipse@@@CuiMediator@@QBEPAVUIEllipse@@W4UITypeID@@AAPAV1@PBD_N@Z	removes 16 argument bytes
+0x00FF90E0	??$getCodeDataObject@VUIEffector@@@CuiMediator@@QBEPAVUIEffector@@W4UITypeID@@AAPAV1@PBD_N@Z	removes 16 argument bytes
+0x00FF9100	??$getCodeDataObject@VUIEllipse@@@CuiMediator@@QBEPAVUIEllipse@@PBVUIData@@W4UITypeID@@AAPAV1@PBD_N@Z	removes 20 argument bytes
+0x00FF9F50	??$getCodeDataObject@VUIPage@@@CuiMediator@@QBEXW4UITypeID@@AAPAVUIPage@@PBD@Z	removes 12 argument bytes
+0x0041F6E0	?getNumberOfAxis@JoystickDevice@DirectInputNamespace@@QBEHXZ	source order in directinput.cpp
+0x0041F960	?setJoystickTranslationRange@JoystickDevice@DirectInputNamespace@@QAEXMM_NMM0MM0@Z	source order in directinput.cpp
+0x0041FBE0	?setJoystickRotationRange@JoystickDevice@DirectInputNamespace@@QAEXMM_NMM0MM0@Z	source order in directinput.cpp
+0x0041FE80	?setJoystickSliderRange@JoystickDevice@DirectInputNamespace@@QAEXHMM_N@Z	source order in directinput.cpp
+0x0041FFE0	?sliderExists@JoystickDevice@DirectInputNamespace@@QAE_NH@Z	source order in directinput.cpp
+0x00420010	?loadForceFeedbackEffectIntoTemplate@JoystickDevice@DirectInputNamespace@@QAEXABV?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@PAVForceFeedbackEffectTemplate@@@Z	source order in directinput.cpp
+0x00420050	?createEffect@JoystickDevice@DirectInputNamespace@@QAE_NABU_GUID@@PBUDIEFFECT@@QAPAUIDirectInputEffect@@PAUIUnknown@@@Z	source order in directinput.cpp
+0x00420080	?addDevice@DirectInputNamespace@@YAXPAVDevice@1@@Z	source order in directinput.cpp
+0x00432BC0	?modified@?$DefaultCallback@UAnimationMoodChanged@Messages@CreatureObject@@V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@@Callbacks@CreatureObject@@QBEXAAV3@ABV?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@1_N@Z	source order in creatureobject.cpp
+0x00432BE0	?modified@?$DefaultCallback@UAnimatingSkillData@Messages@CreatureObject@@V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@@Callbacks@CreatureObject@@QBEXAAV3@ABV?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@1_N@Z	source order in creatureobject.cpp
+0x00432EC0	?modified@?$DefaultCallback@UVisualPostureChanged@Messages@CreatureObject@@D@Callbacks@CreatureObject@@QBEXAAV3@ABD1_N@Z	source order in creatureobject.cpp
+0x004330F0	?modified@?$DefaultCallback@UServerPostureChanged@Messages@CreatureObject@@D@Callbacks@CreatureObject@@QBEXAAV3@ABD1_N@Z	source order in creatureobject.cpp
+0x004333A0	?modified@?$DefaultCallback@ULookAtTargetChanged@Messages@CreatureObject@@VCachedNetworkId@@@Callbacks@CreatureObject@@QBEXAAV3@ABVCachedNetworkId@@1_N@Z	source order in creatureobject.cpp
+0x004336D0	?modified@?$DefaultCallback@UGroupChanged@Messages@CreatureObject@@VCachedNetworkId@@@Callbacks@CreatureObject@@QBEXAAV3@ABVCachedNetworkId@@1_N@Z	source order in creatureobject.cpp
+0x004339A0	?modified@?$DefaultCallback@UPerformanceTypeChanged@Messages@CreatureObject@@H@Callbacks@CreatureObject@@QBEXAAV3@ABH1_N@Z	source order in creatureobject.cpp
+0x004AE610	?getSmallestRegionAtPoint@ClientRegionManager@@CAPBVClientRegionSphere@1@ABV?$SphereTree@PAVClientRegionSphere@ClientRegionManager@@VClientRegionSphereExtentAccessor@2@@@ABVVector@@@Z	source order in clientregionmanager.cpp
+0x004AE730	?getRegionOnCurrentPlanetAtPoint@ClientRegionManager@@SA?AVStringId@@ABVVector@@@Z	source order in clientregionmanager.cpp
+0x004FA170	?requestUpdate@ObjectAttributeManager@@SAXABVNetworkId@@_N@Z	source order in objectattributemanager.cpp
+0x005235A0	?sendHeartbeat@ClientEffectManager@@SAXM@Z	source order in clienteffectmanager.cpp
+0x00523960	?removeAllClientEffectsForObject@ClientEffectManager@@SAXPBVObject@@@Z	source order in clienteffectmanager.cpp
+0x0052E150	??0ShaderGroupList@NebulaManagerClientNamespace@@QAE@XZ	source order in nebulamanagerclient.cpp
+0x0052EBA0	?loadScene@NebulaManagerClient@@SAXABV?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@@Z	source order in nebulamanagerclient.cpp
+0x0053D040	?modified@?$DefaultCallback@ULookAtTargetChanged@Messages@ShipObject@@VCachedNetworkId@@@Callbacks@ShipObject@@QBEXAAV3@ABVCachedNetworkId@@1_N@Z	source order in shipobject.cpp
+0x0053E640	?modified@?$DefaultCallback@UDroidPcdChanged@Messages@ShipObject@@VNetworkId@@@Callbacks@ShipObject@@QBEXAAV3@ABVNetworkId@@1_N@Z	source order in shipobject.cpp
+0x005561D0	?modified@?$DefaultCallback@UNameChanged@Messages@ClientObject@@V?$basic_string@_SV?$char_traits@_S@_STL@@V?$allocator@_S@2@@_STL@@@Callbacks@ClientObject@@QBEXAAV3@ABV?$basic_string@_SV?$char_traits@_S@_STL@@V?$allocator@_S@2@@_STL@@1_N@Z	source order in clientobject.cpp
+0x00556470	?modified@?$DefaultCallback@UDummyMessagesStringId@Callbacks@ClientObject@@VStringId@@@Callbacks@ClientObject@@QBEXAAV3@ABVStringId@@1_N@Z	source order in clientobject.cpp
+0x00556710	?modified@?$DefaultCallback@UComplexityChange@Messages@ClientObject@@M@Callbacks@ClientObject@@QBEXAAV3@ABM1_N@Z	source order in clientobject.cpp
+0x005569A0	?modified@?$DefaultCallback@UBankBalance@Messages@ClientObject@@H@Callbacks@ClientObject@@QBEXAAV3@ABH1_N@Z	source order in clientobject.cpp
+0x00556C30	?modified@?$DefaultCallback@UCashBalance@Messages@ClientObject@@H@Callbacks@ClientObject@@QBEXAAV3@ABH1_N@Z	source order in clientobject.cpp
+0x00573500	?popAndGetNextStage@HyperspaceIoWinNamespace@@YAPAVStage@HyperspaceIoWin@@AAV?$queue@PAVStage@HyperspaceIoWin@@V?$deque@PAVStage@HyperspaceIoWin@@V?$allocator@PAVStage@HyperspaceIoWin@@@_STL@@@_STL@@@_STL@@@Z	source order in hyperspaceiowin.cpp
+0x00573570	?getCurrentStage@HyperspaceIoWinNamespace@@YAPAVStage@HyperspaceIoWin@@ABV?$queue@PAVStage@HyperspaceIoWin@@V?$deque@PAVStage@HyperspaceIoWin@@V?$allocator@PAVStage@HyperspaceIoWin@@@_STL@@@_STL@@@_STL@@@Z	source order in hyperspaceiowin.cpp
+0x00575EE0	?createObjectFromAppearanceTemplate@ZoneMapObjectNamespace@@YAPAVObject@@PBDABVVector@@@Z	source order in zonemapobject.cpp
+0x00576710	?isObjectInGroup@ZoneMapObjectNamespace@@YA_NPBVObject@@ABV?$vector@VObjectData@ZoneMapObject@@V?$allocator@VObjectData@ZoneMapObject@@@_STL@@@_STL@@@Z	source order in zonemapobject.cpp
+0x00576750	??0ObjectData@ZoneMapObject@@QAE@XZ	source order in zonemapobject.cpp
+0x005767F0	??0ObjectData@ZoneMapObject@@QAE@W4DataType@01@PAVObject@@ABVTransform@@@Z	source order in zonemapobject.cpp
+0x005768A0	??0ObjectData@ZoneMapObject@@QAE@W4DataType@01@PAVObject@@ABV?$basic_string@_SV?$char_traits@_S@_STL@@V?$allocator@_S@2@@_STL@@ABVTransform@@@Z	source order in zonemapobject.cpp
+0x005842B0	?gatherUniqueShipsFromGroup@ClientShipTargetingNamespace@@YAXPBVGroupObject@@AAV?$vector@VNetworkId@@V?$allocator@VNetworkId@@@_STL@@@_STL@@ABVNetworkId@@@Z	source order in clientshiptargeting.cpp
+0x005845D0	?getNextAnything@ClientShipTargeting@@SAPAVObject@@PBV2@0@Z	source order in clientshiptargeting.cpp
+0x00584680	?getPreviousAnything@ClientShipTargeting@@SAPAVObject@@PBV2@0@Z	source order in clientshiptargeting.cpp
+0x00584730	?getNextFriendly@ClientShipTargeting@@SAPAVObject@@PBV2@0@Z	source order in clientshiptargeting.cpp
+0x005847E0	?getPreviousFriendly@ClientShipTargeting@@SAPAVObject@@PBV2@0@Z	source order in clientshiptargeting.cpp
+0x00584890	?getNextEnemy@ClientShipTargeting@@SAPAVObject@@PBV2@0@Z	source order in clientshiptargeting.cpp
+0x00584940	?getPreviousEnemy@ClientShipTargeting@@SAPAVObject@@PBV2@0@Z	source order in clientshiptargeting.cpp
+0x005849F0	?getNextFriendlyPlayer@ClientShipTargeting@@SAPAVObject@@PBV2@0@Z	source order in clientshiptargeting.cpp
+0x00584AA0	?getPreviousFriendlyPlayer@ClientShipTargeting@@SAPAVObject@@PBV2@0@Z	source order in clientshiptargeting.cpp
+0x00584B50	?getNextEnemyPlayer@ClientShipTargeting@@SAPAVObject@@PBV2@0@Z	source order in clientshiptargeting.cpp
+0x00584C00	?getPreviousEnemyPlayer@ClientShipTargeting@@SAPAVObject@@PBV2@0@Z	source order in clientshiptargeting.cpp
+0x005F1030	??0ObjectClientEffect@@IAE@PBVClientEffectTemplate@@PAVObject@@ABVCrcLowerString@@@Z	source order in clienteffect.cpp
+0x006136B0	??0ObjectData@ShipObjectDestruction@@QAE@XZ	source order in shipobjectdestruction.cpp
+0x006136F0	??0ObjectData@ShipObjectDestruction@@QAE@AAV1@AAVObject@@@Z	source order in shipobjectdestruction.cpp
+0x00613990	?addSplitDataFrom@ObjectData@ShipObjectDestruction@@QAEXABV12@H@Z	source order in shipobjectdestruction.cpp
+0x00614310	?alter@ObjectData@ShipObjectDestruction@@QAE_NMAAPAVObject@@0MM@Z	source order in shipobjectdestruction.cpp
+0x006143E0	?playExplosion@SplitData@ObjectData@ShipObjectDestruction@@AAE_NAAVObject@@ABVPlane@@@Z	source order in shipobjectdestruction.cpp
+0x006148F0	?playExplosion@SplitData@ObjectData@ShipObjectDestruction@@QAE_NAAVObject@@@Z	source order in shipobjectdestruction.cpp
+0x0061D150	?computeRequiredAcceleration@PlayerShipControllerNamespace@@YAMMMMMM@Z	source order in playershipcontroller.cpp
+0x00622A00	?processLot@ClientStructureFootprintObjectNamespace@@YAXAAV?$vector@U?$pair@UVectorInt@ClientStructureFootprintObjectNamespace@@U12@@_STL@@V?$allocator@U?$pair@UVectorInt@ClientStructureFootprintObjectNamespace@@U12@@_STL@@@2@@_STL@@ABVStructureFootprint@@HH@Z	source order in clientstructurefootprintobject.cpp
+0x0063FF80	?modified@?$DefaultCallback@UDamageTaken@Messages@TangibleObject@@H@Callbacks@TangibleObject@@QBEXAAV3@ABH1_N@Z	source order in tangibleobject.cpp
+0x006C3B00	?modified@?$DefaultCallback@H@Callbacks@ClientMissionObject@@QBEXAAV3@ABH1_N@Z	source order in clientmissionobject.cpp
+0x00701C10	?modified@?$DefaultCallback@E@Callbacks@ManufactureSchematicObject@@QBEXAAV3@ABE1_N@Z	source order in manufactureschematicobject.cpp
+0x00701EA0	?modified@?$DefaultCallback@I@Callbacks@ManufactureSchematicObject@@QBEXAAV3@ABI1_N@Z	source order in manufactureschematicobject.cpp
+0x00714D90	?modified@?$DefaultCallback@UReady@Messages@ClientManufactureSchematicSynchronizedUi@@_N@Callbacks@ClientManufactureSchematicSynchronizedUi@@QBEXAAV3@AB_N1_N@Z	source order in clientmanufactureschematicsynchronizedui.cpp
+0x00714DB0	?modified@?$DefaultCallback@UIngredients@Messages@ClientManufactureSchematicSynchronizedUi@@E@Callbacks@ClientManufactureSchematicSynchronizedUi@@QBEXAAV3@ABE1_N@Z	source order in clientmanufactureschematicsynchronizedui.cpp
+0x00714DD0	?modified@?$DefaultCallback@UCustomization@Messages@ClientManufactureSchematicSynchronizedUi@@E@Callbacks@ClientManufactureSchematicSynchronizedUi@@QBEXAAV3@ABE1_N@Z	source order in clientmanufactureschematicsynchronizedui.cpp
+0x00724980	?modified@?$DefaultCallback@UResourcePool@Messages@ClientInstallationSynchronizedUi@@VNetworkId@@@Callbacks@ClientInstallationSynchronizedUi@@QBEXAAV3@ABVNetworkId@@1_N@Z	source order in clientinstallationsynchronizedui.cpp
+0x00724C20	?modified@?$DefaultCallback@UActive@Messages@ClientInstallationSynchronizedUi@@E@Callbacks@ClientInstallationSynchronizedUi@@QBEXAAV3@ABE1_N@Z	source order in clientinstallationsynchronizedui.cpp
+0x00724ED0	?modified@?$DefaultCallback@UHopper@Messages@ClientInstallationSynchronizedUi@@M@Callbacks@ClientInstallationSynchronizedUi@@QBEXAAV3@ABM1_N@Z	source order in clientinstallationsynchronizedui.cpp
+0x00725170	?modified@?$DefaultCallback@UHopperMax@Messages@ClientInstallationSynchronizedUi@@H@Callbacks@ClientInstallationSynchronizedUi@@QBEXAAV3@ABH1_N@Z	source order in clientinstallationsynchronizedui.cpp
+0x00725410	?modified@?$DefaultCallback@UExtractionRate@Messages@ClientInstallationSynchronizedUi@@M@Callbacks@ClientInstallationSynchronizedUi@@QBEXAAV3@ABM1_N@Z	source order in clientinstallationsynchronizedui.cpp
+0x007256B0	?modified@?$DefaultCallback@UExtractionRateMax@Messages@ClientInstallationSynchronizedUi@@H@Callbacks@ClientInstallationSynchronizedUi@@QBEXAAV3@ABH1_N@Z	source order in clientinstallationsynchronizedui.cpp
+0x00725950	?modified@?$DefaultCallback@UResourcePoolsModified@Messages@ClientInstallationSynchronizedUi@@E@Callbacks@ClientInstallationSynchronizedUi@@QBEXAAV3@ABE1_N@Z	source order in clientinstallationsynchronizedui.cpp
+0x00725BF0	?modified@?$DefaultCallback@UCondition@Messages@ClientInstallationSynchronizedUi@@D@Callbacks@ClientInstallationSynchronizedUi@@QBEXAAV3@ABD1_N@Z	source order in clientinstallationsynchronizedui.cpp
+0x00762BA0	??0ShaderImplementationPassStage@@QAE@AAVIff@@@Z	source order in shaderimplementation.cpp
+0x00763160	??0ShaderImplementationPassPixelShader@@QAE@AAVIff@@@Z	source order in shaderimplementation.cpp
+0x00766A50	?createDpvsPortal@RenderWorldNamespace@@YAPAVObject@DPVS@@PAVPortal@@@Z	source order in renderworld.cpp
+0x00767340	?deleteVisibleCellProperty@RenderWorldNamespace@@YAXPBVCellProperty@@@Z	source order in renderworld.cpp
+0x00789E50	?computeEdgeVectorCenter@DynamicMeshAppearanceNamespace@@YA?AVVector@@ABV?$vector@VDynamicMeshAppearanceShaderSetEdge@@V?$allocator@VDynamicMeshAppearanceShaderSetEdge@@@_STL@@@_STL@@@Z	source order in dynamicmeshappearance.cpp
+0x007A1350	?deleteParticleList@ParticleEmitterNamespace@@YAXPAV?$vector@PAVParticle@@V?$allocator@PAVParticle@@@_STL@@@_STL@@@Z	source order in particleemitter.cpp
+0x007C0730	??0ColorRampControlPoint@@QAE@XZ	source order in colorramp.cpp
+0x007EB3F0	?findEndBufferForCount@FullGeometrySkeletalAppearanceBatchRendererNamespace@@YAHHH@Z	source order in fullgeometryskeletalappearancebatchrenderer.cpp
+0x007EB460	?renderBuffers@FullGeometrySkeletalAppearanceBatchRendererNamespace@@YAX_NHH@Z	source order in fullgeometryskeletalappearancebatchrenderer.cpp
+0x008EFD30	?deleteAttachments@CuiPersistentMessageManagerNamespace@@YAXAAV?$vector@PAVAttachmentData@@V?$allocator@PAVAttachmentData@@@_STL@@@_STL@@@Z	source order in cuipersistentmessagemanager.cpp
+0x00AA7150	?createSubkey@RegistryKey@@QBEPAV1@PBDI@Z	source order in registrykey.cpp
+0x00AC9660	??0ObjControllerMessage@@QAE@AAVReadIterator@Archive@@@Z	source order in objectchannelmessages.cpp
+0x00ACA430	??0LoginClientId@@QAE@AAVReadIterator@Archive@@@Z	source order in clientloginmessages.cpp
+0x00ACA6E0	??0LoginClientToken@@QAE@QBEEIABV?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@@Z	source order in clientloginmessages.cpp
+0x00ACA8F0	??0LoginClientToken@@QAE@AAVReadIterator@Archive@@@Z	source order in clientloginmessages.cpp
+0x00AD4FB0	??0SceneCreateObjectByCrc@@QAE@ABVNetworkId@@ABVTransform@@I_N@Z	source order in scenechannelmessages.cpp
+0x00AD5490	??0SceneDestroyObject@@QAE@ABVNetworkId@@_N@Z	source order in scenechannelmessages.cpp
+0x00AD57C0	??0SceneEndBaselines@@QAE@ABVNetworkId@@@Z	source order in scenechannelmessages.cpp
+0x00AD58D0	??0SceneEndBaselines@@QAE@AAVReadIterator@Archive@@@Z	source order in scenechannelmessages.cpp
+0x00AE14C0	??0AbortTradeMessage@@QAE@XZ	source order in securetrademessages.cpp
+0x00AE15B0	??0AbortTradeMessage@@QAE@AAVReadIterator@Archive@@@Z	source order in securetrademessages.cpp
+0x00AE17D0	??0AddItemMessage@@QAE@AAVReadIterator@Archive@@@Z	source order in securetrademessages.cpp
+0x00AE1960	??0AddItemFailedMessage@@QAE@ABVNetworkId@@@Z	source order in securetrademessages.cpp
+0x00AE1A90	??0AddItemFailedMessage@@QAE@AAVReadIterator@Archive@@@Z	source order in securetrademessages.cpp
+0x00AE1C10	??0RemoveItemMessage@@QAE@ABVNetworkId@@@Z	source order in securetrademessages.cpp
+0x00AE1EE0	??0GiveMoneyMessage@@QAE@H@Z	source order in securetrademessages.cpp
+0x00AE2010	??0GiveMoneyMessage@@QAE@AAVReadIterator@Archive@@@Z	source order in securetrademessages.cpp
+0x00AE2170	??0TradeCompleteMessage@@QAE@XZ	source order in securetrademessages.cpp
+0x00AE2260	??0TradeCompleteMessage@@QAE@AAVReadIterator@Archive@@@Z	source order in securetrademessages.cpp
+0x00AE2340	??0AcceptTransactionMessage@@QAE@XZ	source order in securetrademessages.cpp
+0x00AE2430	??0AcceptTransactionMessage@@QAE@AAVReadIterator@Archive@@@Z	source order in securetrademessages.cpp
+0x00AE2510	??0UnAcceptTransactionMessage@@QAE@XZ	source order in securetrademessages.cpp
+0x00AE2600	??0UnAcceptTransactionMessage@@QAE@AAVReadIterator@Archive@@@Z	source order in securetrademessages.cpp
+0x00AE26E0	??0VerifyTradeMessage@@QAE@XZ	source order in securetrademessages.cpp
+0x00AE27D0	??0VerifyTradeMessage@@QAE@AAVReadIterator@Archive@@@Z	source order in securetrademessages.cpp
+0x00AE29A0	??0DenyTradeMessage@@QAE@AAVReadIterator@Archive@@@Z	source order in securetrademessages.cpp
+0x00AE2A80	??0BeginVerificationMessage@@QAE@XZ	source order in securetrademessages.cpp
+0x00AE2B70	??0BeginVerificationMessage@@QAE@AAVReadIterator@Archive@@@Z	source order in securetrademessages.cpp
+0x00AE4380	??0ClientIdMsg@@QAE@AAVReadIterator@Archive@@@Z	source order in clientcentralmessages.cpp
+0x00AE45C0	??0EnumerateCharacterId@@QAE@ABV?$vector@UEnumerateCharacterId_Chardata@@V?$allocator@UEnumerateCharacterId_Chardata@@@_STL@@@_STL@@@Z	source order in clientcentralmessages.cpp
+0x00AE4CA0	??0SelectCharacter@@QAE@AAVReadIterator@Archive@@@Z	source order in clientcentralmessages.cpp
+0x00AE4E30	??0ClientCreateCharacter@@QAE@ABV?$basic_string@_SV?$char_traits@_S@_STL@@V?$allocator@_S@2@@_STL@@ABV?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@2@M11111_N02@Z	source order in clientcentralmessages.cpp
+0x00AE5150	??0ClientCreateCharacter@@QAE@AAVReadIterator@Archive@@@Z	source order in clientcentralmessages.cpp
+0x00AE5890	??0ClientCreateCharacterFailed@@QAE@ABV?$basic_string@_SV?$char_traits@_S@_STL@@V?$allocator@_S@2@@_STL@@ABVStringId@@@Z	source order in clientcentralmessages.cpp
+0x00AE5A40	??0ClientCreateCharacterFailed@@QAE@AAVReadIterator@Archive@@@Z	source order in clientcentralmessages.cpp
+0x00AE5C90	??0RefreshCharacterList@@QAE@XZ	source order in clientcentralmessages.cpp
+0x00AE5D80	??0RefreshCharacterList@@QAE@AAVReadIterator@Archive@@@Z	source order in clientcentralmessages.cpp
+0x00AE5E60	??0ClientRandomNameRequest@@QAE@ABV?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@@Z	source order in clientcentralmessages.cpp
+0x00AE5FE0	??0ClientRandomNameRequest@@QAE@AAVReadIterator@Archive@@@Z	source order in clientcentralmessages.cpp
+0x00AE61B0	??0ClientRandomNameResponse@@QAE@ABV?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@ABV?$basic_string@_SV?$char_traits@_S@_STL@@V?$allocator@_S@2@@2@ABVStringId@@@Z	source order in clientcentralmessages.cpp
+0x00AE63A0	??0ClientRandomNameResponse@@QAE@AAVReadIterator@Archive@@@Z	source order in clientcentralmessages.cpp
+0x00B00BC0	??0SuiCreatePage@@QAE@XZ	source order in serveruserinterfacemessages.cpp
+0x00B00D40	??0SuiCreatePage@@QAE@AAVReadIterator@Archive@@@Z	source order in serveruserinterfacemessages.cpp
+0x00B015C0	??0SuiClosedOk@@QAE@XZ	source order in serveruserinterfacemessages.cpp
+0x00B016C0	??0SuiClosedOk@@QAE@AAVReadIterator@Archive@@@Z	source order in serveruserinterfacemessages.cpp
+0x00B01FA0	??0SuiForceClosePage@@QAE@AAVReadIterator@Archive@@@Z	source order in serveruserinterfacemessages.cpp
+0x00B02060	??0SuiSetProperty@@QAE@XZ	source order in serveruserinterfacemessages.cpp
+0x00B02220	??0SuiSetProperty@@QAE@AAVReadIterator@Archive@@@Z	source order in serveruserinterfacemessages.cpp
+0x00B4C1A0	?canPlace@LotManager@@QBE_NPBVStructureFootprint@@HHW4RotationType@@AAM_N@Z	source order in lotmanager.cpp
+0x00B56F30	?create@NoRenderAppearanceTemplateNamespace@@YAPAVAppearanceTemplate@@PBDPAVIff@@@Z	source order in norenderappearancetemplate.cpp
+0x00B73FE0	?load@BoundaryPolygon@@UAEXAAVIff@@@Z	source order in boundary.cpp
+0x00D83B50	?intToString@SwgCuiTicketPurchaseNamespace@@YA?AV?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@H@Z	source order in swgcuiticketpurchase.cpp
+0x00DCBC50	?getPlayerIndex@SwgCuiSpaceAssignPlayerFormationNamespace@@YAHPBVUIBaseObject@@@Z	source order in swgcuispaceassignplayerformation.cpp
+0x00DCBC90	?setPlayerIndex@SwgCuiSpaceAssignPlayerFormationNamespace@@YAXPAVUIBaseObject@@H@Z	source order in swgcuispaceassignplayerformation.cpp
+0x00DCBCD0	?getPlayerCurrentShipIndex@SwgCuiSpaceAssignPlayerFormationNamespace@@YAHPBVUIBaseObject@@@Z	source order in swgcuispaceassignplayerformation.cpp
+0x00DCBD10	?setPlayerCurrentShipIndex@SwgCuiSpaceAssignPlayerFormationNamespace@@YAXPAVUIBaseObject@@H@Z	source order in swgcuispaceassignplayerformation.cpp
+0x00DCBD50	?getShipIndex@SwgCuiSpaceAssignPlayerFormationNamespace@@YAHPBVUIBaseObject@@@Z	source order in swgcuispaceassignplayerformation.cpp
+0x00DCBD90	?setShipIndex@SwgCuiSpaceAssignPlayerFormationNamespace@@YAXPAVUIBaseObject@@H@Z	source order in swgcuispaceassignplayerformation.cpp
+0x00DCBDD0	?getShipCurrentPlayerIndex@SwgCuiSpaceAssignPlayerFormationNamespace@@YAHPBVUIBaseObject@@@Z	source order in swgcuispaceassignplayerformation.cpp
+0x00DCBE10	?setShipCurrentPlayerIndex@SwgCuiSpaceAssignPlayerFormationNamespace@@YAXPAVUIBaseObject@@H@Z	source order in swgcuispaceassignplayerformation.cpp
+0x00DCBE50	?populatePlayerData@SwgCuiSpaceAssignPlayerFormationNamespace@@YAXPAVUIPage@@ABU?$pair@VNetworkId@@V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@@_STL@@@Z	source order in swgcuispaceassignplayerformation.cpp
+0x00DCBF90	?populateShipData@SwgCuiSpaceAssignPlayerFormationNamespace@@YAXPAVUIPage@@ABU?$pair@VNetworkId@@V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@@_STL@@@Z	source order in swgcuispaceassignplayerformation.cpp
+0x00DCC0C0	?clearShipOfPlayerData@SwgCuiSpaceAssignPlayerFormationNamespace@@YAXPAVUIPage@@@Z	source order in swgcuispaceassignplayerformation.cpp
+0x00DCC380	?getPlayerNetworkId@SwgCuiSpaceAssignPlayerFormationNamespace@@YA?AVNetworkId@@PBVUIBaseObject@@@Z	source order in swgcuispaceassignplayerformation.cpp
+0x00DCC460	?getShipNetworkId@SwgCuiSpaceAssignPlayerFormationNamespace@@YA?AVNetworkId@@PBVUIBaseObject@@@Z	source order in swgcuispaceassignplayerformation.cpp
+0x00DCC540	?getFormationNameIndex@SwgCuiSpaceAssignPlayerFormationNamespace@@YAHQBVUIBaseObject@@@Z	source order in swgcuispaceassignplayerformation.cpp
+0x00DCC580	?setFormationNameIndex@SwgCuiSpaceAssignPlayerFormationNamespace@@YAXPAVUIBaseObject@@H@Z	source order in swgcuispaceassignplayerformation.cpp
+0x00DCC5C0	?minimumValues@SwgCuiSpaceAssignPlayerFormationNamespace@@YA?AVVector@@ABV2@0@Z	source order in swgcuispaceassignplayerformation.cpp
+0x00DCC620	?maximumValues@SwgCuiSpaceAssignPlayerFormationNamespace@@YA?AVVector@@ABV2@0@Z	source order in swgcuispaceassignplayerformation.cpp
+0x00DCC680	?minimumValues@SwgCuiSpaceAssignPlayerFormationNamespace@@YA?AVVector2d@@ABV2@0@Z	source order in swgcuispaceassignplayerformation.cpp
+0x00DCC6C0	?maximumValues@SwgCuiSpaceAssignPlayerFormationNamespace@@YA?AVVector2d@@ABV2@0@Z	source order in swgcuispaceassignplayerformation.cpp
+0x00DD2CA0	?getLocation@SwgCuiSpaceZoneMapNamespace@@YA?AVVector@@PBVUIDataSourceContainer@@@Z	source order in swgcuispacezonemap.cpp
+0x00DD2DB0	?getLocalizedName@SwgCuiSpaceZoneMapNamespace@@YA?AV?$basic_string@_SV?$char_traits@_S@_STL@@V?$allocator@_S@2@@_STL@@PBVUIDataSourceContainer@@@Z	source order in swgcuispacezonemap.cpp
+0x00DFA080	?getRowForCommandName@SwgCuiDroidCommandNamespace@@YAHABVUIList@@ABV?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@@Z	source order in swgcuidroidcommand.cpp
+0x00DFA1A0	?getRowForListItemName@SwgCuiDroidCommandNamespace@@YAHABVUIList@@ABV?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@@Z	source order in swgcuidroidcommand.cpp
+0x00DFA200	?isAChipInInventory@SwgCuiDroidCommandNamespace@@YA_NABV?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@@Z	source order in swgcuidroidcommand.cpp
+0x00DFA390	?getLocalizedDroidCommandName@SwgCuiDroidCommandNamespace@@YA?AV?$basic_string@_SV?$char_traits@_S@_STL@@V?$allocator@_S@2@@_STL@@ABV?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@3@@Z	source order in swgcuidroidcommand.cpp
+0x00EDF040	?populateMemberData@SwgCuiSpaceGroupNamespace@@YAXPAVUIPage@@ABUGroupData@1@@Z	source order in swgcuispacegroup.cpp
+0x00EE4620	?setPercent@FlyOutTab@SwgCuiSpaceFlyOutPageNamespace@@QAEXABV?$basic_string@_SV?$char_traits@_S@_STL@@V?$allocator@_S@2@@_STL@@0M@Z	source order in swgcuispaceflyoutpage.cpp
+0x00EE4760	?setText@FlyOutTab@SwgCuiSpaceFlyOutPageNamespace@@QAEXABV?$basic_string@_SV?$char_traits@_S@_STL@@V?$allocator@_S@2@@_STL@@000@Z	source order in swgcuispaceflyoutpage.cpp
+0x00EE4860	?setTextOnly@FlyOutTab@SwgCuiSpaceFlyOutPageNamespace@@QAEXABV?$basic_string@_SV?$char_traits@_S@_STL@@V?$allocator@_S@2@@_STL@@@Z	source order in swgcuispaceflyoutpage.cpp
+0x01150E20	?getChildByIndex@UITabbedPaneNamespace@@YAPAVUIButton@@ABV?$list@PAVUIBaseObject@@V?$allocator@PAVUIBaseObject@@@_STL@@@_STL@@J@Z	source order in uitabbedpane.cpp
+0x011929D0	?utf8ToWide@Unicode@@YAAAV?$basic_string@_SV?$char_traits@_S@_STL@@V?$allocator@_S@2@@_STL@@ABV?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@3@AAV23@@Z	source order in unicodeutils.cpp
+0x011A3150	??0_IngredientSlot@SharedDraftSchematicObjectTemplate@@QAE@ABV?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@@Z	source order in shareddraftschematicobjecttemplate.cpp
+0x011A36B0	??0_SchematicAttribute@SharedDraftSchematicObjectTemplate@@QAE@ABV?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@@Z	source order in shareddraftschematicobjecttemplate.cpp
+0x011A5640	??0SharedObjectTemplate@@QAE@ABV?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@@Z	source order in sharedobjecttemplate.cpp
+0x011A5870	??1SharedObjectTemplate@@UAE@XZ	source order in sharedobjecttemplate.cpp
+0x011F7A40	?getAttachmentsForShip@ShipComponentAttachmentManager@@SA_NIIPAPBV?$vector@U?$pair@IVPersistentCrcString@@@_STL@@V?$allocator@U?$pair@IVPersistentCrcString@@@_STL@@@2@@_STL@@@Z	source order in shipcomponentattachmentmanager.cpp
+0x012290D0	??0_ConstStringCustomizationVariable@SharedTangibleObjectTemplate@@QAE@ABV?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@@Z	source order in sharedtangibleobjecttemplate.cpp
+0x01229560	??0_CustomizationVariableMapping@SharedTangibleObjectTemplate@@QAE@ABV?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@@Z	source order in sharedtangibleobjecttemplate.cpp
+0x012299F0	??0_PaletteColorCustomizationVariable@SharedTangibleObjectTemplate@@QAE@ABV?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@@Z	source order in sharedtangibleobjecttemplate.cpp
+0x0122A2D0	??0_RangedIntCustomizationVariable@SharedTangibleObjectTemplate@@QAE@ABV?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@@Z	source order in sharedtangibleobjecttemplate.cpp
+0x01234350	??0ShipChassisSlot@@QAE@XZ	source order in shipchassisslot.cpp
+0x012C8710	?AddPacket@GroupLogicalPacket@@QAEXPBVLogicalPacket@@@Z	source order in udplibrary.cpp
+0x012C8740	?AddPacket@GroupLogicalPacket@@QAEXPBXH@Z	source order in udplibrary.cpp
+0x012E4A90	?calcHeuristic@PathSearch@@IBEMPBVPathNode@@@Z	source order in pathsearch.cpp
+0x012E4B60	?calcHeuristic@PathSearch@@IBEMPBVPathNode@@0@Z	source order in pathsearch.cpp
+0x013F51F0	??0ExecuteConsoleCommand@@QAE@AAVReadIterator@Archive@@@Z	source order in consolechannelmessages.cpp
+0x0140CF70	??0DynamicVariable@@QAE@ABVTransform@@@Z	source order in dynamicvariable.cpp
+0x0140D000	??0DynamicVariable@@QAE@ABV?$vector@VTransform@@V?$allocator@VTransform@@@_STL@@@_STL@@@Z	source order in dynamicvariable.cpp
+0x0140D090	??0DynamicVariable@@QAE@ABVVector@@@Z	source order in dynamicvariable.cpp
+0x0140D120	??0DynamicVariable@@QAE@ABV?$vector@VVector@@V?$allocator@VVector@@@_STL@@@_STL@@@Z	source order in dynamicvariable.cpp
+0x0140D1B0	?get@DynamicVariable@@QBE_NAAH@Z	source order in dynamicvariable.cpp
+0x0140D8E0	?get@DynamicVariable@@QBE_NAAV?$vector@V?$basic_string@_SV?$char_traits@_S@_STL@@V?$allocator@_S@2@@_STL@@V?$allocator@V?$basic_string@_SV?$char_traits@_S@_STL@@V?$allocator@_S@2@@_STL@@@2@@_STL@@@Z	source order in dynamicvariable.cpp
+0x0140DAF0	?get@DynamicVariable@@QBE_NAAVNetworkId@@@Z	source order in dynamicvariable.cpp
+0x0140DBC0	?get@DynamicVariable@@QBE_NAAV?$vector@VNetworkId@@V?$allocator@VNetworkId@@@_STL@@@_STL@@@Z	source order in dynamicvariable.cpp
+0x0140DDE0	?get@DynamicVariable@@QBE_NAAVDynamicVariableLocationData@@@Z	source order in dynamicvariable.cpp
+0x0140E0D0	?get@DynamicVariable@@QBE_NAAV?$vector@VDynamicVariableLocationData@@V?$allocator@VDynamicVariableLocationData@@@_STL@@@_STL@@@Z	source order in dynamicvariable.cpp
+0x0140E5B0	?get@DynamicVariable@@QBE_NAAVStringId@@@Z	source order in dynamicvariable.cpp
+0x0140E940	?get@DynamicVariable@@QBE_NAAVTransform@@@Z	source order in dynamicvariable.cpp
+0x0140EA50	?get@DynamicVariable@@QBE_NAAV?$vector@VTransform@@V?$allocator@VTransform@@@_STL@@@_STL@@@Z	source order in dynamicvariable.cpp
+0x0140ED30	?get@DynamicVariable@@QBE_NAAV?$vector@VVector@@V?$allocator@VVector@@@_STL@@@_STL@@@Z	source order in dynamicvariable.cpp
+0x013DD7D0	?setCurrent@CuiArcGuage@@QAEXM@Z	source order in cuiarcgauge.cpp
+0x013DD820	?setTextDisplayMultiplier@CuiArcGuage@@QAEXM@Z	source order in cuiarcgauge.cpp
+0x01409160	?getItem@DynamicVariableList@@QBE_NABV?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@AAH@Z	source order; int
+0x01409190	?getItem@DynamicVariableList@@QBE_NABV?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@AAV?$vector@HV?$allocator@H@_STL@@@3@@Z	source order; stdvector<int>::fwd
+0x014091C0	?getItem@DynamicVariableList@@QBE_NABV?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@AAM@Z	source order; float
+0x014091F0	?getItem@DynamicVariableList@@QBE_NABV?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@AAV?$vector@MV?$allocator@M@_STL@@@3@@Z	source order; stdvector<float>::fwd
+0x01409220	?getItem@DynamicVariableList@@QBE_NABV?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@AAV?$basic_string@_SV?$char_traits@_S@_STL@@V?$allocator@_S@2@@3@@Z	source order; Unicode::String
+0x01409250	?getItem@DynamicVariableList@@QBE_NABV?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@AAV23@@Z	source order; std::string
+0x01409280	?getItem@DynamicVariableList@@QBE_NABV?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@AAV?$vector@V?$basic_string@_SV?$char_traits@_S@_STL@@V?$allocator@_S@2@@_STL@@V?$allocator@V?$basic_string@_SV?$char_traits@_S@_STL@@V?$allocator@_S@2@@_STL@@@2@@3@@Z	source order; stdvector<Unicode::String>::fwd
+0x014092B0	?getItem@DynamicVariableList@@QBE_NABV?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@AAVNetworkId@@@Z	source order; NetworkId
+0x014092E0	?getItem@DynamicVariableList@@QBE_NABV?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@AAV?$vector@VNetworkId@@V?$allocator@VNetworkId@@@_STL@@@3@@Z	source order; stdvector<NetworkId>::fwd
+0x01409310	?getItem@DynamicVariableList@@QBE_NABV?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@AAVDynamicVariableLocationData@@@Z	source order; DynamicVariableLocationData
+0x01409340	?getItem@DynamicVariableList@@QBE_NABV?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@AAV?$vector@VDynamicVariableLocationData@@V?$allocator@VDynamicVariableLocationData@@@_STL@@@3@@Z	source order; stdvector<DynamicVariableLocationData>::fwd
+0x01409370	?getItem@DynamicVariableList@@QBE_NABV?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@AAVStringId@@@Z	source order; StringId
+0x014093A0	?getItem@DynamicVariableList@@QBE_NABV?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@AAV?$vector@VStringId@@V?$allocator@VStringId@@@_STL@@@3@@Z	source order; stdvector<StringId>::fwd
+0x014093D0	?getItem@DynamicVariableList@@QBE_NABV?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@AAVTransform@@@Z	source order; Transform
+0x01409400	?getItem@DynamicVariableList@@QBE_NABV?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@AAV?$vector@VTransform@@V?$allocator@VTransform@@@_STL@@@3@@Z	source order; stdvector<Transform>::fwd
+0x01409430	?getItem@DynamicVariableList@@QBE_NABV?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@AAVVector@@@Z	source order; Vector
+0x01409460	?getItem@DynamicVariableList@@QBE_NABV?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@AAV?$vector@VVector@@V?$allocator@VVector@@@_STL@@@3@@Z	source order; stdvector<Vector>::fwd
+0x01409490	?setItem@DynamicVariableList@@QAE_NABV?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@ABH@Z	source order; int
+0x014094C0	?setItem@DynamicVariableList@@QAE_NABV?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@ABV?$vector@HV?$allocator@H@_STL@@@3@@Z	source order; stdvector<int>::fwd
+0x014094F0	?setItem@DynamicVariableList@@QAE_NABV?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@ABM@Z	source order; float
+0x01409520	?setItem@DynamicVariableList@@QAE_NABV?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@ABV?$vector@MV?$allocator@M@_STL@@@3@@Z	source order; stdvector<float>::fwd
+0x01409550	?setItem@DynamicVariableList@@QAE_NABV?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@ABV?$basic_string@_SV?$char_traits@_S@_STL@@V?$allocator@_S@2@@3@@Z	source order; Unicode::String
+0x01409580	?setItem@DynamicVariableList@@QAE_NABV?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@0@Z	source order; std::string
+0x014095B0	?setItem@DynamicVariableList@@QAE_NABV?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@ABV?$vector@V?$basic_string@_SV?$char_traits@_S@_STL@@V?$allocator@_S@2@@_STL@@V?$allocator@V?$basic_string@_SV?$char_traits@_S@_STL@@V?$allocator@_S@2@@_STL@@@2@@3@@Z	source order; stdvector<Unicode::String>::fwd
+0x014095E0	?setItem@DynamicVariableList@@QAE_NABV?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@ABVNetworkId@@@Z	source order; NetworkId
+0x01409610	?setItem@DynamicVariableList@@QAE_NABV?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@ABV?$vector@VNetworkId@@V?$allocator@VNetworkId@@@_STL@@@3@@Z	source order; stdvector<NetworkId>::fwd
+0x01409640	?setItem@DynamicVariableList@@QAE_NABV?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@ABVDynamicVariableLocationData@@@Z	source order; DynamicVariableLocationData
+0x01409670	?setItem@DynamicVariableList@@QAE_NABV?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@ABV?$vector@VDynamicVariableLocationData@@V?$allocator@VDynamicVariableLocationData@@@_STL@@@3@@Z	source order; stdvector<DynamicVariableLocationData>::fwd
+0x014096A0	?setItem@DynamicVariableList@@QAE_NABV?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@ABVStringId@@@Z	source order; StringId
+0x014096D0	?setItem@DynamicVariableList@@QAE_NABV?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@ABV?$vector@VStringId@@V?$allocator@VStringId@@@_STL@@@3@@Z	source order; stdvector<StringId>::fwd
+0x01409700	?setItem@DynamicVariableList@@QAE_NABV?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@ABVTransform@@@Z	source order; Transform
+0x01409730	?setItem@DynamicVariableList@@QAE_NABV?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@ABV?$vector@VTransform@@V?$allocator@VTransform@@@_STL@@@3@@Z	source order; stdvector<Transform>::fwd
+0x01409760	?setItem@DynamicVariableList@@QAE_NABV?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@ABVVector@@@Z	source order; Vector
+0x01409790	?setItem@DynamicVariableList@@QAE_NABV?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@ABV?$vector@VVector@@V?$allocator@VVector@@@_STL@@@3@@Z	source order; stdvector<Vector>::fwd
+0x00AB77F0	??0PaletteArgb@@QAE@H@Z	argument compared with 0 / read as a vector; source order
+0x00AB7A00	??0PaletteArgb@@QAE@ABV?$vector@VPackedArgb@@V?$allocator@VPackedArgb@@@_STL@@@_STL@@@Z	argument compared with 0 / read as a vector; source order

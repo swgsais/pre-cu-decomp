@@ -4,4 +4,3 @@ symbol	va	reason
 ?ms_processMessagePump@OsNamespace@@3_NA	0x018AD8C4	ours starts as zero, the original does not
 ?ms_repeatChar@CuiConsoleHelper@@0_SA	0x0189F732	different initial value and a single vote
 ?s_cleanerTimer@MatchMakingManagerNamespace@@3MA	0x01915830	ours starts non-zero, the original as zero, and a single vote
-?s_force_prefix_len@?A0xdfa4f252@@3IB	0x0192C450	ours starts non-zero, the original as zero, and a single vote

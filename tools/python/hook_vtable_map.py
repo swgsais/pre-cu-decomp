@@ -70,7 +70,12 @@ def main():
             why['no single vtable at the base offset'] += 1
             continue
         rows.append((s, at[0], 'vtable of %s at offset 0x%X (base %s)' % (cls, b[0][0], norm(base))))
-    dup = collections.Counter(a for _, a, _ in rows)
+    # `basic_string<char16_t>` and `basic_string<unsigned short>` are one class of the original: two
+    # symbols that read the same after norm() may share an address, two different names may not
+    claims = collections.defaultdict(set)
+    for s, a, _ in rows:
+        claims[a].add(norm(und(s)))
+    dup = {a: len(c) for a, c in claims.items()}
     with open(out, 'w', newline='\n') as f:
         f.write('symbol\tva\tevidence\n')
         for s, a, e in rows:

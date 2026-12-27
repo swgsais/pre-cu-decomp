@@ -26,6 +26,7 @@ def rets(code,va):
         if ins.id==X.X86_INS_INT3: break
         if ins.id==X.X86_INS_RET: out.add(ins.operands[0].imm if ins.operands else 0)
     return out
+import os; sys.path.insert(0,os.path.dirname(os.path.abspath(__file__))); from gen_hooks import plain_ctor
 nkey=lambda n:n.replace(' ','').replace('unsignedshort','char16_t')   # as in gen_hooks.py
 rows=list(csv.DictReader(open('symbols/functions.csv',encoding='utf-8')))
 reg=collections.defaultdict(list)
@@ -35,7 +36,7 @@ syms=[l.split()[1] for l in open(SYMS) if re.match(r'\s+[0-9A-F]{5,8} \?',l)]
 by=collections.defaultdict(set)
 for s in set(syms):
     n=und(s)
-    if n: by[nkey(n)].add(s)
+    if n: by[nkey(plain_ctor(n))].add(s)
 amb={n for n,v in reg.items() if n in by and (len(v)>1 or len(by[n])>1)}
 want={s for n in amb for s in by[n]}
 print('ambiguous names',len(amb),'rows',sum(len(reg[n]) for n in amb),'symbols',len(want))

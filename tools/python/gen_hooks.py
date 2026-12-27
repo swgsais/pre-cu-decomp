@@ -39,6 +39,26 @@ def nkey(name):
     return name.replace(' ', '').replace('unsignedshort', 'char16_t')
 
 
+def plain_ctor(name):
+    """dbghelp writes the constructor of a template class as `X<T>::X<T>` (and `~X<T>`); the
+    registry writes `X<T>::X`. Drop the arguments from the last part."""
+    if not name.endswith('>'):
+        return name
+    depth, i = 0, len(name) - 1
+    while i >= 0:
+        depth += (name[i] == '>') - (name[i] == '<')
+        if depth == 0:
+            break
+        i -= 1
+    head, args = name[:i], name[i:]
+    if '::' not in head:
+        return name
+    owner, last = head.rsplit('::', 1)
+    if owner.endswith(last.lstrip('~') + args):
+        return head
+    return name
+
+
 def write_coff(path, hooks, bound, unbound):
     """.data=[count,(va,&replacement)...]; .text=stubs; .rdata=names for trap stubs."""
     n = len(hooks)
@@ -173,7 +193,7 @@ def main():
             # the registry calls the compiler's deleting destructor `X::deleting_destructor`
             if n.endswith("::`scalar deleting destructor'") and s.startswith('??_G'):
                 n = n[:-len("`scalar deleting destructor'")] + 'deleting_destructor'
-            byname[nkey(n)].append(s)
+            byname[nkey(plain_ctor(n))].append(s)
 
     allrows = collections.defaultdict(list)
     with open(os.path.join(REPO, 'symbols', 'functions.csv'), encoding='utf-8') as f:
@@ -204,10 +224,13 @@ def main():
     manual = {}   # pair_manual.tsv rows: symbol -> original va
     # pair_manual.tsv: hand-placed pairs, one evidence note per row. They win over the computed ones.
     # overload_match.tsv (hook_overload_match.py) pairs what argument bytes cannot tell apart, by
-    # the texts, functions and data both sides refer to. It comes last, so it never replaces a row.
+    # the texts, functions and data both sides refer to. The surer lists come first and win.
     for op in (os.path.join(REPO, 'data', 'recomp', 'pair_manual.tsv'),
                os.path.join(REPO, 'data', 'recomp', 'overload_pairs.tsv'),
-               os.path.join(REPO, 'data', 'recomp', 'overload_match.tsv')):
+               os.path.join(REPO, 'data', 'recomp', 'line_pairs.tsv'),   # hook_line_pairs.py
+               os.path.join(REPO, 'data', 'recomp', 'overload_match.tsv'),
+               os.path.join(REPO, 'data', 'recomp', 'const_pairs.tsv'),   # hook_const_pairs.py
+               os.path.join(REPO, 'data', 'recomp', 'body_pairs.tsv')):   # hook_body_pairs.py
       if os.path.exists(op):
         have = set(syms)
         for line in open(op, encoding='utf-8').read().splitlines()[1:]:

@@ -1,0 +1,259 @@
+va	symbol	evidence
+0x0042FBA0	?getContainedByProperty@Object@@UAEPAVContainedByProperty@@XZ	differs only in const
+0x0042FBB0	?getContainedByProperty@Object@@UBEPBVContainedByProperty@@XZ	differs only in const
+0x004319A0	?getCurrentWeapon@CreatureObject@@QAEPAVWeaponObject@@XZ	differs only in const
+0x004319D0	?getCurrentWeapon@CreatureObject@@QBEPBVWeaponObject@@XZ	differs only in const
+0x004386D0	?getContainingShip@CreatureObject@@QAEPAVShipObject@@XZ	differs only in const
+0x0043A680	?pack@?$AutoDeltaVector@HVCreatureObject@@@Archive@@UBEXPAVByteStream@2@@Z	virtual
+0x0043B050	?unpack@?$AutoDeltaVector@HVCreatureObject@@@Archive@@UAEXPAVReadIterator@2@@Z	virtual
+0x0043B1A0	?unpackDelta@?$AutoDeltaVector@HVCreatureObject@@@Archive@@UAEXPAVReadIterator@2@@Z	virtual
+0x0043B700	?pack@?$AutoDeltaVector@HUDefaultObjectType@Archive@@@Archive@@UBEXPAVByteStream@2@@Z	virtual
+0x0043C070	?unpack@?$AutoDeltaVector@HUDefaultObjectType@Archive@@@Archive@@UAEXPAVReadIterator@2@@Z	virtual
+0x0043C1B0	?unpackDelta@?$AutoDeltaVector@HUDefaultObjectType@Archive@@@Archive@@UAEXPAVReadIterator@2@@Z	virtual
+0x0043D820	?unpack@?$AutoDeltaSet@PBVSkillObject@@VCreatureObject@@@Archive@@UAEXPAVReadIterator@2@@Z	virtual
+0x0043DE40	?pack@?$AutoDeltaSet@U?$pair@VNetworkId@@V1@@_STL@@VCreatureObject@@@Archive@@UBEXPAVByteStream@2@@Z	virtual
+0x0043E380	?unpack@?$AutoDeltaSet@U?$pair@VNetworkId@@V1@@_STL@@VCreatureObject@@@Archive@@UAEXPAVReadIterator@2@@Z	virtual
+0x0043E510	?unpackDelta@?$AutoDeltaSet@U?$pair@VNetworkId@@V1@@_STL@@VCreatureObject@@@Archive@@UAEXPAVReadIterator@2@@Z	virtual
+0x0043EF90	?pack@?$AutoDeltaMap@V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@U?$pair@HH@2@VCreatureObject@@@Archive@@UBEXPAVByteStream@2@@Z	virtual
+0x0043F190	?unpack@?$AutoDeltaMap@V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@U?$pair@HH@2@VCreatureObject@@@Archive@@UAEXPAVReadIterator@2@@Z	virtual
+0x0043F490	?unpackDelta@?$AutoDeltaMap@V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@U?$pair@HH@2@VCreatureObject@@@Archive@@UAEXPAVReadIterator@2@@Z	virtual
+0x00441740	?unpack@?$AutoDeltaVector@VWearableEntry@@VCreatureObject@@@Archive@@UAEXPAVReadIterator@2@@Z	virtual
+0x00441920	?unpackDelta@?$AutoDeltaVector@VWearableEntry@@VCreatureObject@@@Archive@@UAEXPAVReadIterator@2@@Z	virtual
+0x0052E540	?getShaderGroupMap@ShaderGroupList@NebulaManagerClientNamespace@@QAEAAV?$map@PBVShader@@PAVNebulaVisualQuadShaderGroup@@U?$less@PBVShader@@@_STL@@V?$allocator@U?$pair@QBVShader@@PAVNebulaVisualQuadShaderGroup@@@_STL@@@4@@_STL@@XZ	differs only in const
+0x0052E550	?getShaderGroupMap@ShaderGroupList@NebulaManagerClientNamespace@@QBEABV?$map@PBVShader@@PAVNebulaVisualQuadShaderGroup@@U?$less@PBVShader@@@_STL@@V?$allocator@U?$pair@QBVShader@@PAVNebulaVisualQuadShaderGroup@@@_STL@@@4@@_STL@@XZ	differs only in const
+0x0053A530	?asShipObject@ShipObject@@UAEPAV1@XZ	differs only in const
+0x0053A540	?asShipObject@ShipObject@@UBEPBV1@XZ	differs only in const
+0x00540D00	?pack@?$AutoDeltaMap@HMUDefaultObjectType@Archive@@@Archive@@UBEXPAVByteStream@2@@Z	virtual
+0x00540E30	?unpack@?$AutoDeltaMap@HMUDefaultObjectType@Archive@@@Archive@@UAEXPAVReadIterator@2@@Z	virtual
+0x00540F60	?unpackDelta@?$AutoDeltaMap@HMUDefaultObjectType@Archive@@@Archive@@UAEXPAVReadIterator@2@@Z	virtual
+0x00541BA0	?pack@?$AutoDeltaMap@HHUDefaultObjectType@Archive@@@Archive@@UBEXPAVByteStream@2@@Z	virtual
+0x00541CD0	?unpack@?$AutoDeltaMap@HHUDefaultObjectType@Archive@@@Archive@@UAEXPAVReadIterator@2@@Z	virtual
+0x00541E00	?unpackDelta@?$AutoDeltaMap@HHUDefaultObjectType@Archive@@@Archive@@UAEXPAVReadIterator@2@@Z	virtual
+0x00542550	?pack@?$AutoDeltaMap@HKUDefaultObjectType@Archive@@@Archive@@UBEXPAVByteStream@2@@Z	virtual
+0x00542680	?unpack@?$AutoDeltaMap@HKUDefaultObjectType@Archive@@@Archive@@UAEXPAVReadIterator@2@@Z	virtual
+0x005427B0	?unpackDelta@?$AutoDeltaMap@HKUDefaultObjectType@Archive@@@Archive@@UAEXPAVReadIterator@2@@Z	virtual
+0x005431E0	?pack@?$AutoDeltaMap@HKVShipObject@@@Archive@@UBEXPAVByteStream@2@@Z	virtual
+0x00543460	?unpack@?$AutoDeltaMap@HKVShipObject@@@Archive@@UAEXPAVReadIterator@2@@Z	virtual
+0x005435A0	?unpackDelta@?$AutoDeltaMap@HKVShipObject@@@Archive@@UAEXPAVReadIterator@2@@Z	virtual
+0x00544690	?pack@?$AutoDeltaMap@HVNetworkId@@UDefaultObjectType@Archive@@@Archive@@UBEXPAVByteStream@2@@Z	virtual
+0x00544A20	?unpackDelta@?$AutoDeltaMap@HVNetworkId@@UDefaultObjectType@Archive@@@Archive@@UAEXPAVReadIterator@2@@Z	virtual
+0x00554BC0	?asClientObject@ClientObject@@UAEPAV1@XZ	differs only in const
+0x00554BD0	?asClientObject@ClientObject@@UBEPBV1@XZ	differs only in const
+0x00554BE0	?asCreatureObject@ClientObject@@UAEPAVCreatureObject@@XZ	differs only in const
+0x00554BF0	?asCreatureObject@ClientObject@@UBEPBVCreatureObject@@XZ	differs only in const
+0x00554C00	?asStaticObject@ClientObject@@UAEPAVStaticObject@@XZ	differs only in const
+0x00554C10	?asStaticObject@ClientObject@@UBEPBVStaticObject@@XZ	differs only in const
+0x00554C20	?asTangibleObject@ClientObject@@UAEPAVTangibleObject@@XZ	differs only in const
+0x00554C30	?asTangibleObject@ClientObject@@UBEPBVTangibleObject@@XZ	differs only in const
+0x00554C40	?asShipObject@ClientObject@@UAEPAVShipObject@@XZ	differs only in const
+0x00554C50	?asShipObject@ClientObject@@UBEPBVShipObject@@XZ	differs only in const
+0x00557690	?getAuxilliaryObject@ClientObject@@QAEPAVObject@@H@Z	differs only in const
+0x005576B0	?getAuxilliaryObject@ClientObject@@QBEPBVObject@@H@Z	differs only in const
+0x00618790	?asShipController@ShipController@@UAEPAV1@XZ	differs only in const
+0x006187A0	?asShipController@ShipController@@UBEPBV1@XZ	differs only in const
+0x00618B30	?asPlayerShipController@ShipController@@UAEPAVPlayerShipController@@XZ	differs only in const
+0x00618B40	?asPlayerShipController@ShipController@@UBEPBVPlayerShipController@@XZ	differs only in const
+0x0061B2B0	?asPlayerShipController@PlayerShipController@@UAEPAV1@XZ	differs only in const
+0x0061B2C0	?asPlayerShipController@PlayerShipController@@UBEPBV1@XZ	differs only in const
+0x0062CE80	?getAutoFollowTarget@PlayerCreatureController@@QAEPAVCreatureObject@@XZ	differs only in const
+0x0062CE90	?getAutoFollowTarget@PlayerCreatureController@@QBEPBVCreatureObject@@XZ	differs only in const
+0x006421A0	?unpack@?$AutoDeltaVector@VCachedNetworkId@@UDefaultObjectType@Archive@@@Archive@@UAEXPAVReadIterator@2@@Z	virtual
+0x006423E0	?unpackDelta@?$AutoDeltaVector@VCachedNetworkId@@UDefaultObjectType@Archive@@@Archive@@UAEXPAVReadIterator@2@@Z	virtual
+0x00642B80	?pack@?$AutoDeltaSet@HUDefaultObjectType@Archive@@@Archive@@UBEXPAVByteStream@2@@Z	virtual
+0x00642F00	?unpack@?$AutoDeltaSet@HUDefaultObjectType@Archive@@@Archive@@UAEXPAVReadIterator@2@@Z	virtual
+0x00643050	?unpackDelta@?$AutoDeltaSet@HUDefaultObjectType@Archive@@@Archive@@UAEXPAVReadIterator@2@@Z	virtual
+0x00655030	?getCell@ContainerInterface@@SAPAVCellProperty@@AAVObject@@@Z	differs only in const
+0x00655040	?getPortalProperty@ContainerInterface@@SAPAVPortalProperty@@AAVObject@@@Z	differs only in const
+0x006550B0	?getCell@ContainerInterface@@SAPBVCellProperty@@ABVObject@@@Z	differs only in const
+0x006550C0	?getPortalProperty@ContainerInterface@@SAPBVPortalProperty@@ABVObject@@@Z	differs only in const
+0x006610F0	?pack@?$AutoDeltaVector@V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@VPlayerObject@@@Archive@@UBEXPAVByteStream@2@@Z	virtual
+0x00661E20	?unpack@?$AutoDeltaVector@V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@VPlayerObject@@@Archive@@UAEXPAVReadIterator@2@@Z	virtual
+0x00662030	?unpackDelta@?$AutoDeltaVector@V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@VPlayerObject@@@Archive@@UAEXPAVReadIterator@2@@Z	virtual
+0x00662910	?pack@?$AutoDeltaVector@U?$pair@KK@_STL@@VPlayerObject@@@Archive@@UBEXPAVByteStream@2@@Z	virtual
+0x006633A0	?unpack@?$AutoDeltaVector@U?$pair@KK@_STL@@VPlayerObject@@@Archive@@UAEXPAVReadIterator@2@@Z	virtual
+0x00663530	?unpackDelta@?$AutoDeltaVector@U?$pair@KK@_STL@@VPlayerObject@@@Archive@@UAEXPAVReadIterator@2@@Z	virtual
+0x00663E10	?pack@?$AutoDeltaMap@V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@HVPlayerObject@@@Archive@@UBEXPAVByteStream@2@@Z	virtual
+0x006641F0	?unpack@?$AutoDeltaMap@V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@HVPlayerObject@@@Archive@@UAEXPAVReadIterator@2@@Z	virtual
+0x00664490	?unpackDelta@?$AutoDeltaMap@V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@HVPlayerObject@@@Archive@@UAEXPAVReadIterator@2@@Z	virtual
+0x00665B20	?pack@?$AutoDeltaMap@KVPlayerQuestData@@VPlayerObject@@@Archive@@UBEXPAVByteStream@2@@Z	virtual
+0x00665EA0	?unpackDelta@?$AutoDeltaMap@KVPlayerQuestData@@VPlayerObject@@@Archive@@UAEXPAVReadIterator@2@@Z	virtual
+0x00669E20	?pack@?$AutoDeltaMap@VNetworkId@@VWaypoint@@VPlayerObject@@@Archive@@UBEXPAVByteStream@2@@Z	virtual
+0x00669F40	?unpack@?$AutoDeltaMap@VNetworkId@@VWaypoint@@VPlayerObject@@@Archive@@UAEXPAVReadIterator@2@@Z	virtual
+0x0066A1D0	?unpackDelta@?$AutoDeltaMap@VNetworkId@@VWaypoint@@VPlayerObject@@@Archive@@UAEXPAVReadIterator@2@@Z	virtual
+0x0067D6F0	?pack@?$AutoDeltaVector@U?$pair@VNetworkId@@V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@@_STL@@VGroupObject@@@Archive@@UBEXPAVByteStream@2@@Z	virtual
+0x0067E500	?unpack@?$AutoDeltaVector@U?$pair@VNetworkId@@V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@@_STL@@VGroupObject@@@Archive@@UAEXPAVReadIterator@2@@Z	virtual
+0x0067E750	?unpackDelta@?$AutoDeltaVector@U?$pair@VNetworkId@@V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@@_STL@@VGroupObject@@@Archive@@UAEXPAVReadIterator@2@@Z	virtual
+0x0067EF70	?pack@?$AutoDeltaVector@U?$pair@VNetworkId@@H@_STL@@VGroupObject@@@Archive@@UBEXPAVByteStream@2@@Z	virtual
+0x0067FA90	?unpack@?$AutoDeltaVector@U?$pair@VNetworkId@@H@_STL@@VGroupObject@@@Archive@@UAEXPAVReadIterator@2@@Z	virtual
+0x0067FCA0	?unpackDelta@?$AutoDeltaVector@U?$pair@VNetworkId@@H@_STL@@VGroupObject@@@Archive@@UAEXPAVReadIterator@2@@Z	virtual
+0x007032C0	?unpack@?$AutoDeltaMap@VStringId@@MUDefaultObjectType@Archive@@@Archive@@UAEXPAVReadIterator@2@@Z	virtual
+0x00703550	?unpackDelta@?$AutoDeltaMap@VStringId@@MUDefaultObjectType@Archive@@@Archive@@UAEXPAVReadIterator@2@@Z	virtual
+0x0070A0E0	?asStaticObject@StaticObject@@UAEPAV1@XZ	differs only in const
+0x0070A0F0	?asStaticObject@StaticObject@@UBEPBV1@XZ	differs only in const
+0x0070BF50	?pack@?$AutoDeltaSet@V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@VGuildObject@@@Archive@@UBEXPAVByteStream@2@@Z	virtual
+0x0070C520	?unpack@?$AutoDeltaSet@V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@VGuildObject@@@Archive@@UAEXPAVReadIterator@2@@Z	virtual
+0x0070C720	?unpackDelta@?$AutoDeltaSet@V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@VGuildObject@@@Archive@@UAEXPAVReadIterator@2@@Z	virtual
+0x00716580	?unpack@?$AutoDeltaVector@VStringId@@UDefaultObjectType@Archive@@@Archive@@UAEXPAVReadIterator@2@@Z	virtual
+0x00716750	?unpackDelta@?$AutoDeltaVector@VStringId@@UDefaultObjectType@Archive@@@Archive@@UAEXPAVReadIterator@2@@Z	virtual
+0x00716F60	?pack@?$AutoDeltaVector@V?$vector@VNetworkId@@V?$allocator@VNetworkId@@@_STL@@@_STL@@VClientManufactureSchematicSynchronizedUi@@@Archive@@UBEXPAVByteStream@2@@Z	virtual
+0x00717EC0	?unpack@?$AutoDeltaVector@V?$vector@VNetworkId@@V?$allocator@VNetworkId@@@_STL@@@_STL@@VClientManufactureSchematicSynchronizedUi@@@Archive@@UAEXPAVReadIterator@2@@Z	virtual
+0x00718100	?unpackDelta@?$AutoDeltaVector@V?$vector@VNetworkId@@V?$allocator@VNetworkId@@@_STL@@@_STL@@VClientManufactureSchematicSynchronizedUi@@@Archive@@UAEXPAVReadIterator@2@@Z	virtual
+0x00718920	?pack@?$AutoDeltaVector@V?$vector@HV?$allocator@H@_STL@@@_STL@@UDefaultObjectType@Archive@@@Archive@@UBEXPAVByteStream@2@@Z	virtual
+0x007197C0	?unpack@?$AutoDeltaVector@V?$vector@HV?$allocator@H@_STL@@@_STL@@UDefaultObjectType@Archive@@@Archive@@UAEXPAVReadIterator@2@@Z	virtual
+0x007199E0	?unpackDelta@?$AutoDeltaVector@V?$vector@HV?$allocator@H@_STL@@@_STL@@UDefaultObjectType@Archive@@@Archive@@UAEXPAVReadIterator@2@@Z	virtual
+0x0071A160	?pack@?$AutoDeltaVector@MUDefaultObjectType@Archive@@@Archive@@UBEXPAVByteStream@2@@Z	virtual
+0x0071AAF0	?unpack@?$AutoDeltaVector@MUDefaultObjectType@Archive@@@Archive@@UAEXPAVReadIterator@2@@Z	virtual
+0x0071AC30	?unpackDelta@?$AutoDeltaVector@MUDefaultObjectType@Archive@@@Archive@@UAEXPAVReadIterator@2@@Z	virtual
+0x0071B3C0	?pack@?$AutoDeltaVector@V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@UDefaultObjectType@Archive@@@Archive@@UBEXPAVByteStream@2@@Z	virtual
+0x0071C100	?unpack@?$AutoDeltaVector@V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@UDefaultObjectType@Archive@@@Archive@@UAEXPAVReadIterator@2@@Z	virtual
+0x0071C310	?unpackDelta@?$AutoDeltaVector@V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@UDefaultObjectType@Archive@@@Archive@@UAEXPAVReadIterator@2@@Z	virtual
+0x00727510	?unpackDelta@?$AutoDeltaVector@VNetworkId@@VClientInstallationSynchronizedUi@@@Archive@@UAEXPAVReadIterator@2@@Z	virtual
+0x00727CB0	?pack@?$AutoDeltaVector@V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@VClientInstallationSynchronizedUi@@@Archive@@UBEXPAVByteStream@2@@Z	virtual
+0x007289F0	?unpack@?$AutoDeltaVector@V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@VClientInstallationSynchronizedUi@@@Archive@@UAEXPAVReadIterator@2@@Z	virtual
+0x00728C00	?unpackDelta@?$AutoDeltaVector@V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@VClientInstallationSynchronizedUi@@@Archive@@UAEXPAVReadIterator@2@@Z	virtual
+0x00729CC0	?pack@?$AutoDeltaVector@U?$pair@VNetworkId@@M@_STL@@UDefaultObjectType@Archive@@@Archive@@UBEXPAVByteStream@2@@Z	virtual
+0x0072A7E0	?unpack@?$AutoDeltaVector@U?$pair@VNetworkId@@M@_STL@@UDefaultObjectType@Archive@@@Archive@@UAEXPAVReadIterator@2@@Z	virtual
+0x0072A9F0	?unpackDelta@?$AutoDeltaVector@U?$pair@VNetworkId@@M@_STL@@UDefaultObjectType@Archive@@@Archive@@UAEXPAVReadIterator@2@@Z	virtual
+0x0076B210	?getStaticShader@StaticShader@@UAEPAV1@XZ	differs only in const
+0x0076B220	?getStaticShader@StaticShader@@UBEPBV1@XZ	differs only in const
+0x00779580	?asSoftwareBlendSkeletalShaderPrimitive@ShaderPrimitive@@UAEPAVSoftwareBlendSkeletalShaderPrimitive@@XZ	differs only in const
+0x00779590	?asSoftwareBlendSkeletalShaderPrimitive@ShaderPrimitive@@UBEPBVSoftwareBlendSkeletalShaderPrimitive@@XZ	differs only in const
+0x007795A0	?asTextureRendererShaderPrimitive@ShaderPrimitive@@UAEPAVTextureRendererShaderPrimitive@@XZ	differs only in const
+0x007795B0	?asTextureRendererShaderPrimitive@ShaderPrimitive@@UBEPBVTextureRendererShaderPrimitive@@XZ	differs only in const
+0x00785770	?getStaticShader@CustomizableShader@@UAEPAVStaticShader@@XZ	differs only in const
+0x00785780	?getStaticShader@CustomizableShader@@UBEPBVStaticShader@@XZ	differs only in const
+0x00785C70	?getStaticShader@SwitchTextureShader@@UAEPAVStaticShader@@XZ	differs only in const
+0x00785C80	?getStaticShader@SwitchTextureShader@@UBEPBVStaticShader@@XZ	differs only in const
+0x007860E0	?getStaticShader@SwitchShader@@UAEPAVStaticShader@@XZ	differs only in const
+0x007860F0	?getStaticShader@SwitchShader@@UBEPBVStaticShader@@XZ	differs only in const
+0x00788470	?asDetailAppearance@DetailAppearance@@UAEPAV1@XZ	differs only in const
+0x00788480	?asDetailAppearance@DetailAppearance@@UBEPBV1@XZ	differs only in const
+0x00789D20	?getColor@SpriteAppearance@@QAEAAVVectorArgb@@XZ	differs only in const
+0x00789D30	?getColor@SpriteAppearance@@QBEABVVectorArgb@@XZ	differs only in const
+0x00797110	?getShaderPrimitiveSetTemplate@MeshAppearanceTemplate@@UAEPAVShaderPrimitiveSetTemplate@@XZ	differs only in const
+0x00797120	?getShaderPrimitiveSetTemplate@MeshAppearanceTemplate@@UBEPBVShaderPrimitiveSetTemplate@@XZ	differs only in const
+0x007A1080	?asComponentAppearance@ComponentAppearance@@UAEPAV1@XZ	differs only in const
+0x007A1090	?asComponentAppearance@ComponentAppearance@@UBEPBV1@XZ	differs only in const
+0x007A93D0	?asParticleEffectAppearance@ParticleEffectAppearance@@UAEPAV1@XZ	differs only in const
+0x007A93E0	?asParticleEffectAppearance@ParticleEffectAppearance@@UBEPBV1@XZ	differs only in const
+0x007C7190	?getAppearance@AttachedAppearance@SkeletalAppearance2@@QAEPAVAppearance@@XZ	differs only in const
+0x007C71A0	?getAppearance@AttachedAppearance@SkeletalAppearance2@@QBEPBVAppearance@@XZ	differs only in const
+0x007CF730	?asStateHierarchyAnimationController@StateHierarchyAnimationController@@UAEPAV1@XZ	differs only in const
+0x007CF740	?asStateHierarchyAnimationController@StateHierarchyAnimationController@@UBEPBV1@XZ	differs only in const
+0x007EC980	?getStaticShader@OwnerProxyShader@@UAEPAVStaticShader@@XZ	differs only in const
+0x007EC990	?getStaticShader@OwnerProxyShader@@UBEPBVStaticShader@@XZ	differs only in const
+0x00808770	?asSoftwareBlendSkeletalShaderPrimitive@SoftwareBlendSkeletalShaderPrimitive@@UAEPAV1@XZ	differs only in const
+0x00808780	?asSoftwareBlendSkeletalShaderPrimitive@SoftwareBlendSkeletalShaderPrimitive@@UBEPBV1@XZ	differs only in const
+0x008101C0	?findActionData@ActionGeneratorSkeletalAnimationTemplate@@AAEPAVActionData@1@ABVCrcLowerString@@@Z	differs only in const
+0x00810200	?findActionData@ActionGeneratorSkeletalAnimationTemplate@@ABEPBVActionData@1@ABVCrcLowerString@@@Z	differs only in const
+0x00815280	?getAnimation@PriorityBlendAnimation@@MAEPAVSkeletalAnimation@@H@Z	differs only in const
+0x00815290	?getAnimation@PriorityBlendAnimation@@MBEPBVSkeletalAnimation@@H@Z	differs only in const
+0x008152A0	?getPrimaryAnimation@PriorityBlendAnimation@@MAEPAVSkeletalAnimation@@XZ	differs only in const
+0x008152B0	?getPrimaryAnimation@PriorityBlendAnimation@@MBEPBVSkeletalAnimation@@XZ	differs only in const
+0x00832A60	?asStateHierarchyAnimationController@TransformAnimationController@@UAEPAVStateHierarchyAnimationController@@XZ	differs only in const
+0x00832A70	?asStateHierarchyAnimationController@TransformAnimationController@@UBEPBVStateHierarchyAnimationController@@XZ	differs only in const
+0x00833630	?getPrimaryAnimation@BasePriorityBlendAnimation@@MAEPAVSkeletalAnimation@@XZ	differs only in const
+0x00833680	?getPrimaryAnimation@BasePriorityBlendAnimation@@MBEPBVSkeletalAnimation@@XZ	differs only in const
+0x0083E070	?getAnimation@PriorityBlendAnimation@TrackAnimationController@@MAEPAVSkeletalAnimation@@H@Z	differs only in const
+0x0083E0B0	?getAnimation@PriorityBlendAnimation@TrackAnimationController@@MBEPBVSkeletalAnimation@@H@Z	differs only in const
+0x00842950	?getStaticFloraNode@StaticRadialNode@ClientStaticRadialFloraManager@@QAEPAVStaticFloraNode@2@XZ	differs only in const
+0x00842960	?getStaticFloraNode@StaticRadialNode@ClientStaticRadialFloraManager@@QBEPBVStaticFloraNode@2@XZ	differs only in const
+0x0084DFD0	?getSpaceEnvironment@ClientSpaceTerrainAppearance@@QAEAAVSpaceEnvironment@@XZ	differs only in const
+0x0084DFE0	?getSpaceEnvironment@ClientSpaceTerrainAppearance@@QBEABVSpaceEnvironment@@XZ	differs only in const
+0x00865980	?getPlaneArray@PlaneArray@Primitive@ShaderSet@ClientProceduralTerrainAppearance@@QAEPAVPlane@@XZ	differs only in const
+0x00865990	?getPlaneArray@PlaneArray@Primitive@ShaderSet@ClientProceduralTerrainAppearance@@QBEPBVPlane@@XZ	differs only in const
+0x0086B2C0	?asSoftwareBlendSkeletalShaderPrimitive@TextureRendererShaderPrimitive@@UAEPAVSoftwareBlendSkeletalShaderPrimitive@@XZ	differs only in const
+0x0086B2D0	?asSoftwareBlendSkeletalShaderPrimitive@TextureRendererShaderPrimitive@@UBEPBVSoftwareBlendSkeletalShaderPrimitive@@XZ	differs only in const
+0x0086B2E0	?asTextureRendererShaderPrimitive@TextureRendererShaderPrimitive@@UAEPAV1@XZ	differs only in const
+0x0086B2F0	?asTextureRendererShaderPrimitive@TextureRendererShaderPrimitive@@UBEPBV1@XZ	differs only in const
+0x00A53A00	?getLastRenderObject@CuiWidget3dObjectListViewer@@QAEPAVObject@@XZ	differs only in const
+0x00A53AA0	?getLastRenderObject@CuiWidget3dObjectListViewer@@QBEPBVObject@@XZ	differs only in const
+0x00ABE710	?getVertex@PositionVertexIndexer@@QAEAAVVector@@H@Z	differs only in const
+0x00B23300	?getAttachedObject@Object@@QAEPAV1@H@Z	differs only in const
+0x00B23320	?getAttachedObject@Object@@QBEPBV1@H@Z	differs only in const
+0x00B24480	?getSlottedContainerProperty@Object@@QAEPAVSlottedContainer@@XZ	differs only in const
+0x00B244B0	?getSlottedContainerProperty@Object@@QBEPBVSlottedContainer@@XZ	differs only in const
+0x00B24620	?asClientObject@Object@@UAEPAVClientObject@@XZ	differs only in const
+0x00B24630	?asClientObject@Object@@UBEPBVClientObject@@XZ	differs only in const
+0x00B24640	?asServerObject@Object@@UAEPAVServerObject@@XZ	differs only in const
+0x00B24650	?asServerObject@Object@@UBEPBVServerObject@@XZ	differs only in const
+0x00B2C6C0	?asSkeletalAppearance2@Appearance@@UAEPAVSkeletalAppearance2@@XZ	differs only in const
+0x00B2C6D0	?asSkeletalAppearance2@Appearance@@UBEPBVSkeletalAppearance2@@XZ	differs only in const
+0x00B2C6E0	?asComponentAppearance@Appearance@@UAEPAVComponentAppearance@@XZ	differs only in const
+0x00B2C6F0	?asComponentAppearance@Appearance@@UBEPBVComponentAppearance@@XZ	differs only in const
+0x00B2C700	?asDetailAppearance@Appearance@@UAEPAVDetailAppearance@@XZ	differs only in const
+0x00B2C710	?asDetailAppearance@Appearance@@UBEPBVDetailAppearance@@XZ	differs only in const
+0x00B2C7F0	?asParticleEffectAppearance@Appearance@@UAEPAVParticleEffectAppearance@@XZ	differs only in const
+0x00B2C800	?asParticleEffectAppearance@Appearance@@UBEPBVParticleEffectAppearance@@XZ	differs only in const
+0x00B2C810	?asSwooshAppearance@Appearance@@UAEPAVSwooshAppearance@@XZ	differs only in const
+0x00B2C820	?asSwooshAppearance@Appearance@@UBEPBVSwooshAppearance@@XZ	differs only in const
+0x00B2C830	?asLightningAppearance@Appearance@@UAEPAVLightningAppearance@@XZ	differs only in const
+0x00B2C840	?asLightningAppearance@Appearance@@UBEPBVLightningAppearance@@XZ	differs only in const
+0x00B2E710	?asServerObjectTemplate@ObjectTemplate@@UAEPAVServerObjectTemplate@@XZ	differs only in const
+0x00B2E720	?asServerObjectTemplate@ObjectTemplate@@UBEPBVServerObjectTemplate@@XZ	differs only in const
+0x00B2E730	?asSharedObjectTemplate@ObjectTemplate@@UAEPAVSharedObjectTemplate@@XZ	differs only in const
+0x00B2E740	?asSharedObjectTemplate@ObjectTemplate@@UBEPBVSharedObjectTemplate@@XZ	differs only in const
+0x00B3D350	?asShipController@Controller@@UAEPAVShipController@@XZ	differs only in const
+0x00B3D360	?asShipController@Controller@@UBEPBVShipController@@XZ	differs only in const
+0x00B546B0	??AObjectWatcherList@@QAEPAVObject@@H@Z	differs only in const
+0x00B546D0	??AObjectWatcherList@@QBEPBVObject@@H@Z	differs only in const
+0x00B60AD0	?getNeighbor@Node@TerrainQuadTree@@QAEPAV12@H@Z	differs only in const
+0x00B60AE0	?getNeighbor@Node@TerrainQuadTree@@QBEPBV12@H@Z	differs only in const
+0x00B7AD00	?getBitmap@Family@BitmapGroup@@QAEAAVImage@@XZ	differs only in const
+0x00B7AD10	?getBitmap@Family@BitmapGroup@@QBEABVImage@@XZ	differs only in const
+0x00B7B090	?getFamilyBitmap@BitmapGroup@@QAEPAVImage@@H@Z	differs only in const
+0x00B7B0B0	?getFamilyBitmap@BitmapGroup@@QBEPBVImage@@H@Z	differs only in const
+0x00E55260	?findHairCustomizationGroup@SwgCuiAvatarCustomizationBase@@IAEPAUCustomizationGroup@1@XZ	differs only in const
+0x00E55290	?findHairCustomizationGroup@SwgCuiAvatarCustomizationBase@@IBEPBUCustomizationGroup@1@XZ	differs only in const
+0x00E811D0	?getContainerObject@SwgCuiInventoryContainer@@QAEPAVClientObject@@XZ	differs only in const
+0x00E811F0	?getContainerObject@SwgCuiInventoryContainer@@QBEPBVClientObject@@XZ	differs only in const
+0x00E856C0	?getContainerObject@SwgCuiContainerProviderDefault@@UAEPAVClientObject@@XZ	differs only in const
+0x00E856E0	?getContainerObject@SwgCuiContainerProviderDefault@@UBEPBVClientObject@@XZ	differs only in const
+0x00E85700	?getContainerSecondaryObject@SwgCuiContainerProviderDefault@@QAEPAVClientObject@@XZ	differs only in const
+0x00E85720	?getContainerSecondaryObject@SwgCuiContainerProviderDefault@@QBEPBVClientObject@@XZ	differs only in const
+0x00E9DCD0	?getContainerObject@SwgCuiContainerProvider@@UAEPAVClientObject@@XZ	differs only in const
+0x00E9DCE0	?getContainerObject@SwgCuiContainerProvider@@UBEPBVClientObject@@XZ	differs only in const
+0x00F3C330	?getTab@SwgCuiChatWindow@@AAEPAVTab@1@H@Z	differs only in const
+0x00F3C340	?getTab@SwgCuiChatWindow@@QBEPBVTab@1@H@Z	differs only in const
+0x00F3C370	?getActiveTab@SwgCuiChatWindow@@QAEPAVTab@1@XZ	differs only in const
+0x0110C4D0	?GetMouseCursor@UIWidget@@UAEPAVUICursor@@XZ	differs only in const
+0x0110C4F0	?GetMouseCursor@UIWidget@@UBEPBVUICursor@@XZ	differs only in const
+0x0110CBA0	?findBoundary@UIWidget@@QAEPAVUIBoundary@@ABV?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@@Z	differs only in const
+0x0110CBC0	?findBoundary@UIWidget@@QBEPBVUIBoundary@@ABV?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@@Z	differs only in const
+0x0110CDB0	?GetLocalTooltip@UIWidget@@UBEABV?$basic_string@_SV?$char_traits@_S@_STL@@V?$allocator@_S@2@@_STL@@ABUUIPoint@@@Z	virtual
+0x01120580	?GetMouseCursor@UITextbox@@UAEPAVUICursor@@XZ	differs only in const
+0x011205A0	?GetMouseCursor@UITextbox@@UBEPBVUICursor@@XZ	differs only in const
+0x01169EC0	?findBoundary@UIWidgetBoundaries@@QAEPAVUIBoundary@@ABV?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@@Z	differs only in const
+0x011A5AB0	?asSharedObjectTemplate@SharedObjectTemplate@@UAEPAV1@XZ	differs only in const
+0x011A5AC0	?asSharedObjectTemplate@SharedObjectTemplate@@UBEPBV1@XZ	differs only in const
+0x01262A40	?getOwner@Footprint@@IAEPAVObject@@XZ	differs only in const
+0x01262A50	?getOwner@Footprint@@IBEPBVObject@@XZ	differs only in const
+0x01262EB0	?getCell@Footprint@@IAEPAVCellProperty@@XZ	differs only in const
+0x01262ED0	?getCell@Footprint@@IBEPBVCellProperty@@XZ	differs only in const
+0x01263BE0	?getObjectCell@Footprint@@IAEPAVCellProperty@@XZ	differs only in const
+0x01263BF0	?getObjectCell@Footprint@@IBEPBVCellProperty@@XZ	differs only in const
+0x01290230	?getPortal@DoorObject@@UAEPAVPortal@@XZ	differs only in const
+0x01290240	?getPortal@DoorObject@@UBEPBVPortal@@XZ	differs only in const
+0x01290260	?getNeighbor@DoorObject@@UAEPAV1@XZ	differs only in const
+0x01290270	?getNeighbor@DoorObject@@UBEPBV1@XZ	differs only in const
+0x0129DB60	?find@MultiListHandle@@QAEPAVMultiListNode@@AAV1@@Z	differs only in const
+0x0129DBA0	?find@MultiListHandle@@QBEPBVMultiListNode@@ABV1@@Z	differs only in const
+0x0129DDA0	?getObject@MultiListNode@@QAEPAVBaseClass@@H@Z	differs only in const
+0x0129DDC0	?getObject@MultiListNode@@QBEPBVBaseClass@@H@Z	differs only in const
+0x012A45F0	?getMesh@MeshExtent@@QAEPAVCollisionMesh@@XZ	differs only in const
+0x012A4600	?getMesh@MeshExtent@@QBEPBVCollisionMesh@@XZ	differs only in const
+0x012A53D0	?getExtent@CompositeExtent@@UAEPAVBaseExtent@@H@Z	differs only in const
+0x012A5410	?getExtent@CompositeExtent@@UBEPBVBaseExtent@@H@Z	differs only in const
+0x012B7490	?getUdpConnection@Connection@@QAEPAVUdpConnectionMT@@XZ	differs only in const
+0x012B74A0	?getUdpConnection@Connection@@QBEPBVUdpConnectionMT@@XZ	differs only in const
+0x012E1A80	?getNode@SimplePathGraph@@UAEPAVPathNode@@H@Z	differs only in const
+0x012E1AD0	?getNode@SimplePathGraph@@UBEPBVPathNode@@H@Z	differs only in const
+0x012E1B60	?getEdge@SimplePathGraph@@UAEPAVPathEdge@@HH@Z	differs only in const
+0x012E1BD0	?getEdge@SimplePathGraph@@UBEPBVPathEdge@@HH@Z	differs only in const
+0x012E5430	?getNeighbor@PathGraph@@UAEPAVPathNode@@HH@Z	differs only in const
+0x012E5460	?getNeighbor@PathGraph@@UBEPBVPathNode@@HH@Z	differs only in const
+0x013A3C70	?getPrimitive@SimpleAppearance@@UAEPAVShaderPrimitive@@XZ	differs only in const
+0x013A3C80	?getPrimitive@SimpleAppearance@@UBEPBVShaderPrimitive@@XZ	differs only in const
+0x01409E80	?pack@?$AutoDeltaMap@V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@VDynamicVariable@@UDefaultObjectType@Archive@@@Archive@@UBEXPAVByteStream@2@@Z	virtual
+0x0140A060	?unpack@?$AutoDeltaMap@V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@VDynamicVariable@@UDefaultObjectType@Archive@@@Archive@@UAEXPAVReadIterator@2@@Z	virtual
+0x0140A320	?unpackDelta@?$AutoDeltaMap@V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@VDynamicVariable@@UDefaultObjectType@Archive@@@Archive@@UAEXPAVReadIterator@2@@Z	virtual
