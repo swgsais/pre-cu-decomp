@@ -912,8 +912,6 @@ va	symbol	evidence
 0x012A6C20	??0SimpleCollisionMesh@@QAE@PAVIndexedTriangleList@@@Z	only member of its name group with ret 4
 0x012AE3E0	??0SkillData@SkillObject@@QAE@XZ	only member of its name group with ret 0
 0x012AE5F0	??0SkillData@SkillObject@@QAE@ABU01@@Z	only member of its name group with ret 4
-0x012B6150	??0Connection@@QAE@ABV?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@GABVNetworkSetupData@@@Z	only member of its name group with ret 12
-0x012B6810	??0Connection@@QAE@PAVUdpConnectionMT@@PAVTcpClient@@@Z	only member of its name group with ret 8
 0x012B7840	?receive@Connection@@IAEXQBEH@Z	only member of its name group with ret 8
 0x012B79B0	?receive@Connection@@QAEXABVByteStream@Archive@@@Z	only member of its name group with ret 4
 0x012BA200	?bind@Sock@@QAE_NABVAddress@@@Z	only member of its name group with ret 4

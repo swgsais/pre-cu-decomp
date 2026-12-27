@@ -1,5 +1,4 @@
 symbol	va	text	how	same_text
-?Margin@PropertyName@UIText@@2VUILowerString@@B	0x01930420	Margin	text	3
 ?Oob@Properties@CuiDragInfo@@2VUILowerString@@B	0x019355A8	DragOob	vote	1
 ?CommandValue@Properties@CuiDragInfo@@2VUILowerString@@B	0x019355AC	DragCommandValue	vote	1
 ?CommandString@Properties@CuiDragInfo@@2VUILowerString@@B	0x019355B0	CmdStr	text	1
@@ -83,7 +82,7 @@ symbol	va	text	how	same_text
 ?SourceFile@PropertyName@UIBaseObject@@2VUILowerString@@B	0x019976AC	ObjectLoadedFrom	text	1
 ?Name@PropertyName@UIBaseObject@@2VUILowerString@@B	0x019976B0	Name	vote	3
 ?DoNotPackChildren@PropertyName@UIPage@@2VUILowerString@@B	0x01997704	DoNotPackChildren	vote	1
-?Pack@MethodName@UIPage@@2VUILowerString@@B	0x01997708	Pack	text	1
+?Pack@MethodName@UIPage@@2VUILowerString@@B	0x01997708	Pack	vote	1
 ?DropShadowsEnabled@PropertyName@UITextStyle@@2VUILowerString@@B	0x01997784	DropShadowsEnabled	vote	1
 ?DropShadowDepth@PropertyName@UITextStyle@@2VUILowerString@@B	0x01997788	DropShadowDepth	vote	1
 ?Leading@PropertyName@UITextStyle@@2VUILowerString@@B	0x0199778C	Leading	vote	1
@@ -109,7 +108,7 @@ symbol	va	text	how	same_text
 ?ScrollSizeLine@PropertyName@UIWidget@@2VUILowerString@@B	0x01997800	ScrollSizeLine	vote	1
 ?ScrollLocation@PropertyName@UIWidget@@2VUILowerString@@B	0x01997804	ScrollLocation	vote	1
 ?ScrollExtent@PropertyName@UIWidget@@2VUILowerString@@B	0x01997808	ScrollExtent	vote	1
-?Rotation@PropertyName@UIWidget@@2VUILowerString@@B	0x0199780C	Rotation	text	1
+?Rotation@PropertyName@UIWidget@@2VUILowerString@@B	0x0199780C	Rotation	vote	1
 ?PopupStyle@PropertyName@UIWidget@@2VUILowerString@@B	0x01997810	PopupStyle	vote	1
 ?PackSize@PropertyName@UIWidget@@2VUILowerString@@B	0x01997814	PackSize	vote	1
 ?PackLocation@PropertyName@UIWidget@@2VUILowerString@@B	0x01997818	PackLocation	vote	1
@@ -179,15 +178,15 @@ symbol	va	text	how	same_text
 ?BackgroundColor@PropertyName@UIWidget@@2VUILowerString@@B	0x01997918	BackgroundColor	vote	2
 ?Activated@PropertyName@UIWidget@@2VUILowerString@@B	0x0199791C	Activated	vote	1
 ?AbsorbsInput@PropertyName@UIWidget@@2VUILowerString@@B	0x01997920	AbsorbsInput	vote	1
-?IME@PropertyName@UIText@@2VUILowerString@@B	0x01997994	IME	text	2
+?IME@PropertyName@UIText@@2VUILowerString@@B	0x01997994	IME	vote	2
 ?TruncateElipsis@PropertyName@UIText@@2VUILowerString@@B	0x01997998	TruncateElipsis	text	1
 ?TextUnrollSound@PropertyName@UIText@@2VUILowerString@@B	0x0199799C	TextUnrollSound	text	1
 ?TextUnrollSpeed@PropertyName@UIText@@2VUILowerString@@B	0x019979A0	TextUnrollSpeed	text	1
 ?TextUnrollOnce@PropertyName@UIText@@2VUILowerString@@B	0x019979A4	TextUnrollOnce	text	1
 ?TextUnroll@PropertyName@UIText@@2VUILowerString@@B	0x019979A8	TextUnroll	text	1
-?TextSelectable@PropertyName@UIText@@2VUILowerString@@B	0x019979AC	TextSelectable	text	1
+?TextSelectable@PropertyName@UIText@@2VUILowerString@@B	0x019979AC	TextSelectable	vote	1
 ?TextCapital@PropertyName@UIText@@2VUILowerString@@B	0x019979B0	TextCapital	text	3
-?TextColor@PropertyName@UIText@@2VUILowerString@@B	0x019979B4	TextColor	text	5
+?TextColor@PropertyName@UIText@@2VUILowerString@@B	0x019979B4	TextColor	vote	5
 ?TextAlignmentVertical@PropertyName@UIText@@2VUILowerString@@B	0x019979B8	TextAlignmentVertical	text	2
 ?TextAlignment@PropertyName@UIText@@2VUILowerString@@B	0x019979BC	TextAlignment	text	2
 ?Text@PropertyName@UIText@@2VUILowerString@@B	0x019979C0	Text	vote	11
@@ -196,8 +195,9 @@ symbol	va	text	how	same_text
 ?OpacitySelection@PropertyName@UIText@@2VUILowerString@@B	0x019979CC	OpacitySelection	text	1
 ?OpacityCarat@PropertyName@UIText@@2VUILowerString@@B	0x019979D0	OpacityCarat	text	1
 ?MaxLines@PropertyName@UICheckbox@@2VUILowerString@@B	0x019979D4	MaxLines	text	3
+?Margin@PropertyName@UIText@@2VUILowerString@@B	0x019979D8	Margin	vote	3
 ?LocalText@PropertyName@UIText@@2VUILowerString@@B	0x019979DC	LocalText	vote	7
-?EditableUnicode@PropertyName@UIText@@2VUILowerString@@B	0x019979E0	EditableUnicode	text	2
+?EditableUnicode@PropertyName@UIText@@2VUILowerString@@B	0x019979E0	EditableUnicode	vote	2
 ?Editable@PropertyName@UIText@@2VUILowerString@@B	0x019979E4	Editable	text	3
 ?CursorPoint@PropertyName@UIText@@2VUILowerString@@B	0x019979E8	CursorPoint	text	1
 ?CursorMark@PropertyName@UIText@@2VUILowerString@@B	0x019979EC	CursorMark	text	1

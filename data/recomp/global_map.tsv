@@ -307,7 +307,7 @@ symbol	va	strong	other_strong	weak_agree
 ?ms_loops@Game@@0HA	0x01908830	2	0	1
 ?ms_nonInstanceSceneId@Game@@0V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@A	0x01908834	2	0	0
 ?ms_sceneId@Game@@0V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@A	0x01908840	2	0	3
-?ms_elapsedTime@Game@@0MA	0x0190884C	3	0	7
+?ms_elapsedTime@Game@@0MA	0x0190884C	3	0	6
 ?ms_application@Game@@0W4Application@1@A	0x01908854	3	0	4
 ?ms_singlePlayer@Game@@0_NA	0x01908858	17	0	28
 ?ms_scene@Game@@0PAVScene@@A	0x0190885C	10	0	7
@@ -1968,7 +1968,7 @@ symbol	va	strong	other_strong	weak_agree
 ?white@UIColor@@2U1@B	0x01996D64	12	0	9
 ?s_theManager@UITextStyleManager@@0PAV1@A	0x01996DB0	2	0	0
 ?nullstring@UILowerString@@2V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x01996DB8	2	0	1
-?null@UILowerString@@2V1@B	0x01996DC4	14	0	3
+?null@UILowerString@@2V1@B	0x01996DC4	15	0	3
 ?ms_hashMap@UILowerString@@0PAV?$hash_map@IV?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@U?$hash@I@2@U?$equal_to@I@2@V?$allocator@U?$pair@$$CBIV?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@@_STL@@@2@@_STL@@A	0x01996DC8	2	0	2
 ?s_removed@UILowerStringNamespace@@3_NA	0x01996DCC	2	0	1
 ?ms_isRefreshing@UIManagerNamespace@@3_NA	0x01996E95	2	0	0
@@ -1982,15 +1982,16 @@ symbol	va	strong	other_strong	weak_agree
 ?s_outstandingObjects@UIBaseObjectNamespace@@3PAV?$set@PAVUIBaseObject@@U?$less@PAVUIBaseObject@@@_STL@@V?$allocator@PAVUIBaseObject@@@3@@_STL@@A	0x019976DC	2	0	0
 ?ms_memoryBlockManager@ExpressionTree@@0PAVUiMemoryBlockManager@@A	0x019976EC	4	0	0
 ?o@@3PAVUIOutputStream@@A	0x01997700	2	0	0
-?DoNotPackChildren@PropertyName@UIPage@@2VUILowerString@@B	0x01997704	2	0	0
+?DoNotPackChildren@PropertyName@UIPage@@2VUILowerString@@B	0x01997704	2	0	1
+?Pack@MethodName@UIPage@@2VUILowerString@@B	0x01997708	2	0	1
 ?ms_installed@SetupUiNamespace@@3_NA	0x01997720	2	0	0
 ?gSingleton@UIClock@@0PAV1@A	0x01997748	19	1	2
 ?ms_opacityRelativeMin@UITextStyle@@0MA	0x019977AC	2	0	0
 ?OnSizeChanged@PropertyName@UIWidget@@2VUILowerString@@B	0x0199782C	2	0	0
 ?OnRunScript@PropertyName@UIWidget@@2VUILowerString@@B	0x01997838	2	0	0
-?OnHoverOut@PropertyName@UIWidget@@2VUILowerString@@B	0x01997840	2	0	1
-?OnHoverIn@PropertyName@UIWidget@@2VUILowerString@@B	0x01997848	2	0	1
-?OnEnable@PropertyName@UIWidget@@2VUILowerString@@B	0x01997858	2	0	0
+?OnHoverOut@PropertyName@UIWidget@@2VUILowerString@@B	0x01997840	2	0	2
+?OnHoverIn@PropertyName@UIWidget@@2VUILowerString@@B	0x01997848	2	0	2
+?OnEnable@PropertyName@UIWidget@@2VUILowerString@@B	0x01997858	2	0	1
 ?ms_printfFunction@UiReportNamespace@@3P6AXPBDPAD@ZA	0x01997938	2	0	1
 ?ms_setFlagsFunction@UiReportNamespace@@3P6AXH@ZA	0x0199793C	2	0	1
 ?ms_memoryBlockManager@UIText@@0PAVUiMemoryBlockManager@@A	0x01997A44	4	0	0
@@ -2020,9 +2021,9 @@ symbol	va	strong	other_strong	weak_agree
 ?TEXT@DataProperties@UIList@@2VUILowerString@@B	0x01998028	2	0	0
 ?LOCALTEXT@DataProperties@UIList@@2VUILowerString@@B	0x0199802C	6	0	0
 ?CellSelectionOverlay@PropertyName@UIVolumePage@@2VUILowerString@@B	0x01998034	2	0	1
-?TableModel@PropertyName@UITable@@2VUILowerString@@B	0x01998084	2	0	3
-?DefaultTextStyle@PropertyName@UITable@@2VUILowerString@@B	0x019980B8	2	0	3
-?ColumnSizeDataSource@PropertyName@UITable@@2VUILowerString@@B	0x019980C0	2	0	3
+?TableModel@PropertyName@UITable@@2VUILowerString@@B	0x01998084	2	0	4
+?DefaultTextStyle@PropertyName@UITable@@2VUILowerString@@B	0x019980B8	2	0	4
+?ColumnSizeDataSource@PropertyName@UITable@@2VUILowerString@@B	0x019980C0	2	0	4
 ?SortValue@DataProperties@UITableModelDefault@@2VUILowerString@@B	0x01998130	4	0	0
 ?LocalTooltip@DataProperties@UITableModelDefault@@2VUILowerString@@B	0x01998134	2	0	0
 ?LocalValue@DataProperties@UITableModelDefault@@2VUILowerString@@B	0x01998138	2	0	1
@@ -2600,8 +2601,8 @@ symbol	va	strong	other_strong	weak_agree
 ?$S1@?1??onGetSchematics@CuiCraftManagerSimulator@@SAXAAV?$vector@UMessageQueueDraftSchematicsData@@V?$allocator@UMessageQueueDraftSchematicsData@@@_STL@@@_STL@@@Z@4IA	0x019385C8	2	0	guard word: same count, order and bits as the original function
 ?$S1@?1??loadTables@CuiKnowledgeBaseManager@@CAXXZ@4IA	0x01938614	2	0	guard word: same count, order and bits as the original function
 ?$S7@?1??getRoomShortPath@CuiChatRoomManager@@SAXABVCuiChatRoomDataNode@@AAV?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@@Z@4IA	0x01938EC4	2	0	guard word: same count, order and bits as the original function
-?$S8@?BF@??computeFitPointCloud@CuiWidget3dObjectListViewer@@QBEXAAV?$vector@VVector@@V?$allocator@VVector@@@_STL@@@_STL@@AA_N@Z@4IA	0x0193A098	2	0	guard word: same count, order and bits as the original function
-?$S7@?1??computeFitDistance@CuiWidget3dObjectListViewer@@QBE?BMAA_N@Z@4IA	0x0193A0A8	2	0	guard word: same count, order and bits as the original function
+?$S7@?BF@??computeFitPointCloud@CuiWidget3dObjectListViewer@@QBEXAAV?$vector@VVector@@V?$allocator@VVector@@@_STL@@@_STL@@AA_N@Z@4IA	0x0193A098	2	0	guard word: same count, order and bits as the original function
+?$S6@?1??computeFitDistance@CuiWidget3dObjectListViewer@@QBE?BMAA_N@Z@4IA	0x0193A0A8	2	0	guard word: same count, order and bits as the original function
 ?$S4@?1??computeTransformedBoxExtent@CuiWidget3dObjectListViewer@@QBEXABVObject@@AAVBoxExtent@@_N@Z@4IA	0x0193A0B8	2	0	guard word: same count, order and bits as the original function
 ?$S2@?1??transformBox@CuiWidget3dObjectListViewerNamespace@@YAXAAVBoxExtent@@ABVTransform@@@Z@4IA	0x0193A1E8	2	0	guard word: same count, order and bits as the original function
 ?$S4@?1??updateRadarShader@CuiWidgetGroundRadar@@QAE_NABVVector@@MPBVClientProceduralTerrainAppearance@@_N@Z@4IA	0x0193A204	2	0	guard word: same count, order and bits as the original function
@@ -2676,7 +2677,7 @@ symbol	va	strong	other_strong	weak_agree
 ?$S7@?CA@??Render@BlipPane@SwgCuiSpaceRadarSpherical@@UBEXAAVUICanvas@@@Z@4IA	0x01995644	2	0	guard word: same count, order and bits as the original function
 ?$S6@?1??Notify@UIManager@@UAEXPAVUINotificationServer@@PAVUIBaseObject@@W4Code@UINotification@@@Z@4IA	0x01996DE0	2	0	guard word: same count, order and bits as the original function
 ?$S5@?1??GetCanvas@UIManager@@QAEPAVUICanvas@@ABV?$basic_string@_SV?$char_traits@_S@_STL@@V?$allocator@_S@2@@_STL@@@Z@4IA	0x01996DF0	2	0	guard word: same count, order and bits as the original function
-?$S3@?CI@??Render@UIManager@@QBEXAAVUICanvas@@@Z@4IA	0x01996E00	2	0	guard word: same count, order and bits as the original function
+?$S3@?CB@??Render@UIManager@@QBEXAAVUICanvas@@@Z@4IA	0x01996E00	2	0	guard word: same count, order and bits as the original function
 ?$S2@?1??ParseRect@UIUtils@@YA_NABV?$basic_string@_SV?$char_traits@_S@_STL@@V?$allocator@_S@2@@_STL@@AAUUIRect@@@Z@4IA	0x0199761C	2	0	guard word: same count, order and bits as the original function
 ?$S1@?1??ParsePoint@UIUtils@@YA_NABV?$basic_string@_SV?$char_traits@_S@_STL@@V?$allocator@_S@2@@_STL@@AAUUIPoint@@@Z@4IA	0x0199762C	2	0	guard word: same count, order and bits as the original function
 ?$S4@?1??ParseColorEscapeSequence@UITextStyle@@ABEPB_SABQB_S0ABUUIColor@@AAU3@@Z@4IA	0x01997758	2	0	guard word: same count, order and bits as the original function
@@ -3532,7 +3533,7 @@ symbol	va	strong	other_strong	weak_agree
 ?s_distancObjectRefresh@SwgCuiGroundRadarBlipPaneNamespace@@3VTimer@@A	0x01988CF4	2	0	2 of 2 stretch votes
 ?s_updateRangeInterval@SwgCuiGroundRadarBlipPaneNamespace@@3VRange@@B	0x01988CFC	2	0	one vote, the only unknown between mapped symbols
 ?tabStop@?GF@??performParsing@SwgCuiCommandParserDefault@@UAE_NABVNetworkId@@ABV?$vector@V?$basic_string@_SV?$char_traits@_S@_STL@@V?$allocator@_S@2@@_STL@@V?$allocator@V?$basic_string@_SV?$char_traits@_S@_STL@@V?$allocator@_S@2@@_STL@@@2@@_STL@@ABV?$basic_string@_SV?$char_traits@_S@_STL@@V?$allocator@_S@2@@5@AAV65@PBVCommandParser@@@Z@4V65@B	0x01988D9C	2	0	one vote, the only unknown between mapped symbols
-?skip_props_array@?CF@??performParsing@ShowParser@SwgCuiCommandParserUI@@UAE_NABVNetworkId@@ABV?$vector@V?$basic_string@_SV?$char_traits@_S@_STL@@V?$allocator@_S@2@@_STL@@V?$allocator@V?$basic_string@_SV?$char_traits@_S@_STL@@V?$allocator@_S@2@@_STL@@@2@@_STL@@ABV?$basic_string@_SV?$char_traits@_S@_STL@@V?$allocator@_S@2@@6@AAV76@PBVCommandParser@@@Z@4QBVUILowerString@@B	0x0198AA14	2	0	11 of 12 stretch votes
+?skip_props_array@?CF@??performParsing@ShowParser@SwgCuiCommandParserUI@@UAE_NABVNetworkId@@ABV?$vector@V?$basic_string@_SV?$char_traits@_S@_STL@@V?$allocator@_S@2@@_STL@@V?$allocator@V?$basic_string@_SV?$char_traits@_S@_STL@@V?$allocator@_S@2@@_STL@@@2@@_STL@@ABV?$basic_string@_SV?$char_traits@_S@_STL@@V?$allocator@_S@2@@6@AAV76@PBVCommandParser@@@Z@4QBVUILowerString@@B	0x0198AA14	2	0	12 of 14 stretch votes
 ?s_typeEntries@SwgCuiCommunityPersonalNameSpace@@3V?$vector@U?$pair@V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@V12@@_STL@@V?$allocator@U?$pair@V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@V12@@_STL@@@2@@_STL@@A	0x0198F378	2	0	2 of 2 stretch votes
 ?niv@?1??setData@SwgCuiAuctionListView@@QAEXABV?$vector@VAuctionManagerClientData@@V?$allocator@VAuctionManagerClientData@@@_STL@@@_STL@@@Z@4V?$vector@VNetworkId@@V?$allocator@VNetworkId@@@_STL@@@4@A	0x01993598	2	0	3 of 3 stretch votes
 ?lv@?1??setData@SwgCuiAuctionListView@@QAEXABV?$vector@VAuctionManagerClientData@@V?$allocator@VAuctionManagerClientData@@@_STL@@@_STL@@@Z@4V?$vector@JV?$allocator@J@_STL@@@4@A	0x019935A4	2	0	3 of 3 stretch votes
@@ -3543,6 +3544,7 @@ symbol	va	strong	other_strong	weak_agree
 ?yellow@UIColor@@2U1@B	0x01996D58	2	0	3 of 3 stretch votes
 ?zero@UIRect@@2U1@B	0x01996D68	2	0	4 of 4 stretch votes
 ?LastUpdateTime@?1??Notify@UIManager@@UAEXPAVUINotificationServer@@PAVUIBaseObject@@W4Code@UINotification@@@Z@4JA	0x01996DDC	2	0	one vote by position in its own function, whose guard bits agree
+?Tooltip@?CB@??Render@UIManager@@QBEXAAVUICanvas@@@Z@4V?$basic_string@_SV?$char_traits@_S@_STL@@V?$allocator@_S@2@@_STL@@A	0x01996DF4	2	0	2 of 2 stretch votes
 ?ms_popContextWidgetsNextFrame@UIManagerNamespace@@3V?$vector@PAVUIWidget@@V?$allocator@PAVUIWidget@@@_STL@@@_STL@@A	0x01996E04	2	0	2 of 2 stretch votes
 ?Buffer@?1??FormatLongList@UIUtils@@YA_NAAV?$basic_string@_SV?$char_traits@_S@_STL@@V?$allocator@_S@2@@_STL@@ABV?$list@JV?$allocator@J@_STL@@@4@@Z@4PADA	0x01996EF0	2	0	2 of 2 stretch votes
 ?s_boolean_false@?A0x3aabec1e@@3V?$basic_string@_SV?$char_traits@_S@_STL@@V?$allocator@_S@2@@_STL@@B	0x0199763C	2	0	3 of 3 stretch votes
@@ -3556,31 +3558,32 @@ symbol	va	strong	other_strong	weak_agree
 ?ms_dropShadowDepth@UITextStyle@@0UUIPoint@@A	0x019977A4	2	0	2 of 2 stretch votes
 ?ms_autoDropShadow@UITextStyle@@0_NA	0x019977B0	2	0	one vote, the only unknown between mapped symbols
 ?AbsorbsTab@PropertyName@UIWidget@@2VUILowerString@@B	0x019977C0	2	0	3 of 3 stretch votes
-?Visible@PropertyName@UIWidget@@2VUILowerString@@B	0x019977C4	2	0	4 of 4 stretch votes
+?Visible@PropertyName@UIWidget@@2VUILowerString@@B	0x019977C4	2	0	3 of 3 stretch votes
 ?UserResizable@PropertyName@UIWidget@@2VUILowerString@@B	0x019977C8	2	0	3 of 3 stretch votes
 ?UserMovable@PropertyName@UIWidget@@2VUILowerString@@B	0x019977CC	2	0	3 of 3 stretch votes
 ?UserDragScrollable@PropertyName@UIWidget@@2VUILowerString@@B	0x019977D0	2	0	3 of 3 stretch votes
 ?TooltipDelay@PropertyName@UIWidget@@2VUILowerString@@B	0x019977D4	2	0	4 of 4 stretch votes
 ?TooltipStyle@PropertyName@UIWidget@@2VUILowerString@@B	0x019977D8	2	0	4 of 4 stretch votes
-?Tooltip@PropertyName@UIWidget@@2VUILowerString@@B	0x019977DC	2	0	2 of 2 stretch votes
+?Tooltip@PropertyName@UIWidget@@2VUILowerString@@B	0x019977DC	2	0	5 of 5 stretch votes
 ?SizeIncrement@PropertyName@UIWidget@@2VUILowerString@@B	0x019977E0	2	0	3 of 3 stretch votes
 ?SizeY@PropertyName@UIWidget@@2VUILowerString@@B	0x019977E4	2	0	2 of 2 stretch votes
 ?SizeX@PropertyName@UIWidget@@2VUILowerString@@B	0x019977E8	2	0	2 of 2 stretch votes
-?Size@PropertyName@UIWidget@@2VUILowerString@@B	0x019977EC	2	0	2 of 2 stretch votes
+?Size@PropertyName@UIWidget@@2VUILowerString@@B	0x019977EC	2	0	4 of 4 stretch votes
 ?Shear@PropertyName@UIWidget@@2VUILowerString@@B	0x019977F0	2	0	one vote, the only unknown between mapped symbols
-?TabRoot@PropertyName@UIWidget@@2VUILowerString@@B	0x019977F4	2	0	2 of 2 stretch votes
-?Selectable@PropertyName@UIWidget@@2VUILowerString@@B	0x019977F8	2	0	2 of 2 stretch votes
+?TabRoot@PropertyName@UIWidget@@2VUILowerString@@B	0x019977F4	2	0	3 of 3 stretch votes
+?Selectable@PropertyName@UIWidget@@2VUILowerString@@B	0x019977F8	2	0	3 of 3 stretch votes
 ?ScrollSizePage@PropertyName@UIWidget@@2VUILowerString@@B	0x019977FC	2	0	2 of 2 stretch votes
 ?ScrollSizeLine@PropertyName@UIWidget@@2VUILowerString@@B	0x01997800	2	0	2 of 2 stretch votes
 ?ScrollLocation@PropertyName@UIWidget@@2VUILowerString@@B	0x01997804	2	0	3 of 3 stretch votes
 ?ScrollExtent@PropertyName@UIWidget@@2VUILowerString@@B	0x01997808	2	0	3 of 3 stretch votes
+?Rotation@PropertyName@UIWidget@@2VUILowerString@@B	0x0199780C	2	0	3 of 3 stretch votes
 ?PopupStyle@PropertyName@UIWidget@@2VUILowerString@@B	0x01997810	2	0	4 of 4 stretch votes
-?PackSize@PropertyName@UIWidget@@2VUILowerString@@B	0x01997814	2	0	4 of 4 stretch votes
-?PackLocation@PropertyName@UIWidget@@2VUILowerString@@B	0x01997818	2	0	4 of 4 stretch votes
-?TextOpacityRelativeApply@PropertyName@UIWidget@@2VUILowerString@@B	0x0199781C	2	0	2 of 2 stretch votes
-?TextOpacityRelativeMin@PropertyName@UIWidget@@2VUILowerString@@B	0x01997820	2	0	2 of 2 stretch votes
+?PackSize@PropertyName@UIWidget@@2VUILowerString@@B	0x01997814	2	0	6 of 6 stretch votes
+?PackLocation@PropertyName@UIWidget@@2VUILowerString@@B	0x01997818	2	0	5 of 5 stretch votes
+?TextOpacityRelativeApply@PropertyName@UIWidget@@2VUILowerString@@B	0x0199781C	2	0	4 of 4 stretch votes
+?TextOpacityRelativeMin@PropertyName@UIWidget@@2VUILowerString@@B	0x01997820	2	0	4 of 4 stretch votes
 ?OpacityRelativeMin@PropertyName@UIWidget@@2VUILowerString@@B	0x01997824	2	0	3 of 3 stretch votes
-?Opacity@PropertyName@UIWidget@@2VUILowerString@@B	0x01997828	2	0	2 of 2 stretch votes
+?Opacity@PropertyName@UIWidget@@2VUILowerString@@B	0x01997828	2	0	5 of 5 stretch votes
 ?OnShowEffector@PropertyName@UIWidget@@2VUILowerString@@B	0x01997830	2	0	one vote, the only unknown between mapped symbols
 ?OnShow@PropertyName@UIWidget@@2VUILowerString@@B	0x01997834	2	0	2 of 2 stretch votes
 ?OnHoverOutEffector@PropertyName@UIWidget@@2VUILowerString@@B	0x0199783C	2	0	one vote, the only unknown between mapped symbols
@@ -3596,20 +3599,20 @@ symbol	va	strong	other_strong	weak_agree
 ?OnActivate@PropertyName@UIWidget@@2VUILowerString@@B	0x01997870	2	0	2 of 2 stretch votes
 ?MinimumSizeY@PropertyName@UIWidget@@2VUILowerString@@B	0x01997874	2	0	2 of 2 stretch votes
 ?MinimumSizeX@PropertyName@UIWidget@@2VUILowerString@@B	0x01997878	2	0	2 of 2 stretch votes
-?MinimumSize@PropertyName@UIWidget@@2VUILowerString@@B	0x0199787C	2	0	2 of 2 stretch votes
-?MinimumScrollExtent@PropertyName@UIWidget@@2VUILowerString@@B	0x01997880	2	0	2 of 2 stretch votes
+?MinimumSize@PropertyName@UIWidget@@2VUILowerString@@B	0x0199787C	2	0	3 of 3 stretch votes
+?MinimumScrollExtent@PropertyName@UIWidget@@2VUILowerString@@B	0x01997880	2	0	3 of 3 stretch votes
 ?MaximumSizeY@PropertyName@UIWidget@@2VUILowerString@@B	0x01997884	2	0	2 of 2 stretch votes
 ?MaximumSizeX@PropertyName@UIWidget@@2VUILowerString@@B	0x01997888	2	0	2 of 2 stretch votes
-?MaximumSize@PropertyName@UIWidget@@2VUILowerString@@B	0x0199788C	2	0	2 of 2 stretch votes
+?MaximumSize@PropertyName@UIWidget@@2VUILowerString@@B	0x0199788C	2	0	3 of 3 stretch votes
 ?LocationY@PropertyName@UIWidget@@2VUILowerString@@B	0x01997890	2	0	2 of 2 stretch votes
 ?LocationX@PropertyName@UIWidget@@2VUILowerString@@B	0x01997894	2	0	2 of 2 stretch votes
 ?Location@PropertyName@UIWidget@@2VUILowerString@@B	0x01997898	2	0	3 of 3 stretch votes
 ?LocalTooltip@PropertyName@UIWidget@@2VUILowerString@@B	0x0199789C	2	0	3 of 3 stretch votes
 ?GetsInput@PropertyName@UIWidget@@2VUILowerString@@B	0x019978A0	2	0	3 of 3 stretch votes
 ?Focus@PropertyName@UIWidget@@2VUILowerString@@B	0x019978A4	2	0	one vote, the only unknown between mapped symbols
-?Enabled@PropertyName@UIWidget@@2VUILowerString@@B	0x019978A8	2	0	2 of 2 stretch votes
+?Enabled@PropertyName@UIWidget@@2VUILowerString@@B	0x019978A8	2	0	4 of 4 stretch votes
 ?DropToParent@PropertyName@UIWidget@@2VUILowerString@@B	0x019978AC	2	0	3 of 3 stretch votes
-?Dragable@PropertyName@UIWidget@@2VUILowerString@@B	0x019978B0	2	0	2 of 2 stretch votes
+?Dragable@PropertyName@UIWidget@@2VUILowerString@@B	0x019978B0	2	0	4 of 4 stretch votes
 ?DragGoodCursor@PropertyName@UIWidget@@2VUILowerString@@B	0x019978B8	2	0	4 of 4 stretch votes
 ?DragBadCursor@PropertyName@UIWidget@@2VUILowerString@@B	0x019978BC	2	0	4 of 4 stretch votes
 ?CustomDragWidget@PropertyName@UIWidget@@2VUILowerString@@B	0x019978C4	2	0	4 of 4 stretch votes
@@ -3621,24 +3624,29 @@ symbol	va	strong	other_strong	weak_agree
 ?ColorB@PropertyName@UIWidget@@2VUILowerString@@B	0x019978DC	2	0	2 of 2 stretch votes
 ?ColorG@PropertyName@UIWidget@@2VUILowerString@@B	0x019978E0	2	0	2 of 2 stretch votes
 ?ColorR@PropertyName@UIWidget@@2VUILowerString@@B	0x019978E4	2	0	2 of 2 stretch votes
-?Color@PropertyName@UIWidget@@2VUILowerString@@B	0x019978E8	2	0	2 of 2 stretch votes
+?Color@PropertyName@UIWidget@@2VUILowerString@@B	0x019978E8	2	0	4 of 4 stretch votes
 ?BackgroundTintB@PropertyName@UIWidget@@2VUILowerString@@B	0x019978EC	2	0	2 of 2 stretch votes
 ?BackgroundTintG@PropertyName@UIWidget@@2VUILowerString@@B	0x019978F0	2	0	2 of 2 stretch votes
 ?BackgroundTintR@PropertyName@UIWidget@@2VUILowerString@@B	0x019978F4	2	0	2 of 2 stretch votes
 ?BackgroundTintA@PropertyName@UIWidget@@2VUILowerString@@B	0x019978F8	2	0	2 of 2 stretch votes
-?BackgroundTint@PropertyName@UIWidget@@2VUILowerString@@B	0x019978FC	2	0	2 of 2 stretch votes
-?BackgroundScrolls@PropertyName@UIWidget@@2VUILowerString@@B	0x01997900	2	0	3 of 3 stretch votes
-?BackgroundOpacity@PropertyName@UIWidget@@2VUILowerString@@B	0x01997904	2	0	4 of 4 stretch votes
+?BackgroundTint@PropertyName@UIWidget@@2VUILowerString@@B	0x019978FC	2	0	3 of 3 stretch votes
+?BackgroundScrolls@PropertyName@UIWidget@@2VUILowerString@@B	0x01997900	2	0	2 of 2 stretch votes
+?BackgroundOpacity@PropertyName@UIWidget@@2VUILowerString@@B	0x01997904	2	0	2 of 2 stretch votes
 ?BackgroundColorB@PropertyName@UIWidget@@2VUILowerString@@B	0x01997908	2	0	2 of 2 stretch votes
 ?BackgroundColorG@PropertyName@UIWidget@@2VUILowerString@@B	0x0199790C	2	0	2 of 2 stretch votes
 ?BackgroundColorR@PropertyName@UIWidget@@2VUILowerString@@B	0x01997910	2	0	2 of 2 stretch votes
 ?BackgroundColorA@PropertyName@UIWidget@@2VUILowerString@@B	0x01997914	2	0	2 of 2 stretch votes
-?BackgroundColor@PropertyName@UIWidget@@2VUILowerString@@B	0x01997918	2	0	2 of 2 stretch votes
+?BackgroundColor@PropertyName@UIWidget@@2VUILowerString@@B	0x01997918	2	0	3 of 3 stretch votes
 ?Activated@PropertyName@UIWidget@@2VUILowerString@@B	0x0199791C	2	0	3 of 3 stretch votes
 ?AbsorbsInput@PropertyName@UIWidget@@2VUILowerString@@B	0x01997920	2	0	3 of 3 stretch votes
-?Text@PropertyName@UIText@@2VUILowerString@@B	0x019979C0	2	0	2 of 2 stretch votes
+?IME@PropertyName@UIText@@2VUILowerString@@B	0x01997994	2	0	3 of 3 stretch votes
+?TextSelectable@PropertyName@UIText@@2VUILowerString@@B	0x019979AC	2	0	3 of 3 stretch votes
+?TextColor@PropertyName@UIText@@2VUILowerString@@B	0x019979B4	2	0	2 of 2 stretch votes
+?Text@PropertyName@UIText@@2VUILowerString@@B	0x019979C0	2	0	3 of 3 stretch votes
 ?PreLocalized@PropertyName@UIText@@2VUILowerString@@B	0x019979C8	2	0	2 of 2 stretch votes
+?Margin@PropertyName@UIText@@2VUILowerString@@B	0x019979D8	2	0	3 of 3 stretch votes
 ?LocalText@PropertyName@UIText@@2VUILowerString@@B	0x019979DC	2	0	3 of 3 stretch votes
+?EditableUnicode@PropertyName@UIText@@2VUILowerString@@B	0x019979E0	2	0	3 of 3 stretch votes
 ?Right@IconAlignmentNames@UIButton@@2V?$basic_string@_SV?$char_traits@_S@_STL@@V?$allocator@_S@2@@_STL@@B	0x01997AB8	2	0	2 of 2 stretch votes
 ?Center@IconAlignmentNames@UIButton@@2V?$basic_string@_SV?$char_traits@_S@_STL@@V?$allocator@_S@2@@_STL@@B	0x01997AC4	2	0	2 of 2 stretch votes
 ?Left@IconAlignmentNames@UIButton@@2V?$basic_string@_SV?$char_traits@_S@_STL@@V?$allocator@_S@2@@_STL@@B	0x01997AD0	2	0	2 of 2 stretch votes
@@ -3788,18 +3796,18 @@ symbol	va	strong	other_strong	weak_agree
 ?Proportion@PropertyName@ColumnSizeInfo@UITable@@2VUILowerString@@B	0x01998078	2	0	2 of 2 stretch votes
 ?Constant@PropertyName@ColumnSizeInfo@UITable@@2VUILowerString@@B	0x0199807C	2	0	2 of 2 stretch votes
 ?Width@PropertyName@ColumnSizeInfo@UITable@@2VUILowerString@@B	0x01998080	2	0	2 of 2 stretch votes
-?SelectionTextColor@PropertyName@UITable@@2VUILowerString@@B	0x01998088	2	0	3 of 3 stretch votes
-?SelectionMultipleOnDrag@PropertyName@UITable@@2VUILowerString@@B	0x0199808C	2	0	2 of 2 stretch votes
-?SelectionColorRect@PropertyName@UITable@@2VUILowerString@@B	0x01998090	2	0	3 of 3 stretch votes
-?SelectionColorBackground@PropertyName@UITable@@2VUILowerString@@B	0x01998094	2	0	3 of 3 stretch votes
-?SelectionAllowedRow@PropertyName@UITable@@2VUILowerString@@B	0x01998098	2	0	2 of 2 stretch votes
-?SelectionAllowedMultiRow@PropertyName@UITable@@2VUILowerString@@B	0x0199809C	2	0	2 of 2 stretch votes
-?SelectedRowCount@PropertyName@UITable@@2VUILowerString@@B	0x019980A0	2	0	2 of 2 stretch votes
-?SelectedRow@PropertyName@UITable@@2VUILowerString@@B	0x019980A4	2	0	2 of 2 stretch votes
+?SelectionTextColor@PropertyName@UITable@@2VUILowerString@@B	0x01998088	2	0	4 of 4 stretch votes
+?SelectionMultipleOnDrag@PropertyName@UITable@@2VUILowerString@@B	0x0199808C	2	0	3 of 3 stretch votes
+?SelectionColorRect@PropertyName@UITable@@2VUILowerString@@B	0x01998090	2	0	4 of 4 stretch votes
+?SelectionColorBackground@PropertyName@UITable@@2VUILowerString@@B	0x01998094	2	0	4 of 4 stretch votes
+?SelectionAllowedRow@PropertyName@UITable@@2VUILowerString@@B	0x01998098	2	0	3 of 3 stretch votes
+?SelectionAllowedMultiRow@PropertyName@UITable@@2VUILowerString@@B	0x0199809C	2	0	3 of 3 stretch votes
+?SelectedRowCount@PropertyName@UITable@@2VUILowerString@@B	0x019980A0	2	0	3 of 3 stretch votes
+?SelectedRow@PropertyName@UITable@@2VUILowerString@@B	0x019980A4	2	0	3 of 3 stretch votes
 ?ScrollWheelSelection@PropertyName@UITable@@2VUILowerString@@B	0x019980A8	2	0	3 of 3 stretch votes
 ?GridEdgeVertical@PropertyName@UITable@@2VUILowerString@@B	0x019980AC	2	0	3 of 3 stretch votes
-?GridColorVertical@PropertyName@UITable@@2VUILowerString@@B	0x019980B0	2	0	3 of 3 stretch votes
-?GridColorHorizontal@PropertyName@UITable@@2VUILowerString@@B	0x019980B4	2	0	3 of 3 stretch votes
+?GridColorVertical@PropertyName@UITable@@2VUILowerString@@B	0x019980B0	2	0	4 of 4 stretch votes
+?GridColorHorizontal@PropertyName@UITable@@2VUILowerString@@B	0x019980B4	2	0	4 of 4 stretch votes
 ?DefaultTextColor@PropertyName@UITable@@2VUILowerString@@B	0x019980BC	2	0	4 of 4 stretch votes
 ?ColumnResizePolicy@PropertyName@UITable@@2VUILowerString@@B	0x019980C4	2	0	3 of 3 stretch votes
 ?CellPadding@PropertyName@UITable@@2VUILowerString@@B	0x019980C8	2	0	3 of 3 stretch votes
@@ -3883,6 +3891,7 @@ symbol	va	strong	other_strong	weak_agree
 ?s_palSelectedTextHighlight@?A0x262f1ed8@@3VUILowerString@@B	0x019984A4	2	0	one vote, the only unknown between mapped symbols
 ?s_palSelectedText@?A0x262f1ed8@@3VUILowerString@@B	0x019984A8	2	0	one vote, the only unknown between mapped symbols
 ?s_palSelectedIcon@?A0x262f1ed8@@3VUILowerString@@B	0x019984AC	2	0	one vote, the only unknown between mapped symbols
+?s_palPie@?A0x262f1ed8@@3VUILowerString@@B	0x019984B0	2	0	one vote, the only unknown between mapped symbols
 ?s_palNormalText@?A0x262f1ed8@@3VUILowerString@@B	0x019984B4	2	0	one vote, the only unknown between mapped symbols
 ?s_palNormalIcon@?A0x262f1ed8@@3VUILowerString@@B	0x019984B8	2	0	one vote, the only unknown between mapped symbols
 ?s_palHoverText@?A0x262f1ed8@@3VUILowerString@@B	0x019984BC	2	0	one vote, the only unknown between mapped symbols

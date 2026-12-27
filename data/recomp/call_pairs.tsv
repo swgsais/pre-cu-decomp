@@ -32,13 +32,13 @@ va	symbol	kind	evidence
 0x00425140	?getPlayer@Game@@SAPAVObject@@XZ	hook	79 of 82 call-site votes; registry has the same name
 0x004251C0	?getConstPlayerObject@Game@@SAPBVPlayerObject@@XZ	reverse	8 of 8 call-site votes; no registry row
 0x00425200	?getPlayerCreature@Game@@SAPAVCreatureObject@@XZ	hook	106 of 108 call-site votes; registry has the same name
-0x00425250	?getPlayerPilotedShip@Game@@SAPAVShipObject@@XZ	hook	9 of 9 call-site votes; registry has the same name
+0x00425250	?getPlayerPilotedShip@Game@@SAPAVShipObject@@XZ	hook	11 of 11 call-site votes; registry has the same name
 0x00425280	?getPlayerContainingShip@Game@@SAPAVShipObject@@XZ	hook	17 of 19 call-site votes; registry has the same name
 0x004252A0	?playerIsLastPlayer@Game@@SA_NXZ	hook	3 of 3 call-site votes; registry has the same name
 0x004256E0	?getPlayerPath@Game@@SA_NAAV?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@0AAV?$basic_string@_SV?$char_traits@_S@_STL@@V?$allocator@_S@2@@3@AAVNetworkId@@@Z	reverse	9 of 9 call-site votes; registry has the same name
 0x00425B50	?getGameMessageQueue@Game@@SAPAVMessageQueue@@XZ	hook	2 of 2 call-site votes; registry has the same name
 0x00425B80	?getGameInputMap@Game@@SAPAVInputMap@@XZ	hook	5 of 5 call-site votes; registry has the same name
-0x00425BB0	?getCamera@Game@@SAPAVCamera@@XZ	hook	12 of 14 call-site votes; registry has the same name
+0x00425BB0	?getCamera@Game@@SAPAVCamera@@XZ	hook	14 of 16 call-site votes; registry has the same name
 0x00425C10	?isViewFirstPerson@Game@@SA_NXZ	hook	3 of 3 call-site votes; registry has the same name
 0x00425C50	?isViewFreeCamera@Game@@SA_NXZ	hook	1 of 1 call-site votes; registry has the same name
 0x00425C90	?isSceneLoading@Game@@SA_NXZ	hook	1 of 1 call-site votes; registry has the same name
@@ -620,6 +620,7 @@ va	symbol	kind	evidence
 0x0086A240	?fetch@TextureRendererList@@SAPBVTextureRendererTemplate@@ABVCrcLowerString@@@Z	hook	4 of 4 call-site votes; registry has the same name
 0x00895AD0	?createMessageBox@CuiMessageBox@@SAPAV1@P6AXABV1@@Z_N22@Z	hook	2 of 2 call-site votes; registry has the same name
 0x00895DA0	?createMessageBox@CuiMessageBox@@SAPAV1@ABV?$basic_string@_SV?$char_traits@_S@_STL@@V?$allocator@_S@2@@_STL@@P6AXABV1@@Z_N3@Z	hook	14 of 14 call-site votes; registry has the same name
+0x008A20A0	?getTextStyle@CuiTextManager@@SAPAVUITextStyle@@J@Z	hook	1 of 1 call-site votes; registry has the same name
 0x008A89A0	?canSee@CuiObjectTextManager@@SA_NABVObject@@AAM@Z	hook	1 of 1 call-site votes; registry has the same name
 0x008AA550	?insert_unique@?$_Rb_tree@VCachedNetworkId@@U?$pair@$$CBVCachedNetworkId@@VHeadFramePair@CuiObjectTextManagerNamespace@@@_STL@@U?$_Select1st@U?$pair@$$CBVCachedNetworkId@@VHeadFramePair@CuiObjectTextManagerNamespace@@@_STL@@@3@U?$less@VCachedNetworkId@@@3@V?$allocator@U?$pair@$$CBVCachedNetworkId@@VHeadFramePair@CuiObjectTextManagerNamespace@@@_STL@@@3@@_STL@@QAE?AU?$pair@U?$_Rb_tree_iterator@U?$pair@$$CBVCachedNetworkId@@VHeadFramePair@CuiObjectTextManagerNamespace@@@_STL@@U?$_Nonconst_traits@U?$pair@$$CBVCachedNetworkId@@VHeadFramePair@CuiObjectTextManagerNamespace@@@_STL@@@2@@_STL@@_N@2@ABU?$pair@$$CBVCachedNetworkId@@VHeadFramePair@CuiObjectTextManagerNamespace@@@2@@Z	reverse	1 of 1 call-site votes; registry has the same name
 0x008AD1E0	?process@CuiStringVariablesManager@@SAXABV?$basic_string@_SV?$char_traits@_S@_STL@@V?$allocator@_S@2@@_STL@@ABVCuiStringVariablesData@@AAV23@@Z	hook	3 of 3 call-site votes; registry has the same name
@@ -704,7 +705,7 @@ va	symbol	kind	evidence
 0x00A539D0	?getLastObject@CuiWidget3dObjectListViewer@@QAEPAVObject@@XZ	hook	6 of 6 call-site votes; registry has the same name
 0x00A54580	?getRenderObjectByIndex@CuiWidget3dObjectListViewer@@QAEPAVObject@@H@Z	hook	2 of 2 call-site votes; registry has the same name
 0x00A64CC0	?GetObjectFromPath@UIBaseObject@@QBEPAV1@ABV?$basic_string@_SV?$char_traits@_S@_STL@@V?$allocator@_S@2@@_STL@@W4UITypeID@@@Z	hook	1 of 1 call-site votes; registry has the same name
-0x00A64FD0	?GetPathTo@UIBaseObject@@QBEXAAV?$basic_string@_SV?$char_traits@_S@_STL@@V?$allocator@_S@2@@_STL@@PBV1@@Z	hook	12 of 12 call-site votes; registry has the same name
+0x00A64FD0	?GetPathTo@UIBaseObject@@QBEXAAV?$basic_string@_SV?$char_traits@_S@_STL@@V?$allocator@_S@2@@_STL@@PBV1@@Z	hook	13 of 13 call-site votes; registry has the same name
 0x00A6A1C0	?getChild@CuiChatRoomDataNode@@QAEPAV1@ABV?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@@Z	hook	2 of 2 call-site votes; registry has the same name
 0x00A718A0	??0CuiChatAvatarId@@QAE@ABUChatAvatarId@@ABVNetworkId@@@Z	hook	1 of 1 call-site votes; registry has the same name
 0x00A719E0	??0CuiChatAvatarId@@QAE@ABUChatAvatarId@@@Z	hook	8 of 8 call-site votes; registry has the same name
@@ -757,10 +758,10 @@ va	symbol	kind	evidence
 0x00AA44E0	?threadInstall@PerThreadData@@SAX_N@Z	reverse	2 of 2 call-site votes; registry has the same name
 0x00AA4790	?calculate@Crc@@SAIPBD@Z	hook	8 of 9 call-site votes; registry has the same name
 0x00AA47D0	?calculate@Crc@@SAIPBXH@Z	reverse	2 of 2 call-site votes; registry has the same name
-0x00AA48F0	??0NetworkId@@QAE@XZ	hook	79 of 86 call-site votes; registry has the same name
+0x00AA48F0	??0NetworkId@@QAE@XZ	hook	80 of 87 call-site votes; registry has the same name
 0x00AA4900	??0NetworkId@@QAE@_J@Z	hook	4 of 4 call-site votes; registry has the same name
 0x00AA4920	??0NetworkId@@QAE@ABV0@@Z	hook	108 of 127 call-site votes; registry has the same name
-0x00AA4940	??1NetworkId@@QAE@XZ	reverse	196 of 244 call-site votes; no registry row
+0x00AA4940	??1NetworkId@@QAE@XZ	reverse	198 of 246 call-site votes; no registry row
 0x00AA4A50	??0NetworkId@@QAE@ABV?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@@Z	hook	16 of 18 call-site votes; registry has the same name
 0x00AA54D0	?removeDynamicText@CrashReportInformation@@SAXPBD@Z	hook	8 of 8 call-site votes; registry has the same name
 0x00AA5570	?getEntry@CrashReportInformation@@SAPBDH@Z	hook	1 of 1 call-site votes; registry has the same name
@@ -806,7 +807,7 @@ va	symbol	kind	evidence
 0x00AC0EE0	?getOptimalCompressionFormat@CompressedQuaternion@@SAEMM@Z	hook	1 of 1 call-site votes; registry has the same name
 0x00AC1580	??2@YAPAXIW4MemoryManagerNotALeak@@@Z	hook	2 of 2 call-site votes; registry has the same name
 0x00AC15C0	??2@YAPAXI@Z	hook	1255 of 1261 call-site votes; registry has the same name
-0x00AC1640	??3@YAXPAXI@Z	bind	1305 of 1337 call-site votes; registry has the same name
+0x00AC1640	??3@YAXPAXI@Z	bind	1304 of 1336 call-site votes; registry has the same name
 0x00AC1660	??_V@YAXPAXI@Z	bind	17 of 20 call-site votes; registry has the same name
 0x00AC2340	?report@MemoryManagerNamespace@@YAH_N@Z	hook	2 of 2 call-site votes; registry has the same name
 0x00AC4D90	??0MessageBase@MessageDispatch@@QAE@K@Z	hook	1 of 1 call-site votes; registry has the same name
@@ -885,7 +886,7 @@ va	symbol	kind	evidence
 0x00B24570	?getCellProperty@Object@@QBEPBVCellProperty@@XZ	hook	5 of 5 call-site votes; registry has the same name
 0x00B245A0	?getPortalProperty@Object@@QAEPAVPortalProperty@@XZ	hook	5 of 5 call-site votes; registry has the same name
 0x00B24A90	?getTangibleExtentInternal@ObjectNamespace@@YA?BVAxialBox@@ABVObject@@@Z	hook	1 of 1 call-site votes; registry has the same name
-0x00B260F0	?fetch@AppearanceTemplateList@@SAPBVAppearanceTemplate@@PBD@Z	hook	20 of 20 call-site votes; registry has the same name
+0x00B260F0	?fetch@AppearanceTemplateList@@SAPBVAppearanceTemplate@@PBD@Z	hook	21 of 21 call-site votes; registry has the same name
 0x00B26130	?fetch@AppearanceTemplateList@@SAPBVAppearanceTemplate@@PBV2@@Z	hook	5 of 5 call-site votes; registry has the same name
 0x00B286E0	?fetch@ObjectTemplateList@@SAPBVObjectTemplate@@ABV?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@@Z	hook	25 of 25 call-site votes; registry has the same name
 0x00B28700	?fetch@ObjectTemplateList@@SAPBVObjectTemplate@@PBD@Z	hook	5 of 5 call-site votes; registry has the same name
@@ -1077,14 +1078,14 @@ va	symbol	kind	evidence
 0x010ED4B0	?ParseBoolean@UIUtils@@YA_NABV?$basic_string@_SV?$char_traits@_S@_STL@@V?$allocator@_S@2@@_STL@@AA_N@Z	hook	14 of 14 call-site votes; registry has the same name
 0x010ED690	?ParseFloat@UIUtils@@YA_NABV?$basic_string@_SV?$char_traits@_S@_STL@@V?$allocator@_S@2@@_STL@@AAM@Z	hook	9 of 9 call-site votes; registry has the same name
 0x010EDD20	?ParseColor@UIUtils@@YA_NABV?$basic_string@_SV?$char_traits@_S@_STL@@V?$allocator@_S@2@@_STL@@AAUUIColor@@@Z	hook	6 of 6 call-site votes; registry has the same name
-0x010EE610	?FormatBoolean@UIUtils@@YA_NAAV?$basic_string@_SV?$char_traits@_S@_STL@@V?$allocator@_S@2@@_STL@@_N@Z	hook	14 of 15 call-site votes; registry has the same name
-0x010EE6E0	?FormatLong@UIUtils@@YA_NAAV?$basic_string@_SV?$char_traits@_S@_STL@@V?$allocator@_S@2@@_STL@@J@Z	hook	17 of 18 call-site votes; registry has the same name
-0x010EE8C0	?FormatFloat@UIUtils@@YA_NAAV?$basic_string@_SV?$char_traits@_S@_STL@@V?$allocator@_S@2@@_STL@@M@Z	hook	12 of 12 call-site votes; registry has the same name
-0x010EE8F0	?FormatPoint@UIUtils@@YA_NAAV?$basic_string@_SV?$char_traits@_S@_STL@@V?$allocator@_S@2@@_STL@@ABUUIPoint@@@Z	hook	8 of 8 call-site votes; registry has the same name
+0x010EE610	?FormatBoolean@UIUtils@@YA_NAAV?$basic_string@_SV?$char_traits@_S@_STL@@V?$allocator@_S@2@@_STL@@_N@Z	hook	15 of 16 call-site votes; registry has the same name
+0x010EE6E0	?FormatLong@UIUtils@@YA_NAAV?$basic_string@_SV?$char_traits@_S@_STL@@V?$allocator@_S@2@@_STL@@J@Z	hook	18 of 18 call-site votes; registry has the same name
+0x010EE8C0	?FormatFloat@UIUtils@@YA_NAAV?$basic_string@_SV?$char_traits@_S@_STL@@V?$allocator@_S@2@@_STL@@M@Z	hook	13 of 13 call-site votes; registry has the same name
+0x010EE8F0	?FormatPoint@UIUtils@@YA_NAAV?$basic_string@_SV?$char_traits@_S@_STL@@V?$allocator@_S@2@@_STL@@ABUUIPoint@@@Z	hook	9 of 9 call-site votes; registry has the same name
 0x010EE970	?FormatRect@UIUtils@@YA_NAAV?$basic_string@_SV?$char_traits@_S@_STL@@V?$allocator@_S@2@@_STL@@ABUUIRect@@@Z	hook	5 of 6 call-site votes; registry has the same name
-0x010EE9B0	?FormatColor@UIUtils@@YA_NAAV?$basic_string@_SV?$char_traits@_S@_STL@@V?$allocator@_S@2@@_STL@@ABUUIColor@@@Z	hook	6 of 7 call-site votes; registry has the same name
+0x010EE9B0	?FormatColor@UIUtils@@YA_NAAV?$basic_string@_SV?$char_traits@_S@_STL@@V?$allocator@_S@2@@_STL@@ABUUIColor@@@Z	hook	7 of 8 call-site votes; registry has the same name
 0x010EEA30	?FormatLayout@UIUtils@@YA_NAAV?$basic_string@_SV?$char_traits@_S@_STL@@V?$allocator@_S@2@@_STL@@W4Layout@UIStyle@@@Z	hook	1 of 1 call-site votes; registry has the same name
-0x010F1770	?Clip@UICanvas@@QAE_NJJJJ@Z	hook	9 of 10 call-site votes; registry has the same name
+0x010F1770	?Clip@UICanvas@@QAE_NJJJJ@Z	hook	10 of 10 call-site votes; registry has the same name
 0x010F2E10	?Destroy@UIBaseObject@@UAEXXZ	reverse	1 of 1 call-site votes; registry has the same name
 0x010F38F0	?SetProperty@UIBaseObject@@UAE_NABVUILowerString@@ABV?$basic_string@_SV?$char_traits@_S@_STL@@V?$allocator@_S@2@@_STL@@@Z	hook	13 of 13 call-site votes; registry has the same name
 0x010F3BE0	?GetProperty@UIBaseObject@@UBE_NABVUILowerString@@AAV?$basic_string@_SV?$char_traits@_S@_STL@@V?$allocator@_S@2@@_STL@@@Z	hook	8 of 8 call-site votes; registry has the same name
@@ -1096,8 +1097,8 @@ va	symbol	kind	evidence
 0x010FCF30	??6UIOutputStream@@QAEAAV0@ABV?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@@Z	hook	3 of 3 call-site votes; registry has the same name
 0x010FCF40	??6UIOutputStream@@QAEAAV0@ABV?$basic_string@_SV?$char_traits@_S@_STL@@V?$allocator@_S@2@@_STL@@@Z	hook	1 of 1 call-site votes; registry has the same name
 0x010FCFE0	??6UIOutputStream@@QAEAAV0@D@Z	hook	3 of 3 call-site votes; registry has the same name
-0x01105FA0	?GetWorldRect@UIWidget@@QBEXAAUUIRect@@@Z	hook	2 of 2 call-site votes; registry has the same name
-0x01106130	?GetWorldLocation@UIWidget@@QBE?AUUIPoint@@XZ	hook	18 of 18 call-site votes; registry has the same name
+0x01105FA0	?GetWorldRect@UIWidget@@QBEXAAUUIRect@@@Z	hook	1 of 1 call-site votes; registry has the same name
+0x01106130	?GetWorldLocation@UIWidget@@QBE?AUUIPoint@@XZ	hook	22 of 22 call-site votes; registry has the same name
 0x0110C450	?GetParentWidget@UIWidget@@QAEPAV1@XZ	hook	12 of 12 call-site votes; registry has the same name
 0x0110D120	?GetDeformer@UIWidget@@QAEPAVUIDeformer@@XZ	hook	1 of 1 call-site votes; registry has the same name
 0x0111B030	?Render@UIImageStyle@@QBEXKAAVUICanvas@@ABUUIPoint@@@Z	hook	4 of 4 call-site votes; registry has the same name
@@ -1259,6 +1260,7 @@ va	symbol	kind	evidence
 0x012B33C0	?put@Archive@@YAXPAVByteStream@1@ABVStringId@@@Z	hook	9 of 10 call-site votes; registry has the same name
 0x012B43F0	?onReceive@NetworkHandler@@KAXPAXPAVUdpConnectionMT@@PBEH@Z	hook	1 of 1 call-site votes; registry has the same name
 0x012B4440	?onTerminate@NetworkHandler@@KAXPAXPAVUdpConnectionMT@@@Z	hook	1 of 1 call-site votes; registry has the same name
+0x012B6150	??0Connection@@QAE@ABV?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@GABVNetworkSetupData@@@Z	bind	4 of 4 call-site votes; registry has the same name
 0x012B7C60	?reportSend@Connection@@AAEXH@Z	hook	2 of 2 call-site votes; registry has the same name
 0x012BAB20	??0Address@@QAE@XZ	hook	1 of 1 call-site votes; registry has the same name
 0x012BAC10	??0Address@@QAE@ABV?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@G@Z	hook	8 of 8 call-site votes; registry has the same name

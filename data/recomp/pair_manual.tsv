@@ -111,3 +111,5 @@ va	symbol	evidence
 0x00B237B0	?detachFromObject@Object@@UAEXXZ	virtual slot 0x38; calls 0x00B23670 with 0
 0x00B23670	?detachFromObject@Object@@QAEX_N@Z	called by 0x00B237B0 with 0 and by the destructor with 1
 0x00571CB0	?rotate_p2l@Transform@@QBE?BVVector@@ABV2@@Z	callers pass the result of Object::getTransform_o2w in ecx; one source and one result vector
+0x00AB9640	?rotate_p2l@Transform@@QBEXPBVVector@@PAV2@H@Z	array form: loops over a count in the third argument, ret 0xc
+0x00AB96B0	?rotateTranslate_p2l@Transform@@QBEXPBVVector@@PAV2@H@Z	array form: loops over a count in the third argument
