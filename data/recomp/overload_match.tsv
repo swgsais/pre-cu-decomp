@@ -4,7 +4,7 @@ va	symbol	evidence
 0x00404030	??2PlaybackScriptTemplate@@SAPAXIPAX@Z	last unpaired row and symbol of its name group
 0x00407550	??2PlaybackScript@@SAPAXIPAX@Z	last unpaired row and symbol of its name group
 0x00407A20	?getActor@PlaybackScript@@QAEPAVObject@@H@Z	last unpaired row and symbol of its name group
-0x0040D610	?playSound@Audio@@SAXAAVSoundId@@PBVVector@@QBVCellProperty@@@Z	refers to the same things: 4 shared, similarity 0.67
+0x0040D610	?playSound@Audio@@SAXAAVSoundId@@PBVVector@@QBVCellProperty@@@Z	refers to the same things: 5 shared, similarity 0.83
 0x0040D6A0	?restartSound@Audio@@SAXAAVSoundId@@PBVVector@@M@Z	refers to the same things: 5 shared, similarity 1.00
 0x00410550	?playSound@Audio@@CA?AVSoundId@@AAVIff@@QBVVector@@QBVCellProperty@@@Z	refers to the same things: 6 shared, similarity 1.00
 0x00410690	?attachSound@Audio@@KA?AVSoundId@@AAVIff@@PBVObject@@PBD@Z	refers to the same things: 6 shared, similarity 1.00
