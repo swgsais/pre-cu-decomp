@@ -62,7 +62,7 @@ def main():
     if guard: guard.start()
     advanced = False
     pw = open(a.pw_file).read().strip()
-    p = subprocess.Popen([os.path.abspath(a.launcher), a.exe, '--', '-s', 'ClientGame', 'skipSplash=1', 'skipIntro=1',
+    p = subprocess.Popen([os.path.abspath(a.launcher), a.exe, '--', '-s', 'SwgClient', 'allowMultipleInstances=1', '-s', 'ClientGame', 'skipSplash=1', 'skipIntro=1',
                           'autoConnectToLoginServer=1', 'loginClientID=' + a.user, 'loginClientPassword=' + pw],
                          env=env, stdout=subprocess.DEVNULL)
     end = time.time() + a.wait

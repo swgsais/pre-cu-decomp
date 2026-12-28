@@ -164,7 +164,7 @@ Read against the original on 2026-12-28, every file with original functions:
 | clientDirectInput | 5 | none |
 | clientUserInterface | 131 | CuiChatManager, CuiChatRoomManager, CuiChatRoomManagerHistory, CuiConsoleHelper, CuiCraftManager, CuiDataDrivenPage, CuiIconManager, CuiInventoryManager, CuiIoWin, CuiMediator, CuiMediatorFactory, CuiMessageBox, CuiNotepad, CuiObjectTextManager, CuiRadialMenuManager, CuiSpatialChatManager, CuiTextManager, CuiWidget3dObjectListViewer, IMEManager |
 | swgClientUserInterface | 202 | SwgCuiGroundRadar_WaypointPane, SwgCuiHudActionGround, SwgCuiAllTargetsSpace, SwgCuiAuctionSell, SwgCuiCommunity, SwgCuiCraftCustomize, SwgCuiCraftSummary, SwgCuiHudAction, SwgCuiInventoryContainer, SwgCuiMissionBrowser_TableModel, SwgCuiOpt, SwgCuiOptBase, SwgCuiPersistentMessageBrowser, SwgCuiResourceExtraction, SwgCuiShipChoose, SwgCuiSpaceAssignPlayerFormation, SwgCuiSpaceFlyOutPage, SwgCuiStatusGround, SwgCuiStatusSpace, SwgCuiWaypointMonitorBox, SwgCuiChatWindow, SwgCuiCommandParserDefault, SwgCuiCommandParserShipWeaponGroup, SwgCuiCraftAssembly |
-| clientGame | 291 of 291 | BuildingObject, ChatLogManager, CloneWeaponActionTemplate, FadingTextAppearance, ShipHitEffectsManagerClient, SpacePreloadedAssetManager, SplitMeshTest, InputScheme, GroupObject, FireSetupActionTemplate, GrenadeLobAction, FreeCamera, DraftSchematicManager, ClientSecureTradeManager, TangibleObject, SaddleManager, CreatureController, PlayerObject, CockpitCamera, ClientObject, ConfigClientGame, ClientWaypointObject, NebulaManagerClient, DraftSchematicInfo; CreatureObject and ShipObject, to be corrected in the next round |
+| clientGame | 291 of 291 | BuildingObject, ChatLogManager, CloneWeaponActionTemplate, FadingTextAppearance, ShipHitEffectsManagerClient, SpacePreloadedAssetManager, SplitMeshTest, InputScheme, GroupObject, FireSetupActionTemplate, GrenadeLobAction, FreeCamera, DraftSchematicManager, ClientSecureTradeManager, TangibleObject, SaddleManager, CreatureController, PlayerObject, CockpitCamera, ClientObject, ConfigClientGame, ClientWaypointObject, NebulaManagerClient, DraftSchematicInfo, CreatureObject, ShipObject |
 | sharedTerrain (shared) | 38 | ServerProceduralTerrainAppearance, AffectorPassable, TerrainGenerator |
 
 | File | Original address | What the original does |
@@ -258,3 +258,16 @@ Read against the original on 2026-12-28, every file with original functions:
 | ClientWaypointObject | 0x00527420 | a location that is not a number is replaced by the origin |
 | NebulaManagerClient | 0x0052EBA0 | loading a scene stops without a space terrain appearance |
 | DraftSchematicInfo | 0x006B79D0 | the colour slot name belongs to the function (0x01919B34) |
+| CreatureObject | 0x0042ECF0, 0x004377A0 | the constructor gives the group inviter no source object and does not set the scale; in space the inviter is always the ship |
+| ShipObject | 0x0053EC30 | the acquisition state is updated without a target too, and for every type of ship |
+| SwgCuiMediatorFactorySetup | 0x00BBA510 | the second skill page is registered right after resource extraction |
+| LocalizationManager | 0x0118D060, 0x0118CF10, 0x0118DC40, 0x0118E1D0, 0x0118E3A0 | the text of an unknown id replaces the value; only the English name counts as English; a table is released by name from both maps |
+
+### Functions missing from the list
+
+The function list came from the decompiler, which leaves out code that is
+reached only from exception handlers. A scan of call and jump targets that start
+after padding, on a 16 byte boundary, found 4,533 functions without a row
+(2026-12-28). 2,942 of them only return, 238 only jump to another function, and
+most of the rest are STLport instances. About forty are small accessors of
+game classes, named from their callers and from the order of the members.

@@ -161,7 +161,7 @@ va	symbol	kind	evidence
 0x0053F440	?getShipObjectEffects@ShipObject@@QAEAAVShipObjectEffects@@XZ	hook	4 of 4 call-site votes; registry has the same name
 0x0053F450	?getShipObjectAttachments@ShipObject@@QBEABVShipObjectAttachments@@XZ	hook	2 of 2 call-site votes; registry has the same name
 0x0053F460	?getShipObjectAttachments@ShipObject@@QAEAAVShipObjectAttachments@@XZ	hook	1 of 1 call-site votes; registry has the same name
-0x0053FCE0	??A?$map@HVShipWeaponStatus@@U?$less@H@_STL@@V?$allocator@U?$pair@$$CBHVShipWeaponStatus@@@_STL@@@3@@_STL@@QAEAAVShipWeaponStatus@@ABH@Z	reverse	2 of 2 call-site votes; no registry row
+0x0053FCE0	??A?$map@HVShipWeaponStatus@@U?$less@H@_STL@@V?$allocator@U?$pair@$$CBHVShipWeaponStatus@@@_STL@@@3@@_STL@@QAEAAVShipWeaponStatus@@ABH@Z	reverse	2 of 2 call-site votes; registry row is unnamed
 0x00543D40	?unpack@?$AutoDeltaMap@HV?$basic_string@_SV?$char_traits@_S@_STL@@V?$allocator@_S@2@@_STL@@UDefaultObjectType@Archive@@@Archive@@UAEXPAVReadIterator@2@@Z	hook	1 of 1 call-site votes; registry has the same name
 0x005447B0	?unpack@?$AutoDeltaMap@HVNetworkId@@UDefaultObjectType@Archive@@@Archive@@UAEXPAVReadIterator@2@@Z	hook	1 of 1 call-site votes; registry has the same name
 0x0055E110	?setInactive@InputActivityManager@@SA_N_N@Z	hook	1 of 1 call-site votes; registry has the same name
@@ -1167,7 +1167,7 @@ va	symbol	kind	evidence
 0x01192E00	?toLower@Unicode@@YA?AV?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@ABV23@@Z	hook	4 of 4 call-site votes; registry has the same name
 0x01193060	?toLower@Unicode@@YA?AV?$basic_string@_SV?$char_traits@_S@_STL@@V?$allocator@_S@2@@_STL@@ABV23@@Z	hook	2 of 2 call-site votes; registry has the same name
 0x01193180	?toUpper@Unicode@@YA?AV?$basic_string@_SV?$char_traits@_S@_STL@@V?$allocator@_S@2@@_STL@@ABV23@@Z	hook	1 of 1 call-site votes; registry has the same name
-0x01193530	?getFirstToken@Unicode@@YA_NABV?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@IAAIAAV23@PBD@Z	reverse	2 of 2 call-site votes; no registry row
+0x01193530	?getFirstToken@Unicode@@YA_NABV?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@IAAIAAV23@PBD@Z	reverse	2 of 2 call-site votes; registry row is unnamed
 0x011935A0	?tokenize@Unicode@@YA_NABV?$basic_string@_SV?$char_traits@_S@_STL@@V?$allocator@_S@2@@_STL@@AAV?$vector@V?$basic_string@_SV?$char_traits@_S@_STL@@V?$allocator@_S@2@@_STL@@V?$allocator@V?$basic_string@_SV?$char_traits@_S@_STL@@V?$allocator@_S@2@@_STL@@@2@@3@IAAI22QBV23@3@Z	hook	2 of 2 call-site votes; registry has the same name
 0x011BBC60	??0ProsePackage@@QAE@_N@Z	hook	3 of 3 call-site votes; registry has the same name
 0x011C6230	?isLanguageValid@GameLanguageManager@@SA_NH@Z	hook	1 of 1 call-site votes; registry has the same name
@@ -1298,7 +1298,7 @@ va	symbol	kind	evidence
 0x012E3AB0	??0PathNode@@QAE@ABVVector@@@Z	hook	1 of 1 call-site votes; registry has the same name
 0x012E6180	?release@XmlTreeDocument@@QBEXXZ	hook	2 of 2 call-site votes; registry has the same name
 0x012E7100	?getTextValue@XmlTreeNode@@QBEPBDXZ	hook	1 of 1 call-site votes; registry has the same name
-0x01337200	?release@ReferenceCount@DPVS@@QBE_NXZ	bind	48 of 48 call-site votes; no registry row
+0x01337200	?release@ReferenceCount@DPVS@@QBE_NXZ	bind	48 of 48 call-site votes; registry row is unnamed
 0x01337206	?set@Object@DPVS@@QAEXW4Property@12@_N@Z	bind	11 of 11 call-site votes; no registry row
 0x0133720C	?setTestModel@Object@DPVS@@QAEXPAVModel@2@@Z	bind	11 of 11 call-site votes; no registry row
 0x01337212	?setVisibilityParent@Object@DPVS@@QAEXPAV12@@Z	bind	2 of 2 call-site votes; no registry row

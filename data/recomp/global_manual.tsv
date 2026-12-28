@@ -961,3 +961,6 @@ _pcre_free	0x018F20FC	read by SetupSharedRegex::install 0x012E5E60
 ??_B?4??onCommandRemoving@MyCallback@?A0x32a81e1c@@QAEXABUPayload@Removing@Messages@ClientCommandQueue@@@Z@54	0x019BB86C	bit 0 is tested and set before the static string 0x019BB870 is built in 0x00989D00
 ?ms_instance@DebugYawedFloorNotification@@0V1@A	0x01947098	DebugYawedFloorNotification::getInstance 0x00B53AD0 returns this address
 ?colorSlotName@?1??createSlotDescription@DraftSchematicInfo@@SAXABVMessageQueueDraftSlotsData@@PBVManufactureSchematicObject@@AAV?$basic_string@_SV?$char_traits@_S@_STL@@V?$allocator@_S@2@@_STL@@22@Z@4V56@B	0x01919B34	first guarded static of 0x006B79D0, text \#ffff88
+?ms_processId@ClientBugReporting@@0KA	0x019A16D4	sendMail 0x012D4580 passes the value at this address to _itoa for the process id
+?ms_smtpPort@ClientBugReporting@@0V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x019A16D8	sendMail 0x012D4580 reads the first pointer of this string for the -port argument
+?ms_smtpServer@ClientBugReporting@@0V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x019A16E8	sendMail 0x012D4580 reads the first pointer of this string for the -smtphost argument

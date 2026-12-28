@@ -23,7 +23,7 @@ def lib_of(unit):
 
 
 MIN_UI_LINES = 150
-CLIENT_ARGS = ['--', '-s', 'ClientGame', 'skipSplash=1', 'skipIntro=1']   # straight to the login dialog
+CLIENT_ARGS = ['--', '-s', 'SwgClient', 'allowMultipleInstances=1', '-s', 'ClientGame', 'skipSplash=1', 'skipIntro=1']   # straight to the login dialog
 VISUAL_AT = 26      # seconds after launch at which the login dialog is compared
 VISUAL = True       # compare the login dialog against <cwd>/../login_baseline.png when it exists
 SETTLE = 8          # seconds the client must keep running after the UI has loaded

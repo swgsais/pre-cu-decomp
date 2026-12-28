@@ -1369,7 +1369,7 @@ symbol	va	texts	how	agree	copies
 ?Front@AlignmentNames@UIComposite@@2V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x019989F8	Front	used	2/2	2
 ?Vertical@OrientationNames@UIComposite@@2V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x01998A04	Vertical	used	2/2	1
 ?Horizontal@OrientationNames@UIComposite@@2V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x01998A14	Horizontal	used	2/2	1
-?s_pathString@LocalizationManagerNamespace@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x01998D74	string/	used	1/1	1
+?s_pathString@LocalizationManagerNamespace@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x01998D74	string/	used	1/2	1
 ?cs_taskTablePrefix@QuestManagerNamespace@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x01998E14	datatables/questtask/	used	1/1	2
 ?cs_summaryTablePrefix@QuestManagerNamespace@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x01998E20	datatables/questlist/	used	1/1	2
 ?s_questListFileName@QuestManagerNamespace@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x01998E2C	misc/quest_crc_string_table.iff	used	1/1	1

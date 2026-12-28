@@ -2797,7 +2797,7 @@ symbol	va	strong	other_strong	weak_agree
 ?$S4@?1??localize@StringId@@QBE?AV?$basic_string@_SV?$char_traits@_S@_STL@@V?$allocator@_S@2@@_STL@@ABV?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@4@@Z@4IA	0x01998CDC	2	0	guard word: same count, order and bits as the original function
 ?$S3@?1??localize@StringId@@QBE?AV?$basic_string@_SV?$char_traits@_S@_STL@@V?$allocator@_S@2@@_STL@@XZ@4IA	0x01998CEC	2	0	guard word: same count, order and bits as the original function
 ?$S1@?1??decodeString@StringId@@SA?AV?$basic_string@_SV?$char_traits@_S@_STL@@V?$allocator@_S@2@@_STL@@ABV34@@Z@4IA	0x01998CFC	2	0	guard word: same count, order and bits as the original function
-?$S1@?9??fetchStringTable@LocalizationManager@@AAEPAVLocalizedStringTable@@ABV?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@_N@Z@4IA	0x01998D34	2	0	guard word: same count, order and bits as the original function
+?$S1@?6??fetchStringTable@LocalizationManager@@AAEPAVLocalizedStringTable@@ABV?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@_N@Z@4IA	0x01998D34	2	0	guard word: same count, order and bits as the original function
 ?$S1@?1??getValidString@?A0xc04bf9dd@@YAABV?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@XZ@4IA	0x01998DA4	2	0	guard word: same count, order and bits as the original function
 ?$S8@?1??getSharedTemplateName@ShipComponentDescriptor@@MBEABV?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@XZ@4IA	0x01998E50	2	0	guard word: same count, order and bits as the original function
 ?$S7@?1??getObjectTemplateName@ShipComponentDescriptor@@MBEABV?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@XZ@4IA	0x01998E60	2	0	guard word: same count, order and bits as the original function
@@ -4431,7 +4431,7 @@ symbol	va	strong	other_strong	weak_agree
 ?Code@PropertyName@UIFontCharacter@@2VUILowerString@@B	0x01998C10	2	0	3 of 3 stretch votes
 ?PadBack@PropertyName@UITableHeader@@2VUILowerString@@B	0x01998C28	2	0	3 of 3 stretch votes
 ?PadFront@PropertyName@UITableHeader@@2VUILowerString@@B	0x01998C2C	2	0	3 of 3 stretch votes
-?filename@?9??fetchStringTable@LocalizationManager@@AAEPAVLocalizedStringTable@@ABV?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@_N@Z@4V45@A	0x01998D28	2	0	3 of 3 stretch votes
+?filename@?6??fetchStringTable@LocalizationManager@@AAEPAVLocalizedStringTable@@ABV?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@_N@Z@4V45@A	0x01998D28	2	0	3 of 3 stretch votes
 ?ms_preloadedStringTables@LocalizationManagerNamespace@@3V?$vector@PBVLocalizedStringTable@@V?$allocator@PBVLocalizedStringTable@@@_STL@@@_STL@@A	0x01998D38	2	0	2 of 2 stretch votes
 ?s_suffix@LocalizationManagerNamespace@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x01998D68	2	0	one vote, the only unknown between mapped symbols
 ?installed@?A0xdb44cd2e@@3_NA	0x01999118	2	0	4 of 5 stretch votes
@@ -6002,7 +6002,7 @@ symbol	va	strong	other_strong	weak_agree
 ?str@?1??localize@StringId@@QBE?AV?$basic_string@_SV?$char_traits@_S@_STL@@V?$allocator@_S@2@@_STL@@ABV?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@4@@Z@4V34@A	0x01998CD0	2	0	joint: 3 of 3 references of 1 users fit, no rival
 ?str@?1??localize@StringId@@QBE?AV?$basic_string@_SV?$char_traits@_S@_STL@@V?$allocator@_S@2@@_STL@@XZ@4V34@A	0x01998CE0	2	0	joint: 3 of 3 references of 1 users fit, no rival
 ?result@?1??decodeString@StringId@@SA?AV?$basic_string@_SV?$char_traits@_S@_STL@@V?$allocator@_S@2@@_STL@@ABV34@@Z@4V34@A	0x01998CF0	2	0	joint: 3 of 3 references of 1 users fit, no rival
-?s_englishLocale@LocalizationManagerNamespace@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x01998D5C	2	0	declaration order: packed on both sides, used by the originals of 1 of 2 users
+?s_englishLocale@LocalizationManagerNamespace@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x01998D5C	2	0	declaration order: packed on both sides, used by the originals of 1 of 4 users
 ?ms_installed@LocalizationManager@@0_NA	0x01998D8D	2	0	declaration order: between two placed neighbours, used by the originals of 2 of 2 users
 ?valid@?1??getValidString@?A0xc04bf9dd@@YAABV?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@XZ@4V34@A	0x01998D98	2	0	joint: 3 of 3 references of 1 users fit, no rival
 ?init@?1??getValidString@?A0xc04bf9dd@@YAABV?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@XZ@4_NA	0x01998DB4	2	0	only way to match the variables of 0x01190210
@@ -6072,7 +6072,6 @@ symbol	va	strong	other_strong	weak_agree
 ?s_incomingEventData@@3PAEA	0x0199D610	2	0	declaration order: between two placed neighbours, used by the originals of 8 of 8 users
 ?entry@?4???0TcpServer@@QAE@PAVService@@ABV?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@G@Z@4HA	0x0199D638	2	0	joint: the only order of use that fits, 2 variables, 1 users
 ?p@?1???0TcpServer@@QAE@PAVService@@ABV?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@G@Z@4PAUprotoent@@A	0x0199D63C	2	0	joint: the only order of use that fits, 2 variables, 1 users
-?ms_processId@ClientBugReporting@@0KA	0x019A16D8	2	0	declaration order: packed after its neighbour, used by the originals of 1 of 1 users
 ?attachtype@@3PAHA	0x019A1820	2	0	declaration order: next to a placed neighbour, used by the originals of 1 of 1 users
 ?shortname@@3PADA	0x019A1A88	2	0	declaration order: between two placed neighbours, used by the originals of 1 of 1 users
 ?attachedfile@@3PADA	0x019A1A90	2	0	joint: the only order of use that fits, 2 variables, 1 users
