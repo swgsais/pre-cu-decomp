@@ -159,7 +159,10 @@ Read against the original on 2026-12-28, every file with original functions:
 | clientObject | 35 | DynamicMeshAppearanceShaderSet |
 | clientTerrain | 34 | SpaceEnvironment, ClientProceduralTerrainAppearance_ClientChunk, ClientTerrainSorter |
 | clientGraphics | 52 | Graphics, RenderWorld, StaticShader |
-| clientSkeletalAnimation | 99 | BasePriorityBlendAnimation; three more, corrected in the next round |
+| clientSkeletalAnimation | 99 | BasePriorityBlendAnimation, SkeletalAnimationTemplateList, SoftwareBlendSkeletalShaderPrimitive, YawSkeletalAnimationTemplate |
+| clientTextureRenderer | 10 | none |
+| clientDirectInput | 5 | none |
+| clientUserInterface | 131 | CuiChatManager, CuiChatRoomManager, CuiChatRoomManagerHistory, CuiConsoleHelper; 15 more, corrected in the next round |
 | sharedTerrain (shared) | 38 | ServerProceduralTerrainAppearance, AffectorPassable, TerrainGenerator |
 
 | File | Original address | What the original does |
@@ -183,3 +186,10 @@ Read against the original on 2026-12-28, every file with original functions:
 | RenderWorld | 0x00766B60 | the portal hook always updates the portal object |
 | StaticShader | 0x00769AC0, 0x00769BD0, 0x00769CA0 | the constructors leave `m_usesVertexShader` unset |
 | BasePriorityBlendAnimation | 0x00832D80 | runs the update again after each change of state |
+| SkeletalAnimationTemplateList | 0x007DE810 | removing an XML create function compares the search result with the end of the other map |
+| SoftwareBlendSkeletalShaderPrimitive | 0x00808340 | `collide` does not store the time of the hit |
+| YawSkeletalAnimationTemplate | 0x0080EDE0 | the XML loader passes on the node itself, not its first child |
+| CuiChatManager | 0x009E8AB0 | `install` sets the default chat style |
+| CuiChatRoomManager | 0x00A29000, 0x00A2BAF0, 0x00A2C6A0, 0x00A2CC90, 0x00A2DB50 | leaving a room uses `kick`; entering a room does not test the result code; removing a moderator reads the invite history and announces an added moderator |
+| CuiChatRoomManagerHistory | 0x00A6FC40, 0x00A6FD90 | keeps invitations in a map of their own |
+| CuiConsoleHelper | 0x00913BE0, 0x00913F20 | getting the text to append takes no append mode |

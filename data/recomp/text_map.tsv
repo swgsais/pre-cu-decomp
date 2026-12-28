@@ -533,7 +533,7 @@ symbol	va	texts	how	agree	copies
 ?send_err_no_message@CuiStringIdsChatRoom@@3VStringId@@B	0x019399FC	send_err_no_message | ui_chatroom	used	1/1	6
 ?send_err_insufficient_privs_prose@CuiStringIdsChatRoom@@3VStringId@@B	0x01939A18	send_err_insufficient_privs_prose | ui_chatroom	used	1/1	6
 ?query_received@CuiStringIdsChatRoom@@3VStringId@@B	0x01939AA4	query_received | ui_chatroom	used	1/1	6
-?not_found@CuiStringIdsChatRoom@@3VStringId@@B	0x01939B68	not_found | ui_chatroom	used	11/14	6
+?not_found@CuiStringIdsChatRoom@@3VStringId@@B	0x01939B68	not_found | ui_chatroom	used	11/15	6
 ?not_a_room@CuiStringIdsChatRoom@@3VStringId@@B	0x01939B84	not_a_room | ui_chatroom	used	10/12	6
 ?list_received@CuiStringIdsChatRoom@@3VStringId@@B	0x01939BA0	list_received | ui_chatroom	used	1/1	6
 ?join_fail_banned_prose@CuiStringIdsChatRoom@@3VStringId@@B	0x01939BBC	join_fail_banned_prose | ui_chatroom	used	1/1	6
@@ -542,7 +542,7 @@ symbol	va	texts	how	agree	copies
 ?join_fail_invalid_room_name_prose@CuiStringIdsChatRoom@@3VStringId@@B	0x01939C10	join_fail_invalid_room_name_prose | ui_chatroom	used	1/1	6
 ?join_fail_invalid_room_id_prose@CuiStringIdsChatRoom@@3VStringId@@B	0x01939C2C	join_fail_invalid_room_id_prose | ui_chatroom	used	1/1	6
 ?err_no_such_moderator@CuiStringIdsChatRoom@@3VStringId@@B	0x01939D60	err_no_such_moderator | ui_chatroom	used	1/1	6
-?err_no_such_member@CuiStringIdsChatRoom@@3VStringId@@B	0x01939D7C	err_no_such_member | ui_chatroom	used	1/3	6
+?err_no_such_member@CuiStringIdsChatRoom@@3VStringId@@B	0x01939D7C	err_no_such_member | ui_chatroom	used	1/1	6
 ?err_no_such_invitee@CuiStringIdsChatRoom@@3VStringId@@B	0x01939D98	err_no_such_invitee | ui_chatroom	used	1/1	6
 ?err_entered_room_not_found@CuiStringIdsChatRoom@@3VStringId@@B	0x01939DB4	err_entered_room_not_found | ui_chatroom	used	1/2	6
 ?err_bad_avatar_name@CuiStringIdsChatRoom@@3VStringId@@B	0x01939DD0	err_bad_avatar_name | ui_chatroom	used	3/3	6
