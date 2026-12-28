@@ -1718,7 +1718,7 @@ symbol	va	strong	other_strong	weak_agree
 ?solidBlack@PackedArgb@@2V1@B	0x01945B2C	2	0	1
 ?identity@Quaternion@@2V1@B	0x01945B38	2	0	0
 ?ms_reportRangeLoopWarnings@ConfigSharedMathNamespace@@3_NA	0x019463B4	2	0	0
-?s_criticalSectionBuffer@?1???0MemoryManager@@QAE@XZ@4PADA	0x019463BC	2	0	0
+?s_criticalSectionBuffer@?1???0MemoryManager@@QAE@XZ@4PADA	0x019463BC	2	0	1
 ?ms_maxBytesAllocated@MemoryManagerNamespace@@3KA	0x019463D4	2	0	0
 ?ms_currentBytesAllocated@MemoryManagerNamespace@@3KA	0x019463D8	2	0	1
 ?ms_maxFreeBlocks@MemoryManagerNamespace@@3HA	0x019463DC	2	0	1
@@ -1727,11 +1727,11 @@ symbol	va	strong	other_strong	weak_agree
 ?ms_allocations@MemoryManagerNamespace@@3HA	0x019463E8	2	0	1
 ?ms_freeCalls@MemoryManagerNamespace@@3HA	0x019463EC	2	0	1
 ?ms_firstFreeBlock@MemoryManagerNamespace@@3PAVFreeBlock@1@A	0x019463F8	2	0	2
-?ms_criticalSection@MemoryManagerNamespace@@3PAVRecursiveMutex@@A	0x01946400	2	0	3
-?ms_reportAllocations@MemoryManagerNamespace@@3_NA	0x01946404	2	0	0
+?ms_criticalSection@MemoryManagerNamespace@@3PAVRecursiveMutex@@A	0x01946400	2	0	4
+?ms_reportAllocations@MemoryManagerNamespace@@3_NA	0x01946404	2	0	1
 ?ms_firstSystemAllocation@MemoryManagerNamespace@@3PAVSystemAllocation@1@A	0x01946410	2	0	3
 ?ms_hardLimit@MemoryManagerNamespace@@3_NA	0x01946414	2	0	1
-?ms_installed@MemoryManagerNamespace@@3_NA	0x01946416	2	0	1
+?ms_installed@MemoryManagerNamespace@@3_NA	0x01946416	2	0	2
 ?ms_instance@MessageManager@MessageDispatch@@0V12@A	0x0194642C	5	0	0
 ?g_installed@SetupSharedNetworkMessagesNamespace@@3_NA	0x01946430	2	0	0
 ?ms_memoryBlockManager@ObjectChannelMessagesNamespace@@3PAVMemoryBlockManager@@A	0x01946434	4	0	0

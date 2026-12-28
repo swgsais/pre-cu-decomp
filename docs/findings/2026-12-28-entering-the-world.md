@@ -98,3 +98,50 @@ now do what the original does:
 
 Checked by script as well: every property name list, and the text of 774 `UILowerString` constants against the
 address each one is bound to (no difference).
+
+### The shared libraries (`src/engine/shared/library`)
+
+Read against the original on 2026-12-28, every file with original functions:
+
+| Library | Files | Files that differed |
+|---|---|---|
+| sharedObject | all | none |
+| sharedMath | all | Vector |
+| sharedFoundation | 37 | MemoryBlockManager, Os |
+| sharedUtility | 27 | DataTableWriter, DataTableColumnType, Location, LocationManager |
+| sharedDebug | 13 | PerformanceTimer |
+| sharedFile | 14 | Iff, TreeFile |
+| sharedMemoryManager | 3 | MemoryManager |
+| sharedSkillSystem | 3 | SkillObject |
+| sharedInputMap | 4 | InputMap |
+| sharedCompression, sharedImage, sharedIoWin, sharedLog, sharedMessageDispatch, sharedRandom, sharedRegex, sharedSynchronization, sharedThread, sharedXml | 45 | none |
+| sharedGame | 106 | five, corrected in the next round |
+| sharedNetworkMessages | 259 | one, corrected in the next round |
+
+About half of the network message files were compared by script (member order, constructor parameters, message
+numbers, and whether a client may send the message); the rest were read.
+
+| File | Original address | What the original does |
+|---|---|---|
+| MemoryBlockManager | 0x00AA2700 | the constructor takes the global lock only for shared allocators |
+| Os | 0x00AA0970 | every typed character goes through the code page conversion and carries key code 0; the whole activation value decides the focus |
+| DataTableWriter | 0x01403AA0 | clears the part of the buffer that a text mode read leaves unfilled; a table name is cut at a backslash only |
+| LocationManager | 0x00B9E3A0 | shuffles from the second element to the last |
+| PerformanceTimer | 0x00A89B00 | `resume` starts again and keeps the time already measured |
+| Iff | 0x00A93F90 | an empty block is valid |
+| TreeFile | 0x00A92800 | does not skip expansions that the account flags leave out |
+| MemoryManager | 0x00AC1B10 | the memory map is one 80 character row with no overrun check |
+| SkillObject | 0x012AFE00 | the required missions are sorted; `isHidden` is never set or copied |
+| InputMap | 0x00AAE470 | an input reset sends only the reset event, no button releases |
+
+### Order of random draws
+
+VC7.1 and a current compiler evaluate function arguments in a different order, so a call with a random draw in
+each argument gives other numbers from the same seed. Seen in the original:
+
+- three arguments: the second first, then the first, then the third (y, x, z; green, red, blue)
+- two arguments: left to right
+- `Vector::randomUnit() * scalar`: the scalar first
+
+The rebuild now draws in separate statements in that order. This touches asteroid fields, debris, dust, nebula
+effects, planet map, ship destruction, colour ramps and the crafting assembly screen.
