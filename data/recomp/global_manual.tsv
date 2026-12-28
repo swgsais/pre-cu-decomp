@@ -958,3 +958,4 @@ _pcre_free	0x018F20FC	read by SetupSharedRegex::install 0x012E5E60
 ?colName_recycled@?4??loadTreeFromIff@ResourceClassObject@@SAXXZ@4V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x0199B21C	set up at 0x01212E46, released at 0x012131E0
 ?colName_permanent@?4??loadTreeFromIff@ResourceClassObject@@SAXXZ@4V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x0199B210	set up at 0x01212EAC, released at 0x012131D0
 ?invite@Maps@?A0xbf9f0c6a@@3V?$map@KU?$pair@KV?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@@_STL@@U?$less@K@2@V?$allocator@U?$pair@$$CBKU?$pair@KV?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@@_STL@@@_STL@@@2@@_STL@@A	0x0193B134	map used by inviteAdd 0x00A6FC40 and inviteRemove 0x00A6FD90
+??_B?4??onCommandRemoving@MyCallback@?A0x32a81e1c@@QAEXABUPayload@Removing@Messages@ClientCommandQueue@@@Z@54	0x019BB86C	bit 0 is tested and set before the static string 0x019BB870 is built in 0x00989D00

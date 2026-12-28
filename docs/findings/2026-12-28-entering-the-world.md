@@ -162,7 +162,8 @@ Read against the original on 2026-12-28, every file with original functions:
 | clientSkeletalAnimation | 99 | BasePriorityBlendAnimation, SkeletalAnimationTemplateList, SoftwareBlendSkeletalShaderPrimitive, YawSkeletalAnimationTemplate |
 | clientTextureRenderer | 10 | none |
 | clientDirectInput | 5 | none |
-| clientUserInterface | 131 | CuiChatManager, CuiChatRoomManager, CuiChatRoomManagerHistory, CuiConsoleHelper; 15 more, corrected in the next round |
+| clientUserInterface | 131 | CuiChatManager, CuiChatRoomManager, CuiChatRoomManagerHistory, CuiConsoleHelper, CuiCraftManager, CuiDataDrivenPage, CuiIconManager, CuiInventoryManager, CuiIoWin, CuiMediator, CuiMediatorFactory, CuiMessageBox, CuiNotepad, CuiObjectTextManager, CuiRadialMenuManager, CuiSpatialChatManager, CuiTextManager, CuiWidget3dObjectListViewer, IMEManager |
+| swgClientUserInterface | 180 of 202 | SwgCuiGroundRadar_WaypointPane, SwgCuiHudActionGround; 18 more, to be corrected in the next round |
 | sharedTerrain (shared) | 38 | ServerProceduralTerrainAppearance, AffectorPassable, TerrainGenerator |
 
 | File | Original address | What the original does |
@@ -193,3 +194,20 @@ Read against the original on 2026-12-28, every file with original functions:
 | CuiChatRoomManager | 0x00A29000, 0x00A2BAF0, 0x00A2C6A0, 0x00A2CC90, 0x00A2DB50 | leaving a room uses `kick`; entering a room does not test the result code; removing a moderator reads the invite history and announces an added moderator |
 | CuiChatRoomManagerHistory | 0x00A6FC40, 0x00A6FD90 | keeps invitations in a map of their own |
 | CuiConsoleHelper | 0x00913BE0, 0x00913F20 | getting the text to append takes no append mode |
+| CuiCraftManager | 0x00989320, 0x00989D00, 0x00989DA0 | listens for commands being removed as well as added |
+| CuiDataDrivenPage | 0x00A7C780 | text substitution has no special case for a doubled percent sign, and appends with the original length |
+| CuiIconManager | 0x009D5A10 | one icon style lookup, without a second try in the space styles |
+| CuiInventoryManager | 0x008D9AF0, 0x008D9CA0, 0x008D9E70 | opening an item counts references and asks the server only for containers that are not on a creature |
+| CuiIoWin | 0x0093D510, 0x0093D5B0 | the pointer toggle count is set to at least one, and the forced toggle calls `setPointerToggledOn` |
+| CuiMediator | 0x009C0690 | the destructor detaches the registered objects directly and drops the popup help pointer without a release |
+| CuiMediatorFactory | 0x00883BA0, 0x00883CD0 | `install` and `remove` do not call into CuiMediator |
+| CuiMessageBox | 0x00895DE0 | the default button is added before the others |
+| CuiObjectTextManager | 0x008A7CD0, 0x008A7DD0, 0x008A7F20, 0x008A8030 | head offsets are stored and returned as they are, without smoothing |
+| CuiNotepad | 0x013BC850, 0x013BCA70 | loading and saving stop when there is no file path |
+| CuiRadialMenuManager | 0x0096A1B0, 0x0096C860, 0x0096BDB0, 0x0096C600 | the server notify state takes an 8-bit menu type; the test for aggressive creatures is not negated; the popup pointer is cleared |
+| CuiSpatialChatManager | 0x0091B6C0 | secondary command lines are not registered as chat types |
+| CuiTextManager | 0x008A1C50 | the clip rectangle covers the whole screen |
+| IMEManager | 0x009B4FF0 | the hook functions are always registered |
+| CuiWidget3dObjectListViewer | 0x00A50050, 0x00A51120 | the effects flag is parsed directly, and the detail override is formatted as a number |
+| SwgCuiGroundRadar_WaypointPane | 0x00FFFE10 | the arrow is placed at its own location and turned about half its size |
+| SwgCuiHudActionGround | 0x00E29EE0 | the ship choice window is opened after the parking request |

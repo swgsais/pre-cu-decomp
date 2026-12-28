@@ -196,6 +196,7 @@ va	symbol	evidence
 0x00989980	??_GListener@?A0x32a81e1c@@UAEPAXI@Z	name and source file
 0x009899B0	??1Listener@?A0x32a81e1c@@UAE@XZ	name and source file
 0x00989A40	?onManfSchemReady@MyCallback@?A0x32a81e1c@@QAEXABVManufactureSchematicObject@@@Z	name and source file
+0x00989D00	?onCommandRemoving@MyCallback@?A0x32a81e1c@@QAEXABUPayload@Removing@Messages@ClientCommandQueue@@@Z	name and source file
 0x0098BD90	?cancelRequest@Listener@?A0x32a81e1c@@QAEXABQAVCuiMessageBox@@@Z	name and source file
 0x0099D030	??0MyCallback@?A0x7aef1c9d@@QAE@XZ	name and source file
 0x0099D050	??_GMyCallback@?A0x7aef1c9d@@UAEPAXI@Z	name and source file

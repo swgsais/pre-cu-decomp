@@ -10,3 +10,4 @@ symbol	va	evidence
 ??_7?$FixedLogicalPacket@$0CAA@@@6B@	0x0160085C	holds 0x012C91D0 to 0x012C9200, the functions of FixedLogicalPacket<512>
 ??_7?$FixedLogicalPacket@$0EAA@@@6B@	0x01600838	holds 0x012C9210 to 0x012C9240, the functions of FixedLogicalPacket<1024>
 ??_7Listener@CuiMissionManagerNamespace@@6B@	0x015E89CC	type descriptor of Listener in the unnamed namespace of CuiMissionManager.cpp
+??_7?$OwnedTransceiver@ABUPayload@Removing@Messages@ClientCommandQueue@@VMyCallback@?A0x32a81e1c@@U234@@MessageDispatch@@6B@	0x015E8D00	the type descriptor 0x018A2EC0 in front of it names this class

@@ -12,6 +12,7 @@ va	symbol	kind	evidence
 0x00410660	?attachSound@Audio@@SA?AVSoundId@@PBDPBVObject@@0@Z	hook	16 of 16 call-site votes; registry has the same name
 0x00410770	?detachSound@Audio@@SAXABVSoundId@@M@Z	hook	1 of 1 call-site votes; registry has the same name
 0x004120B0	?getCurrentSoundTime@Audio@@SA_NABVSoundId@@AAH1@Z	hook	6 of 6 call-site votes; registry has the same name
+0x00414E90	?find@?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@QBEIPBDII@Z	reverse	2 of 2 call-site votes; registry has the same name
 0x00415C60	??$_Construct@V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@V12@@_STL@@YAXPAV?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@0@ABV10@@Z	reverse	1 of 1 call-site votes; registry has the same name
 0x00417320	?fetch@SoundTemplateList@@SAPBVSoundTemplate@@PBDP6APAV2@0PAX@Z1@Z	hook	7 of 7 call-site votes; registry has the same name
 0x004174B0	?fetch@SoundTemplateList@@SAPBVSoundTemplate@@PBV2@@Z	hook	2 of 2 call-site votes; registry has the same name

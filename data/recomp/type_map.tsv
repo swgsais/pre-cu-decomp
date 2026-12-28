@@ -2813,6 +2813,7 @@ symbol	va	evidence
 ??_R0?AV?$OwnedTransceiver@ABVCreatureObject@@VMyCallback@?A0x1b642fb1@@UPlayerSetup@Messages@1@@MessageDispatch@@@8	0x018A10A0	type descriptor with the same name text
 ??_R0?AV?$OwnedTransceiver@ABU?$pair@PAVClientObject@@PAV1@@_STL@@VMyCallback@?A0x1b642fb1@@UAddedToContainer@Messages@ClientObject@@@MessageDispatch@@@8	0x018A0F98	type descriptor with the same name text
 ??_R0?AV?$OwnedTransceiver@ABVManufactureSchematicObject@@VMyCallback@?A0x32a81e1c@@UReady@Messages@1@@MessageDispatch@@@8	0x018A2DE0	type descriptor with the same name text
+??_R0?AV?$OwnedTransceiver@ABUPayload@Removing@Messages@ClientCommandQueue@@VMyCallback@?A0x32a81e1c@@U234@@MessageDispatch@@@8	0x018A2EC0	type descriptor with the same name text
 ??_R0?AVSocialCommandParserNode@?A0x87352bd3@@@8	0x018A7488	type descriptor with the same name text
 ??_R0?AVCommandTableParserNode@?A0x3dfe9be5@@@8	0x019065F8	type descriptor with the same name text
 ??_R0?AVCondition@?A0x662af6a3@@@8	0x01899B60	type descriptor with the same name text
