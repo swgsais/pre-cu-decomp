@@ -61,5 +61,40 @@ These files were read function by function against the original, with no differe
 
 - `sharedMath`: CatmullRomSpline, CompressedQuaternion, IndexedTriangleList, PackedArgb, PackedRgb,
   SpatialSubdivision, Transform2d, VectorArgb, WaveForm, WaveForm3D
-- `sharedCollision`: Bresenham, CollideParameters, Collision2d, CollisionEnums, Containment1d
+- `sharedCollision`: Bresenham, CollideParameters, Collision2d, CollisionBuckets, CollisionEnums,
+  CollisionNotification, CollisionSurface, ConfigSharedCollision, ContactPoint, Containment1d, Containment2d,
+  Distance2d, Intersect1d, Intersect2d, MultiList, Overlap2d, SetupSharedCollision, SimpleCollisionMesh
 - `sharedObject`: AlterResult, DebugNotification, DebugYawedFloorNotification, NoRenderAppearance, TextAppearance
+
+### The interface library (`src/external/3rd/library/ui/src`)
+
+All 111 files with original functions were read against the original on 2026-12-28. 97 match. The other
+fourteen had differences that no picture or login test had shown. Most are later-era changes that came in with
+the source the rebuild started from, or guards added when that source was moved to a newer compiler. All of them
+now do what the original does:
+
+| File | Original address | What the original does |
+|---|---|---|
+| UIBaseObject | 0x010F2D55, 0x010F4E85, 0x010F4EDB | object hash is the address shifted right by 2 |
+| UIBaseObject | 0x010F5590, 0x010F56B0 | outstanding objects are held by a pointer to the set; `DuplicateObject` has no null check |
+| UIButton | 0x01115420 | a handled press or release returns true, not the "absorbs input" flag |
+| UIClipboard | 0x011005A0 | `SetText` empties the clipboard after the copy and the unlock |
+| UIManager | 0x010E7D8A | a mouse release over an open context menu is remembered before the menu closes |
+| UIManager | 0x010E8016 | a typed character closes the context menu only when no widget took it |
+| UIManager | 0x010E835A | Escape stops at a widget that has the mouse captured |
+| UIManager | 0x010EA1AE | everything after `AddChild` in `PushContextWidget` happens only when the child was added |
+| UIScriptEngine | 0x010F74E0, 0x010F7B40, 0x010F8D70 | tokenizer, expression tree and operator precedence |
+| UISliderbase | 0x01172620, 0x011735C0, 0x011738C0 | repeat delay of a held arrow |
+| UITable | 0x01140C50 | `SelectRow` does not move the mouse-down cell |
+| UITable | 0x01141497 | row dragging starts at the last dragged cell |
+| UITable | | grid lines have no on/off switch |
+| UIText | 0x0110F8D0, 0x0110FB40 | removing leading lines keeps all the text that follows; line pointers move only when the text buffer moved |
+| UITextStyle | 0x01101C80, 0x011026A0, 0x011034E0 | `MeasureText` knows nothing of line breaks; no `\^` and `\%` escapes |
+| UITextStyleManager | 0x010E46F5, 0x010E4895 | largest point size is 28 |
+| UITextbox | 0x01122F00 | the text before the cursor is copied without a clamp |
+| UITreeView | 0x01155EF0 | scroll extent takes the width of the widget |
+| UIUtils | 0x010EDD20 | trailing spaces of a colour are tested before the end |
+| UIWidget | 0x01108F50 | an empty `Rotation` goes through the number parser |
+
+Checked by script as well: every property name list, and the text of 774 `UILowerString` constants against the
+address each one is bound to (no difference).

@@ -141262,7 +141262,7 @@ va,name,status,area,unit,lineage,evidence,confidence
 0x010F0270,UIUtils::FormatLayout,reconstructed,ui,src/external/3rd/library/ui/src/win32/UIUtils.cpp,external/3rd/library/ui/src/win32/UIUtils.cpp:644,body-review;match-strong;out-of-source-order;reconstructed:2026-12-02;syntax:g++-m32,tentative
 0x010F0490,"_STL::vector<long,_STL::allocator<long>>::_M_insert_overflow",named,stl,,external/3rd/library/ui/src/shared/table/UITable.cpp:1000,body-review:grows-a-four-byte-vector;callgraph-lineage;callers=1;reconstructed:2026-12-02;syntax:g++-m32,tentative
 0x010F05F0,"_STL::basic_string<unsigned short,_STL::char_traits<unsigned short>,_STL::allocator<unsigned short>>::basic_string",named,stl,,,stl-review;runtime,strong
-0x010F06C0,basic_string::find_last_not_of,named,,,external/3rd/library/stlport453/stlport/stl/_string.h:1076,callgraph-lineage;callers=2;runtime,tentative
+0x010F06C0,basic_string::find_last_of,named,,,external/3rd/library/stlport453/stlport/stl/_string.h:1076,callgraph-lineage;callers=2;runtime,tentative
 0x010F0840,pc_unk_static_init_010F0840,named,unk,,,crt-init-table;index=24127;static-init,confirmed
 0x010F0850,pc_unk_static_init_body_010F0850,named,unk,,,crt-init-table;index=24127;static_init_body;static-init,strong
 0x010F0870,pc_unk_static_init_010F0870,named,unk,,,crt-init-table;index=24128;static-init,confirmed

@@ -2060,7 +2060,7 @@ symbol	va	strong	other_strong	weak_agree
 ?Buffer@?1??FormatPoint@UIUtils@@YA_NAAV?$basic_string@_SV?$char_traits@_S@_STL@@V?$allocator@_S@2@@_STL@@ABUUIPoint@@@Z@4PADA	0x019974F0	2	0	0
 ?buf@?1??FormatFloat@UIUtils@@YA_NAAV?$basic_string@_SV?$char_traits@_S@_STL@@V?$allocator@_S@2@@_STL@@M@Z@4PADA	0x01997570	2	0	0
 ?Name@PropertyName@UIBaseObject@@2VUILowerString@@B	0x019976B0	2	0	3
-?s_outstandingObjects@UIBaseObjectNamespace@@3PAV?$set@PAVUIBaseObject@@U?$less@PAVUIBaseObject@@@_STL@@V?$allocator@PAVUIBaseObject@@@3@@_STL@@A	0x019976DC	2	0	0
+?s_outstandingObjects@UIBaseObjectNamespace@@3PAV?$vector@PAVUIBaseObject@@V?$allocator@PAVUIBaseObject@@@_STL@@@_STL@@A	0x019976DC	2	0	0
 ?ms_memoryBlockManager@ExpressionTree@@0PAVUiMemoryBlockManager@@A	0x019976EC	4	0	0
 ?o@@3PAVUIOutputStream@@A	0x01997700	2	0	0
 ?DoNotPackChildren@PropertyName@UIPage@@2VUILowerString@@B	0x01997704	2	0	1
@@ -3061,7 +3061,6 @@ symbol	va	strong	other_strong	weak_agree
 ?s_defaultSoundGroupCrc@ShipComponentPowerEffectsManagerClientNamespace@@3KB	0x0191374C	2	0	one vote, the only unknown between mapped symbols
 ?s_soundShipComponentMap@ShipComponentPowerEffectsManagerClientNamespace@@3V?$map@KV?$map@HU?$pair@V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@V12@@_STL@@U?$less@H@2@V?$allocator@U?$pair@$$CBHU?$pair@V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@V12@@_STL@@@_STL@@@2@@_STL@@U?$less@K@2@V?$allocator@U?$pair@$$CBKV?$map@HU?$pair@V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@V12@@_STL@@U?$less@H@2@V?$allocator@U?$pair@$$CBHU?$pair@V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@V12@@_STL@@@_STL@@@2@@_STL@@@_STL@@@2@@_STL@@A	0x01913750	2	0	3 of 3 stretch votes
 ?s_installed@ShipComponentPowerEffectsManagerClientNamespace@@3_NA	0x0191375C	2	0	2 of 2 stretch votes
-?s_callback@HyperspaceIoWinNamespace@@3VCallback@MessageDispatch@@A	0x019137D8	2	0	one vote, the only unknown between mapped symbols
 ?s_cameraOffsetDirection@HyperspaceIoWinNamespace@@3VVector@@B	0x019137E4	2	0	3 of 3 stretch votes
 ?s_cachedSounds@HyperspaceIoWinNamespace@@3V?$vector@PBVSoundTemplate@@V?$allocator@PBVSoundTemplate@@@_STL@@@_STL@@A	0x019137F0	2	0	2 of 2 stretch votes
 ?s_asteroidMembrane@ZoneMapObjectNamespace@@3U?$pair@HH@_STL@@A	0x0191387C	2	0	2 of 2 stretch votes
@@ -4041,8 +4040,14 @@ symbol	va	strong	other_strong	weak_agree
 ?TextColor@PropertyName@UICheckbox@@2VUILowerString@@B	0x01997E74	2	0	2 of 2 stretch votes
 ?Text@PropertyName@UICheckbox@@2VUILowerString@@B	0x01997E78	2	0	2 of 2 stretch votes
 ?Style@PropertyName@UICheckbox@@2VUILowerString@@B	0x01997E7C	2	0	2 of 2 stretch votes
+?SetSound@PropertyName@UICheckbox@@2VUILowerString@@B	0x01997E80	2	0	one vote, the only unknown between mapped symbols
+?Radio@PropertyName@UICheckbox@@2VUILowerString@@B	0x01997E84	2	0	3 of 3 stretch votes
+?OnUnset@PropertyName@UICheckbox@@2VUILowerString@@B	0x01997E88	2	0	one vote, the only unknown between mapped symbols
+?OnSet@PropertyName@UICheckbox@@2VUILowerString@@B	0x01997E8C	2	0	2 of 2 stretch votes
+?MaxLines@PropertyName@UICheckbox@@2VUILowerString@@B	0x01997E90	2	0	3 of 3 stretch votes
 ?LocalText@PropertyName@UICheckbox@@2VUILowerString@@B	0x01997E94	2	0	2 of 2 stretch votes
 ?Checked@PropertyName@UICheckbox@@2VUILowerString@@B	0x01997E98	2	0	2 of 2 stretch votes
+?Alignment@PropertyName@UICheckbox@@2VUILowerString@@B	0x01997E9C	2	0	3 of 3 stretch votes
 ?Cycling@PropertyName@UIOpacityEffector@@2VUILowerString@@B	0x01997EC8	2	0	3 of 3 stretch votes
 ?Background@PropertyName@UIOpacityEffector@@2VUILowerString@@B	0x01997ECC	2	0	3 of 3 stretch votes
 ?TargetOpacity2@PropertyName@UIOpacityEffector@@2VUILowerString@@B	0x01997ED0	2	0	3 of 3 stretch votes
@@ -4238,6 +4243,8 @@ symbol	va	strong	other_strong	weak_agree
 ?NormalVStartCap@PropertyName@UIGridStyle@@2VUILowerString@@B	0x01998790	2	0	2 of 2 stretch votes
 ?NormalJunction@PropertyName@UIGridStyle@@2VUILowerString@@B	0x01998794	2	0	2 of 2 stretch votes
 ?NormalBackground@PropertyName@UIGridStyle@@2VUILowerString@@B	0x01998798	2	0	2 of 2 stretch votes
+?UnsetSound@PropertyName@UICheckboxStyle@@2VUILowerString@@B	0x0199879C	2	0	one vote, the only unknown between mapped symbols
+?SetSound@PropertyName@UICheckboxStyle@@2VUILowerString@@B	0x019987A0	2	0	2 of 2 stretch votes
 ?TextOffset@PropertyName@UICheckboxStyle@@2VUILowerString@@B	0x019987A4	2	0	3 of 3 stretch votes
 ?DisabledCheckedImage@PropertyName@UICheckboxStyle@@2VUILowerString@@B	0x019987A8	2	0	3 of 3 stretch votes
 ?DisabledUncheckedImage@PropertyName@UICheckboxStyle@@2VUILowerString@@B	0x019987AC	2	0	3 of 3 stretch votes
@@ -5959,14 +5966,7 @@ symbol	va	strong	other_strong	weak_agree
 ?RemainderHorizontal@PropertyName@UIRectangleStyle@@2VUILowerString@@B	0x01997D3C	2	0	declaration order: packed on both sides, used by the originals of 3 of 3 users
 ?RemainderVertical@PropertyName@UIRectangleStyle@@2VUILowerString@@B	0x01997D40	2	0	declaration order: packed on both sides, used by the originals of 3 of 3 users
 ?Opacity@DataProperties@UIPopupMenu@@2VUILowerString@@B	0x01997E20	2	0	declaration order: between two placed neighbours, used by the originals of 1 of 1 users
-?Right@AlignmentNames@UICheckbox@@2V?$basic_string@_SV?$char_traits@_S@_STL@@V?$allocator@_S@2@@_STL@@B	0x01997E58	2	0	declaration order: packed after its neighbour, used by the originals of 2 of 2 users
 ?Left@AlignmentNames@UICheckbox@@2V?$basic_string@_SV?$char_traits@_S@_STL@@V?$allocator@_S@2@@_STL@@B	0x01997E64	2	0	declaration order: packed after its neighbour, used by the originals of 2 of 2 users
-?SetSound@PropertyName@UICheckbox@@2VUILowerString@@B	0x01997E80	2	0	declaration order: packed on both sides, used by the originals of 2 of 2 users
-?Radio@PropertyName@UICheckbox@@2VUILowerString@@B	0x01997E84	2	0	declaration order: packed on both sides, used by the originals of 3 of 3 users
-?OnUnset@PropertyName@UICheckbox@@2VUILowerString@@B	0x01997E88	2	0	declaration order: packed on both sides, used by the originals of 2 of 2 users
-?OnSet@PropertyName@UICheckbox@@2VUILowerString@@B	0x01997E8C	2	0	declaration order: packed on both sides, used by the originals of 2 of 2 users
-?MaxLines@PropertyName@UICheckbox@@2VUILowerString@@B	0x01997E90	2	0	declaration order: packed on both sides, used by the originals of 3 of 3 users
-?Alignment@PropertyName@UICheckbox@@2VUILowerString@@B	0x01997E9C	2	0	declaration order: next to a placed neighbour, used by the originals of 3 of 3 users
 ?flags@ColumnDataSource@Properties@UITableModelDefaultNamespace@@3VUILowerString@@B	0x01998144	2	0	joint: the only order of use that fits, 1 variables, 1 users
 ?type@ColumnDataSource@Properties@UITableModelDefaultNamespace@@3VUILowerString@@B	0x01998148	2	0	declaration order: between two placed neighbours, used by the originals of 1 of 1 users
 ?localTooltip@ColumnDataSource@Properties@UITableModelDefaultNamespace@@3VUILowerString@@B	0x0199814C	2	0	joint: the only order of use that fits, 2 variables, 1 users
@@ -5981,8 +5981,6 @@ symbol	va	strong	other_strong	weak_agree
 ?MouseOverTextMargin@PropertyName@UIButtonStyle@@2VUILowerString@@B	0x0199873C	2	0	declaration order: between two placed neighbours, used by the originals of 1 of 1 users
 ?MouseOverSound@PropertyName@UIButtonStyle@@2VUILowerString@@B	0x01998744	2	0	declaration order: packed on both sides, used by the originals of 2 of 3 users
 ?DisabledTextMargin@PropertyName@UIButtonStyle@@2VUILowerString@@B	0x01998750	2	0	declaration order: between two placed neighbours, used by the originals of 1 of 1 users
-?UnsetSound@PropertyName@UICheckboxStyle@@2VUILowerString@@B	0x0199879C	2	0	declaration order: packed after its neighbour, used by the originals of 2 of 2 users
-?SetSound@PropertyName@UICheckboxStyle@@2VUILowerString@@B	0x019987A0	2	0	declaration order: packed after its neighbour, used by the originals of 2 of 2 users
 ?ImageAutoAngle@PropertyName@UIPieStyle@@2VUILowerString@@B	0x019987E8	2	0	declaration order: packed after its neighbour, used by the originals of 3 of 3 users
 ?ImageUvs@PropertyName@UIPieStyle@@2VUILowerString@@B	0x019987EC	2	0	declaration order: packed after its neighbour, used by the originals of 3 of 3 users
 ?ImageSegmentAngle@PropertyName@UIPieStyle@@2VUILowerString@@B	0x019987F0	2	0	declaration order: packed after its neighbour, used by the originals of 3 of 3 users
