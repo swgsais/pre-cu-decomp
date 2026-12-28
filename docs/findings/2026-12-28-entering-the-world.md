@@ -163,7 +163,8 @@ Read against the original on 2026-12-28, every file with original functions:
 | clientTextureRenderer | 10 | none |
 | clientDirectInput | 5 | none |
 | clientUserInterface | 131 | CuiChatManager, CuiChatRoomManager, CuiChatRoomManagerHistory, CuiConsoleHelper, CuiCraftManager, CuiDataDrivenPage, CuiIconManager, CuiInventoryManager, CuiIoWin, CuiMediator, CuiMediatorFactory, CuiMessageBox, CuiNotepad, CuiObjectTextManager, CuiRadialMenuManager, CuiSpatialChatManager, CuiTextManager, CuiWidget3dObjectListViewer, IMEManager |
-| swgClientUserInterface | 202 | SwgCuiGroundRadar_WaypointPane, SwgCuiHudActionGround, SwgCuiAllTargetsSpace, SwgCuiAuctionSell, SwgCuiCommunity, SwgCuiCraftCustomize, SwgCuiCraftSummary, SwgCuiHudAction, SwgCuiInventoryContainer, SwgCuiMissionBrowser_TableModel, SwgCuiOpt, SwgCuiOptBase, SwgCuiPersistentMessageBrowser, SwgCuiResourceExtraction, SwgCuiShipChoose, SwgCuiSpaceAssignPlayerFormation, SwgCuiSpaceFlyOutPage, SwgCuiStatusGround, SwgCuiStatusSpace, SwgCuiWaypointMonitorBox; 4 more, to be corrected in the next round |
+| swgClientUserInterface | 202 | SwgCuiGroundRadar_WaypointPane, SwgCuiHudActionGround, SwgCuiAllTargetsSpace, SwgCuiAuctionSell, SwgCuiCommunity, SwgCuiCraftCustomize, SwgCuiCraftSummary, SwgCuiHudAction, SwgCuiInventoryContainer, SwgCuiMissionBrowser_TableModel, SwgCuiOpt, SwgCuiOptBase, SwgCuiPersistentMessageBrowser, SwgCuiResourceExtraction, SwgCuiShipChoose, SwgCuiSpaceAssignPlayerFormation, SwgCuiSpaceFlyOutPage, SwgCuiStatusGround, SwgCuiStatusSpace, SwgCuiWaypointMonitorBox, SwgCuiChatWindow, SwgCuiCommandParserDefault, SwgCuiCommandParserShipWeaponGroup, SwgCuiCraftAssembly |
+| clientGame | 267 of 291 | BuildingObject, ChatLogManager, CloneWeaponActionTemplate, FadingTextAppearance, ShipHitEffectsManagerClient, SpacePreloadedAssetManager, SplitMeshTest; 11 more, to be corrected in the next round |
 | sharedTerrain (shared) | 38 | ServerProceduralTerrainAppearance, AffectorPassable, TerrainGenerator |
 
 | File | Original address | What the original does |
@@ -229,3 +230,14 @@ Read against the original on 2026-12-28, every file with original functions:
 | SwgCuiStatusGround | 0x00BCF530 | subtracts where `->` was meant (0x00BCF5A2), so the bar is always deactivated |
 | SwgCuiStatusSpace | 0x00FFA760 | the constructor does not register the page |
 | SwgCuiWaypointMonitorBox | 0x00D445B0 | the list is resized once to the number of active waypoints, which also gives the height |
+| SwgCuiChatWindow | 0x00F3C860 | going to the previous tab does nothing without tabs |
+| SwgCuiCommandParserDefault | 0x01013B21 to 0x01013B50 | the `bug` command is present |
+| SwgCuiCommandParserShipWeaponGroup | 0x01996C48 | the help text of the fire command |
+| SwgCuiCraftAssembly | 0x00CFDFA0 | five lists reserve 10 entries, not 20 |
+| BuildingObject | 0x0070DBB0 | the constructor adds the yawed floor notification (0x0070DC3A to 0x0070DC44) |
+| CloneWeaponActionTemplate | 0x005FFC20 | the weapon object is used first, the fallback name only without one |
+| FadingTextAppearance | 0x0056C6E0 | the owner must be in the world and have a parent; text is queued only when its position projects, without a clamp at the top of the screen |
+| ChatLogManager | 0x005C2260 | the file length is read and the byte order mark written before the file handle is tested (0x005C22BB to 0x005C22F0) |
+| SpacePreloadedAssetManager | 0x005831F0 | the counter of loaded assets is not reset outside space |
+| ShipHitEffectsManagerClient | 0x005710A0 | the warning for a sound that fails to load does not depend on audio being enabled |
+| SplitMeshTest | 0x005050B0 | the randomization setting is on by default (0x00505269) |

@@ -1876,6 +1876,7 @@ symbol	va	strong	other_strong	weak_agree
 ?ms_closedStateChangedHookFunction@PortalNamespace@@3P6AXAAVPortal@@@ZA	0x01947088	2	0	1
 ?ms_doorStyleTable@PortalNamespace@@3PAVDataTable@@A	0x0194708C	2	0	0
 ?ms_createDoors@PortalNamespace@@3_NA	0x01947090	2	0	1
+?ms_instance@DebugYawedFloorNotification@@0V1@A	0x01947098	2	0	0
 ?s_installed@CustomizationIdManagerNamespace@@3_NA	0x0194709C	2	0	0
 ?s_variableNameToId@CustomizationIdManagerNamespace@@3V?$map@PBVCrcString@@HVLessPointerComparator@@V?$allocator@U?$pair@QBVCrcString@@H@_STL@@@_STL@@@_STL@@A	0x019470A0	2	0	0
 ?ms_stateMoveLimit@MovementTable@@0PAW4eLocomotionSpeed@1@A	0x019470B8	2	0	0

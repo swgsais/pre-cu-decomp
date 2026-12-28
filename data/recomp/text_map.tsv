@@ -988,7 +988,7 @@ symbol	va	texts	how	agree	copies
 ?questJournal@CuiActions@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x01978064	questJournal	used	2/4	36
 ?setName@CuiActions@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x01978070	setName	used	2/3	36
 ?notepad@CuiActions@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x0197807C	notepad	used	2/3	36
-?bugReport@CuiActions@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x01978088	bugReport	used	2/7	36
+?bugReport@CuiActions@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x01978088	bugReport	used	2/8	36
 ?waypointMonitor@CuiActions@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x01978094	waypointMonitor	used	2/3	36
 ?cancelButton@CuiActions@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x019780A0	cancelButton	used	1/1	36
 ?defaultButton@CuiActions@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x019780AC	defaultButton	used	2/2	36
