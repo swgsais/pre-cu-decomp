@@ -34,3 +34,32 @@ Asking Windows for the picture of a window outside every screen returned black.
 Result: with all 37,251 live functions the client enters the world and stays there for the 111 seconds of
 the test. The picture is the same as the original's, apart from the idle movement of the character. The
 test does not yet move the character or open windows.
+
+## Windows, shortcuts and walking (after round 41)
+
+A scripted test presses 20 keyboard shortcuts and walks and turns, once with the original code and once
+with all 37,251 rebuilt functions. It found two faults.
+
+| Fault | Cause | Class check |
+|---|---|---|
+| Crash after the attack shortcut, in `CuiCommandTableParser::performParsing` | `dynamic_cast` to a class in an unnamed namespace gave null. The original's type name holds the source path, ours holds a hash, so the two type descriptors were never matched | `hook_type_map.py` now takes these names from the link map and matches them by class name and source file: 56 of 56 matched |
+| The "Show Help" tick box stood on the wrong side of its label | `UICheckbox::AlignmentNames::Right` was bound to 0x01997E58, 4 bytes into the string that starts at 0x01997E54 | New `hook_object_start_check.py`: 2,981 objects checked. Three more were 4 bytes off: `HyperspaceIoWin` `s_callback` (0x019137D4) and the `ResourceClassObject` column names `recycled` (0x0199B21C) and `permanent` (0x0199B210) |
+
+With the type fix, the shortcuts from the attack one onward and the walking part ran without a crash;
+the shortcuts before it had already run cleanly. The four address corrections come from the original's
+startup and release code. In the running client the "Show Help" tick box now stands where the original
+draws it, compared in enlarged pictures of both inventory windows. The other three corrections have not been
+exercised in a run. The login check passes with the corrected tables.
+
+The personal lamp looked too bright at first, but it is right. The picture of the original had been taken
+before its lamp came on. With a longer wait both light the wall alike (mean colour 125,123,106 in the
+original and 122,119,103 in ours, from slightly different camera distances).
+
+## Files compared as a whole
+
+These files were read function by function against the original, with no difference found:
+
+- `sharedMath`: CatmullRomSpline, CompressedQuaternion, IndexedTriangleList, PackedArgb, PackedRgb,
+  SpatialSubdivision, Transform2d, VectorArgb, WaveForm, WaveForm3D
+- `sharedCollision`: Bresenham, CollideParameters, Collision2d, CollisionEnums, Containment1d
+- `sharedObject`: AlterResult, DebugNotification, DebugYawedFloorNotification, NoRenderAppearance, TextAppearance
