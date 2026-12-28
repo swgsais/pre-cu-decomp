@@ -1422,3 +1422,13 @@ va	symbol	evidence
 0x0086CA30	??1OrCondition@?A0x662af6a3@@UAE@XZ	called by the deleting destructor 0x0086CA00; deletes every condition, frees the list
 0x0086B520	??1RenderCommand@BlueprintTextureRendererTemplate@@UAE@XZ	called by the deleting destructor 0x0086B4F0; only stores the vtable of RenderCommand
 0x01294C20	?canPassThrough@TemplateFlags@CollisionProperty@@QBE_NABU12@@Z	body: material and pass masks at +0, +4, +8 of the block at CollisionProperty+0x84; called three times from CollisionDetect
+0x00AA79E0	?getDemoMode@ConfigSharedFoundation@@SA_NXZ	returns 0x019447B0; called once, in SetupSharedFoundation::remove
+0x00905120	??1UIActionListener@@UAE@XZ	stores the vtable 0x015E8454 with three pure entries
+0x00CDB2D0	?ParseColor@UIUtils@@YA_NABV?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@AAUUIColor@@@Z	the narrow-string overload; the wide one is 0x010EDD20
+0x012DD650	?SearchNextPercent@@YAKPBD@Z	counts characters up to % or the end
+0x012DD670	?SearchVar@@YAPADPBD0H@Z	builds "name=" and compares it with lstrcmpi
+0x012DD7B0	?url_decode@@YAXPAD@Z	decodes + and %xx in place; was paired with SearchNextPercent
+0x0125FFF0	?getIdleHead@CollisionProperty@@SAPAV1@XZ	body: returns 0x0199C9EC, the list setIdle attaches idle objects to
+0x00A47D80	??$__copy_ptrs@PBVSuiCommand@@PAV1@@_STL@@YAPAVSuiCommand@@PBV1@0PAV1@ABU__false_type@0@@Z	body: assigns over existing elements (frees and reuses the destination vectors); was named __uninitialized_copy
+0x00424540	?erase@?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@QAEPADPAD0@Z	body: moves the bytes from the second pointer down to the first and returns the first; the (position, count) overload has no copy in the original
+0x00B99F20	??0?$shared_ptr@UNameInfo@UniqueNameList@@@boost@@QAE@ABV01@@Z	body: copies both members of the argument and adds one to the count, so it is the copy constructor, not the one from a raw pointer; name derived from the class

@@ -2,7 +2,7 @@
 
 The hook DLL's no-focus mode (SWGRECOMP_NOFOCUS=1, recomp/hooks/hook_main.cpp) keeps the
 window off screen and inactive and reads key events from the shared section
-Local\\swgrecomp_keys. This module writes those events, captures the window with PrintWindow
+Local\\swgrecomp_keys. This module writes those events, reads the picture from the client's back buffer
 and stops only the client it was given.
 """
 import ctypes, ctypes.wintypes as wt, mmap, os, struct, subprocess, threading, time
@@ -29,7 +29,33 @@ class Keys:
         self._put(code)
 
 
+_FRAME_HEAD = 32
+_frame = None
+
+
+def client_frame(wait=6.0):
+    """The client's own back buffer, copied by the hook DLL before it is presented. None if it does not answer."""
+    global _frame
+    if _frame is None: _frame = mmap.mmap(-1, _FRAME_HEAD + 1920 * 1200 * 4, tagname='Local\\swgrecomp_frame')
+    want = (struct.unpack_from('<i', _frame, 0)[0] + 1) & 0x3FFFFFFF
+    struct.pack_into('<i', _frame, 0, want)
+    end = time.time() + wait
+    while time.time() < end:
+        done, w, h, result = struct.unpack_from('<4i', _frame, 4)
+        if done == want:
+            if result < 0 or not w: return None
+            return Image.frombuffer('RGB', (w, h), _frame[_FRAME_HEAD:_FRAME_HEAD + w * h * 4], 'raw', 'BGRX', 0, 1)
+        time.sleep(0.05)
+    return None
+
+
 def capture(hwnd):
+    """The client's picture: its back buffer, or what Windows has drawn of the window if that is not available."""
+    im = client_frame()
+    return im if im is not None else window_picture(hwnd)
+
+
+def window_picture(hwnd):
     """The window's own pixels as an RGB image, wherever the window is."""
     u, g = ctypes.WinDLL('user32'), ctypes.WinDLL('gdi32')
     for f in (u.GetDC, g.CreateCompatibleDC, g.CreateCompatibleBitmap, g.SelectObject):

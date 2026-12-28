@@ -2875,6 +2875,7 @@ symbol	va	evidence
 ??_7TrueAlwaysCondition@?A0x662af6a3@@6B@	0x015E7BAC	type descriptor of the same class in an unnamed namespace
 ??_7TurretObject@@6B@	0x015DFF9C	only vtable of TurretObject
 ??_7Tweakable@@6B@	0x015E3D74	only vtable of Tweakable
+??_7UIActionListener@@6B@	0x015E8454	only vtable of UIActionListener
 ??_7UIBaseObject@@6B@	0x015F9CC4	only vtable of UIBaseObject
 ??_7UIBoundary@@6B@	0x015FE2B4	only vtable of UIBoundary
 ??_7UIBoundaryPolygon@@6B@	0x015FCACC	only vtable of UIBoundaryPolygon

@@ -13,6 +13,8 @@ no test runs. Both sides are disassembled and calls are followed, so that inlini
 | `tools/python/hook_data_deep.py` | texts, numbers, decimals and variables |
 | `tools/python/hook_switch_check.py` | which argument values take a path of their own |
 | `tools/python/hook_callcount_check.py` | how often a helper is called |
+| `tools/python/hook_threshold_check.py` | the limits that values are compared with |
+| `tools/python/hook_start_value_check.py` | the stored start value of each bound variable |
 
 Observed results that changed source files in round 40: about 35 wrong callees in 33 files, wrong
 virtual calls in 21 files, and three destructors paired with the wrong function.

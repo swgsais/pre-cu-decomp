@@ -13,6 +13,7 @@
 //   SWGRECOMP_RANGE=a-b   install table entries [a, b)   (default: none)
 //   SWGRECOMP_RANGE=all   install every entry
 #include <windows.h>
+#include <d3d9.h>
 #include <stdarg.h>
 
 extern "C" {
@@ -551,6 +552,78 @@ static LONG WINAPI nfSetWindowLong(HWND wnd, int index, LONG value)
 	return g_nfSetWindowLong(wnd, index, value);
 }
 
+// Pictures. Windows does not always draw a window that is off screen, so PrintWindow can return black.
+// The plugin's own back buffer is copied instead, just before it is presented, when a test asks for it
+// through the shared section "Local\\swgrecomp_frame".
+struct NfFrame { volatile LONG request, done; LONG width, height, result, presents, presentResult, spare; BYTE pixels[1920 * 1200 * 4]; };
+static NfFrame *g_nfFrame = 0;
+typedef HRESULT (WINAPI *NfPresent)(IDirect3DDevice9 *, const RECT *, const RECT *, HWND, const RGNDATA *);
+typedef HRESULT (WINAPI *NfCreateD3dDevice)(IDirect3D9 *, UINT, D3DDEVTYPE, HWND, DWORD, D3DPRESENT_PARAMETERS *, IDirect3DDevice9 **);
+typedef IDirect3D9 *(WINAPI *NfDirect3DCreate9)(UINT);
+static NfPresent g_nfPresent = 0;
+static NfCreateD3dDevice g_nfCreateD3dDevice = 0;
+static NfDirect3DCreate9 g_nfDirect3DCreate9 = 0;
+
+static HRESULT nfCopyFrame(IDirect3DDevice9 *dev)
+{
+	IDirect3DSurface9 *back = 0, *plain = 0, *memory = 0;
+	D3DSURFACE_DESC d;
+	D3DLOCKED_RECT lock;
+	HRESULT hr = dev->GetBackBuffer(0, 0, D3DBACKBUFFER_TYPE_MONO, &back);
+	if (SUCCEEDED(hr)) hr = back->GetDesc(&d);
+	if (SUCCEEDED(hr) && (d.Width > 1920 || d.Height > 1200)) hr = E_INVALIDARG;
+	// a multisampled buffer cannot be read back: resolve it into a plain 32-bit target first
+	if (SUCCEEDED(hr)) hr = dev->CreateRenderTarget(d.Width, d.Height, D3DFMT_X8R8G8B8, D3DMULTISAMPLE_NONE, 0, FALSE, &plain, 0);
+	if (SUCCEEDED(hr)) hr = dev->StretchRect(back, 0, plain, 0, D3DTEXF_NONE);
+	if (SUCCEEDED(hr)) hr = dev->CreateOffscreenPlainSurface(d.Width, d.Height, D3DFMT_X8R8G8B8, D3DPOOL_SYSTEMMEM, &memory, 0);
+	if (SUCCEEDED(hr)) hr = dev->GetRenderTargetData(plain, memory);
+	if (SUCCEEDED(hr)) hr = memory->LockRect(&lock, 0, D3DLOCK_READONLY);
+	if (SUCCEEDED(hr))
+	{
+		for (UINT y = 0; y < d.Height; ++y) CopyMemory(g_nfFrame->pixels + y * d.Width * 4, (const BYTE *)lock.pBits + y * lock.Pitch, d.Width * 4);
+		memory->UnlockRect();
+		g_nfFrame->width = (LONG)d.Width;
+		g_nfFrame->height = (LONG)d.Height;
+	}
+	if (memory) memory->Release();
+	if (plain) plain->Release();
+	if (back) back->Release();
+	return hr;
+}
+
+static HRESULT WINAPI nfPresent(IDirect3DDevice9 *dev, const RECT *from, const RECT *to, HWND wnd, const RGNDATA *dirty)
+{
+	LONG const want = g_nfFrame->request;
+	if (want != g_nfFrame->done)
+	{
+		g_nfFrame->result = nfCopyFrame(dev);
+		InterlockedExchange(&g_nfFrame->done, want);
+	}
+	HRESULT const hr = g_nfPresent(dev, from, to, wnd, dirty);
+	++g_nfFrame->presents;
+	if (hr != g_nfFrame->presentResult) logf_("NOFOCUS Present returns %08lX\n", hr);
+	g_nfFrame->presentResult = hr;
+	return hr;
+}
+
+static HRESULT WINAPI nfCreateD3dDevice(IDirect3D9 *d3d, UINT adapter, D3DDEVTYPE type, HWND wnd, DWORD flags, D3DPRESENT_PARAMETERS *pp, IDirect3DDevice9 **out)
+{
+	HRESULT const hr = g_nfCreateD3dDevice(d3d, adapter, type, wnd, flags, pp, out);
+	logf_("NOFOCUS graphics device %08lX\n", hr);
+	if (FAILED(hr) || !out || !*out) return hr;
+	void *const old = nfPatch(*(DWORD *)*out + 17 * 4, (void *)nfPresent);
+	if (old) g_nfPresent = (NfPresent)old;
+	return hr;
+}
+
+static IDirect3D9 *WINAPI nfDirect3DCreate9(UINT version)
+{
+	IDirect3D9 *const d3d = g_nfDirect3DCreate9(version);
+	void *const old = d3d ? nfPatch(*(DWORD *)d3d + 16 * 4, (void *)nfCreateD3dDevice) : 0;
+	if (old) g_nfCreateD3dDevice = (NfCreateD3dDevice)old;
+	return d3d;
+}
+
 static void nfPatchImports(HMODULE mod)
 {
 	BYTE *const base = (BYTE *)mod;
@@ -559,12 +632,20 @@ static void nfPatchImports(HMODULE mod)
 	if (!dir.VirtualAddress) return;
 	for (IMAGE_IMPORT_DESCRIPTOR *d = (IMAGE_IMPORT_DESCRIPTOR *)(base + dir.VirtualAddress); d->Name; ++d)
 	{
-		if (lstrcmpiA((const char *)(base + d->Name), "user32.dll") || !d->OriginalFirstThunk) continue;
+		if (!d->OriginalFirstThunk) continue;
+		bool const graphics = !lstrcmpiA((const char *)(base + d->Name), "d3d9.dll");
+		if (!graphics && lstrcmpiA((const char *)(base + d->Name), "user32.dll")) continue;
 		DWORD const *names = (DWORD const *)(base + d->OriginalFirstThunk);
 		for (DWORD i = 0; names[i]; ++i)
 		{
 			if (names[i] & IMAGE_ORDINAL_FLAG32) continue;
 			const char *n = (const char *)((IMAGE_IMPORT_BY_NAME *)(base + names[i]))->Name;
+			if (graphics)
+			{
+				void *const old = g_nfFrame && !lstrcmpA(n, "Direct3DCreate9") ? nfPatch((DWORD)(base + d->FirstThunk) + i * 4, (void *)nfDirect3DCreate9) : 0;
+				if (old) g_nfDirect3DCreate9 = (NfDirect3DCreate9)old;
+				continue;
+			}
 			void *fn = !lstrcmpA(n, "SetWindowPos") ? (void *)nfSetWindowPos
 				: !lstrcmpA(n, "SetWindowLongA") ? (void *)nfSetWindowLong
 				: !lstrcmpA(n, "GetForegroundWindow") ? (void *)nfGetActiveWindow : 0;
@@ -628,6 +709,8 @@ static void nfInstall()
 	HANDLE map = CreateFileMappingA(INVALID_HANDLE_VALUE, 0, PAGE_READWRITE, 0, sizeof(NfKeys), "Local\\swgrecomp_keys");
 	if (map) g_nfKeys = (NfKeys *)MapViewOfFile(map, FILE_MAP_ALL_ACCESS, 0, 0, sizeof(NfKeys));
 	if (g_nfKeys) g_nfTail = g_nfKeys->head;
+	HANDLE frame = CreateFileMappingA(INVALID_HANDLE_VALUE, 0, PAGE_READWRITE, 0, sizeof(NfFrame), "Local\\swgrecomp_frame");
+	if (frame) g_nfFrame = (NfFrame *)MapViewOfFile(frame, FILE_MAP_ALL_ACCESS, 0, 0, sizeof(NfFrame));
 	// Import slots: data/target/imports.csv.
 	g_nfDirectInputCreate = (NfDirectInputCreate)nfPatch(0x015DC02C, (void *)nfDirectInputCreate);
 	nfPatch(0x015DC294, (void *)nfKeyState);              // GetAsyncKeyState

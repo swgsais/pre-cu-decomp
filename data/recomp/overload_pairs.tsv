@@ -1085,6 +1085,8 @@ va	symbol	evidence
 0x0129DE60	??0ContactPoint@@QAE@XZ	only member of its name group with ret 0
 0x0129DEA0	??0ContactPoint@@QAE@PBVCollisionSurface@@ABVVector@@HM@Z	only member of its name group with ret 16
 0x0129DEE0	??0ContactPoint@@QAE@ABV0@@Z	only member of its name group with ret 4
+0x012A4360	?contains@MeshExtent@@UBE_NABVVector@@@Z	only member of its name group with ret 4
+0x012A4370	?contains@MeshExtent@@UBE_NABVVector@@0@Z	only member of its name group with ret 8
 0x012A6B50	??0SimpleCollisionMesh@@QAE@XZ	only member of its name group with ret 0
 0x012A6C20	??0SimpleCollisionMesh@@QAE@PAVIndexedTriangleList@@@Z	only member of its name group with ret 4
 0x012AE3E0	??0SkillData@SkillObject@@QAE@XZ	only member of its name group with ret 0
