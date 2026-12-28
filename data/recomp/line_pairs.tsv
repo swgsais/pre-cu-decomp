@@ -122,6 +122,7 @@ va	symbol	evidence
 0x0069D490	?findTypeParent@ResourceTypeManager@@SA_NABVNetworkId@@AAV?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@@Z	source order in resourcetypemanager.cpp
 0x0069D640	?findTypeParent@ResourceTypeManager@@SAPAVResourceClassObject@@ABVNetworkId@@@Z	source order in resourcetypemanager.cpp
 0x006E3E40	??0CommTrigger@AutoCommManagerNamespace@@QAE@ABVClientObject@@ABVVector@@@Z	source order in autocommmanager.cpp
+0x006E3F30	??0CommTrigger@AutoCommManagerNamespace@@QAE@XZ	source order in autocommmanager.cpp
 0x006EAC40	?getFirstAttachedObjectForWeapon@ShipObjectAttachments@@QBEPBVObject@@HAAVTransform@@@Z	source order in shipobjectattachments.cpp
 0x006FC650	??0DestructionChildObject@DestructionSequence@@QAE@XZ	source order in clientdatafile_destructionsequence.cpp
 0x00701BB0	?getIngredient@ManufactureSchematicObject@@QBE_NHAAUIngredientSlot@Crafting@@@Z	source order in manufactureschematicobject.cpp
@@ -1209,6 +1210,17 @@ va	symbol	evidence
 0x01407EA0	?getItem@DynamicVariableListNestedList@@QBE_NABV?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@AAV?$vector@VTransform@@V?$allocator@VTransform@@@_STL@@@3@@Z	source order in dynamicvariablelistnestedlist.cpp
 0x01407F40	?getItem@DynamicVariableListNestedList@@QBE_NABV?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@AAVVector@@@Z	source order in dynamicvariablelistnestedlist.cpp
 0x01407FE0	?getItem@DynamicVariableListNestedList@@QBE_NABV?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@AAV?$vector@VVector@@V?$allocator@VVector@@@_STL@@@3@@Z	source order in dynamicvariablelistnestedlist.cpp
+0x01408570	?getValue@const_iterator@DynamicVariableListNestedList@@QBE_NAAH@Z	source order in dynamicvariablelistnestedlist.cpp
+0x01408590	?getValue@const_iterator@DynamicVariableListNestedList@@QBE_NAAV?$vector@HV?$allocator@H@_STL@@@_STL@@@Z	source order in dynamicvariablelistnestedlist.cpp
+0x014085B0	?getValue@const_iterator@DynamicVariableListNestedList@@QBE_NAAM@Z	source order in dynamicvariablelistnestedlist.cpp
+0x014085D0	?getValue@const_iterator@DynamicVariableListNestedList@@QBE_NAAV?$vector@MV?$allocator@M@_STL@@@_STL@@@Z	source order in dynamicvariablelistnestedlist.cpp
+0x014085F0	?getValue@const_iterator@DynamicVariableListNestedList@@QBE_NAAV?$basic_string@_SV?$char_traits@_S@_STL@@V?$allocator@_S@2@@_STL@@@Z	source order in dynamicvariablelistnestedlist.cpp
+0x01408610	?getValue@const_iterator@DynamicVariableListNestedList@@QBE_NAAV?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@@Z	source order in dynamicvariablelistnestedlist.cpp
+0x01408630	?getValue@const_iterator@DynamicVariableListNestedList@@QBE_NAAV?$vector@V?$basic_string@_SV?$char_traits@_S@_STL@@V?$allocator@_S@2@@_STL@@V?$allocator@V?$basic_string@_SV?$char_traits@_S@_STL@@V?$allocator@_S@2@@_STL@@@2@@_STL@@@Z	source order in dynamicvariablelistnestedlist.cpp
+0x01408650	?getValue@const_iterator@DynamicVariableListNestedList@@QBE_NAAVNetworkId@@@Z	source order in dynamicvariablelistnestedlist.cpp
+0x01408670	?getValue@const_iterator@DynamicVariableListNestedList@@QBE_NAAV?$vector@VNetworkId@@V?$allocator@VNetworkId@@@_STL@@@_STL@@@Z	source order in dynamicvariablelistnestedlist.cpp
+0x01408690	?getValue@const_iterator@DynamicVariableListNestedList@@QBE_NAAVDynamicVariableLocationData@@@Z	source order in dynamicvariablelistnestedlist.cpp
+0x014086B0	?getValue@const_iterator@DynamicVariableListNestedList@@QBE_NAAV?$vector@VDynamicVariableLocationData@@V?$allocator@VDynamicVariableLocationData@@@_STL@@@_STL@@@Z	source order in dynamicvariablelistnestedlist.cpp
 0x014097C0	?setItem@DynamicVariableList@@QAE_NABV?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@VDynamicVariable@@@Z	source order in dynamicvariablelist.cpp
 0x0140C420	??0DynamicVariable@@QAE@XZ	source order in dynamicvariable.cpp
 0x0140C490	??0DynamicVariable@@QAE@ABV0@@Z	source order in dynamicvariable.cpp

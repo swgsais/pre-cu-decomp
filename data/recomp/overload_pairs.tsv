@@ -15,6 +15,7 @@ va	symbol	evidence
 0x0041C7D0	??0Sound2dTemplate@@QAE@PBD@Z	only member of its name group with ret 4
 0x0041CFB0	?load@Sound2dTemplate@@UAEXAAVIff@@@Z	only member of its name group with ret 4
 0x0041CFD0	?load@Sound2dTemplate@@UAEXAAVIff@@_N@Z	only member of its name group with ret 8
+0x00428F10	?lock@StaticIndexBuffer@@QAEXXZ	only member of its name group with ret 0
 0x004295A0	??0UIColor@@QAE@EEE@Z	only member of its name group with ret 12
 0x00434C80	?isAppearanceWearable@CreatureObject@@QBE_NABVObject@@@Z	only member of its name group with ret 4
 0x00434CA0	?isAppearanceWearable@CreatureObject@@QBE_NABVObject@@PAV?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@@Z	only member of its name group with ret 8
@@ -124,6 +125,9 @@ va	symbol	evidence
 0x006B5020	??0DraftSchematicInfo@@QAE@XZ	only member of its name group with ret 0
 0x006B51A0	??0DraftSchematicInfo@@QAE@KK@Z	only member of its name group with ret 8
 0x006B5320	??0DraftSchematicInfo@@QAE@ABU?$pair@KK@_STL@@@Z	only member of its name group with ret 4
+0x006E3E40	??0CommTrigger@AutoCommManagerNamespace@@QAE@ABVClientObject@@ABVVector@@@Z	only member of its name group with ret 8
+0x006E3F30	??0CommTrigger@AutoCommManagerNamespace@@QAE@XZ	only member of its name group with ret 0
+0x006E4530	??0CommTrigger@AutoCommManagerNamespace@@QAE@ABV01@@Z	only member of its name group with ret 4
 0x006F22C0	??0ShipWeaponStatus@@QAE@XZ	only member of its name group with ret 0
 0x006F22F0	??0ShipWeaponStatus@@QAE@ABV0@@Z	only member of its name group with ret 4
 0x006F51F0	?countermeasure@Missile@@QAEXQAVCountermeasure@@@Z	only member of its name group with ret 4
@@ -179,6 +183,7 @@ va	symbol	evidence
 0x00784720	??0VertexBuffer@@IAE@XZ	only member of its name group with ret 0
 0x00788F10	??0HardpointObject@@QAE@XZ	only member of its name group with ret 0
 0x00788F90	??0HardpointObject@@QAE@ABVCrcString@@@Z	only member of its name group with ret 4
+0x0078A570	?lock@StaticIndexBuffer@@ABEX_N@Z	only member of its name group with ret 4
 0x00790800	?setTextureCoordinates@VertexBufferWriteIterator@@QAEXHMMMM@Z	only member of its name group with ret 20
 0x00799710	?createAppearance@DetailAppearanceTemplate@@UBEPAVAppearance@@XZ	only member of its name group with ret 0
 0x00799880	?createAppearance@DetailAppearanceTemplate@@QBEPAVAppearance@@H@Z	only member of its name group with ret 4
@@ -221,8 +226,10 @@ va	symbol	evidence
 0x007CBB50	?rebuildIfDirtyAndAvailable@SkeletalAppearance2@@AAE_NH@Z	only member of its name group with ret 4
 0x007CEE50	?getPathString@AnimationStatePath@@QBE?AV?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@XZ	only member of its name group with ret 4
 0x007CEFE0	?getPathString@AnimationStatePath@@QBE?AV?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@H@Z	only member of its name group with ret 8
+0x007D9320	??0SkeletonTemplateInfo@SkeletalAppearanceTemplate@@QAE@PBD0@Z	only member of its name group with ret 8
 0x007D9E90	??0SkeletalAppearanceTemplate@@QAE@XZ	only member of its name group with ret 0
 0x007DA790	??0SkeletalAppearanceTemplate@@AAE@PBDAAVIff@@@Z	only member of its name group with ret 8
+0x007DD720	??0SkeletonTemplateInfo@SkeletalAppearanceTemplate@@QAE@ABU01@@Z	only member of its name group with ret 4
 0x007DFBA0	?getConstAnimationState@AnimationStateHierarchyTemplate@@QBEPBVAnimationState@@ABVAnimationStatePath@@@Z	only member of its name group with ret 4
 0x007DFBF0	?getConstAnimationState@AnimationStateHierarchyTemplate@@QBEPBVAnimationState@@ABVAnimationStatePath@@H@Z	only member of its name group with ret 8
 0x007EA3C0	??0MapEntry@AnimationPostureMapper@@QAE@XZ	only member of its name group with ret 0

@@ -258,3 +258,11 @@ that the original does not have. Define the library's static switch (`PCRE_STATI
 - **Watch short spellings in name rules.** The type map changed `_S` (wide character) to `G` and also
   damaged the namespace `_STL`. 92 types with wide text had no match, so receivers of those messages
   were not found by the message dispatcher.
+
+## Round 38: corrections found by the checks
+
+- `0x00941780` and `0x00941940` were registered as `OwnedTransceiver` constructors. Both take three arguments, allocate the transceiver and append it to a list: they are `Callback::connect`. The return check (`ret 0xC` against `ret 8`) shows this without reading the body.
+- `0x006C8000` is the copy constructor of `VertexBufferBaseIterator`, `0x0119B920` is `MessageQueueCombatDamage::getDefender` (returns the id by value), and `0x008317E0` is a tree search, not `getTrackId`.
+- `0x00ADC850` and `0x00ADC8F0` (NebulaLightningData get and put) receive the data object in `ecx` and the stream on the stack. A C++ function with the source signature cannot replace them directly.
+- `PointerDeleter::operator()` is inlined nearly everywhere in the original. Only two instantiations exist as functions, so it must not be kept out of line in general.
+- `NetworkIdArchive` defines the unsigned 64-bit get and put first and the signed pair second. All four bodies are equal in pairs, so the order is inferred, not observed.

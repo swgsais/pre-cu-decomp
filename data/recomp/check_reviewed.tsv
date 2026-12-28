@@ -238,3 +238,4 @@ va	name	evidence
 0x00FFD490	SwgCuiGroundRadar::BlipPane::BlipPane	every member store has the same offset up to 0x130
 0x00A00150	CuiChatBubbleManager::BubbleStack::BubbleStack	members 0, 4, 8 and 0xC (16 bits) match
 0x00A001C0	CuiChatBubbleManager::BubbleStack::~BubbleStack	clears the list at 0 only, as ours does
+0x00853480	GradientSkyAppearance::LocalShaderPrimitive::LocalShaderPrimitive	2026-12-27 same calls in the same order; the two missing slot calls are StaticIndexBuffer::lock, which is a function of its own on our side

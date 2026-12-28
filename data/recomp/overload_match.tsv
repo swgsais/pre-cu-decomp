@@ -176,7 +176,7 @@ va	symbol	evidence
 0x00788EE0	??2HardpointObject@@SAPAXIPAX@Z	last unpaired row and symbol of its name group
 0x007891F0	??2TimerObject@@SAPAXIPAX@Z	last unpaired row and symbol of its name group
 0x00789D10	?getShader@SpriteAppearance@@QAEPAVShader@@XZ	last unpaired row and symbol of its name group
-0x0078E260	?addPrimitive@ShadowVolume@@AAEXABVVertexBufferReadIterator@@HPBGH@Z	last unpaired row and symbol of its name group, similarity 0.45
+0x0078E260	?addPrimitive@ShadowVolume@@AAEXABVVertexBufferReadIterator@@HPBGH@Z	last unpaired row and symbol of its name group, similarity 0.43
 0x00790C40	??2LocalShaderPrimitive@RibbonAppearance@@SAPAXI@Z	refers to the same things: 2 shared, similarity 1.00
 0x00790C50	??2LocalShaderPrimitive@RibbonAppearance@@SAPAXIPAX@Z	last unpaired row and symbol of its name group
 0x007916C0	??2RibbonAppearance@@SAPAXIPAX@Z	last unpaired row and symbol of its name group
@@ -561,7 +561,7 @@ va	symbol	evidence
 0x00FFB1A0	?setTarget@SwgCuiStatusSpace@@UAEXPAVTangibleObject@@@Z	refers to the same things: 6 shared, similarity 0.75
 0x01010E20	?setAliasStatic@SwgCuiCommandParserDefault@@SA_NABV?$basic_string@_SV?$char_traits@_S@_STL@@V?$allocator@_S@2@@_STL@@0@Z	refers to the same things: 11 shared, similarity 0.65
 0x010111A0	?setAliasInternal@SwgCuiCommandParserDefault@@AAE_NABV?$basic_string@_SV?$char_traits@_S@_STL@@V?$allocator@_S@2@@_STL@@0@Z	refers to the same things: 12 shared, similarity 0.55
-0x010E45C0	?GetFontForLogicalFont@UITextStyleManager@@QAEPAVUITextStyle@@ABVUILowerString@@@Z	refers to the same things: 18 shared, similarity 0.78
+0x010E45C0	?GetFontForLogicalFont@UITextStyleManager@@QAEPAVUITextStyle@@ABVUILowerString@@@Z	refers to the same things: 18 shared, similarity 0.82
 0x010EE9F0	?FormatColorARGB@UIUtils@@YA_NAAV?$basic_string@_SV?$char_traits@_S@_STL@@V?$allocator@_S@2@@_STL@@ABUUIColor@@@Z	refers to the same things: 4 shared, similarity 1.00
 0x010F57B0	?SetProperty@UIBaseObject@@EAE_NPBDABV?$basic_string@_SV?$char_traits@_S@_STL@@V?$allocator@_S@2@@_STL@@@Z	last unpaired row and symbol of its name group
 0x010F57C0	?GetProperty@UIBaseObject@@EAE_NPBDAAV?$basic_string@_SV?$char_traits@_S@_STL@@V?$allocator@_S@2@@_STL@@@Z	last unpaired row and symbol of its name group
@@ -689,7 +689,7 @@ va	symbol	evidence
 0x012A4170	??0MeshExtent@@QAE@PAVIndexedTriangleList@@@Z	last unpaired row and symbol of its name group, similarity 0.43
 0x012A41E0	??0MeshExtent@@QAE@PAVSimpleCollisionMesh@@@Z	refers to the same things: 3 shared, similarity 1.00
 0x012A5980	?TestPointSeg@Containment2d@@YA?AW4ContainmentResult@@ABVVector@@ABVSegment3d@@@Z	last unpaired row and symbol of its name group, similarity 1.00
-0x012B4120	?onReceive@NetworkHandler@@KAXPAVConnection@@PBEH@Z	refers to the same things: 14 shared, similarity 0.54
+0x012B4120	?onReceive@NetworkHandler@@KAXPAVConnection@@PBEH@Z	refers to the same things: 16 shared, similarity 0.57
 0x012B4410	?onTerminate@NetworkHandler@@SAXPAVConnection@@@Z	refers to the same things: 4 shared, similarity 1.00
 0x012B6810	??0Connection@@QAE@PAVUdpConnectionMT@@PAVTcpClient@@@Z	refers to the same things: 27 shared, similarity 0.90
 0x012B7C50	?reportSend@Connection@@UAEXABVByteStream@Archive@@@Z	last unpaired row and symbol of its name group

@@ -1,6 +1,5 @@
 va	symbol	evidence
 0x0041C1A0	??0SampleId@@QAE@H@Z	body features 1.00
-0x00428F10	?lock@StaticIndexBuffer@@QAEXXZ	body features 1.00
 0x004361F0	?rotate_l2p@Transform@@QBE?BVVector@@ABV2@@Z	body features 0.74
 0x004399D0	??0ReadException@Archive@@QAE@ABV01@@Z	body features 0.80
 0x0043A100	??0ReadException@Archive@@QAE@PBD@Z	body features 0.75

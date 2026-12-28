@@ -45,6 +45,7 @@
 ??0Texture@@AAE@HHHHPBW4TextureFormat@@H@Z
 ??0Texture@@AAE@PBXW4TextureFormat@@HHHPBW41@H@Z
 ??0TransferPendingInfo@?A0x32a81e1c@@QAE@ABVNetworkId@@HH@Z
+??0VertexBufferBaseIterator@@IAE@XZ
 ??E?$_Rb_tree_iterator@U?$pair@$$CBKUMessageInfo@CuiPersistentMessageManagerNamespace@@@_STL@@U?$_Nonconst_traits@U?$pair@$$CBKUMessageInfo@CuiPersistentMessageManagerNamespace@@@_STL@@@2@@_STL@@QAEAAU01@XZ
 ??R?$less@U?$pair@VNetworkId@@E@_STL@@@_STL@@QBE_NABU?$pair@VNetworkId@@E@1@0@Z
 ?AddRowSelection@UIList@@QAEXJ_N@Z
@@ -114,9 +115,11 @@
 ?fetch@TextureList@@SAPAVTexture@@HHHHPBW4TextureFormat@@H@Z
 ?find@AffectorBoundaryPoly@@IBE_NABVVector2d@@MAAUFindData@1@_N@Z
 ?formatAttributesIfNewer@ObjectAttributeManager@@SA_NABVNetworkId@@AAV?$basic_string@_SV?$char_traits@_S@_STL@@V?$allocator@_S@2@@_STL@@_NAAH_N@Z
+?get@Archive@@YAXAAVReadIterator@1@AAVNebulaLightningData@@@Z
 ?getBubblesEnabled@CuiChatBubbleManager@@SA_NXZ
 ?getCustomizableShaderTemplate@CustomizableShader@@ABEABVCustomizableShaderTemplate@@XZ
 ?getDefaultTextColorFromDataTable@ClientTextManagerNamespace@@YAXPBDW4TextType@ClientTextManager@@ABVDataTable@@@Z
+?getDefenderAttributes@MessageQueueCombatDamage@@QBEABV?$vector@UCurrentAttribute@MessageQueueCombatDamage@@V?$allocator@UCurrentAttribute@MessageQueueCombatDamage@@@_STL@@@_STL@@XZ
 ?getDefenderDisposition@CreatureObject@@QBEXAA_N0AAH1@Z
 ?getEndPosition@FireProjectileActionTemplate@@ABE_NABVObject@@_NABVVector@@AAV3@@Z
 ?getLocalizedSlotInformation@ShipChassisSlot@@ABE?AV?$basic_string@_SV?$char_traits@_S@_STL@@V?$allocator@_S@2@@_STL@@ABV?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@3@0_N0@Z
@@ -131,6 +134,7 @@
 ?getSharedObjectTemplate@ShipComponentDescriptor@@QBEPBVObjectTemplate@@XZ
 ?getTangibleObject@TangibleObject@@SAPAV1@ABVNetworkId@@@Z
 ?getToolbarItemWidget@SwgCuiToolbar@@AAEPAVUIWidget@@H_N@Z
+?getTrackId@TrackTemplate@TrackAnimationController@@QBEABVAnimationTrackId@@XZ
 ?getWorldObject@ClientWaypointObject@@QBEPBV1@XZ
 ?handleDrop@SwgCuiInventoryContainer@@QAEXABVCuiDragInfo@@AAVClientObject@@ABV?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@_N3@Z
 ?internalCollideClosestObject@ClientWorld@@CA_NGHABVVector@@0PBVObject@@P6A_N1@ZABVCollideParameters@@AAVCollisionInfo@@@Z
@@ -150,6 +154,7 @@
 ?performToolbarAction@SwgCuiToolbar@@QAE_NH_N@Z
 ?populateSlot@SwgCuiToolbar@@AAEXH_N@Z
 ?pushRect@CuiWorkspaceGlassPane@@QAEXABUUIRect@@@Z
+?put@Archive@@YAXAAVByteStream@1@ABVNebulaLightningData@@@Z
 ?readParamsFromCustomizationData@VehicleHoverDynamics@@SAXABVCustomizationData@@AAM11111111111111AA_N@Z
 ?receiveOnInviteGroupToRoom@CuiChatRoomManager@@SAXABVChatOnInviteGroupToRoom@@@Z
 ?receiveOnInviteToRoom@CuiChatRoomManager@@SAXABVChatOnInviteToRoom@@@Z

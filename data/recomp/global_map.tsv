@@ -328,7 +328,7 @@ symbol	va	strong	other_strong	weak_agree
 ?ms_sceneId@Game@@0V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@A	0x01908840	2	0	3
 ?ms_elapsedTime@Game@@0MA	0x0190884C	3	0	8
 ?ms_application@Game@@0W4Application@1@A	0x01908854	3	0	4
-?ms_singlePlayer@Game@@0_NA	0x01908858	17	0	28
+?ms_singlePlayer@Game@@0_NA	0x01908858	16	0	28
 ?ms_scene@Game@@0PAVScene@@A	0x0190885C	10	0	7
 ?s_receivedUncompressedBytesPerSecond@GameNamespace@@3HA	0x01908860	2	0	1
 ?s_receivedCompressedBytesPerSecond@GameNamespace@@3HA	0x01908864	2	0	1
@@ -557,7 +557,7 @@ symbol	va	strong	other_strong	weak_agree
 ?cs_space@FormManagerClientNamespace@@3V?$basic_string@_SV?$char_traits@_S@_STL@@V?$allocator@_S@2@@_STL@@B	0x01913D10	2	0	2
 ?s_installed@FormManagerClientNamespace@@3_NA	0x01913D54	2	0	2
 ?ms_missiles@MissileManager@@0PAV?$map@HPAVMissile@@U?$less@H@_STL@@V?$allocator@U?$pair@$$CBHPAVMissile@@@_STL@@@3@@_STL@@A	0x01913D6C	2	0	0
-?ms_missileTypeData@MissileManager@@0PAV?$map@HUMissileTypeDataRecord@MissileManager@@U?$less@H@_STL@@V?$allocator@U?$pair@$$CBHUMissileTypeDataRecord@MissileManager@@@_STL@@@4@@_STL@@A	0x01913D70	4	0	0
+?ms_missileTypeData@MissileManager@@0PAV?$map@HUMissileTypeDataRecord@MissileManager@@U?$less@H@_STL@@V?$allocator@U?$pair@$$CBHUMissileTypeDataRecord@MissileManager@@@_STL@@@4@@_STL@@A	0x01913D70	5	0	0
 ?ms_countermeasures@MissileManager@@0PAV?$vector@PAVCountermeasure@@V?$allocator@PAVCountermeasure@@@_STL@@@_STL@@A	0x01913D74	2	0	1
 ?ms_memoryBlockManager@ProjectileDynamics@@0PAVMemoryBlockManager@@A	0x01913D98	4	0	0
 ?s_ruleBindings@SlotRuleManagerNamespace@@3V?$vector@PAVRuleBinding@SlotRuleManagerNamespace@@V?$allocator@PAVRuleBinding@SlotRuleManagerNamespace@@@_STL@@@_STL@@A	0x01913D9C	2	0	2
@@ -1351,6 +1351,7 @@ symbol	va	strong	other_strong	weak_agree
 ?s_loadingScreenVisible@CuiLoadingManagerNamespace@@3_NA	0x0192F0E4	2	0	0
 ?s_firstLoadingScreenHasBeenShown@CuiLoadingManagerNamespace@@3_NA	0x0192F0E5	2	0	0
 ?ms_isGeneralTip@CuiLoadingManager@@0_NA	0x0192F0E6	2	0	0
+?s_callback@?A0x1b642fb1@@3VMyCallback@1@A	0x0192F4E8	2	0	0
 ?s_characterListMap@?A0x1b642fb1@@3V?$map@U?$pair@KVNetworkId@@@_STL@@UCharacterListInfo@?A0x1b642fb1@@U?$less@U?$pair@KVNetworkId@@@_STL@@@2@V?$allocator@U?$pair@$$CBU?$pair@KVNetworkId@@@_STL@@UCharacterListInfo@?A0x1b642fb1@@@_STL@@@2@@_STL@@A	0x0192F4F8	2	0	1
 ?s_saveScenePlayerNextUpdate@?A0x1b642fb1@@3_NA	0x0192F51C	4	0	0
 ?s_installed@CuiSoundManagerNamespace@@3_NA	0x0192F640	2	0	0
@@ -2922,7 +2923,7 @@ symbol	va	strong	other_strong	weak_agree
 ?s_useTargetLeadSmoothing@SwgCuiAllTargetsSpaceNamespace@@3_NA	0x018CE3B4	2	0	2 of 2 stretch votes
 ?s_currentMaxRadarRange@?A0x44eed7a4@@3HA	0x018CEE58	2	0	3 of 3 stretch votes
 ?s_currentMinRadarRange@?A0x44eed7a4@@3HA	0x018CEE5C	2	0	3 of 3 stretch votes
-?BackSpace@UIMessage@@2GA	0x018D98E0	2	0	3 of 3 stretch votes
+?BackSpace@UIMessage@@2GA	0x018D98E0	2	0	4 of 4 stretch votes
 ?Insert@UIMessage@@2GA	0x018D98E2	2	0	2 of 2 stretch votes
 ?LeftArrow@UIMessage@@2GA	0x018D98E6	2	0	7 of 7 stretch votes
 ?RightArrow@UIMessage@@2GA	0x018D98E8	2	0	7 of 7 stretch votes
@@ -3059,7 +3060,7 @@ symbol	va	strong	other_strong	weak_agree
 ?s_defaultSoundGroupCrc@ShipComponentPowerEffectsManagerClientNamespace@@3KB	0x0191374C	2	0	one vote, the only unknown between mapped symbols
 ?s_soundShipComponentMap@ShipComponentPowerEffectsManagerClientNamespace@@3V?$map@KV?$map@HU?$pair@V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@V12@@_STL@@U?$less@H@2@V?$allocator@U?$pair@$$CBHU?$pair@V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@V12@@_STL@@@_STL@@@2@@_STL@@U?$less@K@2@V?$allocator@U?$pair@$$CBKV?$map@HU?$pair@V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@V12@@_STL@@U?$less@H@2@V?$allocator@U?$pair@$$CBHU?$pair@V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@V12@@_STL@@@_STL@@@2@@_STL@@@_STL@@@2@@_STL@@A	0x01913750	2	0	3 of 3 stretch votes
 ?s_installed@ShipComponentPowerEffectsManagerClientNamespace@@3_NA	0x0191375C	2	0	2 of 2 stretch votes
-?s_callback@HyperspaceIoWinNamespace@@3VCallback@MessageDispatch@@A	0x019137D4	2	0	one vote, the only unknown between mapped symbols
+?s_callback@HyperspaceIoWinNamespace@@3VCallback@MessageDispatch@@A	0x019137D8	2	0	one vote, the only unknown between mapped symbols
 ?s_cameraOffsetDirection@HyperspaceIoWinNamespace@@3VVector@@B	0x019137E4	2	0	3 of 3 stretch votes
 ?s_cachedSounds@HyperspaceIoWinNamespace@@3V?$vector@PBVSoundTemplate@@V?$allocator@PBVSoundTemplate@@@_STL@@@_STL@@A	0x019137F0	2	0	2 of 2 stretch votes
 ?s_asteroidMembrane@ZoneMapObjectNamespace@@3U?$pair@HH@_STL@@A	0x0191387C	2	0	2 of 2 stretch votes
@@ -3402,6 +3403,8 @@ symbol	va	strong	other_strong	weak_agree
 ?s_waitingAuctionIdBox@?A0x90d0d65b@@3PAVCuiMessageBox@@A	0x0192E6DC	2	0	2 of 2 stretch votes
 ?owner@?BC@??handleStartVendor@CuiAuctionManager@@SAXABVNetworkId@@ABV?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@@Z@4HA	0x0192E6E4	2	0	one vote, the only unknown between mapped symbols
 ?prop_cuiIoWinNoArrow@?BC@??processEvent@CuiIoWin@@UAE?AW4IoResult@@PAUIoEvent@@@Z@4VUILowerString@@B	0x0192E700	2	0	one vote, the only unknown between mapped symbols
+?m_doubleClickMoveThreshold@?1??parseMessage@CuiIoWin@@QAE_NHMAAUUIMessage@@@Z@4UUIPoint@@B	0x0192E70C	2	0	2 of 2 stretch votes
+?m_lastClickPoint@?1??parseMessage@CuiIoWin@@QAE_NHMAAUUIMessage@@@Z@4UUIPoint@@A	0x0192E714	2	0	2 of 2 stretch votes
 ?s_installed@CuiIoWinNamespace@@3_NA	0x0192F05C	2	0	one vote, the only unknown between mapped symbols
 ?s_lastClickTimes@CuiIoWinNamespace@@3PAMA	0x0192F068	2	0	one vote, the only unknown between mapped symbols
 ?ms_modifiersInfo@CuiModifierManager@@0PAV?$map@KPAUModifierInfo@CuiModifierManager@@U?$less@K@_STL@@V?$allocator@U?$pair@$$CBKPAUModifierInfo@CuiModifierManager@@@_STL@@@4@@_STL@@A	0x0192F520	2	0	3 of 3 stretch votes
@@ -3491,7 +3494,6 @@ symbol	va	strong	other_strong	weak_agree
 ?Oob@Properties@CuiDragInfo@@2VUILowerString@@B	0x019355A8	2	0	one vote, the only unknown between mapped symbols
 ?CommandValue@Properties@CuiDragInfo@@2VUILowerString@@B	0x019355AC	2	0	2 of 2 stretch votes
 ?DragInfoName@Properties@CuiDragInfo@@2VUILowerString@@B	0x019355B4	2	0	2 of 2 stretch votes
-?s_colorTextInsured@CuiIconManagerNamespace@@3UUIColor@@A	0x01935614	2	0	one vote, the only unknown between mapped symbols
 ?s_stylePathMap@CuiIconManagerNamespace@@3V?$map@HV?$map@W4StyleList@CuiIconManagerNamespace@@V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@U?$less@W4StyleList@CuiIconManagerNamespace@@@4@V?$allocator@U?$pair@$$CBW4StyleList@CuiIconManagerNamespace@@V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@@_STL@@@4@@_STL@@U?$less@H@2@V?$allocator@U?$pair@$$CBHV?$map@W4StyleList@CuiIconManagerNamespace@@V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@U?$less@W4StyleList@CuiIconManagerNamespace@@@4@V?$allocator@U?$pair@$$CBW4StyleList@CuiIconManagerNamespace@@V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@@_STL@@@4@@_STL@@@_STL@@@2@@_STL@@A	0x01935698	2	0	one vote, the only unknown between mapped symbols
 ?ms_colorTextNormal@CuiIconManager@@0UUIColor@@A	0x019356A4	2	0	one vote, the only unknown between mapped symbols
 ?s_installed@CuiIconManagerNamespace@@3_NA	0x019356C4	2	0	one vote, the only unknown between mapped symbols
@@ -3822,7 +3824,7 @@ symbol	va	strong	other_strong	weak_agree
 ?s_blipSizes@SwgCuiSpaceRadarSpherical_BlipPaneNamespace@@3VRange@@B	0x0199569C	2	0	2 of 2 stretch votes
 ?installed@?1??install@ColumnInfo@?A0x5fba4a78@@YAXXZ@4_NA	0x01996B00	2	0	one vote, the only unknown between mapped symbols
 ?violet@UIColor@@2U1@B	0x01996D48	2	0	one vote, the only unknown between mapped symbols
-?green@UIColor@@2U1@B	0x01996D54	2	0	5 of 6 stretch votes
+?green@UIColor@@2U1@B	0x01996D54	2	0	3 of 3 stretch votes
 ?yellow@UIColor@@2U1@B	0x01996D58	2	0	2 of 2 stretch votes
 ?zero@UIRect@@2U1@B	0x01996D68	2	0	4 of 4 stretch votes
 ?LastUpdateTime@?1??Notify@UIManager@@UAEXPAVUINotificationServer@@PAVUIBaseObject@@W4Code@UINotification@@@Z@4JA	0x01996DDC	2	0	one vote by position in its own function, whose guard bits agree
@@ -5078,7 +5080,7 @@ symbol	va	strong	other_strong	weak_agree
 ?s_sequence@?1??requestVendorOffers@AuctionManagerClient@@SAE_NHHHABV?$basic_string@_SV?$char_traits@_S@_STL@@V?$allocator@_S@2@@_STL@@1HH0H@Z@4EA	0x0191031D	2	0	only way to match the variables of 0x004D05A0
 ?s_sequence@?1??requestVendorStockroom@AuctionManagerClient@@SAEHHHABV?$basic_string@_SV?$char_traits@_S@_STL@@V?$allocator@_S@2@@_STL@@0HH_NH@Z@4EA	0x0191031E	2	0	only way to match the variables of 0x004D07F0
 ?s_sequence@?1??requestLocations@AuctionManagerClient@@SAEHHHABV?$basic_string@_SV?$char_traits@_S@_STL@@V?$allocator@_S@2@@_STL@@0HH_NH@Z@4EA	0x0191031F	2	0	only way to match the variables of 0x004D09E0
-?s_callback@DraftSchematicManagerNamespace@@3VMyCallback@1@A	0x01910348	2	0	declaration order: between two placed neighbours, used by the originals of 5 of 5 users
+?s_callback@DraftSchematicManagerNamespace@@3VMyCallback@1@A	0x01910348	2	0	declaration order: between two placed neighbours, used by the originals of 4 of 4 users
 ?changed@Transceivers@DraftSchematicManagerNamespace@@3V?$Transceiver@ABVCreatureObject@@UChanged@Messages@DraftSchematicManager@@@MessageDispatch@@A	0x01910358	2	0	only address all 5 users share, used in another way
 ?mergedAttributeVector@?4??updateAttributes@ObjectAttributeManager@@SAXABVNetworkId@@ABV?$vector@U?$pair@V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@V?$basic_string@_SV?$char_traits@_S@_STL@@V?$allocator@_S@2@@2@@_STL@@V?$allocator@U?$pair@V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@V?$basic_string@_SV?$char_traits@_S@_STL@@V?$allocator@_S@2@@2@@_STL@@@2@@_STL@@@Z@4V45@A	0x01910438	2	0	joint: 3 of 3 references of 1 users fit, no rival
 ?ms_singlePlayerStartLocationZ@ConfigClientGameNamespace@@3MA	0x0191120C	2	0	declaration order: between two placed neighbours, used by the originals of 2 of 2 users
@@ -5449,7 +5451,7 @@ symbol	va	strong	other_strong	weak_agree
 ?ms_ButtonTypeLabels@CuiMessageBox@@2PAVStringId@@A	0x01926160	2	0	joint: 17 of 20 references of 3 users fit, no rival
 ?messageBoxCount@?A0x46d6b977@@3HA	0x01927738	2	0	declaration order: next to a placed neighbour, used by the originals of 1 of 1 users
 ?ms_installed@?A0x46d6b977@@3_NA	0x01927741	2	0	declaration order: next to a placed neighbour, used by the originals of 2 of 2 users
-?s_callback@CuiLoginManagerNamespace@@3VMyCallback@1@A	0x01927754	2	0	declaration order: next to a placed neighbour, used by the originals of 5 of 5 users
+?s_callback@CuiLoginManagerNamespace@@3VMyCallback@1@A	0x01927754	2	0	declaration order: next to a placed neighbour, used by the originals of 4 of 4 users
 ?clusterStatusChanged@Transceivers@CuiLoginManagerNamespace@@3V?$Transceiver@_NUClusterStatusChanged@Messages@CuiLoginManager@@@MessageDispatch@@A	0x0192779C	2	0	declaration order: between two placed neighbours, used by the originals of 1 of 1 users
 ?clusterConnection@Transceivers@CuiLoginManagerNamespace@@3V?$Transceiver@_NUClusterConnection@Messages@CuiLoginManager@@@MessageDispatch@@A	0x0192780C	2	0	only address all 2 users share, used in another way
 ?s_pingPeriod@CuiLoginManagerNamespace@@3KA	0x01927870	2	0	declaration order: between two placed neighbours, used by the originals of 2 of 2 users
@@ -5460,7 +5462,6 @@ symbol	va	strong	other_strong	weak_agree
 ?s_text@?A0x88b24c6b@@3PAVUIText@@A	0x01927908	2	0	joint: the only order of use that fits, 3 variables, 3 users
 ?init@?4??render@CuiTextManager@@SAXAAVUICanvas@@@Z@4_NA	0x01927920	2	0	joint: the only order of use that fits, 1 variables, 1 users
 ?ov@?1??computeTransformedBoxExtent@CuiObjectTextManager@@SAXABVObject@@AAVBoxExtent@@@Z@4V?$vector@U?$pair@PBVObject@@VTransform@@@_STL@@V?$allocator@U?$pair@PBVObject@@VTransform@@@_STL@@@2@@_STL@@A	0x01927938	2	0	joint: 3 of 3 references of 1 users fit, no rival
-?cov@?6??drawObjectLabels@CuiObjectTextManager@@SAXABVCamera@@@Z@4V?$vector@PAVObject@@V?$allocator@PAVObject@@@_STL@@@_STL@@A	0x019279B8	2	0	joint: the only order of use that fits, 1 variables, 1 users
 ?s_groupIcon@CuiObjectTextManagerNamespace@@3PAVUIImageStyle@@A	0x01927DB4	2	0	declaration order: next to a placed neighbour, used by the originals of 3 of 3 users
 ?s_installed@CuiObjectTextManagerNamespace@@3_NA	0x01927DB8	2	0	declaration order: next to a placed neighbour, used by the originals of 2 of 2 users
 ?received@Transceivers@?A0x1cbe1d11@@3V?$Transceiver@ABVCuiSystemMessageManagerData@@UReceived@Messages@CuiSystemMessageManager@@@MessageDispatch@@A	0x01927DC8	2	0	joint: the only order of use that fits, 1 variables, 1 users
@@ -5470,7 +5471,7 @@ symbol	va	strong	other_strong	weak_agree
 ?tmp@?1??formatSkillExpDescriptions@CuiSkillManager@@SAXABVSkillObject@@AAV?$vector@V?$basic_string@_SV?$char_traits@_S@_STL@@V?$allocator@_S@2@@_STL@@V?$allocator@V?$basic_string@_SV?$char_traits@_S@_STL@@V?$allocator@_S@2@@_STL@@@2@@_STL@@_N2@Z@4V?$basic_string@_SV?$char_traits@_S@_STL@@V?$allocator@_S@2@@5@A	0x01927E40	2	0	joint: the only order of use that fits, 3 variables, 1 users
 ?s_installed@CuiSkillManagerNamespace@@3_NA	0x019284D0	2	0	declaration order: next to a placed neighbour, used by the originals of 2 of 2 users
 ?colorString@?BB@??getConMessage@CuiCombatManager@@SA_NABVCreatureObject@@AAUUIColor@@PAV?$basic_string@_SV?$char_traits@_S@_STL@@V?$allocator@_S@2@@_STL@@@Z@4V56@A	0x019284F0	2	0	joint: 3 of 3 references of 1 users fit, no rival
-?s_callback@CuiCombatManagerNamespace@@3VMyCallback@1@A	0x01928628	2	0	joint: 5 of 5 references of 2 users fit, no rival
+?s_callback@CuiCombatManagerNamespace@@3VMyCallback@1@A	0x01928628	2	0	joint: 4 of 4 references of 2 users fit, no rival
 ?ms_action@CuiCombatManager@@0PAVCuiCombatManagerAction@1@A	0x01928680	2	0	joint: the only order of use that fits, 2 variables, 2 users
 ?ms_combatQueueSequenceId@CuiCombatManager@@0KA	0x01928688	2	0	joint: the only order of use that fits, 2 variables, 1 users
 ?ms_lastTargetedIdInQueue@CuiCombatManager@@0VCachedNetworkId@@A	0x01929D40	2	0	declaration order: next to a placed neighbour, used by the originals of 1 of 1 users
@@ -5516,7 +5517,6 @@ symbol	va	strong	other_strong	weak_agree
 ?ms_escapeKeyCode@CuiIoWin@@0HA	0x0192F058	2	0	declaration order: next to a placed neighbour, used by the originals of 2 of 2 users
 ?s_loadingTablePostfix@CuiLoadingManagerNamespace@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x0192F0A8	2	0	declaration order: between two placed neighbours, used by the originals of 1 of 1 users
 ?ms_previousDetailAppearanceFadeInEnabled@CuiLoadingManager@@0_NA	0x0192F0E7	2	0	declaration order: next to a placed neighbour, used by the originals of 1 of 1 users
-?s_callback@?A0x1b642fb1@@3VMyCallback@1@A	0x0192F4E8	2	0	declaration order: next to a placed neighbour, used by the originals of 4 of 5 users
 ?s_modifierChildren@CuiModifierManagerNamespace@@3V?$vector@KV?$allocator@K@_STL@@@_STL@@A	0x0192F528	2	0	declaration order: between two placed neighbours, other use, used by the originals of 5 of 5 users
 ?s_modifierTree@CuiModifierManagerNamespace@@3UModifierNode@1@A	0x0192F534	2	0	only address all 4 users share, used in another way
 ?s_allModifiersRemoved@Transceivers@CuiModifierManagerNamespace@@3V?$Transceiver@_NUAllModifiersRemoved@Messages@CuiModifierManager@@@MessageDispatch@@A	0x0192F554	2	0	declaration order: between two placed neighbours, used by the originals of 1 of 1 users
@@ -5548,7 +5548,7 @@ symbol	va	strong	other_strong	weak_agree
 ?m_placementMap@CuiConsentManager@@0V?$map@HPAVCuiConsent@@U?$less@H@_STL@@V?$allocator@U?$pair@$$CBHPAVCuiConsent@@@_STL@@@3@@_STL@@A	0x0193261C	2	0	only address all 3 users share
 ?m_widgetMap@CuiConsentManager@@0V?$map@HPAVCuiConsent@@U?$less@H@_STL@@V?$allocator@U?$pair@$$CBHPAVCuiConsent@@@_STL@@@3@@_STL@@A	0x0193262C	2	0	only address all 5 users share, used in another way
 ?m_consentMap@CuiConsentManager@@0V?$map@HP6AXH_N@ZU?$less@H@_STL@@V?$allocator@U?$pair@$$CBHP6AXH_N@Z@_STL@@@2@@_STL@@A	0x0193263C	2	0	only address all 4 users share, used in another way
-?s_callback@?A0x32a81e1c@@3VMyCallback@1@A	0x01932840	2	0	declaration order: between two placed neighbours, used by the originals of 5 of 5 users
+?s_callback@?A0x32a81e1c@@3VMyCallback@1@A	0x01932840	2	0	declaration order: between two placed neighbours, used by the originals of 4 of 4 users
 ?s_removeFromSlotPending@?A0x32a81e1c@@3V?$map@EVTransferPendingInfo@?A0x32a81e1c@@U?$less@E@_STL@@V?$allocator@U?$pair@$$CBEVTransferPendingInfo@?A0x32a81e1c@@@_STL@@@4@@_STL@@A	0x0193286C	2	0	only address all 7 users share, used in another way
 ?s_transferToSlotPending@?A0x32a81e1c@@3V?$map@EVTransferPendingInfo@?A0x32a81e1c@@U?$less@E@_STL@@V?$allocator@U?$pair@$$CBEVTransferPendingInfo@?A0x32a81e1c@@@_STL@@@4@@_STL@@A	0x01932878	2	0	only address all 7 users share, used in another way
 ?experiment@Transceivers@?A0x32a81e1c@@3V?$Transceiver@ABHUExperiment@Messages@CuiCraftManager@@@MessageDispatch@@A	0x0193292C	2	0	joint: the only order of use that fits, 1 variables, 1 users
@@ -5574,7 +5574,7 @@ symbol	va	strong	other_strong	weak_agree
 ?requestRestartCrafting@MessageBoxes@?A0x32a81e1c@@3PAVCuiMessageBox@@A	0x01933598	2	0	only address all 3 users share, used in another way
 ?requestFinish@MessageBoxes@?A0x32a81e1c@@3PAVCuiMessageBox@@A	0x0193359C	2	0	only way to match the variables of 0x009894A0, used in another way
 ?requestExperiment@MessageBoxes@?A0x32a81e1c@@3PAVCuiMessageBox@@A	0x019335A0	2	0	only address all 3 users share, used in another way
-?s_callback@?A0x7aef1c9d@@3VMyCallback@1@A	0x019335BC	2	0	declaration order: next to a placed neighbour, used by the originals of 5 of 5 users
+?s_callback@?A0x7aef1c9d@@3VMyCallback@1@A	0x019335BC	2	0	declaration order: next to a placed neighbour, used by the originals of 4 of 4 users
 ?amount@DumpInfo@?A0x7aef1c9d@@3HA	0x019335CC	2	0	declaration order: next to a placed neighbour, used by the originals of 2 of 2 users
 ?resource@DumpInfo@?A0x7aef1c9d@@3VNetworkId@@A	0x019335D0	2	0	declaration order: next to a placed neighbour, used by the originals of 3 of 3 users
 ?emptyCompleted@Transceivers@?A0x7aef1c9d@@3V?$Transceiver@AB_NVEmptyCompleted@Messages@CuiResourceManager@@@MessageDispatch@@A	0x019335DC	2	0	only address all 2 users share
@@ -5615,7 +5615,7 @@ symbol	va	strong	other_strong	weak_agree
 ?CommandName@Properties@CuiDragInfo@@2VUILowerString@@B	0x019355B8	2	0	only address all 4 users share, used in another way
 ?tooltip@?5??update@CuiIconManager@@SAXM@Z@4V?$basic_string@_SV?$char_traits@_S@_STL@@V?$allocator@_S@2@@_STL@@A	0x019355BC	2	0	joint: 3 of 3 references of 1 users fit, no rival
 ?prop_savePalBgTint@?GD@??update@CuiIconManager@@SAXM@Z@4VUILowerString@@B	0x019355C8	2	0	joint: the only order of use that fits, 1 variables, 1 users
-?s_viewerMapMap@CuiIconManagerNamespace@@3V?$map@HV?$multimap@PAVCuiWidget3dObjectListViewer@@UObjectInfo@CuiIconManagerNamespace@@U?$less@PAVCuiWidget3dObjectListViewer@@@_STL@@V?$allocator@U?$pair@QAVCuiWidget3dObjectListViewer@@UObjectInfo@CuiIconManagerNamespace@@@_STL@@@5@@_STL@@U?$less@H@2@V?$allocator@U?$pair@$$CBHV?$multimap@PAVCuiWidget3dObjectListViewer@@UObjectInfo@CuiIconManagerNamespace@@U?$less@PAVCuiWidget3dObjectListViewer@@@_STL@@V?$allocator@U?$pair@QAVCuiWidget3dObjectListViewer@@UObjectInfo@CuiIconManagerNamespace@@@_STL@@@5@@_STL@@@_STL@@@2@@_STL@@A	0x0193561C	2	0	declaration order: between two placed neighbours, other use, used by the originals of 1 of 1 users
+?s_viewerMapMap@CuiIconManagerNamespace@@3V?$map@HV?$multimap@PAVCuiWidget3dObjectListViewer@@UObjectInfo@CuiIconManagerNamespace@@U?$less@PAVCuiWidget3dObjectListViewer@@@_STL@@V?$allocator@U?$pair@QAVCuiWidget3dObjectListViewer@@UObjectInfo@CuiIconManagerNamespace@@@_STL@@@5@@_STL@@U?$less@H@2@V?$allocator@U?$pair@$$CBHV?$multimap@PAVCuiWidget3dObjectListViewer@@UObjectInfo@CuiIconManagerNamespace@@U?$less@PAVCuiWidget3dObjectListViewer@@@_STL@@V?$allocator@U?$pair@QAVCuiWidget3dObjectListViewer@@UObjectInfo@CuiIconManagerNamespace@@@_STL@@@5@@_STL@@@_STL@@@2@@_STL@@A	0x0193561C	2	0	declaration order: packed before its neighbour, used by the originals of 1 of 1 users
 ?useJapanese@?1??formatProse@CuiChatFormatter@@SAXABVMessageQueueSpatialChat@@AAV?$basic_string@_SV?$char_traits@_S@_STL@@V?$allocator@_S@2@@_STL@@@Z@4_NB	0x019364F0	2	0	joint: the only order of use that fits, 1 variables, 1 users
 ?s_defaultPreposition@CuiChatFormatterNamespace@@3V?$basic_string@_SV?$char_traits@_S@_STL@@V?$allocator@_S@2@@_STL@@A	0x019364F8	2	0	declaration order: packed after its neighbour, used by the originals of 2 of 2 users
 ?s_abbrevsTable@CuiChatFormatterNamespace@@3PBVLocalizedStringTable@@B	0x01936508	2	0	declaration order: between two placed neighbours, used by the originals of 3 of 3 users

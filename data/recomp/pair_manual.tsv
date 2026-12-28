@@ -1246,7 +1246,6 @@ va	symbol	evidence
 0x0092C230	?receiveMessage@?$OwnedTransceiver@ABU?$pair@VNetworkId@@U?$pair@HV?$basic_string@_SV?$char_traits@_S@_STL@@V?$allocator@_S@2@@_STL@@@_STL@@@_STL@@VMyCallback@?A0x90d0d65b@@UCreateAuctionResponse@Messages@AuctionManagerClient@@@MessageDispatch@@UAEXABU?$pair@VNetworkId@@U?$pair@HV?$basic_string@_SV?$char_traits@_S@_STL@@V?$allocator@_S@2@@_STL@@@_STL@@@_STL@@@Z	same class and function; the registry spells the unnamed namespace or template arguments differently
 0x0092D120	??_G?$OwnedTransceiver@ABU?$pair@VNetworkId@@U?$pair@HV?$basic_string@_SV?$char_traits@_S@_STL@@V?$allocator@_S@2@@_STL@@@_STL@@@_STL@@VMyCallback@?A0x90d0d65b@@URetrieved@Messages@AuctionManagerClient@@@MessageDispatch@@UAEPAXI@Z	same class and function; the registry spells the unnamed namespace or template arguments differently
 0x0092D150	??1?$OwnedTransceiver@ABU?$pair@VNetworkId@@U?$pair@HV?$basic_string@_SV?$char_traits@_S@_STL@@V?$allocator@_S@2@@_STL@@@_STL@@@_STL@@VMyCallback@?A0x90d0d65b@@URetrieved@Messages@AuctionManagerClient@@@MessageDispatch@@UAE@XZ	same class and function; the registry spells the unnamed namespace or template arguments differently
-0x00941940	??0?$OwnedTransceiver@ABU?$pair@PAVClientObject@@PAV1@@_STL@@VMyCallback@?A0x1b642fb1@@UAddedToContainer@Messages@ClientObject@@@MessageDispatch@@QAE@PAV?$Transceiver@ABU?$pair@PAVClientObject@@PAV1@@_STL@@UAddedToContainer@Messages@ClientObject@@@1@AAVMyCallback@?A0x1b642fb1@@@Z	same class and function; the registry spells the unnamed namespace or template arguments differently
 0x00941BC0	?receiveMessage@?$OwnedTransceiver@ABU?$pair@PAVClientObject@@PAV1@@_STL@@VMyCallback@?A0x1b642fb1@@UAddedToContainer@Messages@ClientObject@@@MessageDispatch@@UAEXABU?$pair@PAVClientObject@@PAV1@@_STL@@@Z	same class and function; the registry spells the unnamed namespace or template arguments differently
 0x00942210	??_G?$OwnedTransceiver@ABU?$pair@PAVClientObject@@PAV1@@_STL@@VMyCallback@?A0x1b642fb1@@UAddedToContainer@Messages@ClientObject@@@MessageDispatch@@UAEPAXI@Z	same class and function; the registry spells the unnamed namespace or template arguments differently
 0x00942240	??1?$OwnedTransceiver@ABU?$pair@PAVClientObject@@PAV1@@_STL@@VMyCallback@?A0x1b642fb1@@UAddedToContainer@Messages@ClientObject@@@MessageDispatch@@UAE@XZ	same class and function; the registry spells the unnamed namespace or template arguments differently
@@ -1262,7 +1261,6 @@ va	symbol	evidence
 0x012DF730	??1?$ConnectionAllocator@VSharedRemoteDebugServerConnection@@@@UAE@XZ	same class and function; the registry spells the unnamed namespace or template arguments differently
 0x00839A40	??1PerShaderData@MeshConstructionHelper@@QAE@XZ	same class and function; the registry spells the unnamed namespace or template arguments differently
 0x0092C250	?receiveMessage@?$OwnedTransceiver@ABVCuiMessageBox@@VMyCallback@?A0x90d0d65b@@UClosed@Messages@1@@MessageDispatch@@UAEXABVCuiMessageBox@@@Z	same class and function; the registry spells the unnamed namespace or template arguments differently
-0x00941780	??0?$OwnedTransceiver@ABVCreatureObject@@VMyCallback@?A0x1b642fb1@@UPlayerSetup@Messages@1@@MessageDispatch@@QAE@PAV?$Transceiver@ABVCreatureObject@@UPlayerSetup@Messages@1@@1@AAVMyCallback@?A0x1b642fb1@@@Z	same class and function; the registry spells the unnamed namespace or template arguments differently
 0x00941BA0	?receiveMessage@?$OwnedTransceiver@ABVCreatureObject@@VMyCallback@?A0x1b642fb1@@UPlayerSetup@Messages@1@@MessageDispatch@@UAEXABVCreatureObject@@@Z	same class and function; the registry spells the unnamed namespace or template arguments differently
 0x00941FE0	??_G?$OwnedTransceiver@ABVCreatureObject@@VMyCallback@?A0x1b642fb1@@UPlayerSetup@Messages@1@@MessageDispatch@@UAEPAXI@Z	same class and function; the registry spells the unnamed namespace or template arguments differently
 0x00942010	??1?$OwnedTransceiver@ABVCreatureObject@@VMyCallback@?A0x1b642fb1@@UPlayerSetup@Messages@1@@MessageDispatch@@UAE@XZ	same class and function; the registry spells the unnamed namespace or template arguments differently
@@ -1352,7 +1350,7 @@ va	symbol	evidence
 0x006A42B0	??0Data@ClientMacroManager@@QAE@ABU01@@Z	body review against the callers
 0x00A7E570	??0SubscribedProperty@CuiDataDrivenPage@@QAE@ABU01@@Z	body review against the callers
 0x011F2D20	??0HyperspaceLocation@HyperspaceManager@@QAE@ABU01@@Z	body review against the callers
-0x00A80A90	??0SuiEventSubscription@@QAE@ABU0@@Z	body review against the callers
+0x00A80A90	??0SuiEventSubscription@@QAE@ABV0@@Z	body review against the callers
 0x00A027D0	??0TypeInfo@?A0x76fbcf42@@QAE@XZ	body review
 0x00A027F0	??0TypeInfo@?A0x76fbcf42@@QAE@ABVStringId@@QBD@Z	body review
 0x00A02B10	??0TypeInfo@?A0x76fbcf42@@QAE@ABU01@@Z	body review
@@ -1382,3 +1380,31 @@ va	symbol	evidence
 0x00BB92A0	?removeReceiver@?$Transceiver@_NUAborted@Messages@SwgCuiAvatarCreationHelper@@@MessageDispatch@@AAEXPAV12@@Z	called at 0x00BB4BA8 with ecx = 0x019477DC, SwgCuiAvatarCreationHelper aborted transceiver
 0x00B9E680	?remove@LocationManagerNamespace@@YAXXZ	body: deletes the map, clears the sphere tree, Node::remove
 0x011CC1C0	?installDerived@Universe@@KAXPAV1@@Z	body: stores the instance, ExitChain "Universe::remove"
+0x00409C20	??1?$Watcher@VObject@@@@UAE@XZ	same body as every Watcher<Object> destructor; two copies in the original
+0x0058D720	??1?$Watcher@VObject@@@@UAE@XZ	same body as every Watcher<Object> destructor; two copies in the original
+0x0078A570	?lock@StaticIndexBuffer@@QBEX_N@Z	one bool argument, stores it at +14 and calls graphics lock slot 1
+0x007DD720	??0SkeletonTemplateInfo@SkeletalAppearanceTemplate@@QAE@ABU01@@Z	copy constructor by its callers
+0x007E17C0	??RNameLessPredicate@AnimationEntry@LogicalAnimationTableTemplate@@QBE_NPBV12@0@Z	the three overloads have equal code and were merged
+0x013F97B0	??0StartingLocationData@@QAE@XZ	ret without argument bytes, so the default constructor
+0x006E3C30	??0IsTriggerForObject@AutoCommManagerNamespace@@QAE@ABVNetworkId@@@Z	copies only the network id
+0x006E4510	??0IsTriggerForObject@AutoCommManagerNamespace@@QAE@ABV01@@Z	copies the empty base byte and the network id
+0x006E4530	??0CommTrigger@AutoCommManagerNamespace@@QAE@ABV01@@Z	one pointer argument, copies position, radius and id
+0x00AA57B0	?get@Archive@@YAXPAVReadIterator@1@AA_K@Z	order in NetworkIdArchive: unsigned pair first
+0x00AA57D0	?put@Archive@@YAXPAVByteStream@1@AB_K@Z	order in NetworkIdArchive: unsigned pair first
+0x00AA57F0	?get@Archive@@YAXPAVReadIterator@1@AA_J@Z	order in NetworkIdArchive: signed pair second
+0x00AA5810	?put@Archive@@YAXPAVByteStream@1@AB_J@Z	order in NetworkIdArchive: signed pair second
+0x005201A0	?get@Archive@@YAXPAVReadIterator@1@AAVTransform@@@Z	quaternion then vector, setPosition
+0x005200C0	?put@Archive@@YAXPAVByteStream@1@ABVTransform@@@Z	quaternion then vector
+0x0043CEB0	?get@Archive@@YAXPAVReadIterator@1@AAVCachedNetworkId@@@Z	reads 8 bytes, builds a CachedNetworkId
+0x01199360	?get@Archive@@YAXPAVReadIterator@1@AAUSurvey_DataItem@@@Z	vector then efficiency
+0x01199320	?put@Archive@@YAXPAVByteStream@1@ABUSurvey_DataItem@@@Z	vector then efficiency
+0x01199D00	?get@Archive@@YAXPAVReadIterator@1@AAUResourceList_DataItem@@@Z	name, id, parent class name
+0x014086D0	?getValue@const_iterator@DynamicVariableListNestedList@@QBE_NAAVStringId@@@Z	getters stand in the order of the source macro list
+0x014086F0	?getValue@const_iterator@DynamicVariableListNestedList@@QBE_NAAV?$vector@VStringId@@V?$allocator@VStringId@@@_STL@@@_STL@@@Z	getters stand in the order of the source macro list
+0x01408710	?getValue@const_iterator@DynamicVariableListNestedList@@QBE_NAAVTransform@@@Z	getters stand in the order of the source macro list
+0x01408730	?getValue@const_iterator@DynamicVariableListNestedList@@QBE_NAAV?$vector@VTransform@@V?$allocator@VTransform@@@_STL@@@_STL@@@Z	getters stand in the order of the source macro list
+0x01408750	?getValue@const_iterator@DynamicVariableListNestedList@@QBE_NAAVVector@@@Z	getters stand in the order of the source macro list
+0x01408770	?getValue@const_iterator@DynamicVariableListNestedList@@QBE_NAAV?$vector@VVector@@V?$allocator@VVector@@@_STL@@@_STL@@@Z	getters stand in the order of the source macro list
+0x006C8000	??0VertexBufferBaseIterator@@IAE@ABV0@@Z	one pointer argument, copies the three members of the source
+0x00941780	??$connect@ABVCreatureObject@@VMyCallback@?A0x1b642fb1@@UPlayerSetup@Messages@1@@Callback@MessageDispatch@@QAEXAAVMyCallback@?A0x1b642fb1@@P823@AEXABVCreatureObject@@@ZPAUPlayerSetup@Messages@4@@Z	three arguments, allocates the transceiver and appends it to the callback list
+0x00941940	??$connect@ABU?$pair@PAVClientObject@@PAV1@@_STL@@VMyCallback@?A0x1b642fb1@@UAddedToContainer@Messages@ClientObject@@@Callback@MessageDispatch@@QAEXAAVMyCallback@?A0x1b642fb1@@P823@AEXABU?$pair@PAVClientObject@@PAV1@@_STL@@@ZPAUAddedToContainer@Messages@ClientObject@@@Z	three arguments, allocates the transceiver and appends it to the callback list
