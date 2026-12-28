@@ -50,7 +50,6 @@ va	symbol	evidence
 0x004B9A50	?getPlayerWaypoints@PlanetMapManagerClient@@SAXAAV?$vector@V?$Watcher@VClientWaypointObject@@@@V?$allocator@V?$Watcher@VClientWaypointObject@@@@@_STL@@@_STL@@@Z	last unpaired row and symbol of its name group
 0x004CBFB0	?findAuction@AuctionManagerClient@@SAPAVAuctionManagerClientData@@AAV?$vector@VAuctionManagerClientData@@V?$allocator@VAuctionManagerClientData@@@_STL@@@_STL@@ABVNetworkId@@@Z	last unpaired row and symbol of its name group
 0x004D2EE0	?localizeLocation@AuctionManagerClient@@SA_NABV?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@AAV?$basic_string@_SV?$char_traits@_S@_STL@@V?$allocator@_S@2@@3@11@Z	refers to the same things: 8 shared, similarity 0.50
-0x004DB200	??0?$Transceiver@ABU?$pair@VNetworkId@@U?$pair@U?$pair@HH@_STL@@V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@2@@_STL@@@_STL@@UVendorOwnerResponse@Messages@AuctionManagerClient@@@MessageDispatch@@QAE@XZ	refers to the same things: 3 shared, similarity 0.75
 0x00519830	??0GroundScene@@QAE@PBD0PAVCreatureObject@@@Z	refers to the same things: 32 shared, similarity 0.76
 0x0051A4B0	?getCamera@GroundScene@@QBEPBVGameCamera@@H@Z	last unpaired row and symbol of its name group
 0x00522230	??2ManagedParticleSystem@ClientEffectManager@@SAPAXI@Z	refers to the same things: 2 shared, similarity 1.00

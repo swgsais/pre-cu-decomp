@@ -189,7 +189,12 @@ def main():
                 if (i == len(starts) or starts[i] >= va + 5) and all(c in (0x90, 0xCC) for c in img[o + sz:o + 5]):
                     room.add(va)
 
-    syms = [l.split()[1] for l in open(libsyms) if re.match(r'\s+[0-9A-F]{5,8} \?', l)]
+    # C functions have no C++ name to match; pair_manual.tsv may name them (_gensock_connect@12)
+    pm = os.path.join(REPO, 'data', 'recomp', 'pair_manual.tsv')
+    cnames = {l.split('\t')[1] for l in open(pm, encoding='utf-8').read().splitlines()[1:]
+              if l.count('\t') and l.split('\t')[1][:1] == '_'} if os.path.exists(pm) else set()
+    syms = [l.split()[1] for l in open(libsyms) if re.match(r'\s+[0-9A-F]{5,8} \?', l)
+            or re.match(r'\s+[0-9A-F]{5,8} _', l) and l.split()[1] in cnames]
     byname = collections.defaultdict(list)
     for s in syms:
         n = undecorate(s)

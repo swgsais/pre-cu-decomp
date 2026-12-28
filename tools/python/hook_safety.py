@@ -167,8 +167,9 @@ def main():
             if name in boundary or name in bound:
                 continue            # runs the original when not hooked itself / the original's data
             if (name.startswith('??_R0') or '__local_stdio_printf_options' in name
-                    or '__local_stdio_scanf_options' in name):
-                continue            # type descriptors compare by name; printf and scanf options are CRT-local
+                    or '__local_stdio_scanf_options' in name or '__type_info_root_node' in name):
+                continue            # type descriptors compare by name; printf and scanf options are CRT-local,
+                                    # and so is the list of names that type_info::name() has allocated
             if kind == 'sec':
                 if sec_info[tgt][1] & IMAGE_SCN_CNT_CODE:
                     if unsafe(tgt, stack):

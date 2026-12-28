@@ -186,6 +186,7 @@ va	symbol	evidence
 0x00952AB0	?renderBubble@?A0x0066cf4f@@YAXAAVUICanvas@@AAVUITextStyle@@ABUElement@BubbleStack@CuiChatBubbleManager@@ABUUIPoint@@_NAAUUIRect@@@Z	name and source file
 0x00953B40	?calculateScreenVector@?A0x0066cf4f@@YAXABVCamera@@ABVVector@@JAAV3@@Z	name and source file
 0x0096A130	?setupCombatMenu@?A0xd791da99@@YAXAAVCuiMenuInfoHelper@@ABVTangibleObject@@@Z	name and source file
+0x009808F0	??8?A0x2c344e7e@@YA_NABUGrammarDescriptor@0@0@Z	name and source file
 0x00980920	?getRawSocialMessage@?A0x2c344e7e@@YA_NABVLocalizedString@@ABUGrammarDescriptor@1@AAV?$basic_string@_SV?$char_traits@_S@_STL@@V?$allocator@_S@2@@_STL@@@Z	name and source file
 0x009890C0	?incrementSequence@?A0x32a81e1c@@YAXAAE@Z	name and source file
 0x009890D0	?findController@?A0x32a81e1c@@YAPAVController@@XZ	name and source file
@@ -197,7 +198,6 @@ va	symbol	evidence
 0x009899B0	??1Listener@?A0x32a81e1c@@UAE@XZ	name and source file
 0x00989A40	?onManfSchemReady@MyCallback@?A0x32a81e1c@@QAEXABVManufactureSchematicObject@@@Z	name and source file
 0x0098BD90	?cancelRequest@Listener@?A0x32a81e1c@@QAEXABQAVCuiMessageBox@@@Z	name and source file
-0x0098C160	??0TransferPendingInfo@?A0x32a81e1c@@QAE@ABVNetworkId@@HH@Z	name and source file
 0x0099D030	??0MyCallback@?A0x7aef1c9d@@QAE@XZ	name and source file
 0x0099D050	??_GMyCallback@?A0x7aef1c9d@@UAEPAXI@Z	name and source file
 0x0099D290	?receiveMessage@Listener@?A0x7aef1c9d@@UAEXABVEmitter@MessageDispatch@@ABVMessageBase@4@@Z	name and source file
@@ -287,14 +287,14 @@ va	symbol	evidence
 0x0116C0F0	?updatePacking@?A0x2dad8d43@@YAXABVPackData@UIBoundaryPolygon@@JJAAJ@Z	name and source file
 0x01190210	?getValidString@?A0xc04bf9dd@@YAABV?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@XZ	name and source file
 0x011AA6C0	?customizationDataModifiedCallback@?A0x8bdac9a8@@YAXABVCustomizationData@@PBX@Z	name and source file
-0x011AC850	??0CdVariableData@?A0x8bdac9a8@@QAE@ABV?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@M@Z	name and source file
 0x011AC920	??1CdLookupData@?A0x8bdac9a8@@QAE@XZ	name and source file
 0x011B1EB0	?install@?A0xdb44cd2e@@YAXXZ	name and source file
 0x0124BF10	?install@?A0xf27cd266@@YAXXZ	name and source file
 0x0124C170	??1RadialMenuInfo@?A0xf27cd266@@QAE@XZ	name and source file
+0x0124CC50	??0RadialMenuInfo@?A0xf27cd266@@QAE@ABU01@@Z	name and source file
 0x0125BB60	?transformBoxPoints@?A0xea9953bc@@YA_NABVBoxExtent@@ABVTransform@@PAVVector@@ABV4@@Z	name and source file
 0x012AA570	?ensureProperSkillName@?A0x2064e768@@YA_NABV?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@@Z	name and source file
-0x012D4190	?listFiles@MyOs@?A0x01ed23cb@@YAHPBDAAPAPAD@Z	name and source file
+0x012D4190	?listFilesGeneric@MyOs@?A0x01ed23cb@@YAHPBDAAPAPADII@Z	name and source file
 0x012DE1B0	?install@?A0x8fc16ea2@@YAXXZ	name and source file
 0x012DE4B0	?install@?A0x170b564c@@YAXXZ	name and source file
 0x012DE830	?install@?A0x9b10bc49@@YAXXZ	name and source file

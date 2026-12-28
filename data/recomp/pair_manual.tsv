@@ -1239,7 +1239,6 @@ va	symbol	evidence
 0x0083D780	??_GTrackTemplate@TrackAnimationController@@UAEPAXI@Z	same class and function; the registry spells the unnamed namespace or template arguments differently
 0x0083D860	??_GAddAnimation@TrackAnimationController@@EAEPAXI@Z	same class and function; the registry spells the unnamed namespace or template arguments differently
 0x0083F0C0	??_GPhysicalTrackTemplate@TrackAnimationController@@UAEPAXI@Z	same class and function; the registry spells the unnamed namespace or template arguments differently
-0x00857570	??0SortableRadialNode@FloraRenderBucket@ClientDynamicRadialFloraManager@@QAE@MABVDynamicRadialNode@2@@Z	same class and function; the registry spells the unnamed namespace or template arguments differently
 0x0092C1D0	?receiveMessage@?$OwnedTransceiver@ABU?$pair@VNetworkId@@U?$pair@HV?$basic_string@_SV?$char_traits@_S@_STL@@V?$allocator@_S@2@@_STL@@@_STL@@@_STL@@VMyCallback@?A0x90d0d65b@@URetrieved@Messages@AuctionManagerClient@@@MessageDispatch@@UAEXABU?$pair@VNetworkId@@U?$pair@HV?$basic_string@_SV?$char_traits@_S@_STL@@V?$allocator@_S@2@@_STL@@@_STL@@@_STL@@@Z	same class and function; the registry spells the unnamed namespace or template arguments differently
 0x0092C1F0	?receiveMessage@?$OwnedTransceiver@ABU?$pair@VNetworkId@@U?$pair@HV?$basic_string@_SV?$char_traits@_S@_STL@@V?$allocator@_S@2@@_STL@@@_STL@@@_STL@@VMyCallback@?A0x90d0d65b@@UAcceptBidResponse@Messages@AuctionManagerClient@@@MessageDispatch@@UAEXABU?$pair@VNetworkId@@U?$pair@HV?$basic_string@_SV?$char_traits@_S@_STL@@V?$allocator@_S@2@@_STL@@@_STL@@@_STL@@@Z	same class and function; the registry spells the unnamed namespace or template arguments differently
 0x0092C210	?receiveMessage@?$OwnedTransceiver@ABU?$pair@VNetworkId@@U?$pair@HV?$basic_string@_SV?$char_traits@_S@_STL@@V?$allocator@_S@2@@_STL@@@_STL@@@_STL@@VMyCallback@?A0x90d0d65b@@UCancelLiveAuctionResponse@Messages@AuctionManagerClient@@@MessageDispatch@@UAEXABU?$pair@VNetworkId@@U?$pair@HV?$basic_string@_SV?$char_traits@_S@_STL@@V?$allocator@_S@2@@_STL@@@_STL@@@_STL@@@Z	same class and function; the registry spells the unnamed namespace or template arguments differently
@@ -1280,7 +1279,6 @@ va	symbol	evidence
 0x00756BC0	?setColor0@VertexBufferWriteIterator@@QAEXABVPackedArgb@@@Z	reads the colour through a pointer
 0x00756FE0	?setPosition@VertexBufferWriteIterator@@QAEXMMM@Z	three floats
 0x00790800	?setTextureCoordinates@VertexBufferWriteIterator@@QAEXHMMMM@Z	four coordinates
-0x0092CFB0	??0?$Transceiver@ABU?$pair@VNetworkId@@U?$pair@U?$pair@HH@_STL@@V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@2@@_STL@@@_STL@@UVendorOwnerResponse@Messages@AuctionManagerClient@@@MessageDispatch@@QAE@XZ	stores zero in both callback members
 0x00968F20	??0ObjectMenuRequestData@@QAE@EEEABV?$basic_string@_SV?$char_traits@_S@_STL@@V?$allocator@_S@2@@_STL@@_N1@Z	three bytes and a string
 0x0096F1C0	??0ObjectMenuRequestData@@QAE@ABU0@@Z	copy
 0x009C67F0	??0UIRect@@QAE@JJJJ@Z	four coordinates
@@ -1408,3 +1406,16 @@ va	symbol	evidence
 0x006C8000	??0VertexBufferBaseIterator@@IAE@ABV0@@Z	one pointer argument, copies the three members of the source
 0x00941780	??$connect@ABVCreatureObject@@VMyCallback@?A0x1b642fb1@@UPlayerSetup@Messages@1@@Callback@MessageDispatch@@QAEXAAVMyCallback@?A0x1b642fb1@@P823@AEXABVCreatureObject@@@ZPAUPlayerSetup@Messages@4@@Z	three arguments, allocates the transceiver and appends it to the callback list
 0x00941940	??$connect@ABU?$pair@PAVClientObject@@PAV1@@_STL@@VMyCallback@?A0x1b642fb1@@UAddedToContainer@Messages@ClientObject@@@Callback@MessageDispatch@@QAEXAAVMyCallback@?A0x1b642fb1@@P823@AEXABU?$pair@PAVClientObject@@PAV1@@_STL@@@ZPAUAddedToContainer@Messages@ClientObject@@@Z	three arguments, allocates the transceiver and appends it to the callback list
+0x00FF1350	??0?$Value@MP6AMXZP6AXM@ZP6AXABVSwgCuiOptBase@@ABVUISliderbar@@M@Z@SliderData@SwgCuiOptBase@@QAE@MMMP6AXM@ZP6AMXZ1P6AXABV2@ABVUISliderbar@@M@Z@Z	seven arguments stored at +4 to +0x1C and the start value again at +0x20; the caller 0x00FF09A0 compares floats
+0x006CAB40	??$?RPAVPersistentCrcString@@@PointerDeleter@@QBEXPAVPersistentCrcString@@@Z	null test and virtual deleting destructor; called from GameMusicManager::remove
+0x00806860	??$?RPAVHardpoint@SkeletalMeshGeneratorTemplate@@@PointerDeleter@@QBEXPAVHardpoint@SkeletalMeshGeneratorTemplate@@@Z	null test, destructor and sized delete of 0x3C bytes; called from ~SkeletalMeshGeneratorTemplate
+0x00401810	_WinMain@16	the C run-time start-up calls it with the four WinMain arguments
+0x0098C160	??0TransferPendingInfo@?A0x32a81e1c@@QAE@ABV01@@Z	ret 4; copies the network id and the words at 0x10 and 0x14 from the other object
+0x011AC850	??0CdVariableData@?A0x8bdac9a8@@QAE@ABV01@@Z	ret 4; copies the string at 0 and the float at 0xC from the other object
+0x00857570	??0SortableRadialNode@FloraRenderBucket@ClientDynamicRadialFloraManager@@QAE@ABU012@@Z	ret 4; copies two words from the other object
+0x009000D0	??0CuiInstantMessageManagerElement@@QAE@XZ	no arguments; default avatar id and an empty wide string at 0x24
+0x0092CFB0	??0?$OwnedTransceiver@ABU?$pair@VNetworkId@@U?$pair@U?$pair@HH@_STL@@V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@2@@_STL@@@_STL@@VMyCallback@?A0x90d0d65b@@UVendorOwnerResponse@Messages@AuctionManagerClient@@@MessageDispatch@@QAE@PAV?$Transceiver@ABU?$pair@VNetworkId@@U?$pair@U?$pair@HH@_STL@@V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@2@@_STL@@@_STL@@UVendorOwnerResponse@Messages@AuctionManagerClient@@@1@AAVMyCallback@?A0x90d0d65b@@@Z	ret 8: source 0 and owner; source at 0x38, owner at 0x3C; called from CuiAuctionManager::install
+0x012D4190	?listFilesGeneric@MyOs@?A0x01ed23cb@@YAHPBDAAPAPADII@Z	four arguments: third is the wanted attribute mask, fourth the excluded one
+0x00AA3A90	??_ETemporaryCrcString@@UAEPAXI@Z	deleting destructor; ours also handles arrays (flag 2), which the original never passes
+0x00AA3F40	??_EPersistentCrcString@@UAEPAXI@Z	deleting destructor; ours also handles arrays (flag 2), which the original never passes
+0x00B49550	??_EPersistentCrcString@@UAEPAXI@Z	deleting destructor; ours also handles arrays (flag 2), which the original never passes

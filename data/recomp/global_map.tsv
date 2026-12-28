@@ -2429,6 +2429,7 @@ symbol	va	strong	other_strong	weak_agree
 ?quiet@@3HA	0x019A7EE0	2	0	1
 ?logOut@@3PAU_iobuf@@A	0x019A82F8	2	0	0
 ?network_initialized@@3HA	0x019A8300	2	0	0
+?global_socket_list@@3Vconnection_list@@A	0x019A8304	2	0	0
 ?ms_connection@SharedRemoteDebugServer@@0PAVSharedRemoteDebugServerConnection@@A	0x019A8EA4	2	0	1
 ?s_audioServeFunction@AbstractFileNamespace@@3P6AXXZA	0x019A8EAC	2	0	0
 ?ms_memoryBlockManager@PathSearchNode@@0PAVMemoryBlockManager@@A	0x019A8EB4	4	0	0
@@ -3412,6 +3413,7 @@ symbol	va	strong	other_strong	weak_agree
 ?s_modifierRemoved@Transceivers@CuiModifierManagerNamespace@@3V?$Transceiver@ABKUModifierRemoved@Messages@CuiModifierManager@@@MessageDispatch@@A	0x0192F58C	2	0	one vote, the only unknown between mapped symbols
 ?s_modifierAdded@Transceivers@CuiModifierManagerNamespace@@3V?$Transceiver@ABKUModifierAdded@Messages@CuiModifierManager@@@MessageDispatch@@A	0x0192F5C4	2	0	one vote, the only unknown between mapped symbols
 ?s_installed@CuiModifierManagerNamespace@@3_NA	0x0192F608	2	0	6 of 7 stretch votes
+?s_screenSize@?A0x0066cf4f@@3UUIPoint@@A	0x01930400	2	0	2 of 2 stretch votes
 ?s_chatStyleMap@?A0x0066cf4f@@3PAV?$map@KUChatStyles@?A0x0066cf4f@@U?$less@K@_STL@@V?$allocator@U?$pair@$$CBKUChatStyles@?A0x0066cf4f@@@_STL@@@4@@_STL@@A	0x01930408	2	0	2 of 2 stretch votes
 ?s_stackSpoutDefaultStyle@?A0x0066cf4f@@3PAVUIImageStyle@@A	0x01930410	2	0	2 of 2 stretch votes
 ?s_indentionProperty@?A0x0066cf4f@@3VUILowerString@@B	0x0193041C	2	0	one vote, the only unknown between mapped symbols
@@ -5249,7 +5251,6 @@ symbol	va	strong	other_strong	weak_agree
 ?s_typeUnicodeStrings@SpeciesNamespace@@3V?$map@W4Species@SharedCreatureObjectTemplate@@V?$basic_string@_SV?$char_traits@_S@_STL@@V?$allocator@_S@2@@_STL@@U?$less@W4Species@SharedCreatureObjectTemplate@@@4@V?$allocator@U?$pair@$$CBW4Species@SharedCreatureObjectTemplate@@V?$basic_string@_SV?$char_traits@_S@_STL@@V?$allocator@_S@2@@_STL@@@_STL@@@4@@_STL@@A	0x01919684	2	0	joint: the only order of use that fits, 1 variables, 1 users
 ?s_typeStringIds@SpeciesNamespace@@3V?$map@W4Species@SharedCreatureObjectTemplate@@VStringId@@U?$less@W4Species@SharedCreatureObjectTemplate@@@_STL@@V?$allocator@U?$pair@$$CBW4Species@SharedCreatureObjectTemplate@@VStringId@@@_STL@@@5@@_STL@@A	0x0191969C	2	0	only address all 3 users share, used in another way
 ?lookAtTargetSlotChanged@Transceivers@ShipObject_ComponentsNamespace@@3V?$Transceiver@AAHULookAtTargetSlotChanged@Messages@ShipObject@@@MessageDispatch@@A	0x019196B0	2	0	declaration order: next to a placed neighbour, used by the originals of 1 of 1 users
-?prependPauseString@?7??executeMacroByUserDefinedName@ClientMacroManager@@SA_NABV?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@_N@Z@4V34@B	0x01919928	2	0	joint: the only order of use that fits, 1 variables, 1 users
 ?removed@Transceivers@ClientMacroManagerNamespace@@3V?$Transceiver@ABV?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@URemoved@Messages@ClientMacroManager@@@MessageDispatch@@A	0x0191999C	2	0	only way to match the variables of 0x006A05C0
 ?added@Transceivers@ClientMacroManagerNamespace@@3V?$Transceiver@ABV?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@UAdded@Messages@ClientMacroManager@@@MessageDispatch@@A	0x019199D4	2	0	joint: the only order of use that fits, 1 variables, 1 users
 ?s_id@?1??constructSimulationHeader@AuctionManagerClientData@@SA?AUItemDataHeader@Auction@@XZ@4_JA	0x01919A90	2	0	joint: the only order of use that fits, 1 variables, 1 users
@@ -5293,7 +5294,6 @@ symbol	va	strong	other_strong	weak_agree
 ?s_checkTimer@AutoCommManagerNamespace@@3VTimer@@A	0x0191D224	2	0	joint: 2 of 2 references of 1 users fit, no rival
 ?s_trackedObjects@AutoCommManagerNamespace@@3V?$set@VNetworkId@@U?$less@VNetworkId@@@_STL@@V?$allocator@VNetworkId@@@3@@_STL@@A	0x0191D22C	2	0	only address all 2 users share, used in another way
 ?s_currentTrigger@AutoCommManagerNamespace@@3VCommTrigger@1@A	0x0191D238	2	0	one possible address, wanted by no other variable, used by 0x006E3C60, used in another way
-?s_commCommand@AutoCommManagerNamespace@@3KB	0x0191D254	2	0	declaration order: next to a placed neighbour, used by the originals of 1 of 1 users
 ?s_inTrigger@AutoCommManagerNamespace@@3_NA	0x0191D25C	2	0	joint: the only order of use that fits, 1 variables, 1 users
 ?ms_flybyTestSphere@ShipObjectEffectsNamespace@@3VSphere@@A	0x0191D2B8	2	0	declaration order: between two placed neighbours, other use, used by the originals of 4 of 5 users
 ?cs_flyEventName@@3VConstCharCrcLowerString@@B	0x0191D528	2	0	joint: the only order of use that fits, 2 variables, 1 users
@@ -5518,12 +5518,10 @@ symbol	va	strong	other_strong	weak_agree
 ?s_loadingTablePostfix@CuiLoadingManagerNamespace@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x0192F0A8	2	0	declaration order: between two placed neighbours, used by the originals of 1 of 1 users
 ?ms_previousDetailAppearanceFadeInEnabled@CuiLoadingManager@@0_NA	0x0192F0E7	2	0	declaration order: next to a placed neighbour, used by the originals of 1 of 1 users
 ?s_modifierChildren@CuiModifierManagerNamespace@@3V?$vector@KV?$allocator@K@_STL@@@_STL@@A	0x0192F528	2	0	declaration order: between two placed neighbours, other use, used by the originals of 5 of 5 users
-?s_modifierTree@CuiModifierManagerNamespace@@3UModifierNode@1@A	0x0192F534	2	0	only address all 4 users share, used in another way
+?s_modifierTree@CuiModifierManagerNamespace@@3UModifierNode@1@A	0x0192F534	2	0	declaration order: between two placed neighbours, other use, used by the originals of 4 of 5 users
 ?s_allModifiersRemoved@Transceivers@CuiModifierManagerNamespace@@3V?$Transceiver@_NUAllModifiersRemoved@Messages@CuiModifierManager@@@MessageDispatch@@A	0x0192F554	2	0	declaration order: between two placed neighbours, used by the originals of 1 of 1 users
 ?emptyString@CuiSoundManagerNamespace@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x0192F634	2	0	only way to match the variables of 0x00948330
-?s_screenVector@?A0x0066cf4f@@3VVector@@A	0x019303E0	2	0	declaration order: packed after its neighbour, used by the originals of 3 of 3 users
-?s_maxBubbleSize@?A0x0066cf4f@@3UUIPoint@@A	0x019303F8	2	0	declaration order: between two placed neighbours, other use, used by the originals of 4 of 4 users
-?s_screenSize@?A0x0066cf4f@@3UUIPoint@@A	0x01930400	2	0	declaration order: between two placed neighbours, other use, used by the originals of 4 of 4 users
+?s_maxBubbleSize@?A0x0066cf4f@@3UUIPoint@@A	0x019303F8	2	0	declaration order: packed after its neighbour, used by the originals of 4 of 4 users
 ?s_rectangleDefaultStyle@?A0x0066cf4f@@3PAVUIRectangleStyle@@A	0x0193040C	2	0	declaration order: between two placed neighbours, used by the originals of 2 of 2 users
 ?s_spoutDefaultStyle@?A0x0066cf4f@@3PAVUIImageStyle@@A	0x01930414	2	0	declaration order: packed before its neighbour, used by the originals of 2 of 2 users
 ?s_bubbleIconOuterDefaultStyle@?A0x0066cf4f@@3PAVUIImageStyle@@A	0x01930418	2	0	declaration order: packed before its neighbour, used by the originals of 2 of 2 users
@@ -5729,7 +5727,6 @@ symbol	va	strong	other_strong	weak_agree
 ?texturePost@SwgCuiLoadingGroundNamespace@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x0194745C	2	0	declaration order: between two placed neighbours, used by the originals of 1 of 1 users
 ?aborted@Transceivers@SwgCuiAvatarCreationHelperNamespace@@3V?$Transceiver@_NUAborted@Messages@SwgCuiAvatarCreationHelper@@@MessageDispatch@@A	0x019477DC	2	0	joint: the only order of use that fits, 1 variables, 1 users
 ?s_waiting_for_creation@SwgCuiAvatarCreationHelperNamespace@@3_NA	0x0194861C	2	0	declaration order: between two placed neighbours, used by the originals of 2 of 2 users
-?sneakingName@?CL@??updateTargetHam@SwgCuiStatusGround@@AAEXABVCreatureObject@@M@Z@4V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x019487B8	2	0	joint: the only order of use that fits, 1 variables, 1 users
 ?s_targetNotObservedColor@SwgCuiStatusGroundNamespace@@3UUIColor@@B	0x019487E8	2	0	declaration order: between two placed neighbours, used by the originals of 1 of 1 users
 ?s_attributeColors@SwgCuiStatusGroundNamespace@@3QBUUIColor@@B	0x019487EC	2	0	declaration order: between two placed neighbours, used by the originals of 1 of 1 users
 ?s_colorTangible@SwgCuiStatusGroundNamespace@@3UUIColor@@B	0x01948810	2	0	declaration order: between two placed neighbours, used by the originals of 1 of 1 users
@@ -5975,7 +5972,6 @@ symbol	va	strong	other_strong	weak_agree
 ?OnSet@PropertyName@UICheckbox@@2VUILowerString@@B	0x01997E8C	2	0	declaration order: packed on both sides, used by the originals of 2 of 2 users
 ?MaxLines@PropertyName@UICheckbox@@2VUILowerString@@B	0x01997E90	2	0	declaration order: packed on both sides, used by the originals of 3 of 3 users
 ?Alignment@PropertyName@UICheckbox@@2VUILowerString@@B	0x01997E9C	2	0	declaration order: next to a placed neighbour, used by the originals of 3 of 3 users
-?localString@?4??RemoveProperty@UIData@@UAE_NABVUILowerString@@@Z@4V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x01997EFC	2	0	joint: the only order of use that fits, 1 variables, 1 users
 ?flags@ColumnDataSource@Properties@UITableModelDefaultNamespace@@3VUILowerString@@B	0x01998144	2	0	joint: the only order of use that fits, 1 variables, 1 users
 ?type@ColumnDataSource@Properties@UITableModelDefaultNamespace@@3VUILowerString@@B	0x01998148	2	0	declaration order: between two placed neighbours, used by the originals of 1 of 1 users
 ?localTooltip@ColumnDataSource@Properties@UITableModelDefaultNamespace@@3VUILowerString@@B	0x0199814C	2	0	joint: the only order of use that fits, 2 variables, 1 users
@@ -6112,8 +6108,7 @@ symbol	va	strong	other_strong	weak_agree
 ?s_installed@?A0x170b564c@@3_NA	0x019A89AC	2	0	only address all 2 users share, used in another way
 ?s_installed@?A0x9b10bc49@@3_NA	0x019A8B90	2	0	only address all 2 users share, used in another way
 ?s_loaded@SpeciesRestrictionsNamespace@@3_NA	0x019A8BAC	2	0	only way to match the variables of 0x012DEBD0
-?tableDesc@?1??install@?A0x7bed578c@@YAXXZ@4V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x019A8C08	2	0	joint: the only order of use that fits, 2 variables, 1 users
-?tableName@?1??install@?A0x7bed578c@@YAXXZ@4V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x019A8C14	2	0	joint: the only order of use that fits, 2 variables, 1 users
+?tableDesc@?1??install@?A0x7bed578c@@YAXXZ@4V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x019A8C08	2	0	joint: the only order of use that fits, 1 variables, 1 users
 ?cs_attributeDescStringIds@?A0x7bed578c@@3PAVStringId@@A	0x019A8C20	2	0	only address all 4 users share, used in another way
 ?cs_attributeStringIds@?A0x7bed578c@@3PAVStringId@@A	0x019A8D20	2	0	only address all 4 users share, used in another way
 ?ms_enableDirtyBoxes@ConfigSharedPathfinding@@0_NA	0x019A8EB2	2	0	declaration order: between two placed neighbours, used by the originals of 1 of 1 users

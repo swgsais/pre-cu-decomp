@@ -115,3 +115,39 @@ tag such as `TAG_DOT3` looks like text.
 
 Limit that stays: two variables that both start as zero and are used the same way cannot be
 told apart by these checks. The rows remain inferred.
+
+## 2026-12-27: references outside their symbol
+
+A loop over an array often ends with a compare against the address one past the array, and may
+start in front of it (`array-4`). In the linked DLL that address lies in the next variable. The
+binding goes by address, so it left such a reference alone or bound it to the wrong variable.
+
+Found through `UIPopupMenu::RecreateButtons` (0x0112B1E0). Its loop over eight styles ends with
+`cmp esi, RStyleProps+0x20`. The start of the array was bound and its end was not, so the loop ran
+on and called `UIBaseObject::GetPathTo` with a pointer that was not an object. The rebuilt function
+itself matches the original.
+
+`tools/python/hook_edge_list.py` reads symbol and addend of every reference from the object files,
+which still hold them, and lists the sites where the loader would give another address than
+`original(symbol) + addend`. The hook DLL writes those values after binding (environment variable
+`SWGRECOMP_EDGE`). In the round 38 build: 544 references in 233 functions, 214 of them live. The
+largest group reads the second or third number of `Vector::unitY` and `Vector::unitZ`. Two constants
+had been placed inside these vectors by inference, which cut them to one number. Those reads used
+the DLL's own copy.
+
+Checked: with the correction the client passes the login gate with `RecreateButtons` live. Without
+it the client crashed. All 296 functions that had been waiting, most of them interface code, pass
+with the correction.
+
+## 2026-12-27: placements inside a known vector
+
+`gkInvertEpsilon` was placed at 0x019459B8 and `Vector::NORMALIZE_THRESHOLD` at 0x019459AC. The
+static initialisers 0x00AB5A10 and 0x00AB5A40 show that these addresses are `unitY.y` (1.0) and
+`unitZ.y` (0.0). Live functions compared with 1.0 and 0.0 where the source has 1e-6 and 1e-5.
+`hook_bind_list.py` now knows the size of a `Vector` and a `VectorArgb`, and a hand-placed one keeps
+all of its bytes. The two constants use the DLL's own values.
+
+The same check found six more placements that were off, each corrected from the instructions that
+build the variable: four strings local to a function sit 12 bytes below their guard byte,
+`s_screenVector` starts at 0x019303E4 (initialiser 0x00953AF0), and `s_commCommand` is at 0x0191D220
+(initialiser 0x006E3840).

@@ -339,6 +339,8 @@ va	symbol	evidence
 0x00951D20	?convertColor@CuiUtils@@YA?BVPackedArgb@@ABUUIColor@@@Z	source order in cuiutils.cpp
 0x0096C680	?updateRanges@CuiRadialMenuManager@@SA_NXZ	source order in cuiradialmenumanager.cpp
 0x00970F80	?sendMessage@CuiSocialsManager@@SAXABVNetworkId@@0K_N1@Z	source order in cuisocialsmanager.cpp
+0x00980A30	?getRawMessage@CuiStringGrammarManager@@SA_NABVStringId@@PBVClientObject@@1AAV?$basic_string@_SV?$char_traits@_S@_STL@@V?$allocator@_S@2@@_STL@@@Z	source order in cuistringgrammarmanager.cpp
+0x00980C00	?getRawMessage@CuiStringGrammarManager@@SA_NABVLocalizedString@@PBVClientObject@@1AAV?$basic_string@_SV?$char_traits@_S@_STL@@V?$allocator@_S@2@@_STL@@@Z	source order in cuistringgrammarmanager.cpp
 0x0098E620	?getSlotTransferStatus@CuiCraftManager@@SAABV?$vector@HV?$allocator@H@_STL@@@_STL@@XZ	source order in cuicraftmanager.cpp
 0x0099D9F0	?setHarvester@CuiResourceManager@@SAXPAVClientObject@@@Z	source order in cuiresourcemanager.cpp
 0x009C4280	?renderLines@CuiLayerRenderer@@SAXPBVShader@@HPBUUILine@@1ABVVectorArgb@@@Z	source order in cuilayerrenderer.cpp

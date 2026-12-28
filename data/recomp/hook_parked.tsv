@@ -1,42 +1,12 @@
 va	name	failed_checks
 0x0127A380	FloorTri::getEdgeType	arguments
-0x0089A400	CuiLoginManager::connectToCluster	gate
-0x0089A430	CuiLoginManager::disconnectFromCluster	gate
-0x0089A480	CuiLoginManager::pingServer	gate
-0x0089A630	CuiLoginManager::setAllPingsEnabled	gate
-0x0089A670	CuiLoginManager::setPingEnabled	gate
-0x0089A6A0	CuiLoginManager::getConnectedClusterId	gate
-0x012DFC90	StdioFile::close	gate
-0x00B8D550	Thread::start	gate
-0x012C1990	UdpManager::EstablishConnection	gate
-0x01193020	Unicode::toLowerWide	gate+register
-0x01193040	Unicode::toUpperWide	gate+register
-0x00AECDB0	Archive::AutoArray<LoginClusterStatus_ClusterData>::unpack	gate
-0x00AF1110	Archive::AutoVariable<ChatAvatarId>::deleting_destructor	gate
 0x0041F340	DirectInputNamespace::JoystickDevice::JoystickDevice	gate+past the class
 0x00436D90	CreatureObject::addedToContainer	gate: calls our later-era checkWearing
 0x00437450	CreatureObject::checkWearing	gate: later-era body; our SkeletalAppearance2::isWearing reads a worn-object list the target lays out differently
 
-0x007C5400	ParticleEmitterGroupDescription::isInfiniteLooping	gate
-0x007C5460	ParticleEmitterGroupDescription::load	gate
-0x007A9960	LightningAppearance::LocalShaderPrimitive::prepareToView	gate
-0x007C7860	SkeletalAppearance2::SkeletalAppearance2	gate
-0x007C84C0	SkeletalAppearance2::~SkeletalAppearance2	gate
-0x007C8A80	SkeletalAppearance2::getSphere	gate
-0x007CA490	SkeletalAppearance2::clearAllTransformModifiers	gate
-0x007CAB70	SkeletalAppearance2::areAllMeshGeneratorsReadyForDetailLevel	gate
-0x006B8AE0	DraftSchematicInfo::setResourceWeights	gate+slot
-0x0069D210	ResourceTypeManager::setTypeInfo	gate-review
-0x0069D890	ResourceTypeManager::findTypeDisplayName	gate-review
-0x00647CD0	SaddleManager::getSaddleAppearanceNameForMount	gate-review
-0x00647D80	SaddleManager::getRiderPoseNameForMountSeatIndex	gate-review
-0x00647E90	SaddleManager::addRiderSaddleToMount	gate-review
-0x006476B0	SaddleManager::install	gate-review
 0x012CE800	ToolBugReportingNamespace::getMinidump	gate-review
 0x012CEA10	ToolBugReportingNamespace::getBacktrace	gate-review
 0x012CEC30	ToolBugReportingNamespace::getBody	gate-review
 0x012CF050	ToolBugReportingNamespace::getCode	gate-review
 0x012CF440	ToolBugReporting::sendCrashReport	gate-review
 0x012CFAB0	ToolBugReporting::clearCrashReport	gate-review
-0x006E1880	onResetConfirmClosed	gate-review
-0x0059C1D0	WorldSnapshot::unload	gate-review

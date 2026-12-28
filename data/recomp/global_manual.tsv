@@ -933,3 +933,16 @@ _pcre_free	0x018F20FC	read by SetupSharedRegex::install 0x012E5E60
 ?s_colorTextInsured@CuiIconManagerNamespace@@3UUIColor@@A	0x01935618	FindColor argument in 0x009D79B0, default 00ffff
 ?s_insuredString@?FK@??update@CuiIconManager@@SAXM@Z@4V?$basic_string@_SV?$char_traits@_S@_STL@@V?$allocator@_S@2@@_STL@@B	0x019355DC	narrowToWide("(i)") in 0x009D6620
 ?cov@?6??drawObjectLabels@CuiObjectTextManager@@SAXABVCamera@@@Z@4V?$vector@PAVObject@@V?$allocator@PAVObject@@@_STL@@@_STL@@A	0x019279AC	result argument of findObjectsInRange in 0x008A6270
+?str_ld@?1??preFormatPlayerFlags@CuiObjectTextManagerNamespace@@YAXAAV?$basic_string@_SV?$char_traits@_S@_STL@@V?$allocator@_S@2@@_STL@@ABVPlayerObject@@@Z@4V34@B	0x019BB880	flag bit 1 at 0x019BB87C, text ui_who:link_dead, in 0x008A6270
+?str_afk@?1??preFormatPlayerFlags@CuiObjectTextManagerNamespace@@YAXAAV?$basic_string@_SV?$char_traits@_S@_STL@@V?$allocator@_S@2@@_STL@@ABVPlayerObject@@@Z@4V34@B	0x019BB890	flag bit 2 at 0x019BB87C, text ui_who:away_from_keyboard, in 0x008A6270
+?str_helper@?1??preFormatPlayerFlags@CuiObjectTextManagerNamespace@@YAXAAV?$basic_string@_SV?$char_traits@_S@_STL@@V?$allocator@_S@2@@_STL@@ABVPlayerObject@@@Z@4V34@B	0x019BB8A0	flag bit 4 at 0x019BB87C, text ui_who:helper, in 0x008A6270
+?str_lfg@?1??preFormatPlayerFlags@CuiObjectTextManagerNamespace@@YAXAAV?$basic_string@_SV?$char_traits@_S@_STL@@V?$allocator@_S@2@@_STL@@ABVPlayerObject@@@Z@4V34@B	0x019BB8B0	flag bit 8 at 0x019BB87C, text ui_who:looking_for_group, in 0x008A6270
+??_B?1??preFormatPlayerFlags@CuiObjectTextManagerNamespace@@YAXAAV?$basic_string@_SV?$char_traits@_S@_STL@@V?$allocator@_S@2@@_STL@@ABVPlayerObject@@@Z@51	0x019BB87C	flag byte of the four texts in 0x008A6270
+?$S1@?1??parseMessage@CuiIoWin@@QAE_NHMAAUUIMessage@@@Z@4IA	0x0192E71C	flag byte of the static at 0x0192E714 in 0x0093B400
+?localString@?4??RemoveProperty@UIData@@UAE_NABVUILowerString@@@Z@4V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x01997EF4	12-byte string built at 0x0113358D, ends where the guard byte 0x01997F00 begins
+?prependPauseString@?7??executeMacroByUserDefinedName@ClientMacroManager@@SA_NABV?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@_N@Z@4V34@B	0x01919920	12-byte string built at 0x0069FD62, ends where the guard byte 0x0191992C begins
+?sneakingName@?CL@??updateTargetHam@SwgCuiStatusGround@@AAEXABVCreatureObject@@M@Z@4V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x019487B0	12-byte string in 0x00BCF240, ends where the guard byte 0x019487BC begins
+?tableName@?1??install@?A0x7bed578c@@YAXXZ@4V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x019A8C0C	12-byte string in 0x012DF280, ends where the guard byte 0x019A8C18 begins
+?s_screenVector@?A0x0066cf4f@@3VVector@@A	0x019303E4	static initialiser 0x00953AF0 sets its three numbers to zero; s_screenCenter ends there
+?s_commCommand@AutoCommManagerNamespace@@3KB	0x0191D220	static initialiser 0x006E3840 stores the hash there; read at 0x006E3DAE before enqueueCommand
+?tableDesc@?1??install@?A0x7bed578c@@YAXXZ@4V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x019A8C00	second local string of 0x012DF260: 12 bytes below the first one

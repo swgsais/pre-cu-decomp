@@ -239,3 +239,11 @@ va	name	evidence
 0x00A00150	CuiChatBubbleManager::BubbleStack::BubbleStack	members 0, 4, 8 and 0xC (16 bits) match
 0x00A001C0	CuiChatBubbleManager::BubbleStack::~BubbleStack	clears the list at 0 only, as ours does
 0x00853480	GradientSkyAppearance::LocalShaderPrimitive::LocalShaderPrimitive	2026-12-27 same calls in the same order; the two missing slot calls are StaticIndexBuffer::lock, which is a function of its own on our side
+0x00BCEB80	SwgCuiStatusGround::updateStateIcon	2026-12-27 same virtual calls, blocks in another order
+0x0115AD30	UIEllipse::Render	2026-12-27 same virtual calls, blocks in another order
+0x00770970	ShaderPrimitiveSetTemplate::LocalShaderPrimitiveTemplate::draw	2026-12-27 both jump through the pointer at 0x10
+0x006FD000	DestructionSequence::unload	2026-12-27 same five members in the same order; the unload of each entry is expanded on our side
+0x00DEA8D0	SwgCuiShipChoose::SwgCuiShipChoose	2026-12-27 same stores; the lookup wrapper that reads the page is expanded in the original
+0x00D6F830	SwgCuiPlanetMap::SwgCuiPlanetMap	2026-12-27 same stores; the extra offset 0x10 is the lookup helper reading its own object
+0x00EE3CC0	SwgCuiSpaceFlyOutPageNamespace::triggerDamageInformation	2026-12-27 setFlag is expanded in the original
+0x010E6BD0	UIManager::~UIManager	2026-12-27 same members in the same order; SetRootPage is expanded on our side

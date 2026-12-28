@@ -203,6 +203,31 @@ static void installBind()
 	logf_("bind: %u data symbols, %u references now point at the original\n", count, done);
 }
 
+// SWGRECOMP_EDGE=<file>: pairs "site-dll-rva original-value" (hexadecimal), from hook_edge_list.py.
+// A reference to an address outside its symbol (the end of an array in a loop test, or array-4)
+// lies in another variable of this DLL, so installBind leaves it or points it at the wrong place.
+static unsigned g_edgeBuf[1 << 14];
+static VaList g_edge = { g_edgeBuf, 0, false };
+
+static void installEdge()
+{
+	loadPairs("SWGRECOMP_EDGE", g_edge, sizeof g_edgeBuf / sizeof g_edgeBuf[0]);
+	if (!g_edge.active) return;
+	unsigned char *base = (unsigned char *)&__ImageBase;
+	unsigned done = 0;
+	for (unsigned i = 0; i + 1 < g_edge.n; i += 2)
+	{
+		unsigned *site = (unsigned *)(base + g_edge.v[i]);
+		DWORD old = 0;
+		if (!VirtualProtect(site, 4, PAGE_EXECUTE_READWRITE, &old)) continue;
+		*site = g_edge.v[i + 1];
+		VirtualProtect(site, 4, old, &old);
+		++done;
+	}
+	FlushInstructionCache(GetCurrentProcess(), NULL, 0);
+	logf_("edge: %u of %u references outside their symbol corrected\n", done, g_edge.n / 2);
+}
+
 static void installReverse()
 {
 	loadPairs("SWGRECOMP_REV", g_rev, PAIR_CAP);
@@ -796,6 +821,7 @@ static void install()
 	// displacement as an address and, when it happened to fall inside a bound symbol, rewrote it:
 	// ConfigSharedMath::install then jumped to 0x0F701550 instead of 0x00AC1550.
 	installBind();
+	installEdge();
 	installReverse();
 	installInit();
 }
