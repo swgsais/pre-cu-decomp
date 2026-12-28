@@ -156,8 +156,11 @@ Read against the original on 2026-12-28, every file with original functions:
 | clientAnimation | 15 | PlaybackScript |
 | clientAudio | 18 | none |
 | clientParticle | 29 | LightningAppearance, ParticleAttachment, ParticleEffectAppearance, ParticleEmitter, ParticleEmitterDescription, ParticleTexture |
-| clientObject | 35 | two, corrected in the next round |
-| clientTerrain | 34 | three, corrected in the next round |
+| clientObject | 35 | DynamicMeshAppearanceShaderSet |
+| clientTerrain | 34 | SpaceEnvironment, ClientProceduralTerrainAppearance_ClientChunk, ClientTerrainSorter |
+| clientGraphics | 52 | Graphics, RenderWorld, StaticShader |
+| clientSkeletalAnimation | 99 | BasePriorityBlendAnimation; three more, corrected in the next round |
+| sharedTerrain (shared) | 38 | ServerProceduralTerrainAppearance, AffectorPassable, TerrainGenerator |
 
 | File | Original address | What the original does |
 |---|---|---|
@@ -169,3 +172,14 @@ Read against the original on 2026-12-28, every file with original functions:
 | ParticleEmitter | 0x007A244E | adds nothing to the camera scene for mesh emitters |
 | ParticleEmitterDescription | all version loaders | changes orientation 3 to 2 after loading |
 | ParticleTexture | 0x007B7100 | picks the frame from the time within one cycle |
+| DynamicMeshAppearanceShaderSet | 0x0079C8D0 | verifies the memory manager before and after splitting |
+| SpaceEnvironment | 0x0084CB10 | registers the planet object itself, with no parent object |
+| ClientProceduralTerrainAppearance_ClientChunk | 0x008618D0 | keeps the passable-terrain tint in the release client |
+| ClientTerrainSorter | 0x0084EDB0 | uses a 256 KB buffer and has no limit on vertices |
+| ServerProceduralTerrainAppearance | 0x00B7EB40, 0x00B7F7B0 | counts a chunk when it is created, not when it is added |
+| AffectorPassable | 0x00B88C70 | needs an amount above the threshold, not equal to it |
+| TerrainGenerator | 0x00B63D20, 0x00B65730 | leaves a layer early when it has nothing to affect; computes plane and vertex normals in one plain pass |
+| Graphics | 0x00755CD0 | `setFog` does not store the values it passes on |
+| RenderWorld | 0x00766B60 | the portal hook always updates the portal object |
+| StaticShader | 0x00769AC0, 0x00769BD0, 0x00769CA0 | the constructors leave `m_usesVertexShader` unset |
+| BasePriorityBlendAnimation | 0x00832D80 | runs the update again after each change of state |

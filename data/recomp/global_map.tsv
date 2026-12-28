@@ -748,6 +748,7 @@ symbol	va	strong	other_strong	weak_agree
 ?ms_requiresVertexAndPixelShaders@GraphicsNamespace@@3_NA	0x01922DE4	2	0	0
 ?ms_shaderCapability@GraphicsNamespace@@3HA	0x01922DE8	2	0	0
 ?ms_supportsHardwareMouseCursor@GraphicsNamespace@@3_NA	0x01922DEC	2	0	1
+?ms_disableFog@GraphicsNamespace@@3_NA	0x01922DED	2	0	1
 ?ms_allowMouseCursorConstrained@GraphicsNamespace@@3_NA	0x01922E00	2	0	1
 ?ms_hardwareMouseCursorEnabled@GraphicsNamespace@@3_NA	0x01922E02	4	0	3
 ?ms_windowed@GraphicsNamespace@@3_NA	0x01922E19	2	0	0
@@ -765,7 +766,7 @@ symbol	va	strong	other_strong	weak_agree
 ?ms_currentRenderTargetHeight@GraphicsNamespace@@3HA	0x01922E60	2	0	1
 ?ms_currentRenderTargetWidth@GraphicsNamespace@@3HA	0x01922E64	2	0	1
 ?ms_frameNumber@GraphicsNamespace@@3HA	0x01922E68	3	0	1
-?ms_api@GraphicsNamespace@@3PBUGl_api@@B	0x01922E6C	49	0	41
+?ms_api@GraphicsNamespace@@3PBUGl_api@@B	0x01922E6C	49	0	42
 ?ms_dll@GraphicsNamespace@@3PAUHINSTANCE__@@A	0x01922E70	2	0	1
 ?ms_badVertexShaderStaticShader@ShaderTemplateListNamespace@@3PBVStaticShader@@B	0x01922F84	2	0	2
 ?ms_3dVertexColorLZStaticShader@ShaderTemplateListNamespace@@3PBVStaticShader@@B	0x01922F88	2	0	2
@@ -1707,7 +1708,7 @@ symbol	va	strong	other_strong	weak_agree
 ?solidBlack@VectorArgb@@2V1@B	0x01945A6C	2	0	5
 ?ms_memoryBlockManager@PaletteArgb@@0PAVMemoryBlockManager@@A	0x01945A7C	2	0	2
 ?ms_installed@PaletteArgb@@0_NA	0x01945A80	2	0	2
-?solidBlack@PackedRgb@@2V1@B	0x01945AA4	2	0	12
+?solidBlack@PackedRgb@@2V1@B	0x01945AA4	2	0	13
 ?zero@Sphere@@2V1@B	0x01945AB8	4	0	0
 ?identity@Transform@@2V1@B	0x01945AD4	10	0	20
 ?s_mult_func@TransformNamespace@@3P6AXPAMPBM1@ZA	0x01945B04	2	0	0
@@ -3245,7 +3246,6 @@ symbol	va	strong	other_strong	weak_agree
 ?s_commTriggers@AutoCommManagerNamespace@@3V?$vector@VCommTrigger@AutoCommManagerNamespace@@V?$allocator@VCommTrigger@AutoCommManagerNamespace@@@_STL@@@_STL@@A	0x0191D250	2	0	4 of 5 stretch votes
 ?s_lastFrameEvaluated@BannerControllerNamespace@@3HA	0x0191E488	2	0	one vote, the only unknown between mapped symbols
 ?s_lastFrameEvaluated@FlagControllerNamespace@@3HA	0x0191E4A8	2	0	one vote, the only unknown between mapped symbols
-?ms_disableFog@GraphicsNamespace@@3_NA	0x01922DED	2	0	one vote, the only unknown between mapped symbols
 ?ms_engineOwnsWindow@GraphicsNamespace@@3_NA	0x01922E18	2	0	one vote, the only unknown between mapped symbols
 ?ms_installed@ShaderTemplateListNamespace@@3_NA	0x01922FD8	2	0	one vote, the only unknown between mapped symbols
 ?ms_excludedDpvsObjects@RenderWorldNamespace@@3V?$vector@PAVObject@DPVS@@V?$allocator@PAVObject@DPVS@@@_STL@@@_STL@@A	0x01923080	2	0	2 of 2 stretch votes
@@ -3668,7 +3668,7 @@ symbol	va	strong	other_strong	weak_agree
 ?s_criticalSection@PaletteArgbListNamespace@@3VMutex@@A	0x019459D4	2	0	2 of 2 stretch votes
 ?solidMagenta@VectorArgb@@2V1@B	0x01945A1C	2	0	one vote, the only unknown between mapped symbols
 ?solidGray@PackedRgb@@2V1@B	0x01945A84	2	0	2 of 2 stretch votes
-?solidWhite@PackedRgb@@2V1@B	0x01945A88	2	0	6 of 6 stretch votes
+?solidWhite@PackedRgb@@2V1@B	0x01945A88	2	0	7 of 7 stretch votes
 ?s_installed@CompressedQuaternionNamespace@@3_NA	0x01945BB0	2	0	one vote, the only unknown between mapped symbols
 ?ms_systemMemoryAllocatedMegabytes@MemoryManagerNamespace@@3HA	0x01946408	2	0	one vote, the only unknown between mapped symbols
 ?ms_numberOfSystemAllocations@MemoryManagerNamespace@@3HA	0x0194640C	2	0	one vote, the only unknown between mapped symbols
