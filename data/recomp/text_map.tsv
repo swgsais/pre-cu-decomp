@@ -704,8 +704,8 @@ symbol	va	texts	how	agree	copies
 ?mood@TabNames@?A0xe049451a@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x01959FDC	@ui_command:command_tab_mood	used	2/2	1
 ?social@TabNames@?A0xe049451a@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x01959FE8	@ui_command:command_tab_social	used	2/2	1
 ?combat@TabNames@?A0xe049451a@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x01959FF4	@ui_command:command_tab_combat	used	2/2	1
-?mood_desc_has_animation@CuiStringIds@@3VStringId@@B	0x0195A528	mood_desc_has_animation	used	1/2	55
-?mood_desc_prose@CuiStringIds@@3VStringId@@B	0x0195A544	mood_desc_prose	used	1/2	55
+?mood_desc_has_animation@CuiStringIds@@3VStringId@@B	0x0195A528	mood_desc_has_animation	used	1/1	55
+?mood_desc_prose@CuiStringIds@@3VStringId@@B	0x0195A544	mood_desc_prose	used	1/1	55
 ?s_optStringFileName@SwgCuiControlsMenuNamespace@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x0195B6BC	ui_opt	used	1/1	1
 ?s_pointerToggleCommand@SwgCuiControlsMenuNamespace@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x0195B6C8	CMD_uiPointerToggle	used	1/1	2
 ?internal@Categories@SwgCuiControlsMenuNamespace@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x0195B6D4	internal	used	2/2	1

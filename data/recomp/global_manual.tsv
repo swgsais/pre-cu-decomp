@@ -946,3 +946,4 @@ _pcre_free	0x018F20FC	read by SetupSharedRegex::install 0x012E5E60
 ?s_screenVector@?A0x0066cf4f@@3VVector@@A	0x019303E4	static initialiser 0x00953AF0 sets its three numbers to zero; s_screenCenter ends there
 ?s_commCommand@AutoCommManagerNamespace@@3KB	0x0191D220	static initialiser 0x006E3840 stores the hash there; read at 0x006E3DAE before enqueueCommand
 ?tableDesc@?1??install@?A0x7bed578c@@YAXXZ@4V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x019A8C00	second local string of 0x012DF260: 12 bytes below the first one
+?ms_alarmId@QuestJournalManagerNamespace@@3VSoundId@@A	0x0190CAF8	argument of isValid, stopSound and invalidate in startAlarmSound 0x0049ACE0 and stopAlarmSound 0x0049AD70

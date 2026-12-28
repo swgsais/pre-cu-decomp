@@ -560,7 +560,7 @@ va	symbol	evidence
 0x0086C380	?getCamera@ParallelProjectionCameraSetup@?A0x662af6a3@@UBEPBVCamera@@ABVTexture@@ABV?$vector@HV?$allocator@H@_STL@@@_STL@@H@Z	only unpaired function of this name in the same source file as registry row ParallelProjectionCameraSetup::getCamera
 0x0086C910	?load_0001@TrueAlwaysCondition@?A0x662af6a3@@QBEXPAVIff@@@Z	only unpaired function of this name in the same source file as registry row TrueAlwaysCondition::load_0001
 0x0086C9E0	?evaluate@FalseAlwaysCondition@?A0x662af6a3@@UBE_NABV?$vector@HV?$allocator@H@_STL@@@_STL@@@Z	only unpaired function of this name in the same source file as registry row FalseAlwaysCondition::evaluate
-0x0086CAE0	??1OrCondition@?A0x662af6a3@@UAE@XZ	only unpaired function of this name in the same source file as registry row OrCondition::~OrCondition
+0x0086CAE0	??1Condition@?A0x662af6a3@@UAE@XZ	body: only stores the vtable 0x015E7BB8 of Condition; reached as the base cleanup of OrCondition
 0x0086CAF0	?load_0001@OrCondition@?A0x662af6a3@@QAEXPAVIff@@AAVBlueprintTextureRendererTemplate@@@Z	only unpaired function of this name in the same source file as registry row OrCondition::load_0001
 0x0086CD10	?evaluate@OrCondition@?A0x662af6a3@@UBE_NABV?$vector@HV?$allocator@H@_STL@@@_STL@@@Z	only unpaired function of this name in the same source file as registry row OrCondition::evaluate
 0x0086CDA0	??1AndCondition@?A0x662af6a3@@UAE@XZ	only unpaired function of this name in the same source file as registry row AndCondition::~AndCondition
@@ -1419,3 +1419,6 @@ va	symbol	evidence
 0x00AA3A90	??_ETemporaryCrcString@@UAEPAXI@Z	deleting destructor; ours also handles arrays (flag 2), which the original never passes
 0x00AA3F40	??_EPersistentCrcString@@UAEPAXI@Z	deleting destructor; ours also handles arrays (flag 2), which the original never passes
 0x00B49550	??_EPersistentCrcString@@UAEPAXI@Z	deleting destructor; ours also handles arrays (flag 2), which the original never passes
+0x0086CA30	??1OrCondition@?A0x662af6a3@@UAE@XZ	called by the deleting destructor 0x0086CA00; deletes every condition, frees the list
+0x0086B520	??1RenderCommand@BlueprintTextureRendererTemplate@@UAE@XZ	called by the deleting destructor 0x0086B4F0; only stores the vtable of RenderCommand
+0x01294C20	?canPassThrough@TemplateFlags@CollisionProperty@@QBE_NABU12@@Z	body: material and pass masks at +0, +4, +8 of the block at CollisionProperty+0x84; called three times from CollisionDetect

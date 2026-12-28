@@ -247,3 +247,7 @@ va	name	evidence
 0x00D6F830	SwgCuiPlanetMap::SwgCuiPlanetMap	2026-12-27 same stores; the extra offset 0x10 is the lookup helper reading its own object
 0x00EE3CC0	SwgCuiSpaceFlyOutPageNamespace::triggerDamageInformation	2026-12-27 setFlag is expanded in the original
 0x010E6BD0	UIManager::~UIManager	2026-12-27 same members in the same order; SetRootPage is expanded on our side
+0x01115FF0	UIButton::ApplyStyle	2026-12-27 slot 0x38 is called by SetTextCapital, which is expanded on our side
+0x008096C0	SoftwareBlendSkeletalShaderPrimitive::skinData	2026-12-27 work block of 0xC0 bytes on both sides; construct is expanded in the original
+0x0093B400	CuiIoWin::parseMessage	2026-12-27 isControlDown is expanded in the original
+0x0041F340	DirectInputNamespace::JoystickDevice::JoystickDevice	2026-12-27 object of 0xC4 bytes; the original fills the two sliders in a loop from 0xA0

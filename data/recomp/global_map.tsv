@@ -338,8 +338,10 @@ symbol	va	strong	other_strong	weak_agree
 ?ms_gameFeatureBits@Game@@0HA	0x01908878	2	0	0
 ?ms_subscriptionFeatureBits@Game@@0HA	0x0190887C	2	0	0
 ?ms_numberOfInstances@CreatureObjectNamespace@@3HA	0x01908948	3	0	1
+?ms_lastLookAtTargetRequest@CreatureObjectNamespace@@3VCachedNetworkId@@A	0x01908950	2	0	1
 ?s_riderSlotId@CreatureObjectNamespace@@3VSlotId@@A	0x01908964	2	0	1
 ?cs_droidHardpointName@CreatureObjectNamespace@@3VConstCharCrcString@@B	0x019089A0	2	0	0
+?playerSetup@Transceivers@CreatureObjectNamespace@@3V?$Transceiver@ABVCreatureObject@@UPlayerSetup@Messages@1@@MessageDispatch@@A	0x01908A7C	2	0	1
 ?ms_disableCreaturePostureRevert@CreatureObjectNamespace@@3_NA	0x01909320	2	0	2
 ?s_instance@?A0x3b3bd225@@3PAVGameNetwork@@A	0x0190A298	23	0	2
 ?ms_memoryBlockManager@DefenderDispositionScriptSelector@ClientCombatPlaybackManager@@0PAVMemoryBlockManager@@A	0x0190A2AC	4	0	0
@@ -704,7 +706,7 @@ symbol	va	strong	other_strong	weak_agree
 ?waypointsChanged@Transceivers@PlayerObjectNamespace@@3V?$Transceiver@ABVPlayerObject@@UWaypointsChanged@Messages@1@@MessageDispatch@@A	0x01918AA8	2	0	0
 ?s_admin@PlayerObject@@0_NA	0x01919410	2	0	4
 ?ms_lastLookAtTargetSlotRequest@ShipObject_ComponentsNamespace@@3HA	0x019196AC	2	0	0
-?s_idTypeMap@?A0xecf2d660@@3V?$map@VNetworkId@@UTypeInfo@?A0xecf2d660@@U?$less@VNetworkId@@@_STL@@V?$allocator@U?$pair@$$CBVNetworkId@@UTypeInfo@?A0xecf2d660@@@_STL@@@5@@_STL@@A	0x01919754	2	0	3
+?s_idTypeMap@?A0xecf2d660@@3V?$map@VNetworkId@@UTypeInfo@?A0xecf2d660@@U?$less@VNetworkId@@@_STL@@V?$allocator@U?$pair@$$CBVNetworkId@@UTypeInfo@?A0xecf2d660@@@_STL@@@5@@_STL@@A	0x01919754	3	0	3
 ?ms_disallowedMacroCommands@ClientMacroManager@@0V?$vector@V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@V?$allocator@V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@@2@@_STL@@A	0x01919930	2	0	2
 ?s_macros@ClientMacroManagerNamespace@@3V?$vector@UData@ClientMacroManager@@V?$allocator@UData@ClientMacroManager@@@_STL@@@_STL@@A	0x01919958	2	0	5
 ?s_lastMacroNumber@ClientMacroManagerNamespace@@3HA	0x01919A7C	2	0	1
@@ -2469,7 +2471,6 @@ symbol	va	strong	other_strong	weak_agree
 ?ms_cmdChar@CuiChatParser@@0_SA	0x018A6040	4	0	shared by 4 of 4 users
 ?s_command_breaker@?A0xe049451a@@3PBDB	0x018C0F84	4	0	shared by 4 of 4 users
 ?s_numberOfAttributes@PlayerCreationManagerNamespace@@3IA	0x018E1F48	5	0	shared by 5 of 5 users
-?ms_lastLookAtTargetRequest@CreatureObjectNamespace@@3VCachedNetworkId@@A	0x01908950	3	0	shared by 3 of 3 users
 ?s_currentPlanet@ClientRegionManagerNamespace@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@A	0x0190DB4C	7	0	shared by 7 of 7 users
 ?m_clientRegionsSphereTree@ClientRegionManager@@0V?$SphereTree@PAVClientRegionSphere@ClientRegionManager@@VClientRegionSphereExtentAccessor@2@@@A	0x0190DBF0	4	0	shared by 4 of 4 users
 ?s_icons@ResourceIconManagerNamespace@@3V?$map@V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@UAppearanceInfo@ResourceIconManagerNamespace@@U?$less@V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@@2@V?$allocator@U?$pair@$$CBV?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@UAppearanceInfo@ResourceIconManagerNamespace@@@_STL@@@2@@_STL@@A	0x0190E9CC	3	0	shared by 3 of 3 users
@@ -2834,7 +2835,7 @@ symbol	va	strong	other_strong	weak_agree
 ?$S10@?1??queryMaterial@SpatialDatabase@@QBE_NPBVCellProperty@@ABVSphere@@ABVVector@@W4MaterialType@@_N4PBVObject@@AAM@Z@4IA	0x0199CD00	2	0	guard word: same count, order and bits as the original function
 ?$S9@?1??queryMaterial@SpatialDatabase@@QBE_NPBVCellProperty@@ABVSegment3d@@W4MaterialType@@@Z@4IA	0x0199CD10	2	0	guard word: same count, order and bits as the original function
 ?$S8@?1??queryMaterial@SpatialDatabase@@QBE_NPBVCellProperty@@ABVVector@@W4MaterialType@@@Z@4IA	0x0199CD20	2	0	guard word: same count, order and bits as the original function
-?$S7@?1??queryInteraction@SpatialDatabase@@QBE_NPBVCellProperty@@ABVSegment3d@@PBVObject@@AAPBV5@AAM@Z@4IA	0x0199CD3C	2	0	guard word: same count, order and bits as the original function
+?$S7@?1??queryInteraction@SpatialDatabase@@QBE_NPBVCellProperty@@ABVSegment3d@@PBVObject@@AAPBV5@AAVRange@@@Z@4IA	0x0199CD3C	2	0	guard word: same count, order and bits as the original function
 ?$S6@?1??queryFloors@SpatialDatabase@@QBE_NABVSphere@@ABVVector@@PAV?$vector@PAVFloor@@V?$allocator@PAVFloor@@@_STL@@@_STL@@@Z@4IA	0x0199CD4C	2	0	guard word: same count, order and bits as the original function
 ?$S5@?1??queryObjects@SpatialDatabase@@QBE_NPBVCellProperty@@ABVMultiShape@@ABVVector@@PAV?$vector@PAVObject@@V?$allocator@PAVObject@@@_STL@@@_STL@@3@Z@4IA	0x0199CD5C	2	0	guard word: same count, order and bits as the original function
 ?$S4@?1??queryStatics@SpatialDatabase@@QBE_NABVLine3d@@PAV?$vector@PAVObject@@V?$allocator@PAVObject@@@_STL@@@_STL@@@Z@4IA	0x0199CD6C	2	0	guard word: same count, order and bits as the original function
@@ -2962,7 +2963,6 @@ symbol	va	strong	other_strong	weak_agree
 ?ms_logAnimationMoodChanges@CreatureObjectNamespace@@3_NA	0x01908960	2	0	2 of 2 stretch votes
 ?cs_spineJointName@CreatureObjectNamespace@@3VConstCharCrcString@@B	0x0190897C	2	0	one vote, the only unknown between mapped symbols
 ?cs_riderHardpointName@CreatureObjectNamespace@@3VConstCharCrcString@@B	0x019089AC	2	0	3 of 3 stretch votes
-?playerSetup@Transceivers@CreatureObjectNamespace@@3V?$Transceiver@ABVCreatureObject@@UPlayerSetup@Messages@1@@MessageDispatch@@A	0x01908A7C	2	0	one vote, the only unknown between mapped symbols
 ?s_installed@TextureListNamespace@@3_NA	0x01909324	2	0	one vote, the only unknown between mapped symbols
 ?s_soundTemplateList@TextureListNamespace@@3PAV?$vector@PBVSoundTemplate@@V?$allocator@PBVSoundTemplate@@@_STL@@@_STL@@A	0x01909328	2	0	one vote, the only unknown between mapped symbols
 ?out@?4??sendToLoginServer@GameNetwork@@SAXABVGameNetworkMessage@@_N@Z@4VByteStream@Archive@@A	0x01909360	2	0	2 of 2 stretch votes
@@ -6108,7 +6108,6 @@ symbol	va	strong	other_strong	weak_agree
 ?s_installed@?A0x170b564c@@3_NA	0x019A89AC	2	0	only address all 2 users share, used in another way
 ?s_installed@?A0x9b10bc49@@3_NA	0x019A8B90	2	0	only address all 2 users share, used in another way
 ?s_loaded@SpeciesRestrictionsNamespace@@3_NA	0x019A8BAC	2	0	only way to match the variables of 0x012DEBD0
-?tableDesc@?1??install@?A0x7bed578c@@YAXXZ@4V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x019A8C08	2	0	joint: the only order of use that fits, 1 variables, 1 users
 ?cs_attributeDescStringIds@?A0x7bed578c@@3PAVStringId@@A	0x019A8C20	2	0	only address all 4 users share, used in another way
 ?cs_attributeStringIds@?A0x7bed578c@@3PAVStringId@@A	0x019A8D20	2	0	only address all 4 users share, used in another way
 ?ms_enableDirtyBoxes@ConfigSharedPathfinding@@0_NA	0x019A8EB2	2	0	declaration order: between two placed neighbours, used by the originals of 1 of 1 users

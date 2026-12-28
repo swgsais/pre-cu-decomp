@@ -1,8 +1,5 @@
 va	name	failed_checks
 0x0127A380	FloorTri::getEdgeType	arguments
-0x0041F340	DirectInputNamespace::JoystickDevice::JoystickDevice	gate+past the class
-0x00436D90	CreatureObject::addedToContainer	gate: calls our later-era checkWearing
-0x00437450	CreatureObject::checkWearing	gate: later-era body; our SkeletalAppearance2::isWearing reads a worn-object list the target lays out differently
 
 0x012CE800	ToolBugReportingNamespace::getMinidump	gate-review
 0x012CEA10	ToolBugReportingNamespace::getBacktrace	gate-review
