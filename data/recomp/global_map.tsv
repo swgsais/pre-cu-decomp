@@ -1718,7 +1718,7 @@ symbol	va	strong	other_strong	weak_agree
 ?solidWhite@PackedArgb@@2V1@B	0x01945B10	4	0	0
 ?solidMagenta@PackedArgb@@2V1@B	0x01945B18	2	0	0
 ?solidBlack@PackedArgb@@2V1@B	0x01945B2C	2	0	1
-?identity@Quaternion@@2V1@B	0x01945B38	2	0	0
+?identity@Quaternion@@2V1@B	0x01945B38	2	0	1
 ?ms_reportRangeLoopWarnings@ConfigSharedMathNamespace@@3_NA	0x019463B4	2	0	0
 ?s_criticalSectionBuffer@?1???0MemoryManager@@QAE@XZ@4PADA	0x019463BC	2	0	1
 ?ms_maxBytesAllocated@MemoryManagerNamespace@@3KA	0x019463D4	2	0	0
@@ -2629,6 +2629,7 @@ symbol	va	strong	other_strong	weak_agree
 ?$S1@?7??executeMacroByUserDefinedName@ClientMacroManager@@SA_NABV?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@_N@Z@4IA	0x0191992C	2	0	guard word: same count, order and bits as the original function
 ?$S1@?1??setHeader@AuctionManagerClientData@@QAEXABUItemDataHeader@Auction@@@Z@4IA	0x01919A8C	2	0	guard word: same count, order and bits as the original function
 ?$S5@?1??createOptionDescription@DraftSchematicInfo@@SA_NABVMessageQueueDraftSlotsData@@PBVManufactureSchematicObject@@HAAV?$basic_string@_SV?$char_traits@_S@_STL@@V?$allocator@_S@2@@_STL@@_N3@Z@4IA	0x01919B00	2	0	guard word: same count, order and bits as the original function
+?$S3@?1??createSlotDescription@DraftSchematicInfo@@SAXABVMessageQueueDraftSlotsData@@PBVManufactureSchematicObject@@AAV?$basic_string@_SV?$char_traits@_S@_STL@@V?$allocator@_S@2@@_STL@@22@Z@4IA	0x01919B40	2	0	guard word: same count, order and bits as the original function
 ?$S2@?1??convertNameStringIdToDescription@DraftSchematicInfo@@SA?AVStringId@@ABV3@@Z@4IA	0x01919B5C	2	0	guard word: same count, order and bits as the original function
 ?$S1@?CJ@??alter@DebugPortalCamera@@UAEMM@Z@4IA	0x0191CDA0	2	0	guard word: same count, order and bits as the original function
 ?$S1@?1??refreshLocationList@OverheadMap@@ABEXXZ@4IA	0x0191CDBC	2	0	guard word: same count, order and bits as the original function
@@ -3210,7 +3211,9 @@ symbol	va	strong	other_strong	weak_agree
 ?theIndent@?1??createOptionDescription@DraftSchematicInfo@@SA_NABVMessageQueueDraftSlotsData@@PBVManufactureSchematicObject@@HAAV?$basic_string@_SV?$char_traits@_S@_STL@@V?$allocator@_S@2@@_STL@@_N3@Z@4V56@B	0x01919AE8	2	0	2 of 2 stretch votes
 ?zeroIndent@?1??createOptionDescription@DraftSchematicInfo@@SA_NABVMessageQueueDraftSlotsData@@PBVManufactureSchematicObject@@HAAV?$basic_string@_SV?$char_traits@_S@_STL@@V?$allocator@_S@2@@_STL@@_N3@Z@4V56@B	0x01919AF4	2	0	one vote by position in its own function, whose guard bits agree
 ?theIndent@?L@??createSlotDescription@DraftSchematicInfo@@SAXABVMessageQueueDraftSlotsData@@PBVManufactureSchematicObject@@AAV?$basic_string@_SV?$char_traits@_S@_STL@@V?$allocator@_S@2@@_STL@@22@Z@4V56@B	0x01919B04	2	0	2 of 2 stretch votes
-?colorRed@?1??createSlotDescription@DraftSchematicInfo@@SAXABVMessageQueueDraftSlotsData@@PBVManufactureSchematicObject@@AAV?$basic_string@_SV?$char_traits@_S@_STL@@V?$allocator@_S@2@@_STL@@22@Z@4V56@B	0x01919B10	2	0	one vote, the only unknown between mapped symbols
+?colorRed@?1??createSlotDescription@DraftSchematicInfo@@SAXABVMessageQueueDraftSlotsData@@PBVManufactureSchematicObject@@AAV?$basic_string@_SV?$char_traits@_S@_STL@@V?$allocator@_S@2@@_STL@@22@Z@4V56@B	0x01919B10	2	0	one vote by position in its own function, whose guard bits agree
+?colorZero@?1??createSlotDescription@DraftSchematicInfo@@SAXABVMessageQueueDraftSlotsData@@PBVManufactureSchematicObject@@AAV?$basic_string@_SV?$char_traits@_S@_STL@@V?$allocator@_S@2@@_STL@@22@Z@4V56@B	0x01919B1C	2	0	one vote by position in its own function, whose guard bits agree
+?colorWhite@?1??createSlotDescription@DraftSchematicInfo@@SAXABVMessageQueueDraftSlotsData@@PBVManufactureSchematicObject@@AAV?$basic_string@_SV?$char_traits@_S@_STL@@V?$allocator@_S@2@@_STL@@22@Z@4V56@B	0x01919B28	2	0	one vote by position in its own function, whose guard bits agree
 ?keyColor@?A0x7f065f58@@3V?$basic_string@_SV?$char_traits@_S@_STL@@V?$allocator@_S@2@@_STL@@B	0x01919E24	2	0	2 of 2 stretch votes
 ?space_rescue_duty@ClientMissionObjectNamespace@@3IB	0x0191AE4C	2	0	2 of 2 stretch votes
 ?space_rescue@ClientMissionObjectNamespace@@3IB	0x0191AE50	2	0	2 of 2 stretch votes
@@ -4678,8 +4681,6 @@ symbol	va	strong	other_strong	weak_agree
 ?s_typeStrings@SpeciesNamespace@@3V?$map@W4Species@SharedCreatureObjectTemplate@@V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@U?$less@W4Species@SharedCreatureObjectTemplate@@@4@V?$allocator@U?$pair@$$CBW4Species@SharedCreatureObjectTemplate@@V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@@_STL@@@4@@_STL@@A	0x01919690	2	0	one vote, the only unknown next to a string literal both functions use once
 ?s_installed@SpeciesNamespace@@3_NA	0x019196A8	2	0	one vote, the only unknown next to a string literal both functions use once
 ?s_macroTextVersion@ClientMacroManagerNamespace@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x0191994C	2	0	one vote, the only unknown next to a string literal both functions use once
-?colorZero@?1??createSlotDescription@DraftSchematicInfo@@SAXABVMessageQueueDraftSlotsData@@PBVManufactureSchematicObject@@AAV?$basic_string@_SV?$char_traits@_S@_STL@@V?$allocator@_S@2@@_STL@@22@Z@4V56@B	0x01919B1C	2	0	2 of 2 votes between text anchors
-?colorWhite@?1??createSlotDescription@DraftSchematicInfo@@SAXABVMessageQueueDraftSlotsData@@PBVManufactureSchematicObject@@AAV?$basic_string@_SV?$char_traits@_S@_STL@@V?$allocator@_S@2@@_STL@@22@Z@4V56@B	0x01919B28	2	0	one vote, the only unknown next to a string literal both functions use once
 ?s_typeToAttribMap@?A0x7f065f58@@3PAUTypeToAttrib@1@A	0x01919CB0	2	0	12 of 13 votes between text anchors
 ?front_indent_small@?A0x7f065f58@@3V?$basic_string@_SV?$char_traits@_S@_STL@@V?$allocator@_S@2@@_STL@@B	0x01919DF4	2	0	2 of 2 votes between text anchors
 ?s_typesInstalled@?A0x7f065f58@@3_NA	0x0191AD60	2	0	one vote, the only unknown next to a string literal both functions use once

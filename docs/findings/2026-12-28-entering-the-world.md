@@ -164,7 +164,7 @@ Read against the original on 2026-12-28, every file with original functions:
 | clientDirectInput | 5 | none |
 | clientUserInterface | 131 | CuiChatManager, CuiChatRoomManager, CuiChatRoomManagerHistory, CuiConsoleHelper, CuiCraftManager, CuiDataDrivenPage, CuiIconManager, CuiInventoryManager, CuiIoWin, CuiMediator, CuiMediatorFactory, CuiMessageBox, CuiNotepad, CuiObjectTextManager, CuiRadialMenuManager, CuiSpatialChatManager, CuiTextManager, CuiWidget3dObjectListViewer, IMEManager |
 | swgClientUserInterface | 202 | SwgCuiGroundRadar_WaypointPane, SwgCuiHudActionGround, SwgCuiAllTargetsSpace, SwgCuiAuctionSell, SwgCuiCommunity, SwgCuiCraftCustomize, SwgCuiCraftSummary, SwgCuiHudAction, SwgCuiInventoryContainer, SwgCuiMissionBrowser_TableModel, SwgCuiOpt, SwgCuiOptBase, SwgCuiPersistentMessageBrowser, SwgCuiResourceExtraction, SwgCuiShipChoose, SwgCuiSpaceAssignPlayerFormation, SwgCuiSpaceFlyOutPage, SwgCuiStatusGround, SwgCuiStatusSpace, SwgCuiWaypointMonitorBox, SwgCuiChatWindow, SwgCuiCommandParserDefault, SwgCuiCommandParserShipWeaponGroup, SwgCuiCraftAssembly |
-| clientGame | 267 of 291 | BuildingObject, ChatLogManager, CloneWeaponActionTemplate, FadingTextAppearance, ShipHitEffectsManagerClient, SpacePreloadedAssetManager, SplitMeshTest; 11 more, to be corrected in the next round |
+| clientGame | 291 of 291 | BuildingObject, ChatLogManager, CloneWeaponActionTemplate, FadingTextAppearance, ShipHitEffectsManagerClient, SpacePreloadedAssetManager, SplitMeshTest, InputScheme, GroupObject, FireSetupActionTemplate, GrenadeLobAction, FreeCamera, DraftSchematicManager, ClientSecureTradeManager, TangibleObject, SaddleManager, CreatureController, PlayerObject, CockpitCamera, ClientObject, ConfigClientGame, ClientWaypointObject, NebulaManagerClient, DraftSchematicInfo; CreatureObject and ShipObject, to be corrected in the next round |
 | sharedTerrain (shared) | 38 | ServerProceduralTerrainAppearance, AffectorPassable, TerrainGenerator |
 
 | File | Original address | What the original does |
@@ -241,3 +241,20 @@ Read against the original on 2026-12-28, every file with original functions:
 | SpacePreloadedAssetManager | 0x005831F0 | the counter of loaded assets is not reset outside space |
 | ShipHitEffectsManagerClient | 0x005710A0 | the warning for a sound that fails to load does not depend on audio being enabled |
 | SplitMeshTest | 0x005050B0 | the randomization setting is on by default (0x00505269) |
+| InputScheme | 0x006E1880, 0x006E1B40 | confirming a reset only resets from the chosen type; the modal chat setting is applied only for a scheme that asks for it and is not modeless |
+| GroupObject | 0x0067C510 | every member found by name is reported as the leader |
+| FireSetupActionTemplate | 0x005FEAD0 | the variables are taken with a plain cast, without a type test |
+| GrenadeLobAction | 0x006FB0C0 | the effect position is taken before the grenade is removed |
+| FreeCamera | 0x006DBAA0 | the mouse walk message moves the camera; the turn message is not handled |
+| DraftSchematicManager | 0x004EC2A0 | the warning is given the whole pair |
+| ClientSecureTradeManager | 0x005E13F0 | a pending request counts only when it is for the same player |
+| TangibleObject | 0x0063F130 | the attached object is deleted directly |
+| SaddleManager | 0x006470B0 | loading the rider pose map reserves room in the saddle appearance table, as the original does |
+| CreatureController | 0x00639100 | the two parts of the movement are tested separately against zero |
+| PlayerObject | 0x0065FD80 | the language test compares a negated value, as the original does |
+| CockpitCamera | 0x00581270 | the yaw is clamped, and the camera is moved in two steps |
+| ClientObject | 0x01878618 | ids of client-only objects start at 10 to the power of 15 |
+| ConfigClientGame | 0x00503600 | two viewer settings are read twice |
+| ClientWaypointObject | 0x00527420 | a location that is not a number is replaced by the origin |
+| NebulaManagerClient | 0x0052EBA0 | loading a scene stops without a space terrain appearance |
+| DraftSchematicInfo | 0x006B79D0 | the colour slot name belongs to the function (0x01919B34) |
