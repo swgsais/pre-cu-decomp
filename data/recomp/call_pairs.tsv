@@ -1298,7 +1298,7 @@ va	symbol	kind	evidence
 0x012E6180	?release@XmlTreeDocument@@QBEXXZ	hook	2 of 2 call-site votes; registry has the same name
 0x012E7100	?getTextValue@XmlTreeNode@@QBEPBDXZ	hook	1 of 1 call-site votes; registry has the same name
 0x01337200	?release@ReferenceCount@DPVS@@QBE_NXZ	bind	48 of 48 call-site votes; no registry row
-0x01337206	?set@Object@DPVS@@QAEXW4Property@12@_N@Z	bind	10 of 10 call-site votes; no registry row
+0x01337206	?set@Object@DPVS@@QAEXW4Property@12@_N@Z	bind	11 of 11 call-site votes; no registry row
 0x0133720C	?setTestModel@Object@DPVS@@QAEXPAVModel@2@@Z	bind	11 of 11 call-site votes; no registry row
 0x01337212	?setVisibilityParent@Object@DPVS@@QAEXPAV12@@Z	bind	2 of 2 call-site votes; no registry row
 0x0133721E	?setObjectMinimumCoverage@Camera@DPVS@@QAEXMMM@Z	bind	2 of 2 call-site votes; no registry row

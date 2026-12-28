@@ -115,8 +115,9 @@ Read against the original on 2026-12-28, every file with original functions:
 | sharedSkillSystem | 3 | SkillObject |
 | sharedInputMap | 4 | InputMap |
 | sharedCompression, sharedImage, sharedIoWin, sharedLog, sharedMessageDispatch, sharedRandom, sharedRegex, sharedSynchronization, sharedThread, sharedXml | 45 | none |
-| sharedGame | 106 | five, corrected in the next round |
-| sharedNetworkMessages | 259 | one, corrected in the next round |
+| sharedGame | 106 | NebulaManager, AsteroidGenerationManager, SharedImageDesignerManager, SharedObjectTemplate, SharedTangibleObjectTemplate |
+| sharedNetworkMessages | 259 | SceneChannelMessages |
+| sharedNetwork | 22 | TcpClient, TcpServer |
 
 About half of the network message files were compared by script (member order, constructor parameters, message
 numbers, and whether a client may send the message); the rest were read.
@@ -145,3 +146,26 @@ each argument gives other numbers from the same seed. Seen in the original:
 
 The rebuild now draws in separate statements in that order. This touches asteroid fields, debris, dust, nebula
 effects, planet map, ship destruction, colour ramps and the crafting assembly screen.
+
+### The client libraries (`src/engine/client/library`)
+
+Read against the original on 2026-12-28, every file with original functions:
+
+| Library | Files | Files that differed |
+|---|---|---|
+| clientAnimation | 15 | PlaybackScript |
+| clientAudio | 18 | none |
+| clientParticle | 29 | LightningAppearance, ParticleAttachment, ParticleEffectAppearance, ParticleEmitter, ParticleEmitterDescription, ParticleTexture |
+| clientObject | 35 | two, corrected in the next round |
+| clientTerrain | 34 | three, corrected in the next round |
+
+| File | Original address | What the original does |
+|---|---|---|
+| TcpClient, TcpServer | 0x012BE000, 0x012BE1C0, 0x012CA3F0 | sockets come from `WSASocketA`, not the wide call |
+| SharedObjectTemplate, SharedTangibleObjectTemplate | 0x011A9D60, 0x012286D0 | the newest template version is 9 |
+| LightningAppearance | 0x007A9A00, 0x007A9A10, 0x007AB960 | always prepares and draws; positions are not limited |
+| ParticleAttachment | 0x007B5740 | ending the attachment stops particle effects only |
+| ParticleEffectAppearance | 0x007A8AB0 | keeps its extent in world space |
+| ParticleEmitter | 0x007A244E | adds nothing to the camera scene for mesh emitters |
+| ParticleEmitterDescription | all version loaders | changes orientation 3 to 2 after loading |
+| ParticleTexture | 0x007B7100 | picks the frame from the time within one cycle |
