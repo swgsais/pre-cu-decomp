@@ -662,7 +662,7 @@ va	symbol	kind	evidence
 0x009B4240	??0Loader@CuiLayer@@QAE@XZ	hook	1 of 1 call-site votes; registry has the same name
 0x009B4480	?install@Loader@CuiLayer@@SAXXZ	hook	1 of 1 call-site votes; registry has the same name
 0x009B4780	??0CursorInterface@CuiLayer@@QAE@XZ	hook	1 of 1 call-site votes; registry has the same name
-0x009C21D0	?getCodeDataObject@CuiMediator@@QBEPAVUIBaseObject@@PBVUIData@@W4UITypeID@@PBD_N@Z	hook	43 of 46 call-site votes; registry has the same name
+0x009C21D0	?getCodeDataObject@CuiMediator@@QBEPAVUIBaseObject@@PBVUIData@@W4UITypeID@@PBD_N@Z	hook	43 of 45 call-site votes; registry has the same name
 0x009C33C0	??0TextureCanvas@CuiLayer@@QAE@ABV?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@0@Z	hook	1 of 1 call-site votes; registry has the same name
 0x009C3970	?unloadShader@TextureCanvas@CuiLayer@@QAEXXZ	hook	1 of 1 call-site votes; registry has the same name
 0x009C39D0	?setCurrentTime@TextureCanvas@CuiLayer@@SAXMH@Z	hook	1 of 1 call-site votes; registry has the same name
@@ -815,7 +815,7 @@ va	symbol	kind	evidence
 0x00ABFF50	?getIteratorBegin@WaveForm@@QBE?AU?$_List_iterator@VWaveFormControlPoint@@U?$_Const_traits@VWaveFormControlPoint@@@_STL@@@_STL@@XZ	hook	15 of 15 call-site votes; registry has the same name
 0x00AC0EE0	?getOptimalCompressionFormat@CompressedQuaternion@@SAEMM@Z	hook	1 of 1 call-site votes; registry has the same name
 0x00AC1580	??2@YAPAXIW4MemoryManagerNotALeak@@@Z	hook	2 of 2 call-site votes; registry has the same name
-0x00AC15C0	??2@YAPAXI@Z	hook	1288 of 1295 call-site votes; registry has the same name
+0x00AC15C0	??2@YAPAXI@Z	hook	1287 of 1294 call-site votes; registry has the same name
 0x00AC2340	?report@MemoryManagerNamespace@@YAH_N@Z	hook	2 of 2 call-site votes; registry has the same name
 0x00AC4D90	??0MessageBase@MessageDispatch@@QAE@K@Z	hook	1 of 1 call-site votes; registry has the same name
 0x00AC5010	?connectToMessage@Receiver@MessageDispatch@@QAEXQBD@Z	hook	31 of 31 call-site votes; registry has the same name

@@ -1645,7 +1645,7 @@ symbol	va	strong	other_strong	weak_agree
 ?dataAllocations@PerThreadDataNamespace@@3PAV?$vector@PAUData@PerThreadDataNamespace@@V?$allocator@PAUData@PerThreadDataNamespace@@@_STL@@@_STL@@A	0x0194468C	2	0	0
 ?criticalSection@PerThreadDataNamespace@@3PAVRecursiveMutex@@A	0x01944690	2	0	1
 ?crcNull@Crc@@2KB	0x019446B8	5	0	0
-?cms_invalid@NetworkId@@2V1@B	0x019446C8	53	0	109
+?cms_invalid@NetworkId@@2V1@B	0x019446C8	53	0	111
 ?ms_frameRateLimit@ClockNamespace@@3MA	0x019446D0	2	0	1
 ?ms_timeZone@ClockNamespace@@3HA	0x019446FC	2	0	0
 ?ms_realTimeMilliseconds@ClockNamespace@@3NA	0x01944710	2	0	3
@@ -3769,6 +3769,8 @@ symbol	va	strong	other_strong	weak_agree
 ?EntryName@Properties@SwgCuiPlanetMapNamespace@@3VUILowerString@@B	0x01964080	2	0	2 of 2 stretch votes
 ?SubCategory@Properties@SwgCuiPlanetMapNamespace@@3VUILowerString@@B	0x01964084	2	0	2 of 2 stretch votes
 ?waitingPercent@SwgCuiResourceExtractionNamespace@@3V?$basic_string@_SV?$char_traits@_S@_STL@@V?$allocator@_S@2@@_STL@@B	0x01964178	2	0	one vote, the only unknown between mapped symbols
+?pieFontLarge@SwgCuiResourceExtractionNamespace@@3V?$basic_string@_SV?$char_traits@_S@_STL@@V?$allocator@_S@2@@_STL@@B	0x01964184	2	0	2 of 2 stretch votes
+?pieFontSmall@SwgCuiResourceExtractionNamespace@@3V?$basic_string@_SV?$char_traits@_S@_STL@@V?$allocator@_S@2@@_STL@@B	0x01964190	2	0	2 of 2 stretch votes
 ?hash_purchaseTicket@?N@??OnButtonPressed@SwgCuiTicketPurchase@@UAEXPAVUIWidget@@@Z@4KB	0x019645A0	2	0	one vote, the only unknown between mapped symbols
 ?holoemote@Properties@SwgCuiImageDesignerDesignerNamespace@@3VUILowerString@@B	0x01965588	2	0	one vote, the only unknown between mapped symbols
 ?ms_currentTimers@SwgCuiQuestJournalNamespace@@3V?$vector@PAVUIText@@V?$allocator@PAVUIText@@@_STL@@@_STL@@A	0x01967384	2	0	2 of 2 stretch votes
@@ -4829,8 +4831,6 @@ symbol	va	strong	other_strong	weak_agree
 ?ms_nextOob@SwgCuiPersistentMessageComposer@@0V?$basic_string@_SV?$char_traits@_S@_STL@@V?$allocator@_S@2@@_STL@@A	0x01963B90	2	0	2 of 2 votes between text anchors
 ?ms_nextBody@SwgCuiPersistentMessageComposer@@0V?$basic_string@_SV?$char_traits@_S@_STL@@V?$allocator@_S@2@@_STL@@A	0x01963B9C	2	0	2 of 2 votes between text anchors
 ?ms_nextSubject@SwgCuiPersistentMessageComposer@@0V?$basic_string@_SV?$char_traits@_S@_STL@@V?$allocator@_S@2@@_STL@@A	0x01963BA8	2	0	2 of 2 votes between text anchors
-?pieFontLarge@SwgCuiResourceExtractionNamespace@@3V?$basic_string@_SV?$char_traits@_S@_STL@@V?$allocator@_S@2@@_STL@@B	0x01964184	2	0	2 of 2 votes between text anchors
-?pieFontSmall@SwgCuiResourceExtractionNamespace@@3V?$basic_string@_SV?$char_traits@_S@_STL@@V?$allocator@_S@2@@_STL@@B	0x01964190	2	0	2 of 2 votes between text anchors
 ?prop_sizeSet@?1??performActivate@SwgCuiTicketPurchase@@MAEXXZ@4VUILowerString@@B	0x019645A8	2	0	one vote, the only unknown next to a string literal both functions use once
 ?IsOnHair@Properties@SwgCuiImageDesignerDesignerNamespace@@3VUILowerString@@B	0x01965584	2	0	one vote, the only unknown next to a string literal both functions use once
 ?ms_timeSinceUpdate@SwgCuiImageDesignerDesignerNamespace@@3MA	0x01965C8C	2	0	one vote, the only unknown next to a string literal both functions use once
@@ -5852,7 +5852,7 @@ symbol	va	strong	other_strong	weak_agree
 ?ms_buffer@SwgCuiSpaceMissileCountNamespace@@3PADA	0x0197886C	2	0	only way to match the variables of 0x00EDE3E0, used in another way
 ?ms_currentAmmo@SwgCuiSpaceMissileCountNamespace@@3HA	0x01978878	2	0	only way to match the variables of 0x00EDE3E0, used in another way
 ?ShipNetworkID@DataProperties@SwgCuiSpaceGroupNamespace@@3VUILowerString@@B	0x0197888C	2	0	declaration order: packed on both sides, used by the originals of 2 of 3 users
-?s_flyOutTabs@SwgCuiSpaceFlyOutPageNamespace@@3V?$map@HPAVFlyOutTab@SwgCuiSpaceFlyOutPageNamespace@@U?$less@H@_STL@@V?$allocator@U?$pair@$$CBHPAVFlyOutTab@SwgCuiSpaceFlyOutPageNamespace@@@_STL@@@4@@_STL@@A	0x019788F4	2	0	only address all 9 users share, used in another way
+?s_flyOutTabs@SwgCuiSpaceFlyOutPageNamespace@@3V?$map@HPAVFlyOutTab@SwgCuiSpaceFlyOutPageNamespace@@U?$less@H@_STL@@V?$allocator@U?$pair@$$CBHPAVFlyOutTab@SwgCuiSpaceFlyOutPageNamespace@@@_STL@@@4@@_STL@@A	0x019788F4	2	0	only address all 8 users share, used in another way
 ?s_componentName@SwgCuiSpaceFlyOutPageNamespace@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@A	0x0197892C	2	0	declaration order: packed on both sides, used by the originals of 0 of 0 users
 ?s_selectedWeaponGroupTimer@SwgCuiSpaceFlyOutPageNamespace@@3VTimer@@A	0x01978E78	2	0	declaration order: between two placed neighbours, used by the originals of 3 of 3 users
 ?s_noSoundModifier@SwgCuiSpaceFlyOutPageNamespace@@3V?$basic_string@_SV?$char_traits@_S@_STL@@V?$allocator@_S@2@@_STL@@B	0x01978E80	2	0	declaration order: between two placed neighbours, used by the originals of 1 of 1 users

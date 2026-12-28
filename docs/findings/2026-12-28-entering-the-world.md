@@ -163,7 +163,7 @@ Read against the original on 2026-12-28, every file with original functions:
 | clientTextureRenderer | 10 | none |
 | clientDirectInput | 5 | none |
 | clientUserInterface | 131 | CuiChatManager, CuiChatRoomManager, CuiChatRoomManagerHistory, CuiConsoleHelper, CuiCraftManager, CuiDataDrivenPage, CuiIconManager, CuiInventoryManager, CuiIoWin, CuiMediator, CuiMediatorFactory, CuiMessageBox, CuiNotepad, CuiObjectTextManager, CuiRadialMenuManager, CuiSpatialChatManager, CuiTextManager, CuiWidget3dObjectListViewer, IMEManager |
-| swgClientUserInterface | 180 of 202 | SwgCuiGroundRadar_WaypointPane, SwgCuiHudActionGround; 18 more, to be corrected in the next round |
+| swgClientUserInterface | 202 | SwgCuiGroundRadar_WaypointPane, SwgCuiHudActionGround, SwgCuiAllTargetsSpace, SwgCuiAuctionSell, SwgCuiCommunity, SwgCuiCraftCustomize, SwgCuiCraftSummary, SwgCuiHudAction, SwgCuiInventoryContainer, SwgCuiMissionBrowser_TableModel, SwgCuiOpt, SwgCuiOptBase, SwgCuiPersistentMessageBrowser, SwgCuiResourceExtraction, SwgCuiShipChoose, SwgCuiSpaceAssignPlayerFormation, SwgCuiSpaceFlyOutPage, SwgCuiStatusGround, SwgCuiStatusSpace, SwgCuiWaypointMonitorBox; 4 more, to be corrected in the next round |
 | sharedTerrain (shared) | 38 | ServerProceduralTerrainAppearance, AffectorPassable, TerrainGenerator |
 
 | File | Original address | What the original does |
@@ -211,3 +211,21 @@ Read against the original on 2026-12-28, every file with original functions:
 | CuiWidget3dObjectListViewer | 0x00A50050, 0x00A51120 | the effects flag is parsed directly, and the detail override is formatted as a number |
 | SwgCuiGroundRadar_WaypointPane | 0x00FFFE10 | the arrow is placed at its own location and turned about half its size |
 | SwgCuiHudActionGround | 0x00E29EE0 | the ship choice window is opened after the parking request |
+| SwgCuiAllTargetsSpace | 0x00EE88E0 | no lower bound is applied before the clamp (0x00EE8CD3 to 0x00EE8D06) |
+| SwgCuiAuctionSell | 0x00C43FD0 | the description is always cleared first |
+| SwgCuiCommunity | 0x00F6FD50, 0x00F71040 | the sub pages, the done button and the tabs must exist; titles are looked up with the skill object |
+| SwgCuiCraftCustomize | 0x00D17730, 0x00D17980 | the name box stays empty for a name with wide characters; the prototype branch does not set the name |
+| SwgCuiCraftSummary | 0x00D3682A | order of operations in the percentage |
+| SwgCuiHudAction | 0x00EDBAA0 | the planet map action does not test for a player |
+| SwgCuiInventoryContainer | 0x00E7FF00, 0x00E801F0 | no check for a cached viewer whose object is gone |
+| SwgCuiMissionBrowser_TableModel | 0x00E8D660 | the payment column is an integer column |
+| SwgCuiOpt | 0x00D58A40, 0x00D59310 | every option page must exist |
+| SwgCuiOptBase | 0x00FF0290, 0x00FF04A0, 0x00FF0690 | order of operations in the float slider conversions |
+| SwgCuiPersistentMessageBrowser | 0x00D69230 | an attachment is named by the size of the list, not by a counter |
+| SwgCuiResourceExtraction | 0x00D7B6A0 to 0x00D7C040 | eight callbacks do nothing for a harvester other than the open one |
+| SwgCuiShipChoose | 0x00DEAF60 | order of the calls when the terminal is set |
+| SwgCuiSpaceAssignPlayerFormation | 0x00DCD880 | order of operations in the vertical position |
+| SwgCuiSpaceFlyOutPage | 0x00EE53F0 | pressing the button of a visible tab does not close it |
+| SwgCuiStatusGround | 0x00BCF530 | subtracts where `->` was meant (0x00BCF5A2), so the bar is always deactivated |
+| SwgCuiStatusSpace | 0x00FFA760 | the constructor does not register the page |
+| SwgCuiWaypointMonitorBox | 0x00D445B0 | the list is resized once to the number of active waypoints, which also gives the height |
