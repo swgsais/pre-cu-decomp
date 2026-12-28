@@ -26,8 +26,8 @@ Registry: [`symbols/functions.csv`](symbols/functions.csv), 167,669 functions.
 
 | Status | Functions | Meaning |
 |---|---|---|
-| `named` | 130,191 | Name and evidence, body not yet tied to a source unit |
-| `reconstructed` | 37,478 | Tied to a reconstructed unit that compiles |
+| `named` | 127,996 | Name and evidence, body not yet tied to a source unit |
+| `reconstructed` | 39,673 | Tied to a reconstructed unit that compiles |
 | `source-matched` | 0 | Body matches the lineage source |
 | `divergent` | 0 | Pre-CU behaves differently from the lineage |
 | `verified` | 0 | Proven equivalent to the target binary |

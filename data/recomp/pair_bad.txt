@@ -89,6 +89,7 @@
 ?createWaterTableList@ProceduralTerrainAppearanceTemplate@@KAXPBVLayer@TerrainGenerator@@PAV?$vector@UWaterTable@ProceduralTerrainAppearanceTemplate@@V?$allocator@UWaterTable@ProceduralTerrainAppearanceTemplate@@@_STL@@@_STL@@@Z
 ?createWaypoint@SwgCuiAuctionListPane@@QBEXABVNetworkId@@_N@Z
 ?cycleTargetsForPlayer@CuiCombatManagerNamespace@@YAABVCachedNetworkId@@P6A_NPBVObject@@0@ZP6APAV3@ABUTargetResult@1@@Z_N@Z
+?deallocate@?$allocator@D@_STL@@QBEXPADI@Z
 ?debugDump@Option@OptionManager@@QBEXPBD@Z
 ?dependsUponSkill@SkillObject@@QBE_NABV1@_N@Z
 ?discoverToolbarSlot@SwgCuiToolbar@@AAEHPAVUIWidget@@_N@Z

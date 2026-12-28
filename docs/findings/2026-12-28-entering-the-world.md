@@ -271,3 +271,20 @@ after padding, on a 16 byte boundary, found 4,533 functions without a row
 (2026-12-28). 2,942 of them only return, 238 only jump to another function, and
 most of the rest are STLport instances. About forty are small accessors of
 game classes, named from their callers and from the order of the members.
+
+### Standard library instances
+
+2,195 STLport functions that were already matched by address now count as
+rebuilt: the original uses STLport 4.5.3 and `src/` builds the same headers
+(2026-12-28). 2,244 more
+functions run from the rebuilt code, 2,190 of them STLport.
+
+- `allocator<char>::deallocate` at 0x012F0CF0 takes one argument (it removes
+  4 bytes), our instance takes two. A rebuilt function that is matched but not
+  live jumps back to the original, so this one wrong match stopped the client
+  in `OptionManager::load`. The match is blocked; a changed number of argument
+  bytes must block a match before the first test, not after it.
+- `_Rb_tree::_M_insert` reads 8 bytes into the tree in our build and not in the
+  original: that is the address of the empty comparator, not a member.
+- `~pair` with a string and a container: only the choice of which destructor is
+  expanded in place differs.
