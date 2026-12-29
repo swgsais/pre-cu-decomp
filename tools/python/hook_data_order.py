@@ -5,7 +5,7 @@ usage: hook_data_order.py <gm_state.pickle> <swgclient_recomp.lib> <lines.tsv>  
 The state file is what hook_global_map.py writes when GM_STATE_DUMP names one.
 
 Observed in the original (2026-12-27, 2,700 neighbouring pairs of variables placed by other
-evidence): MSVC 7.1 lays out the variables of one .cpp file in declaration order, in groups.
+evidence): MSVC 6.0 lays out the variables of one .cpp file in declaration order, in groups.
   up    a plain number, bool or pointer with a constant initialiser: addresses rise (554 of 564).
         Non-zero ones are in the initialised part of .data, zero ones in the zero-filled part.
   down  everything else, i.e. no initialiser, or an object with a constructor: addresses fall

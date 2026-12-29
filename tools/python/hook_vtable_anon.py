@@ -3,7 +3,7 @@
 
 usage: hook_vtable_anon.py <original.exe> <library.lib> <out.tsv>   (run from the repository root)
 
-Compiler 7.1 spells an unnamed namespace `?%<source path><number>@` inside a type descriptor, the
+Compiler 6.0 spells an unnamed namespace `?%<source path><number>@` inside a type descriptor, the
 present compiler `?A0x<hash>@`. With both spellings replaced by one placeholder the rest of the
 name is equal. Names that occur in several files (Listener, MyCallback) are told apart by the file
 name in the original's spelling and the object that holds our symbol. The vtable follows from the

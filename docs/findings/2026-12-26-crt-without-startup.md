@@ -34,7 +34,7 @@ SDK), loaded by a small program, shows which calls survive that:
    process on the first exception that passed a rebuilt frame, which hid the real fault.
 2. The two runtimes still have separate heaps, stream tables and random state.
    `data/recomp/crt_bind.tsv` lists 23 runtime functions whose arguments and result have the
-   same form in the original's runtime (MSVC 7.1) and ours: the heap functions, `rand`, `srand`,
+   same form in the original's runtime (MSVC 6.0) and ours: the heap functions, `rand`, `srand`,
    the stream functions, `_fullpath`, `_beginthreadex`, `_endthreadex`, `getenv`, `atexit`.
    `hook_rev_list.py` adds each one that is present in the DLL to the reverse list, with the
    address of the original's function from the registry (area `crt`). The DLL's copy then starts

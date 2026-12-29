@@ -33,7 +33,7 @@ from pcu_pe import REPO_ROOT
 
 REG = REPO_ROOT / "symbols" / "functions.csv"
 FIELDS = ["va", "name", "status", "area", "unit", "lineage", "evidence", "confidence"]
-STATUSES = ["unmapped", "named", "source-matched", "divergent", "reconstructed", "verified"]
+STATUSES = ["unmapped", "named", "library", "source-matched", "divergent", "reconstructed", "verified"]
 CONFIDENCE = {"confirmed", "strong", "tentative"}
 VA_RE = re.compile(r"^0x[0-9A-F]{8}$")
 # MSVC exception-handling funclets that Ghidra models as functions. They belong

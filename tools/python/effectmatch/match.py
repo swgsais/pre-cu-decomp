@@ -1,24 +1,40 @@
 # match by effect and callers. usage: match.py [seed]   with a seed: hide a tenth of the known pairs and count
-import os,sys,pickle,collections,re,random
+import sys,pickle,collections,re,random
+import os
 SEED=int(sys.argv[1]) if len(sys.argv)>1 else None
 src=open('tools/python/effectmatch/family_match.py').read(); src=src[src.index('sys.argv='):src.index('def lim(n)')]
-a=src.index('HOLD=len'); b=src.index("sys.path.insert(0,'tools/python/effectmatch')"); src=src[:a]+"K={n:v for n,v in P.items() if v in sizes and n not in BAD}\n"+src[b:]
+a=src.index('HOLD=len'); b=src.index("sys.path.insert(0,'build')"); src=src[:a]+"K={n:v for n,v in P.items() if v in sizes and n not in BAD}\n"+src[b:]
 sys.argv=['x']; exec(src)
 EH=pickle.load(open('build/ehcalls.pkl','rb'))
 _oc=oc
+DL=re.compile(r'deleting_destructor$|^pc_misc_scalar_deleting')
 _o2={}
 def oc(v):
-    if v not in _o2: _o2[v]=list(dict.fromkeys((list(_oc(v)) if v in sizes else [])+[x for x in EH.get(v,[]) if x in sizes]))
+    if v not in _o2:
+        l=(list(_oc(v)) if v in sizes else [])+[x for x in EH.get(v,[]) if x in sizes]
+        # p->~T() goes through the scalar deleting destructor with flag 0 in the target; ours calls ~T itself
+        if not DL.search(R[v]['name']) if v in R else True:
+            l=[y for x in l for y in ([x]+list(_oc(x)) if x in R and DL.search(R[x]['name']) else [x])]
+        _o2[v]=list(dict.fromkeys(l))
     return _o2[v]
+if os.path.exists('build/occache.pkl'): _oC=pickle.load(open('build/occache.pkl','rb'))
+else:
+    _oC={v:_oc(v) for v in sizes if v in R and R[v]['name']}; pickle.dump(_oC,open('build/occache.pkl','wb'))
+_oc0=_oc
+def _oc(v): return _oC[v] if v in _oC else _oc0(v)
 GD=pickle.load(open('build/obd.pkl','rb'))
 for n_,g_ in list(G.items()):
     if n_ in GD: G[n_]=(list(dict.fromkeys(list(GD[n_][0])+list(g_[0]))),)+tuple(g_[1:])
 for n_,l_ in pickle.load(open('build/obdeh.pkl','rb')).items():
     if n_ in G: g_=G[n_]; G[n_]=(list(dict.fromkeys(list(g_[0])+l_)),)+tuple(g_[1:])
 E_=pickle.load(open('build/effects.pkl','rb')); hid={}
+import os
+if SEED is None and os.path.exists('build/possum.pkl'):
+    for v_,n_ in pickle.load(open('build/possum.pkl','rb')).items():
+        if n_ not in K and v_ not in set(): K[n_]=v_
 if SEED is not None:
     random.seed(SEED); q=[n for n,v in K.items() if n[1]!=':' and n in E_ and not isinstance(E_[n],str)]; hid={n:K.pop(n) for n in random.sample(q,len(q)//10)}
-TODO={int(v) for v in (hid.values() if SEED is not None else [k for k in E_ if isinstance(k,int) and k not in set(K.values())])}
+_kv=set(K.values()); TODO={int(v) for v in (hid.values() if SEED is not None else [k for k in E_ if isinstance(k,int) and k not in _kv])}
 TODO={t for t in TODO if t in E_ and not isinstance(E_[t],str)}
 LN=pickle.load(open('build/loose.pkl','rb')) if __import__('os').path.exists('build/loose.pkl') else {}; MN={}
 REJ={(int(l.split()[0],16),l.split()[1]) for l in open('data/recomp/effect_reject.txt') if l.strip()}
@@ -49,7 +65,7 @@ def sized(t,u):
 RC={}
 def reach(n):
     if n not in RC:
-        kk=K.copy(); K.clear(); RC[n]=[u for u in closure(n,()) if E_.get(u) and not isinstance(E_[u],str)]; K.update(kk)
+        RC[n]=[u for u in closure(n,(),{}) if E_.get(u) and not isinstance(E_[u],str)]
     return [u for u in RC[n] if u not in K]
 DD=re.compile(r"`(scalar|vector) deleting destructor'")
 def undd(u): return DD.sub('deleting_destructor',und(u))
@@ -63,8 +79,27 @@ def retok(t,u):
     # one: 'xor eax, eax; ret' is never compiled from an empty destructor
     a,b=E_[t],E_[u]
     return a[1]==b[1] or "('st'" in a[3] or "'call'" in a[3]
+import bisect
+_OB=pickle.load(open('build/obsy.pkl','rb')); _OBS={k[k.index('/src/')+1:] if '/src/' in k and not k.startswith('src/') else k:frozenset(l) for k,l in _OB.items()}
+_rg=sorted((x[1],k) for k,x in pickle.load(open('build/y34.pkl','rb'))[1].items()); _ra=[x[0] for x in _rg]
+def objset(t):
+    # the functions that our object of the same source file holds
+    k=bisect.bisect_right(_ra,t)-1; return _OBS.get(_rg[k][1]) if k>=0 else None
+import importlib.util as _iu
+_sp=_iu.spec_from_file_location('dsc','tools/python/dealloc_size_check.py'); dsc=_iu.module_from_spec(_sp); _sp.loader.exec_module(dsc)
+DU={}; DT={}
+def dealloc_ok(t,u):
+    # element size read from both bodies; a proxy hands over to the allocator that it calls
+    if u not in DU:
+        w=next((x for x in G1.get(u,((),))[0] if x.startswith('?deallocate@?$allocator@')),u) if u.startswith('?deallocate@?$_STLP') else u
+        DU[u]=dsc.size(dsc.ob[w][0][:80]) if w in dsc.ob else None
+    if t not in DT: DT[t]=dsc.size(dsc.im[t-0x400000:t-0x400000+80],t)
+    return DU[u] is None or DT[t] is None or DU[u]==DT[t]
 def named(t,u):
     if (t,u) in REJ: return False
+    if u.startswith('?deallocate@') and not dealloc_ok(t,u): return False
+    o=objset(t)
+    if o is not None and u not in o: return False
     if not retok(t,u): return False
     if SEED is not None: return True
     if not sized(t,u): return False
@@ -81,7 +116,7 @@ def exact(t,c):
 FAMS=set()
 _eh={x for l in EH.values() for x in l}; _nc={x for v in sizes for x in _oc(v)} if len(sizes)<200000 else set()
 EHO=_eh-_nc; print('only from clean-up',len(EHO),'of them open',len(EHO&TODO))
-def closure(n,O):
+def closure(n,O,K=K):
     seen=[]; S=set(); st=[iter(G[n][0])]
     while st:
         c=next(st[-1],None)
@@ -167,6 +202,9 @@ for rnd in range(10):
         if len(c)>1:
             x={u for u in c if E_[u][1]==E_[t][1]}
             if len(x)==1: c=x; how='eax'
+        if len(c)>1:                                  # a wrapper and the function it wraps: the original has one of them
+            x=[u for u in c if not any(w!=u and w in c for w in G[u][0])]
+            if len(x)==1 and ME[x[0]]==1: c={x[0]}; how='wrapped'
         if len(c)>1 and t in ORD:
             x=[u for u in ORD[t] if u in c]
             if len(x)==1 and len(ORD[t])==1: c=set(x); how='order'

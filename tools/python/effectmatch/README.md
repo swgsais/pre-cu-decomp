@@ -47,3 +47,17 @@ Where it contradicts a known match, the known one is usually right. Use it for o
 contradictions, and run every proposal through `difftest.py` and the two size checks. A start of the game with the
 *old* allow list and the *new* library is still needed: it is the only run in which our code jumps back into the
 newly matched originals.
+
+## Position in the target
+
+Each source file occupies one stretch of the code. `match_position.py` accepts a function when it is the only one with
+its effect in that stretch and ours is the only one in the object of that file. `match_loop.py` repeats this
+and `match.py` until neither finds more, because every new pair is a caller for the next pass. The inputs
+`build/loose.pkl`, `newsyms.pkl` and the file table come from scripts that are not in the repository yet.
+
+`trial_candidates.py` makes a wider candidate list for the side-by-side run: functions of the right source file that all
+matched callers reach, also without a known member name. `trial_ties.py` then decides between candidates that agree equally well:
+by the matched callers, by the full name, by the order of calls, or because the others are taken.
+
+`effect_code.py` follows a call to a matched function only when that works on both sides. Otherwise one side shows the call
+and the other its contents, and equal functions look different.

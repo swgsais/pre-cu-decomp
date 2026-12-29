@@ -137,7 +137,7 @@ numbers, and whether a client may send the message); the rest were read.
 
 ### Order of random draws
 
-VC7.1 and a current compiler evaluate function arguments in a different order, so a call with a random draw in
+VC6 and a current compiler evaluate function arguments in a different order, so a call with a random draw in
 each argument gives other numbers from the same seed. Seen in the original:
 
 - three arguments: the second first, then the first, then the third (y, x, z; green, red, blue)

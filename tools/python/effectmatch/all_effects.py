@@ -15,6 +15,7 @@ def one(ks):
         if time.time()-a>8: print('slow',k,int(time.time()-a),flush=True)
         if isinstance(t,str): out[k]=t; continue
         q=F.noeax(t); r=repr(q); out[k]=(h(q),h(t),len(r),r if len(r)<300 else r[:300])
+    O.memo.clear(); U.memo.clear()      # decoded instructions; they grow to gigabytes
     return out
 if __name__=='__main__':
     t0=time.time()
@@ -22,7 +23,7 @@ if __name__=='__main__':
     T+=[int(l.split()[0],16) for l in open('build/hooks/pairs.txt')]
     C=pickle.load(open('build/ob0code.pkl','rb')); S=[k for k,v in C.items() if len(v[0])<700]
     W=T+S; W=[W[i::600] for i in range(600)]; R={}
-    with ProcessPoolExecutor(20,initializer=init) as X:
+    with ProcessPoolExecutor(int(sys.argv[1]) if len(sys.argv)>1 else 20,initializer=init) as X:
         for i,d in enumerate(X.map(one,W)):
             R.update(d)
             if i%50==0: print(i,int(time.time()-t0),flush=True)

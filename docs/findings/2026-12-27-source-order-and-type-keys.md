@@ -236,7 +236,7 @@ With known variables hidden, 495 of 497 placements were right.
   instantiation: `template struct Keep<type, &Class::member>;` ignores access rules.
 - An explicit instantiation with a nested class that is still incomplete gives member pointers of
   16 bytes. Instantiate after the full definition.
-- MSVC 7.1 does not fold equal file-local functions, so each file has its own copy to pair.
+- MSVC 6.0 does not fold equal file-local functions, so each file has its own copy to pair.
 
 ## Variables of a statically linked library (round 36)
 
@@ -249,7 +249,7 @@ that the original does not have. Define the library's static switch (`PCRE_STATI
 - **Line up the order of references.** In a paired function, the variables used by our code and by the
   original appear in the same order when the bodies agree. Over 8,142 placed variables this confirmed
   nearly all, found about 15 wrong ones and placed about 100 new ones.
-- **Function statics stack downward.** MSVC 7.1 puts the statics of one function directly below their
+- **Function statics stack downward.** MSVC 6.0 puts the statics of one function directly below their
   guard word, in declaration order. 772 of 787 known statics follow this rule exactly.
 - **Unnamed-namespace vtables** can be matched through the type descriptor, because the original's
   type name contains the source file name (`tools/python/hook_vtable_anon.py`, 56 of 56).

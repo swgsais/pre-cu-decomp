@@ -143,3 +143,37 @@ none, and a harmless difference in the return value hid it. Both gaps are closed
 
 Result: 56,399 functions switched on, 156,770 of 167,669 list entries rebuilt. The world run and the three runs of the
 character screen had no crash and no graphics error. The figure values were 1.5, 1.7 and 1.8.
+
+## Round 62: the compiler's own settings, and the start-up table
+
+**The target was built with Visual C++ 6.0** (see `2026-12-29-compiler-is-visual-c-6.md`). STLport arranges its
+templates differently for that compiler. With the same switches in our build, the first matching pass gave 679 proposals, against 301 before.
+1,057 existing matches got a new spelling.
+
+**Start-up and shut-down code.** The table of start-up routines is ordered by source file, then by declaration.
+Aligning it with ours named about 2,500 functions and corrected 165 older names. 31 of 646 source files had
+another declaration order and are changed. `tools/python/static_order_check.py` checks this.
+
+**Outside libraries.** 3,527 functions that are unchanged library code have the status `library`.
+
+**Template helpers.** Four things found more partners:
+
+- Position. Each source file occupies one stretch of the code. Same file and same effect, unique on both
+  sides, agreed with 1,460 known pairs and disagreed with 6.
+- Visual C++ 6.0 calls `p->~T()` through the deleting destructor. Following those calls finds destructors. A deleting
+  destructor gets its name from the destructor it calls.
+- Two habits of the old compiler change nothing and are ignored: the null check before a placement `new`, and the copy
+  of an empty compare object.
+- A second side-by-side run over 1,473 functions, with candidates from the source file and the callers.
+
+138 list names had a wrong number of brackets, so the matcher could not read them.
+
+**A real difference.** `_Tp()` clears the members of a class without its own constructor in today's compiler. The old one
+left them alone. `__default_constructed` in STLport now does what the original did.
+
+**Wrong matches taken out.** The size check rejected five, the static checks seven, the side-by-side comparison two
+(`009C29B0`, 4-byte elements against 8, and `00A4AA40`). Matches chosen between equal candidates are marked `tentative`.
+
+Result: 57,992 functions switched on, 160,895 of 167,669 list entries rebuilt, 3,527 library, 3,247 open. The world run and
+the three runs of the character screen had no crash and no graphics error, also with the old allow list. The figure values were
+8.3, 6.8 and 1.8. The two high values are another moment of the idle movement; the pictures show a whole figure.

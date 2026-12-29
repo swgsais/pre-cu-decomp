@@ -661,3 +661,26 @@ class Machine:
         else:
             raise Unknown(m)
         s['flags'] = s['flags'] if m.startswith('mov') or m[0] == 'f' else s['flags']
+
+
+def usual(tree):
+    """plain(), without two habits of the old compiler that change nothing:
+    the null check in front of a placement new on the first argument, and the copy of an empty
+    compare object (one byte at offset 8 of a tree)."""
+    t = tuple(x for x in plain(tree))
+    if len(t) == 1 and t[0][0] == 'if' and t[0][1] == ('z', (0, ((('arg', 1), 1),))) and len(t[0][2]) == 1 and t[0][2][0][0] == 'end':
+        t = t[0][3]
+    return _no_compare(t)
+
+
+def _no_compare(t):
+    o = []
+    for x in t:
+        if x[0] == 'if':
+            x = (x[0], x[1], _no_compare(x[2]), _no_compare(x[3]))
+        elif x[0] == 'st' and x[1] == 1 and x[2][0] == 8 and len(x[2][1]) == 1 and x[2][1][0][0] in (('in', 'ecx'), ('arg', 1)):
+            v = x[3]
+            if len(v[1]) == 1 and (v[1][0][0][0] in ('P', 'junk') or v[1][0][0][0] == 'L' and v[1][0][0][1] == 1 and v[1][0][0][2][0] == 0):
+                continue
+        o.append(x)
+    return tuple(o)

@@ -4,7 +4,7 @@
 usage: hook_line_pairs.py <libsyms.txt> <lines.tsv> <out.tsv> [--test | --suspects FILE]
        (run from the repository root; lines.tsv is symbol, source file, line)
 
-MSVC 7.1 wrote the functions of a .cpp file to the original in source order, so address order
+MSVC 6.0 wrote the functions of a .cpp file to the original in source order, so address order
 and line order agree inside one file. For each file the paired functions are anchors: the
 longest run of them whose lines rise with their addresses. An unpaired row that lies between
 two anchors must come from the lines between them. When the rows and the symbols of one name

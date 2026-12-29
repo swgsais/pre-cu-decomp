@@ -15,13 +15,17 @@ import difftest as D
 NEWV={int(x,16) for x in re.split('[,]',D.NEW)}; DELV={int(x,16) for x in (D.DELETE+','+D.DELETE_NODE).split(',')}-{0x131DE49}
 NEWS=set(D.OUR_NEW); DELS={x for x in D.OUR_DELETE+D.OUR_DELETE_NODE if 'atexit' not in x and 'onexit' not in x and 'Lock' not in x}
 SYM={int(l.split()[0],16):l.split()[1] for l in open('build/hooks/pairs.txt')}   # known address -> symbol
+if os.path.exists('build/possum.pkl'): SYM.update(pickle.load(open('build/possum.pkl','rb')))   # proposals of earlier passes
 GL=dict(SYM)
 for f in ('data/recomp/global_manual.tsv','data/recomp/global_map.tsv','data/recomp/vtable_map.tsv'):
     for l in open(f,encoding='utf-8'):
         c=l.rstrip('\r\n').split('\t')
         a=[x for x in c if re.fullmatch(r'0x[0-9A-Fa-f]{8}',x)]; b=[x for x in c if x[:1] in ('?','_')]
         if a and b: GL.setdefault(int(a[0],16),b[0])
+# C functions of the runtime library: the caller removes the arguments; their bodies end in jump tables or loops
+CDECL={int(l[:10],16) for l in open('symbols/functions.csv',encoding='utf-8') if ',library,crt,' in l and '::' not in l.split(',')[1] and '@' not in l.split(',')[1]}|{0x131D240}
 KNOWN=set(GL.values()); OFSYM={s:v for v,s in SYM.items()}
+PEER=[]   # the Ours object, once there is one
 class Base:
     def __init__(self): self.ret={}; self.memo={}; self.small={}; self.busy=set()
     def pops(self,t):
@@ -65,14 +69,16 @@ class Orig(Base):
                 if 0x15DC000<=v<0x184CB4D: rel['mem']=E.term(('K',struct.unpack('<I',rb(v,4))[0]))
             self.memo[pc]=(i,rel)
         return self.memo[pc]
-    def other(self,t): return None
+    def other(self,t): return 0 if t in CDECL else None
     def address(self,v): return E.term(('G',GL.get(v,'?')))
     def target(self,pc,i): return i.operands[0].imm&0xffffffff
     def name(self,pc,i): t=self.target(pc,i); return 'NEW' if t in NEWV else 'DEL' if t in DELV else SYM.get(t,'?')
-    def follow(self,t): return t not in NEWV and t not in DELV and super().follow(t)
+    # a matched function is only looked into when that works on both sides, so that both show the call or neither does
+    def alone(self,t): return t not in NEWV and t not in DELV and super().follow(t)
+    def follow(self,t): return self.alone(t) and (t not in SYM or not PEER or SYM[t] not in PEER[0].C or PEER[0].alone((SYM[t],0)))
     def special(self,pc,i): return 'skip' if i.operands[0].type==X.X86_OP_IMM and self.target(pc,i)==0x131DE49 else None
 class Ours(Base):
-    def __init__(self,C,G): super().__init__(); self.C=C; self.G=G
+    def __init__(self,C,G): super().__init__(); self.C=C; self.G=G; PEER[:]=[self]
     def sym(self,s,add):
         if s.startswith('__real@') and add==0: return E.term(('K',int(s[7:15],16)))
         return (add&0xffffffff,((('G',s if s in KNOWN else '?'),1),))
@@ -94,7 +100,8 @@ class Ours(Base):
     def target(self,pc,i):
         s=self.fetch(pc)[1].get('call')
         return (s,0) if s else (pc[0],i.operands[0].imm&0xffffffff)
-    def follow(self,t): return t[0] in self.C and t[0] not in NEWS and t[0] not in DELS and super().follow(t)
+    def alone(self,t): return t[0] in self.C and t[0] not in NEWS and t[0] not in DELS and super().follow(t)
+    def follow(self,t): return self.alone(t) and (t[0] not in OFSYM or ORG.alone(OFSYM[t[0]]))
     def name(self,pc,i):
         s=self.fetch(pc)[1].get('call') or '?'; return 'NEW' if s in NEWS else 'DEL' if s in DELS else s if s in OFSYM else '?'
     def special(self,pc,i):
@@ -107,7 +114,7 @@ class Ours(Base):
         if m: return int(m[1])
         if n[0]=='_' or re.search(r'@@YA|@@SA|@@K?QAA',n): return 0
 ORG=Orig()
-noeax=E.plain
+noeax=E.usual
 def rets(t):
     for x in t:
         if x[0]=='end': return x[1]
