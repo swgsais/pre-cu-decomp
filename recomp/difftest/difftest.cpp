@@ -124,8 +124,15 @@ static void *__cdecl take(u32 n) {
 }
 static u32 gone[256], goneN;           // blocks given back by either side: their first word may hold the link of a free list
 static int __cdecl drop(void *p) { if (goneN < 256) gone[goneN++] = (u32)p; return 0; }
-static bool was_freed(u32 a) { for (u32 i = 0; i < goneN; ++i) if (gone[i] == a) return true; return false; }
-static int __cdecl drop_node(void *p, u32 n) { drop(p); if (n <= 128) back += (n + 7) & ~7u; return 0; }     // the library's own small blocks come with their size
+static bool was_freed(u32 a) { for (u32 i = 0; i < goneN; ++i) if (a + 4 > gone[i] && a < gone[i] + 4) return true; return false; }
+static int __cdecl drop_node(void *p, u32 n) { drop(p); if (n <= 128 && (u32)p - (u32)arena < ARENA) back += (n + 7) & ~7u; return 0; }     // the library's own small blocks come with their size
+// where our compiler put the release inline, the block hangs in the free list of its size: list i holds blocks of 8 * (i + 1) bytes
+static u32 listed(u32 *pool) {
+    u32 sum = 0;
+    for (u32 i = 0; pool && i < 16; ++i)
+        for (u32 p = pool[i], k = 0; p - (u32)arena < ARENA; p = *(u32 *)p) { sum += 8 * (i + 1); if (++k > 400) return 0x1000000; }     // a loop: the same block given back twice, no answer
+    return sum;
+}
 static void redirect(u32 at, void *to) {
     DWORD o; VirtualProtect((void *)at, 5, PAGE_EXECUTE_READWRITE, &o);
     *(unsigned char *)at = 0xE9; *(u32 *)(at + 1) = (u32)to - at - 5;
@@ -204,12 +211,47 @@ static void tree(int seed) {
     if (seed == 17) { args[0] = base + 0x1000; args[1] = base + 0x4000; args[2] = base + 0x5000; }
     #undef AT
 }
+// a valid vector and the arguments its members take: position, count, value, range. The length is a multiple of
+// most element sizes (1680 and 576 bytes); each element reads as strings "a1" or as addresses.
+static void vector_(int seed) {
+    memset(fresh, 0, ARENA);
+    u32 base = (u32)arena, *f = fresh, begin = base + 0x6000, size = seed == 30 ? 92 : seed == 31 ? 124 : seed & 1 ? 576 : 1680, end = begin + size, pos = begin + size / 2;
+    u32 value = base + 0x3000, other = base + 0x4000, place = base + 0x9000, tag = base + 0x5000;
+    #define AT(a) f[((a) - base) / 4]
+    for (u32 n = 0; n < 16; ++n) AT(base + 0xC000 + n * 0x20) = 0x00003161 + (n << 8);
+    for (u32 o = 0; o + 12 <= 1680; o += 12) {
+        u32 t = base + 0xC000 + o / 12 % 15 * 0x20;
+        AT(begin + o) = t; AT(begin + o + 4) = t + 2; AT(begin + o + 8) = t + 0x10;
+        if (o < 0x240) { AT(other + o) = t; AT(other + o + 4) = t + 2; AT(other + o + 8) = t + 0x10; }
+        if (o < 0x120) { AT(value + o) = base + 0xC1E0; AT(value + o + 4) = base + 0xC1E2; AT(value + o + 8) = base + 0xC1F0; }
+    }
+    AT(base + 0xC1E0) = 0x00007A62;
+    AT(base) = begin; AT(base + 4) = end; AT(base + 8) = seed == 20 || seed == 26 || seed == 29 ? end + size : end;
+    thisp = base; for (int i = 0; i < 8; ++i) args[i] = tag;
+    switch (seed) {
+    case 18: args[0] = pos; args[1] = value; args[3] = 2; args[4] = 0; break;               // _M_insert_overflow, insert
+    case 19: args[0] = end; args[1] = value; args[3] = 1; args[4] = 1; break;
+    case 20: case 21: args[0] = pos; args[1] = 2; args[2] = value; break;                   // _M_fill_insert
+    case 22: args[0] = value; break;                                                        // push_back into a full one
+    case 23: args[0] = 300; args[1] = value; break;                                         // resize, reserve
+    case 24: args[0] = begin; args[1] = end; args[2] = place; break;                        // copies of a range
+    case 25: args[0] = place; args[1] = 3; args[2] = value; break;                          // fill_n
+    case 26: args[0] = pos; args[1] = end; break;                                           // erase
+    case 32: args[0] = value; args[1] = 1; break;      // give one element back
+    case 30: case 31: args[0] = value; break;   // short and no multiple of most sizes: the size given back shows the element size
+    case 27: args[0] = 0; args[1] = value; break;
+    case 28: thisp = place; args[0] = value; args[1] = begin; break;                        // constructors
+    case 29: args[0] = pos; args[1] = other; args[2] = other + 0x240; break;                // insert a range
+    }
+    #undef AT
+}
 static bool close_(double a, double b) {              // results on the FPU stack
     if (a != a && b != b) return true;
     double d = a > b ? a - b : b - a, m = (a < 0 ? -a : a) + (b < 0 ? -b : b);
     return a == b || d <= m * 1e-5;
 }
 static void fill(int seed) {
+    if (seed >= 18) { vector_(seed); return; }
     if (seed >= 12) { tree(seed); return; }
     u32 x = 12345u + 7919u * seed;
     for (u32 i = 0; i < ARENA / 4; ++i) {
@@ -281,7 +323,8 @@ int main(int argc, char **argv) {
     while (fgets(line, sizeof line, l)) {
         if (sscanf(line, "%x %x", &va, &rva) != 2) continue;
         u32 mask = 0; int dec = 0, same = 0, mem = 0, pop = 0, one = 0, ax = 0, tout = 0; char det[300] = "";
-        for (int seed = 0; seed < 18 && tout < 2; ++seed) {
+        for (int seed = 0; seed < 33 && tout < 2; ++seed) {     // the last twelve only when the others say little
+            if (seed == 18 && dec > 2) seed = 30;
             fill(seed);
             at_[0] = 2; at_[1] = seed; goneN = 0;
             Res a = run(va, seed); memcpy(after, arena, ALL);
@@ -289,6 +332,7 @@ int main(int argc, char **argv) {
             at_[0] = 3;
             if (pool) memset(pool, 0, 16 * 4);             // our node pool must not hand out memory of an earlier function
             Res c = run((u32)h + rva, seed);
+            if (!c.state) c.back += listed((u32 *)pool);
             if (a.state && c.state) continue;
             if (a.state != c.state) {
                 ++one; if (!det[0]) sprintf(det, "seed %d original %d at %08X copy %d at %08X", seed, a.state, a.at, c.state, c.at ? c.at - (u32)h : 0);
@@ -306,7 +350,7 @@ int main(int argc, char **argv) {
             } else if (!a.fpu && a.eax != c.eax && !(a.eax >= 0x401000 && a.eax < 0x1B00000 && c.eax >= dllLo && c.eax < dllHi)) { ++ax; if (!det[0]) sprintf(det, "seed %d eax %08X and %08X", seed, a.eax, c.eax); }
             // sizes tell apart instances that do the same with elements of another size
             if (!det[0] && a.top != c.top && a.top > ARENA && c.top > ARENA) sprintf(det, "seed %d takes %u and %u bytes", seed, a.top - ARENA, c.top - ARENA);
-            if (!det[0] && a.back != c.back && a.back && c.back) sprintf(det, "seed %d gives back %u and %u bytes", seed, a.back, c.back);
+            if (a.back != c.back && c.back < 0x1000000 && !strstr(det, "gives")) sprintf(det, "seed %d gives back %u and %u bytes", seed, a.back, c.back);
             if (!bad) ++same; else mask |= 1u << seed;
         }
         fprintf(o, "%08X\t%d\t%d\t%d\t%d\t%d\t%d\t%s\t%05X\n", va, dec, same, mem, pop, one, ax, det, mask); fflush(o);

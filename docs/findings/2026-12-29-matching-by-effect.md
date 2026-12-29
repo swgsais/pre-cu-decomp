@@ -110,3 +110,36 @@ decided runs are marked tentative.
 
 Result: 56,102 functions switched on, 156,473 of 167,669 list entries rebuilt. The world run and
 the three runs of the character screen had no crash and no graphics error. The figure values were 1.5, 1.8 and 1.5.
+
+## Round 61: order of calls, and sizes given back
+
+**Order of calls.** Twins that behave the same are now told apart by where they are called. In each
+matched caller, the calls with the same member name are listed in order on both sides. When the numbers
+are equal, the position gives the partner. This agrees with 12,648 existing matches and
+disagrees with 59. In the disagreements that were read, the existing match was right except for
+`012E0CF0` and the pair `00943260` / `00403C30`, which are corrected.
+
+302 functions were added, 195 of them marked tentative.
+
+**Mistakes from earlier rounds, found by looking at sizes.** The side-by-side run had only checked that a block
+was given back, not how large it was. It now adds up the size of the small blocks on both sides, also where our
+compiler put the release inline. Over all functions switched on it found:
+
+- 35 pairs from round 59 (70 functions) that were swapped with each other: `~_Vector_base` and `~_Rb_tree_base` of the same
+  `Transceiver` type. Only exception clean-up code calls them, so normal play does not reach them.
+- `004AED20` (48-byte tree nodes, matched to a function for 4-byte elements) is corrected.
+- `00616BD0`, `00644880`, `0066FF10`, `0084C740` and `00E66810` had partners with another element size
+  and are open again. For `00E66810` the right original of that partner is `004099A0`.
+
+`tools/python/dealloc_size_check.py` reads the element size of each matched `deallocate` from both versions. All
+973 agree, except one of ours where the script cannot read it.
+
+**Two crashes.** With the old allow list and the new library the client crashed twice, each time through one new
+match: `00F3F510` (68-byte elements against 2) and `006437C0` (a tree destructor matched
+to `clear`). With all functions switched on both runs had passed. Only the old list makes our code jump back into the
+newly matched originals, so this run stays part of every round. The second one was found by halving
+the 302 new functions in 11 short runs. The comparison had missed both: it skipped the size when one side reported
+none, and a harmless difference in the return value hid it. Both gaps are closed.
+
+Result: 56,399 functions switched on, 156,770 of 167,669 list entries rebuilt. The world run and the three runs of the
+character screen had no crash and no graphics error. The figure values were 1.5, 1.7 and 1.8.

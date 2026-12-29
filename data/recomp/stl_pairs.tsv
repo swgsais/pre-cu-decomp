@@ -541,7 +541,6 @@ va	symbol	kind	evidence
 0x012B98F0	??$find@PAPAVConnection@@PAV1@@_STL@@YAPAPAVConnection@@PAPAV1@0ABQAV1@@Z	reverse	1 of 1 callers with the same member
 0x012BEE10	?insert_unique@?$_Rb_tree@PAVTcpClient@@PAV1@U?$_Identity@PAVTcpClient@@@_STL@@U?$less@PAVTcpClient@@@3@V?$allocator@PAVTcpClient@@@3@@_STL@@QAE?AU?$pair@U?$_Rb_tree_iterator@PAVTcpClient@@U?$_Nonconst_traits@PAVTcpClient@@@_STL@@@_STL@@_N@2@ABQAVTcpClient@@@Z	reverse	2 of 2 callers with the same member, element sizes 14
 0x012E0640	?_M_insert_overflow@?$vector@VPathEdge@@V?$allocator@VPathEdge@@@_STL@@@_STL@@IAEXPAVPathEdge@@ABV3@ABU__false_type@2@I_N@Z	reverse	2 of 2 callers with the same member, element sizes 28
-0x012E0CF0	??$_Construct@VPathNode@@V1@@_STL@@YAXPAVPathNode@@ABV1@@Z	reverse	1 of 1 callers with the same member
 0x012E24B0	?_M_insert_overflow@?$vector@VPathNode@@V?$allocator@VPathNode@@@_STL@@@_STL@@IAEXPAVPathNode@@ABV3@ABU__false_type@2@I_N@Z	reverse	1 of 1 callers with the same member, element sizes 40
 0x012E2B00	??$__introsort_loop@PAVPathEdge@@V1@HU?$less@VPathEdge@@@_STL@@@_STL@@YAXPAVPathEdge@@00HU?$less@VPathEdge@@@0@@Z	reverse	1 of 1 callers with the same member, element sizes 28
 0x012E4E30	?_M_insert_overflow@?$vector@PBVPathNode@@V?$allocator@PBVPathNode@@@_STL@@@_STL@@IAEXPAPBVPathNode@@ABQBV3@ABU__true_type@2@I_N@Z	reverse	1 of 1 callers with the same member

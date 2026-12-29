@@ -15,7 +15,7 @@ Run from the repository root with `SWG_EXE` set to the path of the target; every
    and no other does both. `match.py 1` hides a tenth of the known pairs first and counts mistakes.
 
 A match is a proposal. The size given to the allocator is not part of the effect, so run
-`difftest.py` afterwards: it found five deallocators matched to an element of another size.
+`difftest.py` and `../dealloc_size_check.py` afterwards. Both find functions that free blocks of another size.
 
 After a link also run `../hook_stride_check.py`, which compares element sizes. Write proposals that turned out
 wrong to `data/recomp/effect_reject.txt` (address and symbol), so that the matcher does not make them again.
@@ -35,3 +35,15 @@ The effect of a function with a loop cannot be written down. For library functio
 3. `trial_run.py run` compares every open function with each of its candidates.
 4. `trial_select.py` keeps a function only when one candidate agrees and no other is left open. Equal twins are
    told apart by the number of arguments at the call sites, or stay open.
+
+## Order of calls
+
+Twins that behave the same are told apart by where they are called. `call_env.py` saves the call lists of both
+sides, then `call_order.py` lines up, in each matched caller, the calls that have the same member name. Where both
+sides have the same number of them, the position gives the partner. `call_order.py effect` does the same with the
+computed effect in place of the name.
+
+Where it contradicts a known match, the known one is usually right. Use it for open functions only, read the
+contradictions, and run every proposal through `difftest.py` and the two size checks. A start of the game with the
+*old* allow list and the *new* library is still needed: it is the only run in which our code jumps back into the
+newly matched originals.
