@@ -15,7 +15,7 @@ hid={}
 if HOLD:
     random.seed(int(sys.argv[4])); q=[n for n in K if '@_STL@@' in n and und(n).startswith('_STL::')]
     hid={n:K.pop(n) for n in random.sample(q,len(q)//10)}
-sys.path.insert(0,'tools/python/effectmatch'); from _ob0m2 import anchors; AN=anchors(G); K.update(AN)
+sys.path.insert(0,'tools/python/effectmatch'); from container_anchors import anchors; AN=anchors(G); K.update(AN)
 OF={}
 def fo(v):
     if v not in OF: OF[v]=feat(obytes(v),v)

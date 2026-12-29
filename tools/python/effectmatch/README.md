@@ -16,3 +16,10 @@ Run from the repository root with `SWG_EXE` set to the path of the target; every
 
 A match is a proposal. The size given to the allocator is not part of the effect, so run
 `difftest.py` afterwards: it found five deallocators matched to an element of another size.
+
+After a link also run `../hook_stride_check.py`, which compares element sizes. Write proposals that turned out
+wrong to `data/recomp/effect_reject.txt` (address and symbol), so that the matcher does not make them again.
+
+`container_anchors.py` uses the matched start-up routines of global variables as extra callers. The scripts that
+make its three input files (`build/orginit.pkl`, `ourinit.pkl`, `initmatch2.pkl`) are not in the repository yet.
+Without these files the matcher runs with fewer callers and finds less.
