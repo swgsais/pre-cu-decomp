@@ -1,0 +1,307 @@
+// Runs a function of the original and its rebuilt copy on the same made-up memory and compares
+// what they did. No game is started: the original image is mapped as data at its own base, the
+// hook DLL is mapped without running its start code, and neither has working imports, so a
+// function that needs the system faults and counts as "not decided".
+//
+// usage: difftest <original.exe> <swgrecomp.dll> <list.txt> <out.tsv>
+//   list.txt: <original va hex> <rva of the copy hex> per line
+//
+// Every dword of the arena is a pointer into the arena, a small number or zero, so members and
+// chains can be followed. `this` and the arguments point to different blocks. Compared: argument
+// bytes removed, memory written in the arena, and eax (reported apart: a void function leaves junk).
+#include <windows.h>
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+#include <vector>
+typedef unsigned int u32;
+static const u32 ARENA = 0x10000, HEAP = 0x10000, ALL = ARENA + HEAP, BLOCK = 0x1000;
+static u32 *arena, *fresh, *after;
+static u32 dllLo, dllHi;
+static volatile u32 savedEsp, savedEbp, savedEbx, savedEsi, savedEdi, resEax, resEdx, resEsp, startEsp;
+static volatile double resSt; static volatile u32 fpu; static unsigned char fenv_[28];
+static volatile u32 target, args[8], thisp;
+static volatile LONG faulted; static volatile u32 faultAt;
+static HANDLE go, done;
+
+static __declspec(naked) void recover() {
+    __asm { mov esp, savedEsp
+            mov ebp, savedEbp
+            mov ebx, savedEbx
+            mov esi, savedEsi
+            mov edi, savedEdi
+            cld
+            ret }
+}
+static __declspec(naked) void invoke() {
+    __asm { fninit
+            mov savedEsp, esp
+            mov savedEbp, ebp
+            mov savedEbx, ebx
+            mov savedEsi, esi
+            mov savedEdi, edi
+            push 0
+            push 0
+            push 0
+            push 0
+            push args[28]
+            push args[24]
+            push args[20]
+            push args[16]
+            push args[12]
+            push args[8]
+            push args[4]
+            push args[0]
+            mov startEsp, esp
+            mov ecx, thisp
+            mov edx, 0
+            mov eax, 0x5A5A5A5A
+            mov ebx, 0x11111111
+            mov esi, 0x22222222
+            mov edi, 0x33333333
+            call target
+            mov resEsp, esp
+            mov resEax, eax
+            mov resEdx, edx
+            fnstenv fenv_
+            mov fpu, 0
+            cmp word ptr fenv_[8], 0xFFFF
+            je nothing
+            mov fpu, 1
+            fstp resSt
+        nothing:
+            jmp recover }
+}
+static DWORD faultCode;
+static LONG CALLBACK veh(EXCEPTION_POINTERS *p) {
+    u32 ip = p->ContextRecord->Eip;
+    if (faulted) return EXCEPTION_CONTINUE_SEARCH;
+    faulted = 1; faultAt = ip; faultCode = p->ExceptionRecord->ExceptionCode;
+    p->ContextRecord->Eip = (u32)&recover;
+    p->ContextRecord->Esp = savedEsp;
+    p->ContextRecord->EFlags &= ~0x500;
+    return EXCEPTION_CONTINUE_EXECUTION;
+}
+static DWORD WINAPI worker(void *) {
+    ULONG room = 0x10000; SetThreadStackGuarantee(&room);          // endless recursion must still leave room to report it
+    void *old; __asm { mov eax, fs:[0]
+                       mov old, eax }
+    SetEvent(done);
+    for (;;) {
+        WaitForSingleObject(go, INFINITE);
+        invoke();
+        __asm { mov eax, old
+                mov fs:[0], eax
+                fninit }
+        SetEvent(done);
+    }
+}
+// x87 and SSE round differently: two numbers a few units in the last place apart are the same
+static u32 permLo, permHi;
+static bool near_(u32 a, u32 b) {
+    if (a >= permLo && a < permHi && b >= permLo && b < permHi) return true;
+    if ((a ^ b) >> 31) return ((a | b) & 0x7FFFFFFF) < 0x35000000;
+    u32 x = a & 0x7FFFFFFF, y = b & 0x7FFFFFFF, d = x > y ? x - y : y - x;
+    if (x - (u32)arena < ALL || y - (u32)arena < ALL || x < 0x00800000 && x) return false;
+    return d <= 0x400 || (x < 0x35000000 && y < 0x35000000);
+}
+// Two harmless differences. The original's compiler copies the one byte of an empty object (a comparator)
+// from whatever is on its stack, ours does not; and ours has parts of the node pool inlined, so its nodes
+// come from memory of the start-up code instead of the place both sides share.
+static bool empty_(u32 a, u32 b, u32 was) {
+    if (b == was && !((a ^ b) & 0xFF000000) && ((a ^ b) < 0x100 || (a & 0xFF) == ((a >> 8) & 0xFF))) return true;
+    return (b >= permLo && b < permHi) || (a >= permLo && a < permHi);
+}
+struct Res { int state; u32 eax, pop, at, fpu, top, back; float st; };           // state 0 ok, 1 fault, 2 time out
+static HANDLE th; static DWORD patience = 2000;
+// both sides allocate from the same place in the same order, so equal code gets equal addresses
+static u32 top, back, perm, permEnd; static bool starting;        // start-up code gets memory that stays
+static void *__cdecl take(u32 n) {
+    if (starting) { u32 p = perm; perm += (n + 7) & ~7u; if (n > 0x1000000 || perm > permEnd) *(volatile int *)4 = 0; return (void *)p; }
+    if (n > HEAP / 2 || top + n + 8 > ALL) { *(volatile int *)4 = 0; return 0; }
+    u32 p = top; top += (n + 7) & ~7u; return (char *)arena + p;
+}
+static u32 gone[256], goneN;           // blocks given back by either side: their first word may hold the link of a free list
+static int __cdecl drop(void *p) { if (goneN < 256) gone[goneN++] = (u32)p; return 0; }
+static bool was_freed(u32 a) { for (u32 i = 0; i < goneN; ++i) if (gone[i] == a) return true; return false; }
+static int __cdecl drop_node(void *p, u32 n) { drop(p); if (n <= 128) back += (n + 7) & ~7u; return 0; }     // the library's own small blocks come with their size
+static void redirect(u32 at, void *to) {
+    DWORD o; VirtualProtect((void *)at, 5, PAGE_EXECUTE_READWRITE, &o);
+    *(unsigned char *)at = 0xE9; *(u32 *)(at + 1) = (u32)to - at - 5;
+}
+static u32 atoi_hex(const char *s) { return s ? strtoul(s, 0, 16) : 0; }
+static void redirect_all(const char *list, u32 base, void *to) {
+    for (; list && *list; ) { redirect(base + strtoul(list, (char **)&list, 16), to); if (*list == ',') ++list; }
+}
+// imports that only touch the caller's own memory or locks get their real address, the rest stay unresolved
+static void imports(u32 base) {
+    static const char *const ok[] = {"EnterCriticalSection", "LeaveCriticalSection", "InitializeCriticalSection",
+        "InitializeCriticalSectionAndSpinCount", "InitializeCriticalSectionEx", "DeleteCriticalSection", "TryEnterCriticalSection",
+        "InterlockedIncrement", "InterlockedDecrement", "InterlockedExchange", "InterlockedExchangeAdd", "InterlockedCompareExchange",
+        "EncodePointer", "DecodePointer", "GetCurrentThreadId", "TlsGetValue", "FlsGetValue", "GetLastError", "SetLastError",
+        "IsProcessorFeaturePresent", "Sleep", "lstrlenA", "lstrlenW", "MultiByteToWideChar", "WideCharToMultiByte", 0};
+    IMAGE_NT_HEADERS32 *nt = (IMAGE_NT_HEADERS32 *)(base + ((IMAGE_DOS_HEADER *)base)->e_lfanew);
+    IMAGE_IMPORT_DESCRIPTOR *d = (IMAGE_IMPORT_DESCRIPTOR *)(base + nt->OptionalHeader.DataDirectory[1].VirtualAddress);
+    HMODULE k = GetModuleHandleA("kernel32.dll");
+    for (; d->Name; ++d) {
+        const bool system = !_stricmp((char *)base + d->Name, "kernel32.dll");
+        u32 *n = (u32 *)(base + (d->OriginalFirstThunk ? d->OriginalFirstThunk : d->FirstThunk)), *a = (u32 *)(base + d->FirstThunk);
+        for (; *n; ++n, ++a) {
+            // a slot nobody filled holds the offset of a name, which can be a mapped address: make the call fault
+            u32 f = 0xFFFF0000; DWORD o;
+            for (int i = 0; system && ok[i]; ++i)
+                if (!(*n >> 31) && !strcmp((char *)base + *n + 2, ok[i])) { u32 g = (u32)GetProcAddress(k, ok[i]); if (g) f = g; break; }
+            VirtualProtect(a, 4, PAGE_EXECUTE_READWRITE, &o); *a = f;
+        }
+    }
+}
+static Res run(u32 f, int seed) {
+    memcpy(arena, fresh, ARENA); memset((char *)arena + ARENA, 0xCD, HEAP); top = ARENA; back = 0;
+    target = f; faulted = 0;
+    if (!th) { faulted = 1; th = CreateThread(0, 1 << 20, worker, 0, 0, 0); if (WaitForSingleObject(done, 10000)) ExitProcess(3); faulted = 0; }
+    SetEvent(go);
+    Res r = {0};
+    if (WaitForSingleObject(done, patience) != WAIT_OBJECT_0) {
+        CONTEXT c; c.ContextFlags = CONTEXT_FULL; SuspendThread(th); GetThreadContext(th, &c);
+        r.at = c.Eip;                                  // where it was still busy: the first address of ours on the stack if outside
+        for (u32 *q = (u32 *)c.Esp, n = 0; n < 60 && !(r.at >= 0x401000 && r.at < 0x1B00000) && !(r.at >= dllLo && r.at < dllHi); ++n) r.at = q[n];
+        TerminateThread(th, 0); WaitForSingleObject(th, 1000); CloseHandle(th); th = 0; ResetEvent(done);
+        r.state = 2; return r;
+    }
+    if (faulted) {
+        // an overflow uses up the guard page, the next one in the same thread would end the process: new thread
+        if (faultCode == EXCEPTION_STACK_OVERFLOW) { TerminateThread(th, 0); WaitForSingleObject(th, 1000); CloseHandle(th); th = 0; ResetEvent(done); }
+        r.state = 1; r.at = faultAt; return r;
+    }
+    r.eax = resEax; r.pop = resEsp - startEsp; r.fpu = fpu; r.st = fpu ? (float)resSt : 0; r.top = top; r.back = back;
+    return r;
+}
+// shared with the parent: which start-up routine is running, for the message when the process dies in it
+static u32 *at_;
+// a small valid container of the original's library: `this` is a tree with three nodes (strings, lists of numbers
+// and plain numbers can all read the values), the arguments are a key, a node or a place for the result
+static void tree(int seed) {
+    memset(fresh, 0, ARENA);
+    u32 base = (u32)arena, h = base + 0xB000; u32 *f = fresh;
+    #define AT(a) f[((a) - base) / 4]
+    for (u32 n = 0; n < 4; ++n) {
+        u32 p = h + n * 0x100, text = base + 0xC000 + n * 0x20;
+        AT(text) = 0x00003161 + (n << 8);                                   // "a1" .. "a4"
+        for (u32 o = 16; o < 0x80; o += 12) { AT(p + o) = text; AT(p + o + 4) = text + 2; AT(p + o + 8) = text + 0x10; }
+        AT(p) = n ? 1 : 0; AT(p + 4) = n == 1 ? h : h + 0x100;
+        AT(p + 8) = n < 2 ? h + 0x200 : 0; AT(p + 12) = n < 2 ? h + 0x300 : 0;
+    }
+    for (u32 o = 0; o < 0x40; o += 12) { AT(base + o) = h; AT(base + o + 4) = 3; }
+    u32 text = base + 0xD000, key = base + 0x3000; AT(text) = 0x00003161 + (seed & 1 ? 0x300 : 0x700);
+    for (u32 o = 0; o < 0x60; o += 12) { AT(key + o) = text; AT(key + o + 4) = text + 2; AT(key + o + 8) = text + 0x10; }
+    AT(base + 0x4000) = h + 0x100; AT(base + 0x5000) = h;
+    thisp = base; for (int i = 0; i < 8; ++i) args[i] = 0;
+    if (seed == 12 || seed == 13) { args[0] = key; args[1] = base + 0x4000; }
+    if (seed == 14) { args[0] = h + 0x200; args[1] = h; args[2] = key; }
+    if (seed == 15) { args[0] = base + 0x1000; args[1] = key; args[2] = key; }
+    if (seed == 16) { args[0] = base + 0x1000; args[1] = h + 0x200; args[2] = h + 0x200; args[3] = key; }
+    if (seed == 17) { args[0] = base + 0x1000; args[1] = base + 0x4000; args[2] = base + 0x5000; }
+    #undef AT
+}
+static void fill(int seed) {
+    if (seed >= 12) { tree(seed); return; }
+    u32 x = 12345u + 7919u * seed;
+    for (u32 i = 0; i < ARENA / 4; ++i) {
+        x = x * 1664525u + 1013904223u; u32 k = (x >> 24) % 10, o = (x >> 8) & 0xFFFF;
+        if (seed >= 8) {                               // mostly numbers a game would use
+            fresh[i] = k < 2 ? (u32)arena + (o & (ARENA - 0x200) & ~3u) : k < 3 ? (o & 7) : 0x3F000000u + (o << 9) + (k & 1 ? 0x80000000u : 0);
+            continue;
+        }
+        if (seed % 3 == 0) k = k < 9 ? 0 : 7;
+        fresh[i] = k < 6 ? (u32)arena + (o & (ARENA - 0x200) & ~3u) : k < 8 ? (o & 31) : k == 8 ? 0 : 0x3F800000u + (o << 6);
+    }
+    // blocks 0..8 start with begin <= end <= limit, like a vector, a short distance apart
+    if (seed % 2 && seed < 8) for (u32 b = 0; b < 9; ++b) {
+        u32 *q = fresh + b * BLOCK / 4, a = (u32)arena + 0xA000 + b * 0x400;
+        q[0] = a; q[1] = a + 0x90; q[2] = a + 0xF0;
+    }
+    thisp = (u32)arena;
+    for (int i = 0; i < 8; ++i) args[i] = (u32)arena + (i + 1) * BLOCK;
+    if (seed == 10) args[0] = args[1] = args[2] = 0x3F200000;
+    if (seed >= 8) return;
+    if (seed % 4 == 1) { args[1] = 3; args[2] = 2; }
+    if (seed % 4 == 3) { args[0] = (u32)arena + 0xA000; args[1] = args[0] + 0x60; args[2] = (u32)arena + 0xE000; }
+    if (seed % 4 == 2) { args[0] = 5; }
+}
+int main(int argc, char **argv) {
+    if (argc == 5) {                                   // parent: a child whose low addresses are still free
+        char cmd[2000]; sprintf(cmd, "\"%s\" \"%s\" \"%s\" \"%s\" \"%s\" child", argv[0], argv[1], argv[2], argv[3], argv[4]);
+        STARTUPINFOA si = {sizeof si}; PROCESS_INFORMATION pi;
+        if (!CreateProcessA(argv[0], cmd, 0, 0, TRUE, CREATE_SUSPENDED | CREATE_NO_WINDOW, 0, 0, &si, &pi)) return 9;
+        void *p = VirtualAllocEx(pi.hProcess, (void *)0x400000, 0x1700000, MEM_RESERVE | MEM_COMMIT, PAGE_EXECUTE_READWRITE);
+        if (!p) { printf("cannot reserve the image base\n"); TerminateProcess(pi.hProcess, 1); return 8; }
+        ResumeThread(pi.hThread); WaitForSingleObject(pi.hProcess, INFINITE);
+        DWORD c; GetExitCodeProcess(pi.hProcess, &c); return c;
+    }
+    SetErrorMode(SEM_FAILCRITICALERRORS | SEM_NOGPFAULTERRORBOX);
+    FILE *f = fopen(argv[1], "rb"); fseek(f, 0, SEEK_END); long n = ftell(f); rewind(f);
+    std::vector<char> b(n); fread(&b[0], 1, n, f); fclose(f);
+    IMAGE_NT_HEADERS32 *nt = (IMAGE_NT_HEADERS32 *)(&b[0] + ((IMAGE_DOS_HEADER *)&b[0])->e_lfanew);
+    IMAGE_SECTION_HEADER *s = IMAGE_FIRST_SECTION(nt);
+    for (int i = 0; i < nt->FileHeader.NumberOfSections; ++i)
+        if (s[i].VirtualAddress + s[i].Misc.VirtualSize <= 0x1700000)
+            memcpy((char *)0x400000 + s[i].VirtualAddress, &b[0] + s[i].PointerToRawData, min(s[i].SizeOfRawData, s[i].Misc.VirtualSize));
+    memcpy((void *)0x400000, &b[0], nt->OptionalHeader.SizeOfHeaders); imports(0x400000);
+    HMODULE h = LoadLibraryExA(argv[2], 0, DONT_RESOLVE_DLL_REFERENCES);
+    if (!h) { printf("dll %lu\n", GetLastError()); return 7; }
+    imports((u32)h); dllLo = (u32)h; dllHi = dllLo + ((IMAGE_NT_HEADERS32 *)(dllLo + ((IMAGE_DOS_HEADER *)dllLo)->e_lfanew))->OptionalHeader.SizeOfImage;
+    arena = (u32 *)VirtualAlloc((void *)0x50000000, ALL + 0x10000, MEM_RESERVE | MEM_COMMIT, PAGE_READWRITE);
+    if (!arena) arena = (u32 *)VirtualAlloc(0, ALL + 0x10000, MEM_RESERVE | MEM_COMMIT, PAGE_READWRITE);
+    { char mn[600]; sprintf(mn, "%s.at", argv[4]); HANDLE m = CreateFileA(mn, GENERIC_READ | GENERIC_WRITE, FILE_SHARE_READ, 0, CREATE_ALWAYS, 0, 0);
+      at_ = (u32 *)MapViewOfFile(CreateFileMappingA(m, 0, PAGE_READWRITE, 0, 8, 0), FILE_MAP_WRITE, 0, 0, 8); }
+    fresh = (u32 *)malloc(ARENA); after = (u32 *)malloc(ALL);
+    AddVectoredExceptionHandler(1, veh);
+    go = CreateEventA(0, 0, 0, 0); done = CreateEventA(0, 0, 0, 0);
+    redirect_all(getenv("DT_ORGNEW"), 0, take); redirect_all(getenv("DT_ORGDEL"), 0, drop);
+    redirect_all(getenv("DT_CPYNEW"), (u32)h, take); redirect_all(getenv("DT_CPYDEL"), (u32)h, drop);
+    redirect_all(getenv("DT_ORGNODE"), 0, drop_node); redirect_all(getenv("DT_CPYNODE"), (u32)h, drop_node);
+    // constants with a start-up routine: run both tables, what needs the heap or the system just faults
+    { u32 *t = (u32 *)atoi_hex(getenv("DT_ORG")); int k = getenv("DT_ORGN") ? atoi(getenv("DT_ORGN")) : 0; int bad = 0;
+      fill(1); starting = true; perm = permLo = (u32)VirtualAlloc(0, 0x8000000, MEM_RESERVE | MEM_COMMIT, PAGE_READWRITE); permEnd = permHi = permLo + 0x8000000;
+      DWORD t0 = GetTickCount();
+      for (int i = 0; i < k; ++i) if (t[i]) { at_[0] = 0; at_[1] = t[i]; bad += run(t[i], 0).state != 0; }
+      u32 *q = (u32 *)((u32)h + atoi_hex(getenv("DT_CPY"))); int m = getenv("DT_CPYN") ? atoi(getenv("DT_CPYN")) : 0, bad2 = 0; char wn[600]; sprintf(wn, "%s.why", argv[4]); FILE *why = fopen(wn, "w");
+      for (int i = 0; i < m; ++i) if (q[i]) { at_[0] = 1; at_[1] = q[i] - (u32)h; Res z = run(q[i], 0); bad2 += z.state != 0; if (z.state && getenv("DT_WHY")) fprintf(why, "%X %d %X %X %X\n", q[i] - (u32)h, z.state, z.at ? z.at - (u32)h : 0, z.at, (u32)h); }
+      char nm[600]; sprintf(nm, "%s.log", argv[4]); FILE *g = fopen(nm, "w"); fprintf(g, "start-up %d of %d, %d of %d, %lu ms, %u bytes\n", k - bad, k, m - bad2, m, GetTickCount() - t0, perm - permLo); starting = false; fclose(g); fclose(why); }
+    patience = 100;
+    FILE *l = fopen(argv[3], "r"), *o = fopen(argv[4], "w"); char line[200]; u32 va, rva;
+    fprintf(o, "va\tdecided\tsame\tmemory\tpop\tone_faults\teax_differs\tdetail\n");
+    while (fgets(line, sizeof line, l)) {
+        if (sscanf(line, "%x %x", &va, &rva) != 2) continue;
+        int dec = 0, same = 0, mem = 0, pop = 0, one = 0, ax = 0, tout = 0; char det[300] = "";
+        for (int seed = 0; seed < 18 && tout < 2; ++seed) {
+            fill(seed);
+            at_[0] = 2; at_[1] = seed; goneN = 0;
+            Res a = run(va, seed); memcpy(after, arena, ALL);
+            if (a.state == 2) { ++tout; continue; }
+            at_[0] = 3;
+            Res c = run((u32)h + rva, seed);
+            if (a.state && c.state) continue;
+            if (a.state != c.state) {
+                ++one; if (!det[0]) sprintf(det, "seed %d original %d at %08X copy %d at %08X", seed, a.state, a.at, c.state, c.at ? c.at - (u32)h : 0);
+                continue;
+            }
+            ++dec; int bad = 0;
+            if (a.pop != c.pop) { ++pop; bad = 1; if (!det[0]) sprintf(det, "seed %d removes %u and %u", seed, a.pop, c.pop); }
+            for (u32 i = 0, n = (a.top == c.top ? ALL : ARENA) / 4; i < n; ++i) if (after[i] != arena[i] && !was_freed((u32)arena + i * 4) && !near_(after[i], arena[i]) && !empty_(after[i], arena[i], i < ARENA / 4 ? fresh[i] : 0xCDCDCDCD) && !(after[i] >= 0x401000 && after[i] < 0x1B00000 && arena[i] >= dllLo && arena[i] < dllHi)) {   // two addresses inside the images: a vtable, a text
+                if (!mem++) sprintf(det, "seed %d offset %X: %08X and %08X, was %08X", seed, i * 4, after[i], arena[i], i < ARENA / 4 ? fresh[i] : 0xCDCDCDCD);
+                bad = 1; break;
+            }
+            if (a.fpu != c.fpu || a.fpu && !near_(*(u32 *)&a.st, *(u32 *)&c.st) && !(a.st != a.st && c.st != c.st)) {
+                if (!mem++) sprintf(det, "seed %d st0 %d %g and %d %g", seed, a.fpu, a.st, c.fpu, c.st);
+                bad = 1;
+            } else if (!a.fpu && a.eax != c.eax && !(a.eax >= 0x401000 && a.eax < 0x1B00000 && c.eax >= dllLo && c.eax < dllHi)) { ++ax; if (!det[0]) sprintf(det, "seed %d eax %08X and %08X", seed, a.eax, c.eax); }
+            // sizes tell apart instances that do the same with elements of another size
+            if (!det[0] && a.top != c.top && a.top > ARENA && c.top > ARENA) sprintf(det, "seed %d takes %u and %u bytes", seed, a.top - ARENA, c.top - ARENA);
+            if (!det[0] && a.back != c.back && a.back && c.back) sprintf(det, "seed %d gives back %u and %u bytes", seed, a.back, c.back);
+            if (!bad) ++same;
+        }
+        fprintf(o, "%08X\t%d\t%d\t%d\t%d\t%d\t%d\t%s\n", va, dec, same, mem, pop, one, ax, det); fflush(o);
+    }
+    fclose(o); ExitProcess(0);
+}

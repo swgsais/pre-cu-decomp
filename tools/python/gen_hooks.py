@@ -195,9 +195,13 @@ def main():
               if l.count('\t') and l.split('\t')[1][:1] == '_'} if os.path.exists(pm) else set()
     syms = [l.split()[1] for l in open(libsyms) if re.match(r'\s+[0-9A-F]{5,8} \?', l)
             or re.match(r'\s+[0-9A-F]{5,8} _', l) and l.split()[1] in cnames]
+    # instances copied from the build without inlining (coff_subset.py) are only paired by
+    # uninlined_pairs.tsv: a name alone would pick the wrong overload
+    ip = os.path.join(out, 'inst_symbols.txt')
+    inst = set(open(ip).read().split()) if os.path.exists(ip) else set()
     byname = collections.defaultdict(list)
     for s in syms:
-        n = undecorate(s)
+        n = undecorate(s) if s not in inst else None
         if n:
             # the registry calls the compiler's deleting destructor `X::deleting_destructor`
             if n.endswith("::`scalar deleting destructor'") and s.startswith('??_G'):
@@ -240,7 +244,8 @@ def main():
                os.path.join(REPO, 'data', 'recomp', 'overload_match.tsv'),
                os.path.join(REPO, 'data', 'recomp', 'const_pairs.tsv'),   # hook_const_pairs.py
                os.path.join(REPO, 'data', 'recomp', 'body_pairs.tsv'),   # hook_body_pairs.py
-               os.path.join(REPO, 'data', 'recomp', 'stl_pairs.tsv')):   # hook_stl_pairs.py
+               os.path.join(REPO, 'data', 'recomp', 'stl_pairs.tsv'),   # hook_stl_pairs.py
+               os.path.join(REPO, 'data', 'recomp', 'uninlined_pairs.tsv')):   # hook_uninlined_pairs.py
       if os.path.exists(op):
         have = set(syms)
         for line in open(op, encoding='utf-8').read().splitlines()[1:]:
@@ -322,10 +327,10 @@ def main():
     with open(os.path.join(out, 'pairs.txt'), 'w') as f:
         for r in reg:
             c = byname.get(nkey(r['name']))
-            if c and len(c) == 1 and rc[nkey(r['name'])] == 1 and int(r['va'], 16) in sizes:
-                f.write('%s %s\n' % (r['va'], c[0]))
-            elif int(r['va'], 16) in ovl and int(r['va'], 16) in sizes:
+            if int(r['va'], 16) in ovl and int(r['va'], 16) in sizes:
                 f.write('%s %s\n' % (r['va'], ovl[int(r['va'], 16)]))
+            elif c and len(c) == 1 and rc[nkey(r['name'])] == 1 and int(r['va'], 16) in sizes:
+                f.write('%s %s\n' % (r['va'], c[0]))
         # rows that are only named, with a strong name: never hooked, but a call into the rebuilt
         # copy can still be sent to the original (inline library helpers such as the STLport allocator)
         for name, rows in allrows.items():

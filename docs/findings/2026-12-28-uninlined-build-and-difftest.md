@@ -1,0 +1,120 @@
+# A build without inlining, and running both sides without the game (2026-12-28)
+
+Target: `SwgClient_r.exe` 0.0.119.798
+(SHA-256 `58012e57cebc499454812ba7ed96b1289db01e520963b4fc364edb41c322b2a8`).
+
+## Matching template instances through an uninlined build
+
+The original keeps thousands of small STLport functions as separate code that
+our compiler expands in place, so our DLL had nothing to match them with.
+Compiling every unit a second time with `/O1 /Ob0 /Oy- /Gy` keeps each instance
+as a function of its own and gives the complete call graph: 123,266 functions,
+83,893 of them STLport.
+
+An original is matched when all its known callers can reach exactly one
+function of the same family in that graph, with the same number of argument
+bytes, a fitting element size and, where the registry already had one, the same
+type. With 10% of the known pairs hidden the method finds 157 of them and
+returns another symbol for two, both of which are the same type under a second
+name. 9,800 functions were matched this way, 20 of them had been blocked before
+because a wrong overload had been chosen.
+
+`tools/python/coff_subset.py` copies the wanted functions, with everything they
+need, out of these objects into the library that the DLL is linked with. Two
+things matter there:
+
+- A weak external has to stay weak with its fallback
+  (`__global_delete`, 210 unresolved symbols otherwise).
+- The copied symbols must never be matched by name, only by their pair row:
+  they bring in overloads that made earlier unique names ambiguous.
+
+The pairs are in `data/recomp/uninlined_pairs.tsv`.
+
+## Side-by-side test
+
+`recomp/difftest/difftest.cpp` maps the original image at its own base and the
+DLL next to it, without running either program. It then calls an original and
+its copy with the same made-up memory (18 different fillings: pointers into the
+block, small numbers, zeros, floats, a small valid tree) and compares
+
+- the number of argument bytes removed,
+- the memory written,
+- `eax`, or `st0` when a number is left on the FPU stack.
+
+A function that needs the system faults on both sides and stays undecided.
+Both start-up tables are run first (26,089 of 26,339 initialisers of the
+original and 28,785 of 29,156 of ours get through), so constants such as string
+ids exist, and both sides allocate from the same place in the same order.
+
+    python tools/python/difftest.py run <original.exe> <list of addresses> <name>
+    python tools/python/difftest.py show <name>
+
+It takes three minutes for 10,000 functions and found these wrong matches,
+all of which had passed the static checks:
+
+| Address | Was taken for | Is |
+|---|---|---|
+| 0x01250FB0 | copy constructor of a string | copy constructor of `SuiWidgetProperty` (two strings) |
+| 0x00771250 | `vector::size` | reads through one more pointer, open |
+| 0x0083BE80 | `__pop_heap` | takes no value argument, open |
+| 0x0083BC00 | `__unguarded_linear_insert` | `__linear_insert` |
+| 0x00A9DCA0 | copy of a pair | copies one member only, open |
+| 0x0118F1D0 | pair of a string and a pointer | stores two plain values, open |
+| 0x005FF3B0 | constructor of `vector<int>` | `_M_initialize_aux` |
+| 0x006824B0 | copy constructor of a pair | its assignment |
+| 0x0077DB40 | `vector(size)` | `_Vector_base(size, allocator)` |
+| 0x0096F110 | `less::operator()` | `operator<` of the pair, a plain function |
+| 0x004B6540, 0x00A2F1B0 | tree iterator from a node | copy of the iterator |
+| 0x00B99F20 | `shared_ptr` from a pointer | copy of the `shared_ptr` |
+| 0x01113CC0 | `append(first, last)` | the variant with an iterator tag |
+
+The first one stopped the client in the run with the *old* list of live
+functions and passed in the run with all new ones: a matched function that is
+not live jumps back to the original, and there every live caller of the string
+copy constructor went to the wrong address.
+
+146 tree functions named `clear` were destructors: they empty the tree and then
+free the header node. The caller sees no difference (one object, no argument),
+and the test could not decide them because the made-up memory was no valid tree.
+What gave them away is the exception frame: 330 other `clear` have none.
+`tools/python/hook_frame_check.py` prints every family of library functions in
+which the same shape of our copy is matched with originals with and without a
+frame. The test now also has six fillings with a small valid tree.
+
+Differences that mean nothing:
+
+- One byte, or three equal bytes, in a tree or hash table constructor: the
+  original copies an empty comparator from its stack.
+- Links in freed memory, when our copy has the node pool expanded in place.
+- `eax` after a void function, and the upper bytes after a `bool`.
+- The last bits of a float: x87 and SSE round differently.
+
+The same comparison over the 40,087 functions that were already live shows
+about 1,400 with a difference. Many are of the harmless kinds, the rest is the
+list for the next round.
+
+### Later additions to the test
+
+- **Sizes.** The test records how many bytes each side takes and gives back.
+  A plain allocator function looks the same for every element type, so only the
+  size tells a wrong instance apart. This found seven wrong matches.
+- **Stack overflow.** A function that recursed without end used to end the
+  whole test process and lose the functions after it. The test now keeps a
+  stack reserve and carries on in a new thread.
+- **Compiler settings.** The uninlined build must use exactly the settings of
+  the main build. It first lacked the 32-bit `time_t` setting, so every copy
+  holding a date had the wrong size.
+
+### Result of round 55
+
+- 9,785 new functions were in the table. 7,309 agree fully, 1,387 differ only
+  in eax (mostly functions that return nothing), and 656 stayed open because no
+  made-up input ran far enough. The rest fault on one side only, or show a
+  small memory difference that was looked through; four hashtable constructors
+  (0x00EF0600, 0x010FB780, 0x012AB5C0, 0x012AB7C0) were not examined closely.
+- 9,576 of them are switched on. The game runs passed, including one with only
+  the functions of round 54 and the new library, which had crashed before the
+  146 destructors were corrected.
+- 0x004AD770 is still matched wrongly in this round: the original clears three
+  values (12 bytes), the paired `CollisionInfo` constructor writes 32 bytes.
+  It is the first item for the next correction round.
