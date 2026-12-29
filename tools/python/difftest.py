@@ -19,7 +19,10 @@ DELETE = 'AC1640,AC1660,AC1680,AC16A0,131F5FB,131DE49'
 DELETE_NODE = '12EA920'
 OUR_NEW = ['??2@YAPAXI@Z', '??2@YAPAXIPBDH@Z', '??2@YAPAXIW4MemoryManagerNotALeak@@@Z', '??_U@YAPAXI@Z',
            '??_U@YAPAXIPBDH@Z', '_malloc', '?allocate@?$__node_alloc@$00$0A@@_STL@@SAPAXI@Z',
-           '?_M_allocate@?$__node_alloc@$00$0A@@_STL@@CAPAXI@Z']
+           '?_M_allocate@?$__node_alloc@$00$0A@@_STL@@CAPAXI@Z',
+           # where the allocator is inlined: an empty pool asks this one
+           '?_S_refill@?$__node_alloc@$00$0A@@_STL@@CAPAXI@Z']
+OUR_POOL = '?_S_free_list@?$__node_alloc@$00$0A@@_STL@@0RCRAV_Node_alloc_obj@2@C'
 OUR_DELETE = ['??3@YAXPAX@Z', '??3@YAXPAXPBDH@Z', '??_V@YAXPAX@Z', '??_V@YAXPAXPBDH@Z', '??3@YAXPAXI@Z',
               '??_V@YAXPAXI@Z', '_free', '_atexit', '__onexit', '??0?$_Node_Alloc_Lock@$00$0A@@_STL@@QAE@XZ',
               '??1?$_Node_Alloc_Lock@$00$0A@@_STL@@QAE@XZ']
@@ -53,7 +56,8 @@ def run(original, wanted, name):
     env = dict(os.environ, DT_ORG='%X' % INIT, DT_ORGN=str(INIT_COUNT), DT_CPY='%X' % at['___xc_a'],
                DT_CPYN=str((at['___xc_z'] - at['___xc_a']) // 4), DT_ORGNEW=NEW, DT_ORGDEL=DELETE,
                DT_CPYNEW=table(OUR_NEW), DT_CPYDEL=table(OUR_DELETE),
-               DT_ORGNODE=DELETE_NODE, DT_CPYNODE=table(OUR_DELETE_NODE))
+               DT_ORGNODE=DELETE_NODE, DT_CPYNODE=table(OUR_DELETE_NODE),
+               DT_CPYPOOL=table([OUR_POOL]))
     addresses = [l.strip() for l in open(wanted) if l.strip()]
     work = ['%s %X' % (v, at[pairs[v]]) for v in addresses if pairs.get(v) in at]
     print('functions', len(work), 'of', len(addresses))
@@ -75,13 +79,13 @@ def run(original, wanted, name):
                         code & 0xFFFFFFFF, ('original', 'copied')[side], where))
                 continue
             got = [l.rstrip('\n').split('\t') for l in open(f + '.tsv')][1:]
-            got = [r for r in got if len(r) == 8]
+            got = [r for r in got if len(r) == 9]
             rows += got
             queue = queue[len(got):]
             side, seed = struct.unpack('<2I', open(f + '.tsv.at', 'rb').read())
             if queue and code:                       # the function took the process with it: next one
                 rows.append([queue[0].split()[0]] + ['0'] * 6 + ['process ended %X in the %s, seed %d' % (
-                    code & 0xFFFFFFFF, ('original', 'copy')[side - 2], seed)])
+                    code & 0xFFFFFFFF, ('original', 'copy')[side - 2], seed), '0'])
                 queue, restarts = queue[1:], restarts + 1
             elif queue:
                 raise SystemExit('stopped early without an error in ' + f)

@@ -80,7 +80,6 @@ va	symbol	kind	evidence
 0x004AD200	?install@ClientRegionManager@@SAXXZ	hook	1 of 1 call-site votes; registry has the same name
 0x004AD440	?update@ClientRegionManager@@SAXM@Z	hook	1 of 1 call-site votes; registry has the same name
 0x004AD490	?loadPlanet@ClientRegionManager@@SAXABV?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@@Z	hook	1 of 1 call-site votes; registry has the same name
-0x004AD770	??0CollisionInfo@@QAE@XZ	hook	2 of 2 call-site votes; registry has the same name
 0x004ADB20	?drawRegions@ClientRegionManager@@SAXXZ	hook	1 of 1 call-site votes; registry has the same name
 0x004AE0C0	?clearSphereTree@ClientRegionManager@@CAXXZ	hook	1 of 1 call-site votes; registry has the same name
 0x004AE380	?getRegionAtPoint@ClientRegionManager@@SA?AVStringId@@ABV?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@ABVVector@@@Z	hook	1 of 1 call-site votes; registry has the same name

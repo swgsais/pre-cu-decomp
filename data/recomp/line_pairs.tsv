@@ -811,7 +811,6 @@ va	symbol	evidence
 0x01193540	?getNthToken@Unicode@@YA_NABV?$basic_string@_SV?$char_traits@_S@_STL@@V?$allocator@_S@2@@_STL@@IAAI1AAV23@PB_S@Z	source order in unicodeutils.cpp
 0x01193550	?getNthToken@Unicode@@YA_NABV?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@IAAI1AAV23@PBD@Z	source order in unicodeutils.cpp
 0x01193560	?tokenize@Unicode@@YA_NABV?$basic_string@_SV?$char_traits@_S@_STL@@V?$allocator@_S@2@@_STL@@AAV?$vector@V?$basic_string@_SV?$char_traits@_S@_STL@@V?$allocator@_S@2@@_STL@@V?$allocator@V?$basic_string@_SV?$char_traits@_S@_STL@@V?$allocator@_S@2@@_STL@@@2@@3@QBV23@2@Z	source order in unicodeutils.cpp
-0x01196E70	?get@Archive@@YAXPAVReadIterator@1@AAUResourceList_DataItem@@@Z	source order in resourcelistforsurveymessage.cpp
 0x0119BD00	??0DefenderData@MessageQueueCombatAction@@QAE@XZ	source order in messagequeuecombataction.cpp
 0x0119D500	?getQuest@QuestManager@@SAPBVQuest@@ABVCrcString@@@Z	source order in questmanager.cpp
 0x0119D570	?getQuest@QuestManager@@SAPBVQuest@@K@Z	source order in questmanager.cpp

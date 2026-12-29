@@ -32,7 +32,7 @@ Registry: [`symbols/functions.csv`](symbols/functions.csv), 167,669 functions.
 | `divergent` | 0 | Pre-CU behaves differently from the lineage |
 | `verified` | 0 | Proven equivalent to the target binary |
 
-Confidence: 3,515 confirmed, 139,065 strong, 25,089 tentative.
+Confidence: 3,515 confirmed, 139,066 strong, 25,088 tentative.
 About 28% of non-trivial functions carry an original name; most of the rest
 have structured provisional names (`pc_*`). Nothing is `verified` yet:
 "reconstructed" means mapped and compiling, not proven equivalent.

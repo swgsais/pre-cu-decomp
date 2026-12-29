@@ -99,6 +99,7 @@ static DWORD WINAPI worker(void *) {
 // x87 and SSE round differently: two numbers a few units in the last place apart are the same
 static u32 permLo, permHi;
 static bool near_(u32 a, u32 b) {
+    if ((a & 0x7FFFFFFF) == 0x7FC00000 && (b & 0x7FFFFFFF) == 0x7FC00000) return true;   // no number, either sign
     if (a >= permLo && a < permHi && b >= permLo && b < permHi) return true;
     if ((a ^ b) >> 31) return ((a | b) & 0x7FFFFFFF) < 0x35000000;
     u32 x = a & 0x7FFFFFFF, y = b & 0x7FFFFFFF, d = x > y ? x - y : y - x;
@@ -203,6 +204,11 @@ static void tree(int seed) {
     if (seed == 17) { args[0] = base + 0x1000; args[1] = base + 0x4000; args[2] = base + 0x5000; }
     #undef AT
 }
+static bool close_(double a, double b) {              // results on the FPU stack
+    if (a != a && b != b) return true;
+    double d = a > b ? a - b : b - a, m = (a < 0 ? -a : a) + (b < 0 ? -b : b);
+    return a == b || d <= m * 1e-5;
+}
 static void fill(int seed) {
     if (seed >= 12) { tree(seed); return; }
     u32 x = 12345u + 7919u * seed;
@@ -269,17 +275,19 @@ int main(int argc, char **argv) {
       for (int i = 0; i < m; ++i) if (q[i]) { at_[0] = 1; at_[1] = q[i] - (u32)h; Res z = run(q[i], 0); bad2 += z.state != 0; if (z.state && getenv("DT_WHY")) fprintf(why, "%X %d %X %X %X\n", q[i] - (u32)h, z.state, z.at ? z.at - (u32)h : 0, z.at, (u32)h); }
       char nm[600]; sprintf(nm, "%s.log", argv[4]); FILE *g = fopen(nm, "w"); fprintf(g, "start-up %d of %d, %d of %d, %lu ms, %u bytes\n", k - bad, k, m - bad2, m, GetTickCount() - t0, perm - permLo); starting = false; fclose(g); fclose(why); }
     patience = 100;
+    void *pool = getenv("DT_CPYPOOL") ? (void *)((u32)h + atoi_hex(getenv("DT_CPYPOOL"))) : 0;
     FILE *l = fopen(argv[3], "r"), *o = fopen(argv[4], "w"); char line[200]; u32 va, rva;
-    fprintf(o, "va\tdecided\tsame\tmemory\tpop\tone_faults\teax_differs\tdetail\n");
+    fprintf(o, "va\tdecided\tsame\tmemory\tpop\tone_faults\teax_differs\tdetail\tfillings\n");
     while (fgets(line, sizeof line, l)) {
         if (sscanf(line, "%x %x", &va, &rva) != 2) continue;
-        int dec = 0, same = 0, mem = 0, pop = 0, one = 0, ax = 0, tout = 0; char det[300] = "";
+        u32 mask = 0; int dec = 0, same = 0, mem = 0, pop = 0, one = 0, ax = 0, tout = 0; char det[300] = "";
         for (int seed = 0; seed < 18 && tout < 2; ++seed) {
             fill(seed);
             at_[0] = 2; at_[1] = seed; goneN = 0;
             Res a = run(va, seed); memcpy(after, arena, ALL);
             if (a.state == 2) { ++tout; continue; }
             at_[0] = 3;
+            if (pool) memset(pool, 0, 16 * 4);             // our node pool must not hand out memory of an earlier function
             Res c = run((u32)h + rva, seed);
             if (a.state && c.state) continue;
             if (a.state != c.state) {
@@ -292,16 +300,16 @@ int main(int argc, char **argv) {
                 if (!mem++) sprintf(det, "seed %d offset %X: %08X and %08X, was %08X", seed, i * 4, after[i], arena[i], i < ARENA / 4 ? fresh[i] : 0xCDCDCDCD);
                 bad = 1; break;
             }
-            if (a.fpu != c.fpu || a.fpu && !near_(*(u32 *)&a.st, *(u32 *)&c.st) && !(a.st != a.st && c.st != c.st)) {
+            if (a.fpu != c.fpu || a.fpu && !close_(a.st, c.st)) {
                 if (!mem++) sprintf(det, "seed %d st0 %d %g and %d %g", seed, a.fpu, a.st, c.fpu, c.st);
                 bad = 1;
             } else if (!a.fpu && a.eax != c.eax && !(a.eax >= 0x401000 && a.eax < 0x1B00000 && c.eax >= dllLo && c.eax < dllHi)) { ++ax; if (!det[0]) sprintf(det, "seed %d eax %08X and %08X", seed, a.eax, c.eax); }
             // sizes tell apart instances that do the same with elements of another size
             if (!det[0] && a.top != c.top && a.top > ARENA && c.top > ARENA) sprintf(det, "seed %d takes %u and %u bytes", seed, a.top - ARENA, c.top - ARENA);
             if (!det[0] && a.back != c.back && a.back && c.back) sprintf(det, "seed %d gives back %u and %u bytes", seed, a.back, c.back);
-            if (!bad) ++same;
+            if (!bad) ++same; else mask |= 1u << seed;
         }
-        fprintf(o, "%08X\t%d\t%d\t%d\t%d\t%d\t%d\t%s\n", va, dec, same, mem, pop, one, ax, det); fflush(o);
+        fprintf(o, "%08X\t%d\t%d\t%d\t%d\t%d\t%d\t%s\t%05X\n", va, dec, same, mem, pop, one, ax, det, mask); fflush(o);
     }
     fclose(o); ExitProcess(0);
 }

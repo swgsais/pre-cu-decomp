@@ -21,8 +21,8 @@
   "provisionalNamePctOfNonTrivial": 71.206,
   "anyNamePctOfNonTrivial": 99.056,
   "byConfidence": {
-    "strong": 139065,
-    "tentative": 25089,
+    "strong": 139066,
+    "tentative": 25088,
     "confirmed": 3515
   },
   "byEvidence": {

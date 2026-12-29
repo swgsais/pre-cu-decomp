@@ -118,3 +118,51 @@ list for the next round.
 - 0x004AD770 is still matched wrongly in this round: the original clears three
   values (12 bytes), the paired `CollisionInfo` constructor writes 32 bytes.
   It is the first item for the next correction round.
+
+### Round 57: corrections from the test over all switched-on functions
+
+The test ran over all 49,663 switched-on functions. Three mistakes of the test
+itself came out first: x87 results have to be compared as numbers, not as bits;
+a NaN is equal to any other NaN; and the free list of our node allocator has to
+be emptied before every function, or a block from the function before is handed
+out where the original asks for a new one.
+
+Wrong matches, corrected:
+
+- 0x004AD770 is `Vector::Vector()`, 0x0086B480 the constructor of
+  `ClearFrameBufferRenderCommand`, 0x014087D0 the constructor of
+  `DynamicVariableList`, 0x01196E70 the `Archive::get` for a `Vector`, and two
+  `MyCallback` destructors were swapped between source files.
+- 19 exit routines (0x004B1960 to 0x0128C410) were matched with the destructor
+  of `VectorPointerPool`. They are registered with `atexit`, take no arguments
+  and destroy one static free list; the compiler inlined the destructor there.
+  `tools/python/hook_atexit_check.py` looks for this kind.
+- `tools/python/hook_double_check.py` lists symbols that are matched with more
+  than one original, which is nearly always wrong for one of the two.
+
+Differences in the sources, corrected:
+
+- `member()` in an initialiser list. For a class without a constructor of its
+  own, today's compiler clears the member and the target's compiler left it
+  alone. Twelve constructors cleared more than the original.
+- `UIBaseObject` does not set its debug marker, and the `IoWin` destructor does
+  not clear its name pointer.
+- `setValue` of the customisation variables returns nothing. The ranged and the
+  palette kind pass the value on to the dependent variable even when it is out
+  of range; ours stopped there.
+- `computeAccuracy` (0x010A9560) returns something its callers read as true when
+  there is no player controller; ours returned false.
+- `Unicode::wideToNarrow` assigns the range over the old text. Ours cleared the
+  text, reserved, and added one character at a time.
+
+Result of the round: 49,653 functions switched on. Ten left the list. Nine are
+the exit routines of `getNodeFreeList`, whose symbol is private to its object
+file in our build and cannot be linked to the table; one is `operator+` for two
+wide strings (0x004DCCD0), which only has a call-site match at the moment.
+
+One world run and five runs of the character screen had no crash and no
+graphics error. In two of the five the figure check gave 6.5 and 9.9, above the
+limit of 6. The pictures show the same figure with its head turned another way,
+part of the idle animation; earlier builds gave 8.3 and 9.1 now and then.
+Of the differences that are left in the comparison, those read so far came from
+impossible inputs, padding or number overflow. Not every one has been read.
