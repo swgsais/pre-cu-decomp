@@ -3,10 +3,10 @@
   "registryRows": 167669,
   "byStatus": {
     "unmapped": 0,
-    "named": 17641,
+    "named": 14095,
     "source-matched": 0,
     "divergent": 0,
-    "reconstructed": 150028,
+    "reconstructed": 153574,
     "verified": 0
   },
   "ghidraFunctions": 315545,
@@ -21,8 +21,8 @@
   "provisionalNamePctOfNonTrivial": 71.206,
   "anyNamePctOfNonTrivial": 99.056,
   "byConfidence": {
-    "strong": 139066,
-    "tentative": 25088,
+    "strong": 140418,
+    "tentative": 23736,
     "confirmed": 3515
   },
   "byEvidence": {

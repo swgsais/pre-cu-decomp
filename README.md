@@ -26,13 +26,13 @@ Registry: [`symbols/functions.csv`](symbols/functions.csv), 167,669 functions.
 
 | Status | Functions | Meaning |
 |---|---|---|
-| `named` | 17,641 | Name and evidence, body not yet tied to a source unit |
-| `reconstructed` | 150,028 | Tied to a reconstructed unit that compiles |
+| `named` | 14,095 | Name and evidence, body not yet tied to a source unit |
+| `reconstructed` | 153,574 | Tied to a reconstructed unit that compiles |
 | `source-matched` | 0 | Body matches the lineage source |
 | `divergent` | 0 | Pre-CU behaves differently from the lineage |
 | `verified` | 0 | Proven equivalent to the target binary |
 
-Confidence: 3,515 confirmed, 139,066 strong, 25,088 tentative.
+Confidence: 3,515 confirmed, 140,418 strong, 23,736 tentative.
 About 28% of non-trivial functions carry an original name; most of the rest
 have structured provisional names (`pc_*`). Nothing is `verified` yet:
 "reconstructed" means mapped and compiling, not proven equivalent.
