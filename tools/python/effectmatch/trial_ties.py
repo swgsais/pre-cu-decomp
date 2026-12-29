@@ -23,6 +23,7 @@ RR={}
 def rch(n):
     if n not in RR: RR[n]=set(u for u in closure(n,(),{}))
     return RR[n]
+AL=pickle.load(open('build/align.pkl','rb')) if os.path.exists('build/align.pkl') else {}
 pick={}; how=collections.Counter()
 def give(t,u,h):
     pick[t]=(u,h); how[h]+=1; K[u]=t
@@ -37,6 +38,8 @@ for rnd in range(8):
             if r: c=r; k+=1
         ag=c&CA[t]
         if len(c)==1 and ag and k: give(t,next(iter(c)),'callers %d'%min(k,3)); continue
+        x=[u for u in ag if u in AL.get(t,())]
+        if len(x)==1 and len(AL[t])==1: give(t,x[0],'place'); continue
         nm=R[t]['name']
         if len(ag)>1 and '<' in nm:
             l=loose(nm); x=[u for u in ag if loose(undd(u))==l]

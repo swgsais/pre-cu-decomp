@@ -3,7 +3,7 @@ import sys,pickle,collections,re,random
 import os
 SEED=int(sys.argv[1]) if len(sys.argv)>1 else None
 src=open('tools/python/effectmatch/family_match.py').read(); src=src[src.index('sys.argv='):src.index('def lim(n)')]
-a=src.index('HOLD=len'); b=src.index("sys.path.insert(0,'build')"); src=src[:a]+"K={n:v for n,v in P.items() if v in sizes and n not in BAD}\n"+src[b:]
+a=src.index('HOLD=len'); b=src.index("sys.path.insert(0,'tools/python/effectmatch')"); src=src[:a]+"K={n:v for n,v in P.items() if v in sizes and n not in BAD}\n"+src[b:]
 sys.argv=['x']; exec(src)
 EH=pickle.load(open('build/ehcalls.pkl','rb'))
 _oc=oc

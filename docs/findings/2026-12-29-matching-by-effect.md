@@ -177,3 +177,41 @@ left them alone. `__default_constructed` in STLport now does what the original d
 Result: 57,992 functions switched on, 160,895 of 167,669 list entries rebuilt, 3,527 library, 3,247 open. The world run and
 the three runs of the character screen had no crash and no graphics error, also with the old allow list. The figure values were
 8.3, 6.8 and 1.8. The two high values are another moment of the idle movement; the pictures show a whole figure.
+
+## Round 63: the place in the calling function
+
+**Lining up calls.** All calls of a function, in code order and with repeats, were compared with those of its partner.
+Known pairs are fixed points between which the open calls must stand in the same order. The blocks that run when an
+exception is thrown were compared in the same way. With a tenth of the known pairs hidden, about 95 of 100 answers were right.
+This is the first method that tells empty functions apart.
+
+**Common helpers had the wrong partner.** Several functions with the same code exist in the original. Our `~basic_string<char>`
+had been tied to a copy with 3 callers, while the real one at `00401630` has 11,000 callers and was still open. The same was true
+for eleven more symbols, among them `__copy_trivial`, the base class of the string and `vector::erase` for pointers. The
+running client was not affected, because the code is the same. The names were wrong, and thousands of callers lacked a fixed point.
+`align_calls.py` can now judge known pairs again, and this found them.
+
+**Wide characters.** The 2004 build used `unsigned short` for them. Ours uses `char16_t`, for which STLport had no type
+traits. It took the slow way for classes, and copy routines such as `__copy<char16_t const*, char16_t*, int>` did not exist.
+`type_traits.h` now has both entries.
+
+**Argument sizes.** Callers of an old-style function remove its arguments from the stack. Their number rules out candidates that
+take more or fewer (`stack_args.py`). It explained five wrong matches of the first build of this round.
+
+**What stays uncertain.** Template instances for pointers have the same code whatever the type. Where the callers reach several
+such instances, one was chosen and the entry says `instance-uncertain:one-of-N`. Its code is right; the type may not be.
+In the hidden-pair test the choice was right in 42% of these cases, against 95% with a clear lead.
+
+**Wrong matches of this round, and how they were found.** The static checks found 9 and the side-by-side run found 13. In the first
+game run with the old allow list the client crashed at the start. Halving the list of new functions, sixteen short runs, led to
+`0049B350`: the destructor of the quest journal entry had been taken for a helper of a tree. Its row already said what it was.
+Notes that begin with `binary-only:` now rule a match out.
+
+**A returned value is part of what a function does.** The comparison of effects ignored it, so an empty function could be tied to
+one that returns a member. For originals shorter than 5 bytes the code must now be the same, and a lone `ret` can only be a `void`
+function or a destructor. On 4,674 known pairs this rule disagrees twice, and it took out 80 matches of this round.
+A constructor returns `this`, so the empty functions first taken for allocator constructors are allocator destructors.
+
+**Checks.** No new bad pair in the static checks. In the side-by-side run of the new functions the remaining differences
+are known ones: values left in a register, members cleared by today's compiler, and stores to an object that is going away. World
+run and three gate runs off screen passed, one of them with the old allow list.

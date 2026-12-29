@@ -1,5 +1,5 @@
 # shared by match_position.py and trial_candidates.py: source file of each function, known pairs, effects
-import sys,pickle,collections,re,bisect,random
+import os,sys,pickle,collections,re,bisect,random
 sys.argv=['x']; _s=open('tools/python/effectmatch/match.py').read(); _s=_s[_s.index('src=open('):_s.index('def closure(')].replace('SEED is not None','False').replace('SEED is None','True')
 _s=''.join(l for l in _s.splitlines(True) if not l.startswith(('_eh=','EHO='))); SEED=None; import time; _t=time.time(); exec(_s); print('loaded',round(time.time()-_t))
 OB=pickle.load(open('build/obsy.pkl','rb'))

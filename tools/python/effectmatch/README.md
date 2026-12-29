@@ -61,3 +61,22 @@ by the matched callers, by the full name, by the order of calls, or because the 
 
 `effect_code.py` follows a call to a matched function only when that works on both sides. Otherwise one side shows the call
 and the other its contents, and equal functions look different.
+
+## Place in the calling function
+
+1. `call_sequences.py` writes every call of every function in code order, with repeats, on both sides. The calls made by
+   exception clean-up blocks are kept apart, in the order of their states.
+2. `align_calls.py` lines up the calls of each matched caller with ours. Ours is a tree: a call that the target does not
+   make is opened, because the old compiler may have put it inline. Known pairs are the fixed points. An open call may
+   stand only against a function with the same argument bytes and the same effect. This also identifies empty functions.
+   `align_calls.py 7` hides a tenth of the known pairs and counts mistakes. `ALIGN_HIDE=file` judges the listed symbols
+   again; a symbol whose callers use another address was matched to a copy with the same code.
+3. `choose_instance.py` ranks the template instances that do the same, for what is left. With a clear lead (gap 3 or
+   more) it was right for 95% of the hidden pairs, with a lead below 1 for 42%. The second kind gets the note
+   `instance-uncertain:one-of-N` in the function list.
+4. `WIDE=1 trial_candidates.py` gives functions without a known role up to 16 candidates that few other callers reach.
+
+A deleting destructor that makes a single call besides `operator delete` calls the destructor of its class.
+
+`stack_args.py` holds two quick vetoes that the other scripts ask for: the argument bytes the callers push, and the exact
+code of originals shorter than 5 bytes. Run it after `object_code.py` and whenever the library was rebuilt.
