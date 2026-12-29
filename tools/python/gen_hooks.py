@@ -239,7 +239,8 @@ def main():
                os.path.join(REPO, 'data', 'recomp', 'line_pairs.tsv'),   # hook_line_pairs.py
                os.path.join(REPO, 'data', 'recomp', 'overload_match.tsv'),
                os.path.join(REPO, 'data', 'recomp', 'const_pairs.tsv'),   # hook_const_pairs.py
-               os.path.join(REPO, 'data', 'recomp', 'body_pairs.tsv')):   # hook_body_pairs.py
+               os.path.join(REPO, 'data', 'recomp', 'body_pairs.tsv'),   # hook_body_pairs.py
+               os.path.join(REPO, 'data', 'recomp', 'stl_pairs.tsv')):   # hook_stl_pairs.py
       if os.path.exists(op):
         have = set(syms)
         for line in open(op, encoding='utf-8').read().splitlines()[1:]:

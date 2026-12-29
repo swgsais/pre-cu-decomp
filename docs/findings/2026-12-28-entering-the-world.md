@@ -288,3 +288,29 @@ functions run from the rebuilt code, 2,190 of them STLport.
   original: that is the address of the empty comparator, not a member.
 - `~pair` with a string and a container: only the choice of which destructor is
   expanded in place differs.
+
+More instances were matched through the functions that call them
+(`tools/python/hook_stl_pairs.py`, about 560). Three things went wrong on the
+way and changed the tools:
+
+- **Overloads that take the same argument bytes look the same to a caller.**
+  `erase(iterator)` and `erase(key)`, `append(count, char)` and
+  `append(first, last)`, `vector(allocator)` and the copy constructor each push
+  the same number of bytes. Six wrong vector constructors had gone live in the
+  round before (0x004BAF70, 0x004BB730, 0x008F3FE0, 0x00D87320, 0x00FD9160,
+  0x00FD92D0: the originals only clear three members) and are taken out again;
+  six `erase` matches were wrong too but not live. The matcher now leaves these
+  members out, and a pair of this kind is only made after reading the body.
+- `tools/python/hook_stub_check.py` lists a leaf original of up to ten
+  instructions that is matched with a copy at least four times its size that
+  makes a call. It finds all twelve of these.
+- 0x0083BC60 was named `__insertion_sort`, but its loop starts at the first
+  element and never compares with it: it is `__unguarded_insertion_sort_aux`.
+  With the wrong name the client read before the start of the array.
+- `TrailAppearance::LocalShaderPrimitive::getLength` starts at 0x00795EA0, not
+  at 0x00795EC0, which is in the middle of it. A search for other rows that
+  start in the middle of an instruction or of straight code found none.
+
+A wrong match of a function that is *not* live still does harm, because the
+rebuilt copy then jumps to the wrong original. A test with the old list of live
+functions and the new build shows this; a test with the new list can hide it.

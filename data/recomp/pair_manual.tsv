@@ -831,7 +831,7 @@ va	symbol	evidence
 0x01263FA0	?addToWorld@Footprint@@QAEXXZ	source order between matched neighbours, body review
 0x005FC460	?getHardpointName@GrenadeLobActionTemplate@@QBE_NABVPlaybackScript@@AAVCrcLowerString@@@Z	source order between matched neighbours, body review
 0x00795E90	?isAlive@LocalShaderPrimitive@TrailAppearance@@QBE_NXZ	source order between matched neighbours, body review
-0x00795EC0	?getLength@LocalShaderPrimitive@TrailAppearance@@QBEMXZ	source order between matched neighbours, body review
+0x00795EA0	?getLength@LocalShaderPrimitive@TrailAppearance@@QBEMXZ	source order between matched neighbours, body review
 0x00AC1920	??1MemoryManager@@QAE@XZ	source order between matched neighbours, body review
 0x007A8490	?removeMemoryBlockManager@ParticleEffectAppearance@@CAXXZ	source order between matched neighbours, body review
 0x007B5F40	?removeMemoryBlockManager@ParticleEmitterGroup@@CAXXZ	source order between matched neighbours, body review
@@ -1445,3 +1445,21 @@ va	symbol	evidence
 0x009E9B10	??$?HDV?$char_traits@D@_STL@@V?$allocator@D@1@@_STL@@YA?AV?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@0@ABV10@D@Z	overload by parameters: second parameter is stored as one character
 0x00414E90	?find@?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@QBEIPBDII@Z	overload by parameters: pointer, position and length
 0x009F8000	?find_first_of@?$basic_string@_SV?$char_traits@_S@_STL@@V?$allocator@_S@2@@_STL@@QBEIPB_SII@Z	overload by parameters: pointer, position and length
+0x00413ED0	?assign@?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@QAEAAV12@PBD0@Z	22 of 22 callers with the same member; the body fits this overload (read 2026-12-28)
+0x009D8750	?erase@?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@QAEAAV12@II@Z	2 of 2 callers with the same member; the body fits this overload (read 2026-12-28)
+0x00423DE0	??4?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@QAEAAV01@ABV01@@Z	65 of 68 callers with the same member; the body fits this overload (read 2026-12-28)
+0x00439180	??4?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@QAEAAV01@PBD@Z	2 of 2 callers with the same member; the body fits this overload (read 2026-12-28)
+0x0048B9D0	??4?$basic_string@_SV?$char_traits@_S@_STL@@V?$allocator@_S@2@@_STL@@QAEAAV01@ABV01@@Z	30 of 30 callers with the same member; the body fits this overload (read 2026-12-28)
+0x0049CF70	??0?$basic_string@_SV?$char_traits@_S@_STL@@V?$allocator@_S@2@@_STL@@QAE@ABV01@@Z	19 of 19 callers with the same member; the body fits this overload (read 2026-12-28)
+0x00406C00	??0?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@QAE@ABV01@@Z	147 of 154 callers with the same member; the body fits this overload (read 2026-12-28)
+0x00439760	??0?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@QAE@PBDABV?$allocator@D@1@@Z	33 of 33 callers with the same member; the body fits this overload (read 2026-12-28)
+0x01124720	?assign@?$basic_string@_SV?$char_traits@_S@_STL@@V?$allocator@_S@2@@_STL@@QAEAAV12@PB_S0@Z	2 of 2 callers with the same member; the body fits this overload (read 2026-12-28)
+0x009F7DF0	?insert@?$basic_string@_SV?$char_traits@_S@_STL@@V?$allocator@_S@2@@_STL@@QAEXPA_SI_S@Z	2 of 2 callers with the same member; the body fits this overload (read 2026-12-28)
+0x00D6AA50	??$insert@PA_S@?$basic_string@_SV?$char_traits@_S@_STL@@V?$allocator@_S@2@@_STL@@AAEXPA_S00ABUforward_iterator_tag@1@@Z	1 of 1 callers with the same member; the body fits this overload (read 2026-12-28)
+0x010F5BC0	?insert@?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@QAEXPADID@Z	1 of 1 callers with the same member; the body fits this overload (read 2026-12-28)
+0x011CE730	?rfind@?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@QBEIDI@Z	1 of 1 callers with the same member; the body fits this overload (read 2026-12-28)
+0x00448AF0	?erase@?$_Rb_tree@PBVSkillObject@@PBV1@U?$_Identity@PBVSkillObject@@@_STL@@U?$less@PBVSkillObject@@@3@V?$allocator@PBVSkillObject@@@3@@_STL@@QAEIABQBVSkillObject@@@Z	1 of 1 callers with the same member; the body fits this overload (read 2026-12-28)
+0x0112F280	?erase@?$_Rb_tree@PAVUINotification@@U?$pair@QAVUINotification@@_N@_STL@@U?$_Select1st@U?$pair@QAVUINotification@@_N@_STL@@@3@U?$less@PAVUINotification@@@3@V?$allocator@U?$pair@QAVUINotification@@_N@_STL@@@3@@_STL@@QAEIABQAVUINotification@@@Z	1 of 1 callers with the same member; the body fits this overload (read 2026-12-28)
+0x005CD8A0	?find@?$basic_string@_SV?$char_traits@_S@_STL@@V?$allocator@_S@2@@_STL@@QBEI_SI@Z	callers with the same member; the body fits this overload (read 2026-12-28)
+0x00905BE0	?find@?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@QBEIDI@Z	callers with the same member; the body fits this overload (read 2026-12-28)
+0x004904D0	?push_back@?$basic_string@_SV?$char_traits@_S@_STL@@V?$allocator@_S@2@@_STL@@QAEX_S@Z	callers with the same member; the body fits this overload (read 2026-12-28)

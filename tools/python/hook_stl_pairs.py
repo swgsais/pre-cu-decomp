@@ -5,18 +5,20 @@ usage: hook_stl_pairs.py <original-exe> <swgclient_recomp.lib> <out.tsv>   (run 
 
 Needs build/hooks/pairs.txt and data/target/functions.csv. The registry knows most instances only
 by their member name (`_STL::_Rb_tree::_M_find`) or by a role name, so the element type has to come from the caller.
-For every paired caller the callees without a pair are grouped by member name on both sides. A
+For every paired caller the callees without a pair are grouped by member name and argument bytes on both sides. A
 group of the same size on both sides gives one vote per position, in order of the calls. New pairs
 are used as callers in the next round.
 A symbol is paired with an address when at least 80% of its votes and of the votes of the
 address agree, both remove the same number of argument bytes, and the element sizes that show in
-the bodies (allocation sizes, multipliers, steps) do not contradict each other.
+the bodies (allocation sizes, multipliers, steps) do not contradict each other. A registry row that
+already names its element type must name the same one.
 Rows are inferred from call sites and body constants.
 """
 import sys, os, re, struct, collections, csv, ctypes, pefile, capstone
 from capstone import x86 as X
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import hook_safety as H
+from gen_hooks import plain_ctor
 EXE, LIB, OUT = sys.argv[1:4]
 dh = ctypes.WinDLL('dbghelp')
 def und(s, fl=0x1000):
@@ -104,11 +106,46 @@ OC = {}; OF = {}; UF = {}
 def oc(v):
     if v not in OC: OC[v] = ocalls(v)
     return OC[v]
-def fits(n, v):
+def fo(v):
     if v not in OF: OF[v] = feat(obytes(v), v)
+    return OF[v]
+def fu(n):
     if n not in UF: UF[n] = feat(CODE[n], 0)
-    (ra, sa), (rb, sb) = OF[v], UF[n]
+    return UF[n]
+def group(m, f): return m, tuple(sorted(f[0]))      # overloads that remove other argument bytes are separate groups
+def drop(n, k):
+    """remove `,k<...>` with everything between its brackets"""
+    while (i := n.find(',' + k + '<')) >= 0:
+        j = i + len(k) + 2; d = 1
+        while d and j < len(n): d += (n[j] == '<') - (n[j] == '>'); j += 1
+        n = n[:i] + n[j:]
+    return n
+def loose(n):
+    """a name without what the registry and the undecorated symbol write differently"""
+    n = plain_ctor(n).replace(' ', '')
+    for x, y in (("`anonymousnamespace'::", ''), ('__cdecl', ''), ('const', ''), ('enum', ''), ('unsignedshort', 'char16_t'), ('unsignedlong', 'unsignedint'), ('__int64', 'longlong'), ('_STL::__', '_STL::')): n = n.replace(x, y)
+    n = re.sub(r'\blong\b', 'int', n)
+    for k in ('_STL::allocator', '_STL::char_traits', '_STL::less', '_STL::_Select1st', '_STL::_Identity'): n = drop(n, k)
+    if n.endswith('>') and '>::' in n:           # the member's own template arguments
+        i = n.rfind('>::'); j = n.find('<', i)
+        if j > 0: n = n[:j]
+    if n.startswith('_STL::map<'):               # a map member and the tree member of the same name
+        d = 0
+        for i in range(10, len(n)):
+            d += (n[i] == '<') - (n[i] == '>')
+            if n[i] == ',' and d == 0: k = n[10:i]; n = '_STL::_Rb_tree<%s,_STL::pair<%s,%s' % (k, k, n[i + 1:].replace('>::', '>>::', 1) if n.count('>::') == 1 else n[i + 1:][::-1].replace('::>', '::>>', 1)[::-1]); break
+    return n
+# members with overloads that remove the same argument bytes: erase(iterator) and erase(key),
+# append(first, last) and append(count, value). Callers cannot tell them apart; a body has to be
+# read, and the pair belongs in pair_manual.tsv.
+OVERLOADED = re.compile(r'\?(erase@\?\$(_Rb_tree|map|set|list)@|insert@\?\$list@|_M_clear@)|\?\??\$?\w+(@PA_S|@PB_S|@PAD|@PBD)?@\?\$basic_string@')
+def fits(n, v):
+    if OVERLOADED.match(n) and not n.startswith('??1'): return 'overloads look the same to a caller'
+    r = R[v]['name']
+    if '<' in r and not r.startswith('pc_') and loose(r) != loose(und(n)): return 'registry has another type'
+    (ra, sa), (rb, sb) = fo(v), fu(n)
     if ra and rb and ra != rb: return 'argument bytes differ'
+    sa, sb = sa - {0x80}, sb - {0x80}      # 0x80: the largest block of the node allocator
     if sa and sb and not sa & sb: return 'element sizes differ'
     return ''
 K = {n: v for n, v in P.items() if v in sizes}; NEW = {}; rej = collections.Counter()
@@ -119,9 +156,9 @@ for rnd in range(12):
         U = [u for u in LC[n] if u not in K and u in CODE and u not in BAD and um(u)]
         if not U: continue
         gu = collections.defaultdict(list); go = collections.defaultdict(list)
-        for u in U: gu[um(u)].append(u)
+        for u in U: gu[group(um(u), fu(u))].append(u)
         for t in oc(v):
-            if t not in own and t in sizes and om(t): go[om(t)].append(t)
+            if t not in own and t in sizes and om(t): go[group(om(t), fo(t))].append(t)
         for m, us in gu.items():
             if len(us) == len(go.get(m, ())):
                 for u, t in zip(us, go[m]): f[u][t] += 1; b[t][u] += 1
@@ -138,6 +175,6 @@ for rnd in range(12):
 with open(OUT, 'w', newline='\n', encoding='utf-8') as f:
     f.write('va\tsymbol\tkind\tevidence\n')
     for v, n, k, t in sorted((v, n, k, t) for n, (v, k, t) in NEW.items()):
-        s = OF[v][1] & UF[n][1]
+        s = (OF[v][1] & UF[n][1]) - {0x80}
         f.write('0x%08X\t%s\treverse\t%d of %d callers with the same member%s\n' % (v, n, k, t, ', element sizes ' + ' '.join('%X' % x for x in sorted(s)) if s else ''))
 print('pairs', len(NEW))
