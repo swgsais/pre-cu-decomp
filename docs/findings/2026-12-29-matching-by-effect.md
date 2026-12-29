@@ -77,3 +77,36 @@ read this way, so they are not covered.
 Result: 55,657 functions switched on, 156,027 of 167,669 list entries rebuilt.
 The world run and the three runs of the character screen had no crash, no
 graphics error, and figure values of 1.5, 1.5 and 1.7.
+
+## Round 60: functions with loops
+
+The effect of a function with a loop cannot be written down, and the method above had nearly run
+out (32 proposals in another pass). For library functions the partner is now found by running it:
+
+1. The candidates are the instances with the same member name that all matched callers of the
+   original reach. On 488 hidden known pairs one candidate was left 284 times, always the right one. With
+   several, the right one was among them 201 of 202 times.
+2. A DLL built only for this holds all candidates, and every open function is run against each of its candidates.
+3. It is accepted when exactly one agrees and none is left undecided. On the hidden pairs
+   228 of 228 choices were right.
+
+Twins that behave the same (a list of `Transceiver` pointers and a list of `TransceiverBase`
+pointers) are separated by the number of arguments at the call and by whether the list comes from
+`getGlobalReceiverInfo`. The hidden pairs hardly contain such twins, so these 119 matches, 16 more
+chosen by the message type of their callers and 19 with fewer than three
+decided runs are marked tentative.
+
+446 matches were added, 292 of them strong.
+
+**Mistakes found and corrected.**
+
+- 138 search functions were matched to `_STL::find`. The calls push four arguments, so they are
+  `_STL::__find`, as the list already said. Both do the same, so no
+  test had shown it.
+- About 300 provisional names said `clear` for a tree. Those that set up an exception
+  frame are destructors, `~_Rb_tree`. This is why about 240 of them had found no partner.
+- `map::lower_bound` and `_Rb_tree::lower_bound` cannot be told apart by running. A rule that chose the
+  tree member was wrong four times out of five and is not used.
+
+Result: 56,102 functions switched on, 156,473 of 167,669 list entries rebuilt. The world run and
+the three runs of the character screen had no crash and no graphics error. The figure values were 1.5, 1.8 and 1.5.

@@ -23,3 +23,15 @@ wrong to `data/recomp/effect_reject.txt` (address and symbol), so that the match
 `container_anchors.py` uses the matched start-up routines of global variables as extra callers. The scripts that
 make its three input files (`build/orginit.pkl`, `ourinit.pkl`, `initmatch2.pkl`) are not in the repository yet.
 Without these files the matcher runs with fewer callers and finds less.
+
+## Functions with loops
+
+The effect of a function with a loop cannot be written down. For library functions the partner is found by running:
+
+1. `loop_candidates.py` lists for each open function the instances with the same member name that all its matched
+   callers reach. `loop_candidates.py 5` does it for 500 hidden known pairs.
+2. `trial_run.py prep`, `../coff_subset.py`, then a second link with the response file from `trial_link.py`: a DLL of its own that holds
+   every candidate. Without `/INCLUDE` the linker drops them.
+3. `trial_run.py run` compares every open function with each of its candidates.
+4. `trial_select.py` keeps a function only when one candidate agrees and no other is left open. Equal twins are
+   told apart by the number of arguments at the call sites, or stay open.
