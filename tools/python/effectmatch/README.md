@@ -95,3 +95,8 @@ not only over the new functions. `trial_select.py` and `trial_ties.py` use the s
 - `unwind_owner.py EXE VA...`: owner function and unwind state of a clean-up piece, with the calls around that state.
 - `unpaired_callees.py DLL MAP PAIRS OPEN`: what our version of each rebuilt caller calls that has no original partner. Names open functions.
 - `self_loading.py EXE`: paired functions that load their own `this`. A member function in this list is a wrong pair.
+
+## Round 75
+
+- `copy_vs_assign.py EXE`: copy functions whose original assigns while the name says it constructs, or the reverse.
+- `signed_compares.py EXE DLL MAP PAIRS`: functions that compare signed on one side and unsigned on the other.

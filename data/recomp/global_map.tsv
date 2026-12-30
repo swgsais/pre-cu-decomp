@@ -5587,7 +5587,7 @@ symbol	va	strong	other_strong	weak_agree
 ?confirmDumpHopper@MessageBoxes@?A0x7aef1c9d@@3PAVCuiMessageBox@@A	0x019337D8	2	0	only address all 3 users share
 ?s_listener@?A0x7aef1c9d@@3PAUListener@1@A	0x019337DC	2	0	only address all 4 users share
 ?s_installed@?A0x7aef1c9d@@3_NA	0x019337E0	2	0	only address all 2 users share
-?s_argbVector@?A0xfa96ecba@@3V?$vector@VVectorArgb@@V?$allocator@VVectorArgb@@@_STL@@@_STL@@A	0x019337E4	2	0	one possible address, wanted by no other variable, used by 0x009A10E0, used in another way
+?s_argbVector@CuiLayer_EngineCanvasNamespace@@3V?$vector@VVectorArgb@@V?$allocator@VVectorArgb@@@_STL@@@_STL@@A	0x019337E4	2	0	one possible address, wanted by no other variable, used by 0x009A10E0, used in another way
 ?tmp@?1??GetLocalizedString@StringFactory@CuiLayer@@UBE_NABV?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@AAV?$basic_string@_SV?$char_traits@_S@_STL@@V?$allocator@_S@2@@5@@Z@4V65@A	0x01933808	2	0	joint: 3 of 3 references of 1 users fit, no rival
 ?default_table_name@?1??GetLocalizedString@StringFactory@CuiLayer@@UBE_NABV?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@AAV?$basic_string@_SV?$char_traits@_S@_STL@@V?$allocator@_S@2@@5@@Z@4V45@B	0x01933814	2	0	joint: the only order of use that fits, 1 variables, 1 users
 ?s_stringList@?A0x886f1840@@3V?$vector@VStringId@@V?$allocator@VStringId@@@_STL@@@_STL@@A	0x01933824	2	0	only address all 6 users share, used in another way
@@ -6120,7 +6120,7 @@ symbol	va	strong	other_strong	weak_agree
 ?s_paletteColumnDataTableData@CuiColorPickerNamespace@@3V?$map@V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@VCustomizationManagerPaletteColumns@@U?$less@V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@@2@V?$allocator@U?$pair@$$CBV?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@VCustomizationManagerPaletteColumns@@@_STL@@@2@@_STL@@A	0x019B31D0	2	0	declaration order: between two placed neighbours, used by the originals of 2 of 2 users
 ?TargetValue@DataProperties@CuiHueObject@@2VUILowerString@@B	0x019B3200	2	0	declaration order: between two placed neighbours, used by the originals of 1 of 1 users
 ?SelectedIndex@DataProperties@CuiHueObject@@2VUILowerString@@B	0x019B320C	2	0	declaration order: packed on both sides, used by the originals of 0 of 0 users
-?s_paletteColumnData@?A0x05303ba5@@3V?$map@V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@HU?$less@V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@@2@V?$allocator@U?$pair@$$CBV?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@H@_STL@@@2@@_STL@@A	0x019B3214	2	0	declaration order: packed on both sides, used by the originals of 1 of 2 users
+?s_paletteColumnData@CuiHueObjectNamespace@@3V?$map@V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@HU?$less@V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@@2@V?$allocator@U?$pair@$$CBV?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@H@_STL@@@2@@_STL@@A	0x019B3214	2	0	declaration order: packed on both sides, used by the originals of 1 of 2 users
 ?ConversionRatioTo@DataProperties@CuiTransferNamespace@@3VUILowerString@@B	0x019B3238	2	0	joint: the only order of use that fits, 2 variables, 1 users
 ?ConversionRatioFrom@DataProperties@CuiTransferNamespace@@3VUILowerString@@B	0x019B323C	2	0	joint: the only order of use that fits, 2 variables, 1 users
 ?prop_soundStopOpen@?7???0CuiTransition@@QAE@AAVUIPage@@@Z@4VUILowerString@@B	0x019B44D0	2	0	joint: the only order of use that fits, 1 variables, 1 users

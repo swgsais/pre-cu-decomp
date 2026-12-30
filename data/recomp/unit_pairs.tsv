@@ -204,7 +204,7 @@ va	symbol	evidence
 0x0099D3B0	??_GListener@?A0x7aef1c9d@@UAEPAXI@Z	name and source file
 0x0099D3E0	??1Listener@?A0x7aef1c9d@@UAE@XZ	name and source file
 0x0099D470	?receiveResourcePoolData@MyCallback@?A0x7aef1c9d@@QAEXABVMessageQueueHarvesterResourceData@@@Z	name and source file
-0x009A0E70	?CohenSutherlandClip@?A0xfa96ecba@@YA_NAAM000ABUUIRect@@@Z	name and source file
+0x009A0E70	?CohenSutherlandClip@CuiLayer_EngineCanvasNamespace@@YA_NAAM000ABUUIRect@@@Z	name and source file
 0x009C37D0	?loadUIShader@?A0xc5f7353f@@YAPBVStaticShader@@ABV?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@0AAUUIPoint@@@Z	name and source file
 0x009E9D20	?getInputName@?A0xb8aa81b9@@YA_NJABV?$map@JV?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@U?$less@J@2@V?$allocator@U?$pair@$$CBJV?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@@_STL@@@2@@_STL@@AAV?$basic_string@_SV?$char_traits@_S@_STL@@V?$allocator@_S@2@@3@@Z	name and source file
 0x009E9EB0	?getInputValueString@InputNameCollection@?A0xb8aa81b9@@QBE_NABUBindInfo@InputMap@@AAV?$basic_string@_SV?$char_traits@_S@_STL@@V?$allocator@_S@2@@_STL@@@Z	name and source file
@@ -300,7 +300,7 @@ va	symbol	evidence
 0x012DE830	?install@?A0x9b10bc49@@YAXXZ	name and source file
 0x012DF260	?install@?A0x7bed578c@@YAXXZ	name and source file
 0x0139B870	?install@?A0x2724cee9@@YAXXZ	name and source file
-0x013A9870	?findVariable@?A0x05303ba5@@YAPAVCustomizationVariable@@AAVCustomizationData@@ABV?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@W4PathFlags@CuiHueObject@@@Z	name and source file
+0x013A9870	?findVariable@CuiHueObjectNamespace@@YAPAVCustomizationVariable@@AAVCustomizationData@@ABV?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@W4PathFlags@CuiHueObject@@@Z	name and source file
 0x013BCE80	?updateFromSlider@?A0x9cdef14d@@YAMABVUISliderbar@@AAVUITextbox@@W4Type@CuiVehicleProto@@@Z	name and source file
 0x013BCF60	?updateFromTextbox@?A0x9cdef14d@@YAMAAVUISliderbar@@ABVUITextbox@@W4Type@CuiVehicleProto@@@Z	name and source file
 0x013BCFA0	?setVehicleProperty@?A0x9cdef14d@@YAXAAVVehicleHoverDynamics@@W4Type@CuiVehicleProto@@M@Z	name and source file

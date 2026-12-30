@@ -617,3 +617,27 @@ destructor itself, so at exit the hook ran on a random address. `self_loading.py
 
 Result: 61,730 functions switched on (232 more), 168,382 list entries. One world run and three runs of the character screen had no crash. The figure
 check gave 6.8 with the old list and 1.7 and 7.2 with the new one (limit 6). The poses above the limit occur in recordings of the unchanged original.
+
+## Round 75: checking round 74, and functions that were not switched on (2026-12-30)
+
+**A wrong pair from round 74.** 0x0068A130 was live as `__uninitialized_copy` of `pair<NetworkId, string>`. The original assigns to existing strings
+(it calls `_M_deallocate_block` and `assign`), so it is `__copy_ptrs`. The name had been chosen because the size of the return and the called functions
+agreed, which is not enough. It was wrong in the published list of round 74 and is corrected here. The deeper comparison of all 232 functions that
+round 74 switched on found it. A check of every live copy function for "original assigns, ours constructs" found no other.
+
+**Functions with a rebuilt body that were not live.** Most lacked a pair because our compiler builds them in, because a static function of the same name
+exists in several files, or because nothing calls them. 47 of them are live now. Ways that worked: a named namespace for each file's static
+function, a definition outside the class for a function that VC6 kept, and the symbol of a twin with the same code.
+
+**Source differences found**
+
+- `snprintf` of the engine (0x00AA5980) uses `_vsnprintf`: it returns -1 for a text that is too long and does not end it. Ours used the C library's.
+- 0x0053FC30 tests bit 14 of the ship state, `C_wingsOpened`. It was named `isDocking`; the name now is `hasOpenedWings` (the name is ours).
+- 0x00B66020 is `TerrainGenerator::Layer::getProfileData`, 0x00771250 is `ShaderPrimitiveSetTemplate::getNumberOfShaderPrimitiveTemplates`.
+
+**Functions that no test decides.** 199 of the live functions. Their texts, data offsets, called functions and signed or unsigned comparisons were
+compared by script, and about 20 bodies were read. That gave three small differences, to be corrected in the next build: the key count of the map reader
+in `Archive.h` and the loop in `BitArray::empty` are unsigned, and `WorldSnapshotReaderWriter::load` uses `sprintf`.
+
+Result: 61,777 functions switched on (47 more). One world run and three runs of the character screen had no crash. The figure check gave 2.1 with the
+old list and 1.3 and 6.6 with the new one (limit 6). The pose of the last run occurs in recordings of the unchanged original (difference 1.9).

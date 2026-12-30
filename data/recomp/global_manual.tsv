@@ -362,8 +362,8 @@ _globaltimeout	0x018EB95C	fit of offsets and access kinds over 6 users, first 0x
 ?s_sequenceWaitingAccept@CuiMissionManagerNamespace@@3EA	0x01931E9A	fit of offsets and access kinds over 5 users, first 0x00978B70
 ?m_nextId@CuiConsentManager@@0HA	0x01932648	fit of offsets and access kinds over 1 users, first 0x0097FD80
 ?$S1@?1??getCraftingStationHopperInput@CuiCraftManager@@SAPAVClientObject@@PBV3@@Z@4IA	0x019327E4	fit of offsets and access kinds over 1 users, first 0x0098D940
-?s_uvVector@?A0xfa96ecba@@3V?$vector@UUILine@@V?$allocator@UUILine@@@_STL@@@_STL@@A	0x019337F0	fit of order of use over 2 users, first 0x009A09C0
-?s_lineVector@?A0xfa96ecba@@3V?$vector@UUILine@@V?$allocator@UUILine@@@_STL@@@_STL@@A	0x019337FC	fit of order of use over 2 users, first 0x009A09C0
+?s_uvVector@CuiLayer_EngineCanvasNamespace@@3V?$vector@UUILine@@V?$allocator@UUILine@@@_STL@@@_STL@@A	0x019337F0	fit of order of use over 2 users, first 0x009A09C0
+?s_lineVector@CuiLayer_EngineCanvasNamespace@@3V?$vector@UUILine@@V?$allocator@UUILine@@@_STL@@@_STL@@A	0x019337FC	fit of order of use over 2 users, first 0x009A09C0
 ?result@?1??update@CuiMediator@@UAEXM@Z@4V?$basic_string@_SV?$char_traits@_S@_STL@@V?$allocator@_S@2@@_STL@@A	0x019345D4	fit of offsets and access kinds over 1 users, first 0x009C1040
 ?$S4@?1??createFilename@CuiSettingsNamespace@@YA_NAAV?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@@Z@4IA	0x01935448	fit of offsets and access kinds over 1 users, first 0x009CB820
 ?ms_colorTextMagic@CuiIconManager@@0UUIColor@@A	0x019356A8	fit of offsets and access kinds over 3 users, first 0x00A54810

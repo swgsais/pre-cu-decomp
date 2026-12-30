@@ -1460,8 +1460,8 @@ symbol	va	texts	how	agree	copies
 ?s_defaultHairstyles@Filenames@CuiCharacterHairManagerNamespace@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x019B3198	creation/default_pc_hairstyles.iff	used	1/1	1
 ?priv@PathPrefixes@CuiColorPickerNamespace@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x019B31DC	/private/	used	1/2	5
 ?shared_owner@PathPrefixes@CuiColorPickerNamespace@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x019B31E8	/shared_owner/	used	1/2	6
-?priv@PathPrefixes@?A0x05303ba5@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x019B3220	/private/	used	1/1	5
-?shared_owner@PathPrefixes@?A0x05303ba5@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x019B322C	/shared_owner/	used	1/1	6
+?priv@PathPrefixes@CuiHueObjectNamespace@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x019B3220	/private/	used	1/1	5
+?shared_owner@PathPrefixes@CuiHueObjectNamespace@@3V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@B	0x019B322C	/shared_owner/	used	1/1	6
 ?bug_success@CuiStringIds@@3VStringId@@B	0x019B3930	bug_success	used	1/1	55
 ?bug_failed@CuiStringIds@@3VStringId@@B	0x019B394C	bug_failed	used	1/1	55
 ?bug_chooserepeatable@CuiStringIds@@3VStringId@@B	0x019B3968	bug_chooserepeatable	used	1/1	55
