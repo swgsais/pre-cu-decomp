@@ -998,3 +998,4 @@ _swg_stl_filebuf_page_size	0x018ED6E4	basic_filebuf::overflow 0x012D1180 reads i
 ?empty@?1??getCombatActionKeyString@ClientCombatPlaybackManager@@SAAAV?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@H@Z@4V34@A	0x0190A29C	local static of 0x00469940
 ?$S1@?1??solveQuartic@PolySolver@@SAHQBNQAN@Z@4IA	0x019BB4F8	local static of PolySolver::solveQuartic 0x013EC2D0
 ?nan@?1??solveQuartic@PolySolver@@SAHQBNQAN@Z@4NB	0x019BB4F0	local static of PolySolver::solveQuartic 0x013EC2D0
+?ms_unusedFlag@TerrainGeneratorNamespace@@3_NA	0x019471D0	the setter 0x00B62B70 and the getter 0x00B62B80 are its only users

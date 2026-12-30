@@ -592,3 +592,28 @@ Two comparisons of whole tables found nothing else. The scripts are `text_order.
 
 **Result.** 61,499 functions are live, as before. The final build ran off screen once in the world and three times on the character screen, and nothing
 crashed. The figure check gave 1.1, 1.4 and 1.5 (limit 6).
+
+## Round 74: missing functions and the last open ones (2026-12-30)
+
+**Functions the inventory did not have.** The first list came from a disassembler, which leaves out most functions that nothing calls directly. A
+scan for aligned code after the filler of each known function found 712 more. About 240 belong to the game and are tiny: getters, empty debug
+functions, destructors of function-level statics. The rest are library functions, import thunks and closures. Their sizes are in
+`data/target/functions.csv` with kind `unlisted`. About 28 small functions that our source did not have were written.
+
+**Open functions.** 115 list entries had callers but no rebuilt partner. For each one, the list of what our build of its callers calls without a
+known partner (`unpaired_callees.py`) named most of them. For clean-up pieces the unwind table gives the object (`unwind_owner.py`). Nine are
+left: two exist only in the binary (`_2005` files), four fit a symbol that the reject list holds, and three have no matching symbol in our build.
+
+**Source differences found on the way**
+
+- `SwgCuiStatusGround::setTarget` looks for a pair of `CachedNetworkId` and `SwgCuiStatusGround *`, not for a converted pair.
+- `DataTableWriter` has its own character search that accepts a null text (0x01404EA0; the name is ours).
+- `PlaybackScriptTemplate::createThreadActions` uses `mem_fun` (0x00407490 is a pointer to a virtual member).
+- `TerrainGenerator` has a static flag with a getter and a setter that nothing calls (0x019471D0; the name is ours).
+
+**Wrong pairs corrected.** 0x0080D060 is `~OcclusionZone`, not `shared_ptr::dispose`. 0x012A05D0 erases pointers and 0x0129FF70 erases
+`ObstacleInfo`; the first had the name of the second. 0x0070FDD0 is the clean-up of one static list and loads its own object, but it was paired with the
+destructor itself, so at exit the hook ran on a random address. `self_loading.py` looks for this kind of error; there was no other.
+
+Result: 61,730 functions switched on (232 more), 168,382 list entries. One world run and three runs of the character screen had no crash. The figure
+check gave 6.8 with the old list and 1.7 and 7.2 with the new one (limit 6). The poses above the limit occur in recordings of the unchanged original.

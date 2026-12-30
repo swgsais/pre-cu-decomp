@@ -239,3 +239,4 @@
 ?updateTimeLeft@SwgCuiImageDesignerDesigner@@AAEX_J@Z
 ?updateTimeLeft@SwgCuiImageDesignerRecipient@@AAEX_J@Z
 ?upper_bound@?$_Rb_tree@VNetworkId@@U?$pair@$$CBVNetworkId@@H@_STL@@U?$_Select1st@U?$pair@$$CBVNetworkId@@H@_STL@@@3@U?$less@VNetworkId@@@3@V?$allocator@U?$pair@$$CBVNetworkId@@H@_STL@@@3@@_STL@@QAE?AU?$_Rb_tree_iterator@U?$pair@$$CBVNetworkId@@H@_STL@@U?$_Nonconst_traits@U?$pair@$$CBVNetworkId@@H@_STL@@@2@@2@ABVNetworkId@@@Z
+?value@Variable@RemoteDebug@@QAE?ATVARIABLEVALUE@12@XZ

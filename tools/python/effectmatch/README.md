@@ -89,3 +89,9 @@ each function that is left one of its equal candidates and notes `instance-uncer
 
 `judge_pairs.py NAME` reads a finished run of `../difftest.py` and lists wrong results. Run it over the whole hook table after each round,
 not only over the new functions. `trial_select.py` and `trial_ties.py` use the same rule.
+
+## Round 74
+
+- `unwind_owner.py EXE VA...`: owner function and unwind state of a clean-up piece, with the calls around that state.
+- `unpaired_callees.py DLL MAP PAIRS OPEN`: what our version of each rebuilt caller calls that has no original partner. Names open functions.
+- `self_loading.py EXE`: paired functions that load their own `this`. A member function in this list is a wrong pair.

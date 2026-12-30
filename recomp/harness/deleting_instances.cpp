@@ -27,6 +27,11 @@
 #include "sharedTerrain/ShaderGroup.h"
 #include "UILoaderToken.h"
 
+#include <string>
+#include <utility>
+
+class SoundTemplate;
+
 #pragma inline_depth(0)
 
 namespace DeletingInstances
@@ -59,4 +64,6 @@ DELETING(RadialGroup::FamilyChildData);                        // 0x00B6D420
 DELETING(ArrayList<Vector>);                                   // 0x00B8D060
 DELETING(ArrayList<Plane>);                                    // 0x00B8D0A0
 DELETING(Array2d<ShaderGroup::Info>);                         // 0x00B8D0E0
+typedef std::pair<std::string, SoundTemplate const *> SoundTemplatePair;
+DELETING(SoundTemplatePair);                                   // 0x009A5680
 DELETING(UILoaderToken);                                       // 0x01166490
