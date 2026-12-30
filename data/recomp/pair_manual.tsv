@@ -1362,7 +1362,7 @@ va	symbol	evidence
 0x00CA6810	??0UILowerString@@QAE@QBD@Z	body review
 0x010EDD00	??0UILowerString@@QAE@ABV?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@@Z	body review
 0x009D7AA0	??0UILowerString@@QAE@ABV0@@Z	body review
-0x0046E0F0	?skipWhitespace@Unicode@@YAIABV?$basic_string@_SV?$char_traits@_S@_STL@@V?$allocator@_S@2@@_STL@@IPB_S@Z	body review
+0x0046E0F0	?find_first_not_of@?$basic_string@_SV?$char_traits@_S@_STL@@V?$allocator@_S@2@@_STL@@QBEIPB_SII@Z	body review
 0x004AF640	??$clamp@M@@YA?BMABM00@Z	body review
 0x00860BB0	??$clamp@I@@YA?BIABI00@Z	body review
 0x006C8000	??0VertexBufferBaseIterator@@IAE@ABV0@@Z	body review

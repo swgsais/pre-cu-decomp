@@ -75,10 +75,13 @@ static __declspec(naked) void invoke() {
 }
 static DWORD faultCode; static u32 faultData;
 #include "calls.h"
+static bool was_freed(u32 a);
+#include "wild.h"
 static LONG CALLBACK veh(EXCEPTION_POINTERS *p) {
     u32 ip = p->ContextRecord->Eip;
     if (!faulted && virtual_call(p)) return EXCEPTION_CONTINUE_EXECUTION;
     if (faulted) return EXCEPTION_CONTINUE_SEARCH;
+    if (wild_access(p)) return EXCEPTION_CONTINUE_EXECUTION;
     faulted = 1; faultAt = ip; faultCode = p->ExceptionRecord->ExceptionCode;
     faultData = p->ExceptionRecord->NumberParameters > 1 ? (u32)p->ExceptionRecord->ExceptionInformation[1] : 0;
     // a call to nowhere: name the place it came from
@@ -119,6 +122,9 @@ static bool empty_(u32 a, u32 b, u32 was) {
     if (b == was && !((a ^ b) & 0xFF000000) && ((a ^ b) < 0x100 || (a & 0xFF) == ((a >> 8) & 0xFF))) return true;
     return (b >= permLo && b < permHi) || (a >= permLo && a < permHi);
 }
+// a null pointer that was moved to a page of its own on one side only
+static bool moved(u32 a, u32 b) { return wild_ && (a - LOW < 0x10000 && a - LOW == (b & ~3u) || b - LOW < 0x10000 && b - LOW == (a & ~3u)); }
+static bool other_word(u32 a, u32 b, u32 was) { return a != b && !moved(a, b) && !near_(a, b) && !empty_(a, b, was) && !(in_original(a) && in_copy(b)) && !(on_stack(a) && on_stack(b)); }
 struct Res { int state; u32 eax, pop, at, fpu, top, back; float st; };           // state 0 ok, 1 fault, 2 time out
 static HANDLE th; static DWORD patience = 2000;
 // both sides allocate from the same place in the same order, so equal code gets equal addresses
@@ -172,7 +178,7 @@ static void imports(u32 base) {
 }
 static Res run(u32 f, int seed) {
     memcpy(arena, fresh, ARENA); memset((char *)arena + ARENA, 0xCD, HEAP); top = ARENA; back = 0;
-    target = f; faulted = 0; logN[side_] = 0; seed_ = seed;
+    target = f; faulted = 0; logN[side_] = 0; pageN[side_] = 0; seed_ = seed;
     if (!th) { faulted = 1; th = CreateThread(0, 1 << 20, worker, 0, 0, 0); if (WaitForSingleObject(done, 10000)) ExitProcess(3); faulted = 0; }
     SetEvent(go);
     Res r = {0};
@@ -338,22 +344,30 @@ int main(int argc, char **argv) {
       char nm[600]; sprintf(nm, "%s.log", argv[4]); FILE *g = fopen(nm, "w"); fprintf(g, "start-up %d of %d, %d of %d, %lu ms, %u bytes\n", k - bad, k, m - bad2, m, GetTickCount() - t0, perm - permLo); starting = false; fclose(g); fclose(why); }
     patience = 100;
     void *pool = getenv("DT_CPYPOOL") ? (void *)((u32)h + atoi_hex(getenv("DT_CPYPOOL"))) : 0;
+    if (pool) edge = (u32)pool + 0x7FFFFFFC;
     FILE *l = fopen(argv[3], "r"), *o = fopen(argv[4], "w"); static char line[400000]; u32 va, rva;
     fprintf(o, "va\tdecided\tsame\tmemory\tpop\tone_faults\teax_differs\tdetail\tfillings\tactive\tone_takes\n");
     FILE *trace = 0; if (getenv("DT_TRACE")) { char tn[600]; sprintf(tn, "%s.trace", argv[4]); trace = fopen(tn, "a"); }
     while (fgets(line, sizeof line, l)) {
         if (sscanf(line, "%x %x", &va, &rva) != 2) continue;
         put_back(); stand_in(strchr(line, ';'), (u32)h);
-        u32 mask = 0; int dec = 0, same = 0, mem = 0, pop = 0, one = 0, ax = 0, tout = 0, act = 0, lone = 0; char det[300] = "";
-        for (int seed = 0; seed < 33 && tout < 2; ++seed) {     // the last twelve only when the others say little
-            if (seed == 18 && dec > 2) seed = 30;
+        u32 mask = 0; int dec = 0, same = 0, mem = 0, pop = 0, one = 0, ax = 0, tout = 0, act = 0, lone = 0; char det[300] = "", wildText[200];
+        const int last = getenv("DT_WILD") ? 33 + 18 : 33;
+        for (int step = 0; step < last && (tout < 2 || step < 33); ++step) {     // the last twelve only when the others say little
+            if (step < 33 && tout > 1) step = 33;
+            if (step == 18 && dec > 2) step = 30;
+            if (step >= 33 && dec) break;
+            if (step == 33) { if (last == 33) break; det[0] = 0; tout = one = 0; }
+            wild_ = step >= 33; const int seed = wild_ ? step - 33 : step;
             fill(seed);
             at_[0] = 2; at_[1] = seed; goneN = 0;
-            fill_globals(); side_ = 0; Res a = run(va, seed); memcpy(after, arena, ALL); keep_globals();
+            fill_globals(); side_ = 0; Res a = run(va, seed); memcpy(after, arena, ALL); keep_globals(); if (wild_) wild_keep();
             if (a.state == 2) { ++tout; continue; }
             u32 where = faultData; at_[0] = 3;
             if (pool) memset(pool, 0, 16 * 4);             // our node pool must not hand out memory of an earlier function
+            if (edgeMade) *(u32 *)edge = 0;
             side_ = 1; Res c = run((u32)h + rva, seed); side_ = 0; int calls = 0; if (!a.state && !c.state && (siteN || slotN || globalN)) calls = compare_calls(seed);
+            int apart = wild_ && !a.state && !c.state ? wild_compare(seed, wildText) : 0; if (wild_) wild_drop(1);
             if (!c.state) c.back += listed((u32 *)pool);
             // both stopped: say where, the row stays undecided unless another filling gets through
             if (trace && (a.state || c.state)) { fprintf(trace, "%08X seed %d calls %d %d: %d at %08X on %08X, copy %d at %08X on %08X\n", va, seed, logN[0], logN[1], a.state, a.at, where, c.state, c.at ? c.at - (u32)h : 0, faultData); fflush(trace); }
@@ -364,18 +378,19 @@ int main(int argc, char **argv) {
             }
             ++dec; int bad = 0; if (!strncmp(det, "both", 4)) det[0] = 0;
             if (calls) { if (!mem++ && !det[0]) strcpy(det, callText); bad = 1; }
+            if (apart) { if (!mem++) strcpy(det, wildText); bad = 1; }
             // runs in which the original did something to memory, and runs in which only one side took any
             if (memcmp(after, fresh, ARENA) || a.top > ARENA || a.back) ++act;
             if ((a.top > ARENA) != (c.top > ARENA)) ++lone;
             if (a.pop != c.pop) { ++pop; bad = 1; if (!det[0]) sprintf(det, "seed %d removes %u and %u", seed, a.pop, c.pop); }
-            for (u32 i = 0, n = (a.top == c.top ? ALL : ARENA) / 4; i < n; ++i) if (after[i] != arena[i] && !was_freed((u32)arena + i * 4) && !near_(after[i], arena[i]) && !empty_(after[i], arena[i], i < ARENA / 4 ? fresh[i] : 0xCDCDCDCD) && !(after[i] >= 0x401000 && after[i] < 0x1B00000 && arena[i] >= dllLo && arena[i] < dllHi)) {   // two addresses inside the images: a vtable, a text
+            for (u32 i = 0, n = (a.top == c.top ? ALL : ARENA) / 4; i < n; ++i) if (after[i] != arena[i] && !was_freed((u32)arena + i * 4) && !near_(after[i], arena[i]) && !moved(after[i], arena[i]) && !empty_(after[i], arena[i], i < ARENA / 4 ? fresh[i] : 0xCDCDCDCD) && !(after[i] >= 0x401000 && after[i] < 0x1B00000 && arena[i] >= dllLo && arena[i] < dllHi)) {   // two addresses inside the images: a vtable, a text
                 if (!mem++) sprintf(det, "seed %d offset %X: %08X and %08X, was %08X", seed, i * 4, after[i], arena[i], i < ARENA / 4 ? fresh[i] : 0xCDCDCDCD);
                 bad = 1; break;
             }
             if (a.fpu != c.fpu || a.fpu && !close_(a.st, c.st)) {
                 if (!mem++) sprintf(det, "seed %d st0 %d %g and %d %g", seed, a.fpu, a.st, c.fpu, c.st);
                 bad = 1;
-            } else if (!a.fpu && a.eax != c.eax && !(a.eax >= 0x401000 && a.eax < 0x1B00000 && c.eax >= dllLo && c.eax < dllHi)) { ++ax; if (!det[0]) sprintf(det, "seed %d eax %08X and %08X", seed, a.eax, c.eax); }
+            } else if (!a.fpu && a.eax != c.eax && !moved(a.eax, c.eax) && !(a.eax >= 0x401000 && a.eax < 0x1B00000 && c.eax >= dllLo && c.eax < dllHi)) { ++ax; if (!det[0]) sprintf(det, "seed %d eax %08X and %08X", seed, a.eax, c.eax); }
             // sizes tell apart instances that do the same with elements of another size
             if (!strstr(det, "takes") && !strstr(det, "gives") && a.top != c.top) sprintf(det, "seed %d takes %u and %u bytes", seed, a.top - ARENA, c.top - ARENA);
             if (a.back != c.back && c.back < 0x1000000 && !strstr(det, "gives")) sprintf(det, "seed %d gives back %u and %u bytes", seed, a.back, c.back);

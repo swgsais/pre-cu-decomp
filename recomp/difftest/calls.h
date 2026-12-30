@@ -76,7 +76,7 @@ static bool virtual_call(EXCEPTION_POINTERS *p) {
     u32 *sp = (u32 *)c.Esp;
     for (int i = 0; i < slotN; ++i) if (slots[i].back == sp[0] || slots[i].back == 1 && c.Esp == startEsp - 4) {     // 1: a jump at the end of the function under test
         if (logN[side_] >= CALLS) return false;
-        answer(slots[i].id, slots[i].ret, "-", true, c.Ecx, sp + 1, slots[i].pop / 4);
+        answer(slots[i].id ? slots[i].id : c.Eip, slots[i].ret, "-", slots[i].id != 0, c.Ecx, sp + 1, slots[i].pop / 4);
         c.Eax = sEax; c.Edx = 0; c.Esp += 4 + slots[i].pop; vTarget = sp[0]; c.Eip = sFloat ? (u32)&float_back : vTarget;
         return true;
     }
@@ -104,8 +104,9 @@ static void stand_in(char *text, u32 copy) {
         char kind = *t, how[8] = "", spec[20] = ""; u32 at, id, pop;
         if (kind == 'G') { if (globalN < SITES && sscanf(t + 1, "%x %x", &at, &id) == 2) { globals[globalN].a = at; globals[globalN++].b = id + copy; } continue; }
         if (sscanf(t + 1, "%x %x %x %7s %19s", &at, &id, &pop, how, spec) != 5) continue;
-        if (kind == 'C' || kind == 'W' && at != 1 || kind == 'J' || kind == 'F') at += copy;
-        if (kind == 'V' || kind == 'W') { if (slotN < SITES) { Slot v = {at, id, (int)pop, how[1]}; slots[slotN++] = v; } continue; }
+        if (kind == 'C' || (kind == 'W' || kind == 'T') && at != 1 || kind == 'J' || kind == 'F') at += copy;
+        // U, T: a call through any pointer, known by where it leads
+        if (kind == 'V' || kind == 'W' || kind == 'U' || kind == 'T') { if (slotN < SITES) { Slot v = {at, id, (int)pop, how[1]}; slots[slotN++] = v; } continue; }
         if (siteN == SITES) continue;
         Site &s = sites[siteN]; s.at = at; s.id = id; s.pop = pop; s.member = how[0] == 'M'; s.ret = how[1]; strncpy(s.spec, spec, 13); s.spec[13] = 0;
         unsigned char *q = (unsigned char *)at; s.size = q[0] == 0xFF && kind != 'E' && kind != 'F' ? 6 : 5; memcpy(s.old, q, 6);
@@ -126,7 +127,7 @@ static void keep_globals() { for (int i = 0; i < globalN; ++i) globals[i].after 
 
 static bool in_original(u32 v) { return v >= 0x401000 && v < 0x1B00000; }
 static bool in_copy(u32 v) { return v >= dllLo && v < dllHi; }
-static bool near_(u32 a, u32 b);
+static bool near_(u32 a, u32 b), moved(u32 a, u32 b);
 static bool same_text(u32 a, u32 b) {
     if (a < 0x15DC000) return true;
     const unsigned char *p = (unsigned char *)a, *q = (unsigned char *)b;
@@ -137,7 +138,7 @@ static bool same_text(u32 a, u32 b) {
 static bool same_value(u32 a, u32 b, char kind) {
     if (kind == '1') return (a & 0xFF) == (b & 0xFF);
     if (kind == '2') return (a & 0xFFFF) == (b & 0xFFFF);
-    if (a == b || on_stack(a) && on_stack(b) || near_(a, b)) return true;
+    if (a == b || on_stack(a) && on_stack(b) || near_(a, b) || moved(a, b)) return true;
     if (in_original(a) && in_copy(b)) return same_text(a, b);
     return kind == '-' && (a & 0xFF) == (b & 0xFF) && (a & 0xFF) < 2 && (on_stack(a) || a - (u32)arena >= ALL);    // a truth value in a larger word
 }
@@ -148,7 +149,7 @@ static int compare_calls(int seed) {
         if (j == logN[1]) { sprintf(callText, "seed %d call %08X missing in the copy", seed, a.id); bad = 1; break; }
         used[j] = true; Call &b = logs[1][j];
         if (a.member && !same_value(a.self, b.self, 'P')) { sprintf(callText, "seed %d call %08X object %08X and %08X", seed, a.id, a.self, b.self); bad = 1; }
-        for (int k = 0, w = 0; k < a.n && !bad; ++k) {
+        for (int k = 0, w = 0; k < a.n && k < b.n && !bad; ++k) {
             char kind = a.spec[0] == '-' ? '-' : a.spec[w];
             if (kind == 'D') { ++k; ++w; u32 x = a.a[k], y = b.a[k]; if (x - y + 4 > 8) { sprintf(callText, "seed %d call %08X argument %d differs", seed, a.id, k); bad = 1; } continue; }
             if (!same_value(a.a[k], b.a[k], kind)) { sprintf(callText, "seed %d call %08X argument %d: %08X and %08X", seed, a.id, k, a.a[k], b.a[k]); bad = 1; }

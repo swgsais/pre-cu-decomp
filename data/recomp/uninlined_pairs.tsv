@@ -14681,7 +14681,7 @@ va	symbol	callers
 0x00AEE720	??$__uninitialized_copy@PBULoginEnumCluster_ClusterData@@PAU1@@_STL@@YAPAULoginEnumCluster_ClusterData@@PBU1@0PAU1@ABU__false_type@0@@Z	1
 0x00AEE750	??_GLoginEnumCluster_ClusterData@@QAEPAXI@Z	1
 0x00AF0550	??4ChatPersistentMessageToClientData@@QAEAAU0@ABU0@@Z	1
-0x00AF0AF0	?getData@ChatPersistentMessageToClient@@QBEABUChatPersistentMessageToClientData@@XZ	1
+0x00AF0AF0	?isSuccess@ChatOnDeleteAllPersistentMessages@@QBEAB_NXZ	1
 0x00AF38A0	?erase@?$vector@UObjectMenuRequestData@@V?$allocator@UObjectMenuRequestData@@@_STL@@@_STL@@QAEPAUObjectMenuRequestData@@PAU3@0@Z	1
 0x00AF5AC0	?_M_insert_overflow@?$vector@UCustomValue@Crafting@@V?$allocator@UCustomValue@Crafting@@@_STL@@@_STL@@IAEXPAUCustomValue@Crafting@@ABU34@ABU__false_type@2@I_N@Z	1
 0x00AF5C00	??1?$_STLP_alloc_proxy@PAUCustomValue@Crafting@@U12@V?$allocator@UCustomValue@Crafting@@@_STL@@@_STL@@QAE@XZ	1

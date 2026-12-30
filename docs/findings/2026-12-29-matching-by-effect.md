@@ -419,3 +419,37 @@ namespace. `NebulaLightningHitData` is built the same way. The separate archive 
 
 **Result.** 61,490 functions are live, up from 61,486. The final build ran off screen once in the world and three times on the character screen,
 one of these with the older list. Nothing crashed and the pictures are right.
+
+## Round 69: memory on demand
+
+4,195 rebuilt functions were still undecided after round 68. Most of them follow a pointer made of test data, for example a float or a
+random word, and both sides stop there. The test now has one more stage, `recomp/difftest/wild.h`, switched on with `DT_WILD`. It is tried
+only when no other stage gave an answer.
+
+- A page appears wherever a function reads or writes. Its contents follow from the address and the filling, so both sides see the same.
+- A null base is moved to a fixed low address.
+- The pages of both sides are compared afterwards, like the rest of the memory.
+- Every call through a pointer gets a stand-in, known by its target.
+
+Differences that say nothing about the source are left out: the object of a call that does not take one, the list index -1 of the inlined
+node pool for a size of zero, and pages reached through a register that nobody set.
+
+| Result | Functions |
+| --- | --- |
+| agree | 2,333 |
+| differ | 176 |
+| undecided | 1,686 |
+
+The differences were listed by kind. The suspicious ones were read against the original, the rest was not read one by one. Rounding,
+overflow in float to int conversion, order of evaluation and values that VC6 leaves unset explain those that were read, except one:
+
+- `UIBaseObject::~UIBaseObject` (0x010F2C60) wrote the debug marker `mDestroyed`. The original never writes it. The constructors already
+  left it out.
+
+**Names corrected.** 0x0046E0F0 is `find_first_not_of` of the wide string. 0x00AF0AF0 is `ChatOnDeleteAllPersistentMessages::isSuccess`.
+
+**Held back by a check, now live.** Seven functions were compared by hand and are listed in `data/recomp/check_reviewed.tsv`: 0x008F3580,
+0x009A6080, 0x00B9CDC0, 0x00BA6760, 0x00F48E30, 0x0120BFB0 and 0x01292C70.
+
+**Result.** 61,499 functions are live, up from 61,490. The final build ran off screen once in the world and three times on the
+character screen, one of these with the older list. Nothing crashed and the pictures are right.

@@ -18,6 +18,7 @@ SAVED = {'ebx', 'esi', 'edi', 'ebp'}
 X87_USE = ('fstp', 'fst', 'fcom', 'fcomp', 'fcompp', 'fucom', 'fucomp', 'fucompp', 'fmul', 'fadd', 'fsub', 'fsubr', 'fdiv',
            'fdivr', 'fchs', 'fabs', 'fsqrt', 'fmulp', 'faddp', 'fsubp', 'fsubrp', 'fdivp', 'fdivrp', 'fistp', 'fist',
            'ftst', 'fxch', 'fcos', 'fsin', 'frndint')
+WILD = 'DT_WILD' in os.environ          # memory on demand, see recomp/difftest/wild.h
 RUN_FOR_REAL = re.compile(r'^\?\?[01_]|^_|^\?\?[23]|_STL@@|^\?\?\$')
 
 
@@ -236,7 +237,7 @@ def main():
             for side, sites, off in (('O', a[key], 0), ('C', b[key], base)):
                 (later if real else items).extend(['%s %X %X %s' % (side, at - off, key, how) for at in sites])
         # imports by name, virtual calls by their place in the class table, when both sides remove the same bytes
-        for kind, code in (('imports', 'I'), ('virtual', 'V')):
+        for kind, code in (('imports', 'I'),) if WILD else (('imports', 'I'), ('virtual', 'V')):
             groups = []
             for bodies in (bodies_a, bodies_b):
                 g = collections.defaultdict(list)
@@ -260,6 +261,12 @@ def main():
                             continue
                         items.append('%s %X %X %X %s%s -' % ({'O': 'V', 'C': 'W'}[side] if code == 'V' else {'O': 'I', 'C': 'J'}[side],
                                                               x[0] - off, 0x80000000 | number, pop, 'N', real))
+        # a call through a pointer: known by the address it leads to, which is the same made-up one on both sides
+        if WILD:
+            for kind, bodies, off in (('U', bodies_a, 0), ('T', bodies_b, base)):
+                items.extend('%s %X 0 %X N%s -' % (kind, x[0] - off, x[2], 'F' if x[3] else 'P') for body in bodies for x in body['virtual'])
+            own = signature(pairs[va])
+            items.append('U 1 0 %X N%s -' % (next(iter(org.body(va)['rets']), 0), 'F' if own and own[1] in 'FD' else 'P'))
         for g in sorted(set().union(*(x['data'] for x in bodies_a))):
             if g & ~3 in to_copy and 0x184D000 <= g < 0x19BD000 and not 0x19A8F08 <= g < 0x19A8F50:      # not the node pool
                 items.append('G %X %X' % (g & ~3, to_copy[g & ~3]))

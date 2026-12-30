@@ -178,3 +178,9 @@ Some of the fillings hold only empty containers, so that loops over lists and tr
 
 What the test cannot tell apart from a real difference: order of evaluation, rounding (x87 against SSE), padding, values that VC6 leaves unset
 where a newer compiler clears them, and the flag 4 of a deleting destructor.
+
+### Round 69: memory on demand
+
+`DT_WILD=1` adds steps 33 to 50, in which memory appears at any address a function uses (`recomp/difftest/wild.h`). The test program is linked
+with `/LARGEADDRESSAWARE` so that high addresses can be given too. See the round 69 section of
+[matching by effect](2026-12-29-matching-by-effect.md).
