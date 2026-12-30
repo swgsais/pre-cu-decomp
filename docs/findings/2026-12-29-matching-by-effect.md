@@ -641,3 +641,24 @@ in `Archive.h` and the loop in `BitArray::empty` are unsigned, and `WorldSnapsho
 
 Result: 61,777 functions switched on (47 more). One world run and three runs of the character screen had no crash. The figure check gave 2.1 with the
 old list and 1.3 and 6.6 with the new one (limit 6). The pose of the last run occurs in recordings of the unchanged original (difference 1.9).
+
+## Round 76: signed or unsigned, and how characters are read
+
+All live functions were compared by script for signed against unsigned comparisons, the sign of small loads and divisions, and the way characters are
+widened before `tolower` and similar calls. No test had shown these differences.
+
+**Corrected**
+
+- The map reader in `Archive.h` (0x006A9030) and `BitArray::empty` (0x00AA6FB0) count unsigned. `Archive.h` exists twice, as a public and as a source
+  header, and the client uses the public one.
+- `WorldSnapshotReaderWriter::load` (0x00B97D90) uses `sprintf`.
+- The time checks of the knowledge base page (0x01078D30, 0x01079060, 0x01079210) and of `AwayFromKeyBoardManager::alter` (0x005A8290) are unsigned.
+- `CuiSkillManager::setExpMonitorSkill` (0x008B0930) and `getExpMonitorSkillObject` (0x008B0AA0) do not test for a negative index.
+- `SwgCuiNewMacro::OnButtonPressed` (0x00FB6C80) lowers the wide text itself, again for every forbidden command. Ours lowered the UTF-8 text once.
+
+**Nine empty functions** were missing from the list. One is `FloorMesh::drawDebugShapes` (0x01279E60). Nothing refers to the other eight. Their rows
+have provisional names, and the neighbours in the source order give a probable name in the evidence column.
+
+Result: 61,778 functions switched on (one more). One world run and five runs of the character screen had no crash. The figure check gave 1.7 with the
+old list and 1.3, 7.1, 11.4 and 11.4 with the new one (limit 6). In the last three the figure looks aside. Recordings of the unchanged original show the
+same poses (difference 2.3 and 5.9), with the same share of dark points (3.3 %), so this is not counted as a defect.
