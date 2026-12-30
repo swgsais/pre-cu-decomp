@@ -392,3 +392,30 @@ about to be freed.
 
 The final build ran off screen once in the world and three times on the character screen, one of these with the older list. Nothing crashed. Two
 character pictures are over the limit of the picture measure because the idle pose differs. By eye they are intact.
+
+## Round 68: functions that the side-by-side run could not decide
+
+14,944 live functions stopped in a call or a loop when they ran on made-up memory. The test now gives both sides the same stand-in for such a
+call and compares what is passed to it (see `2026-12-28-uninlined-build-and-difftest.md`). 10,270 of them agree, 478 differ and 4,196 are still
+undecided.
+
+The 478 were sorted by kind. The kinds that can point to a source error were read against the original, the rest was not read one by one.
+Most differences come from the order of evaluation, rounding, padding or values that VC6 leaves unset. These were real:
+
+- `SwgCuiAuctionListView::~SwgCuiAuctionListView` cleared a member that the original leaves alone.
+- `DoorObject::DoorObject` set `m_wasOpen`, which the original never writes there.
+- `SwgCuiChatWindow::onTabEditingCompleted` saved the settings only when the edited tab belonged to the window. The original always saves them.
+- `AnimationEnvironment::~AnimationEnvironment` cleared the appearance pointer last and every map pointer as well. The original clears the
+  appearance pointer first and leaves the map pointers.
+- A receive function in `Connection.cpp` made a new `ReadIterator` from the stream. The original copies the iterator that the stream holds
+  (0x012B7840).
+
+**A failed check of the return size showed another one.** 0x00ADC850 and 0x00ADC8F0 take the object in `ecx` and remove four bytes from the
+stack. They are the members `NebulaLightningData::get` and `put`, placed right after the constructor, and not free functions in the `Archive`
+namespace. `NebulaLightningHitData` is built the same way. The separate archive file is gone.
+
+**Wrong names found, to be corrected in the next round.** 0x0046E0F0 is `find_first_not_of` of the wide string and not
+`Unicode::skipWhitespace`. 0x00AF0AF0 is `ChatOnDeleteAllPersistentMessages::isSuccess` and not `ChatPersistentMessageToClient::getData`.
+
+**Result.** 61,490 functions are live, up from 61,486. The final build ran off screen once in the world and three times on the character screen,
+one of these with the older list. Nothing crashed and the pictures are right.

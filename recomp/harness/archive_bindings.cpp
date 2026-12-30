@@ -60,7 +60,6 @@
 #include "sharedUtility/StartingLocationData.h"
 #include "sharedUtility/StartingLocationDataArchive.h"
 #include "engine/shared/library/sharedNetworkMessages/src/shared/clientGameServer/AuctionDataArchive.h"
-#include "engine/shared/library/sharedNetworkMessages/src/shared/clientGameServer/NebulaLightningArchive.h"
 #include "StringId.h"
 
 namespace Archive

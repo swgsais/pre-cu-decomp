@@ -47,7 +47,7 @@ def load_pairs():
     return {l.split()[0][2:]: l.split()[1] for l in open(PAIRS)}
 
 
-def compare(original, trials, name):
+def compare(original, trials, name, extra={}):
     """one result row for each (address, symbol), in the same order; None where the DLL does not have the symbol"""
     os.makedirs(OUT + 'dll', exist_ok=True)
     for ext in ('.dll', '.map'):
@@ -57,10 +57,10 @@ def compare(original, trials, name):
     env = dict(os.environ, DT_ORG='%X' % INIT, DT_ORGN=str(INIT_COUNT), DT_CPY='%X' % at['___xc_a'],
                DT_CPYN=str((at['___xc_z'] - at['___xc_a']) // 4), DT_ORGNEW=NEW, DT_ORGDEL=DELETE,
                DT_CPYNEW=table(OUR_NEW), DT_CPYDEL=table(OUR_DELETE),
-               DT_ORGNODE=DELETE_NODE, DT_CPYNODE=table(OUR_DELETE_NODE),
+               DT_ORGCAST='131E6F1', DT_CPYCAST=table(['___RTDynamicCast']), DT_ORGNODE=DELETE_NODE, DT_CPYNODE=table(OUR_DELETE_NODE),
                DT_CPYPOOL=table([OUR_POOL]))
     present = [i for i, (_, u) in enumerate(trials) if u in at]
-    work = ['%s %X' % (trials[i][0], at[trials[i][1]]) for i in present]
+    work = ['%s %X' % (trials[i][0], at[trials[i][1]]) + (';' + extra[trials[i][0]] if extra.get(trials[i][0]) else '') for i in present]
     print('functions', len(work), 'of', len(trials))
     tool, original, dll = map(os.path.abspath, ('build/difftest.exe', original, OUT + 'dll/swgrecomp.dll'))
 

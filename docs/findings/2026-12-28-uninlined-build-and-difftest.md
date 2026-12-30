@@ -166,3 +166,15 @@ limit of 6. The pictures show the same figure with its head turned another way,
 part of the idle animation; earlier builds gave 8.3 and 9.1 now and then.
 Of the differences that are left in the comparison, those read so far came from
 impossible inputs, padding or number overflow. Not every one has been read.
+
+### Round 68: stand-ins for calls
+
+`python tools/python/difftest_calls.py $SWG_EXE LIST NAME all` runs the same test for functions that stop in a call. Both sides get the same
+stand-in for a function they both call, for calls through a class table and for Windows calls. The test compares the object and the arguments
+of each call. Where both sides stop in the same function, that one gets a stand-in too, and the function runs again. Functions that differ run
+once more without the stand-ins that only one side reaches, because our compiler builds some helpers in where the original calls them.
+
+Some of the fillings hold only empty containers, so that loops over lists and trees end.
+
+What the test cannot tell apart from a real difference: order of evaluation, rounding (x87 against SSE), padding, values that VC6 leaves unset
+where a newer compiler clears them, and the flag 4 of a deleting destructor.

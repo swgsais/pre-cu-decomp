@@ -13923,6 +13923,7 @@ va	symbol	callers
 0x00A55910	??$__copy_ptrs@PAU?$pair@V?$Watcher@VObject@@@@V1@@_STL@@PAU12@@_STL@@YAPAU?$pair@V?$Watcher@VObject@@@@V1@@0@PAU10@00ABU__false_type@0@@Z	1
 0x00A559B0	??$?MPBVShaderTemplate@@PBVTexture@@@_STL@@YA_NABU?$pair@PBVShaderTemplate@@PBVTexture@@@0@0@Z	1
 0x00A559E0	??$_Construct@U?$pair@$$CBU?$pair@PBVShaderTemplate@@PBVTexture@@@_STL@@PAVStaticShader@@@_STL@@U12@@_STL@@YAXPAU?$pair@$$CBU?$pair@PBVShaderTemplate@@PBVTexture@@@_STL@@PAVStaticShader@@@0@ABU10@@Z	1
+0x00A55A00	??_ECuiWidget3dObjectListViewer@@WBAE@AEPAXI@Z	1
 0x00A56AA0	?assign@?$basic_string@_SV?$char_traits@_S@_STL@@V?$allocator@_S@2@@_STL@@QAEAAV12@I_S@Z	1
 0x00A56C70	?assign@?$__char_traits_base@_S_S@_STL@@SAPA_SPA_SI_S@Z	1
 0x00A62810	?erase@?$vector@UDragTargetInfo@CuiWidget3dPaperdoll@@V?$allocator@UDragTargetInfo@CuiWidget3dPaperdoll@@@_STL@@@_STL@@QAEPAUDragTargetInfo@CuiWidget3dPaperdoll@@PAU34@0@Z	1
@@ -14613,6 +14614,8 @@ va	symbol	callers
 0x00AD98F0	??1?$_STLP_alloc_proxy@PAUAIPathInfo_NodeInfo@@U1@V?$allocator@UAIPathInfo_NodeInfo@@@_STL@@@_STL@@QAE@XZ	2
 0x00AD9900	?deallocate@?$allocator@UAIPathInfo_NodeInfo@@@_STL@@QBEXPAUAIPathInfo_NodeInfo@@I@Z	1
 0x00AD9940	??$_Construct@UAIPathInfo_NodeInfo@@U1@@_STL@@YAXPAUAIPathInfo_NodeInfo@@ABU1@@Z	1
+0x00ADC850	?get@NebulaLightningData@@QAEXAAVReadIterator@Archive@@@Z	1
+0x00ADC8F0	?put@NebulaLightningData@@QBEXAAVByteStream@Archive@@@Z	1
 0x00ADDA50	??1PlayClientEventObjectTransformMessage@@UAE@XZ	1
 0x00ADED80	?_M_set@?$vector@VCustomerServiceCategory@@V?$allocator@VCustomerServiceCategory@@@_STL@@@_STL@@IAEXPAVCustomerServiceCategory@@00@Z	2
 0x00AE34A0	??1MessageQueueTeleportAck@@UAE@XZ	1
@@ -21009,6 +21012,7 @@ va	symbol	callers
 0x01294AE0	??1?$_STLP_alloc_proxy@PAUAddRemoveQueueEntry@@U1@V?$allocator@UAddRemoveQueueEntry@@@_STL@@@_STL@@QAE@XZ	2
 0x01294AF0	??$_Construct@UAddRemoveQueueEntry@@U1@@_STL@@YAXPAUAddRemoveQueueEntry@@ABU1@@Z	1
 0x01294BD0	??0TemplateFlags@CollisionProperty@@QAE@XZ	1
+0x01294BF0	??0TemplateFlags@CollisionProperty@@QAE@HHHHHH@Z	1
 0x0129B310	??1?$_Vector_base@PBVBaseExtent@@V?$allocator@PBVBaseExtent@@@_STL@@@_STL@@QAE@XZ	1
 0x0129B380	??1?$allocator@PBVBaseExtent@@@_STL@@QAE@XZ	1
 0x0129B390	??1?$_STLP_alloc_proxy@PAPBVBaseExtent@@PBV1@V?$allocator@PBVBaseExtent@@@_STL@@@_STL@@QAE@XZ	1

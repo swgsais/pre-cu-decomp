@@ -4,7 +4,8 @@
 // function that needs the system faults and counts as "not decided".
 //
 // usage: difftest <original.exe> <swgrecomp.dll> <list.txt> <out.tsv>
-//   list.txt: <original va hex> <rva of the copy hex> per line
+//   list.txt: <original va hex> <rva of the copy hex> per line, and after a ';' the calls to replace by a
+//   stand-in and the globals to fill (written by tools/python/difftest_calls.py)
 //
 // Every dword of the arena is a pointer into the arena, a small number or zero, so members and
 // chains can be followed. `this` and the arguments point to different blocks. Compared: argument
@@ -72,11 +73,16 @@ static __declspec(naked) void invoke() {
         nothing:
             jmp recover }
 }
-static DWORD faultCode;
+static DWORD faultCode; static u32 faultData;
+#include "calls.h"
 static LONG CALLBACK veh(EXCEPTION_POINTERS *p) {
     u32 ip = p->ContextRecord->Eip;
+    if (!faulted && virtual_call(p)) return EXCEPTION_CONTINUE_EXECUTION;
     if (faulted) return EXCEPTION_CONTINUE_SEARCH;
     faulted = 1; faultAt = ip; faultCode = p->ExceptionRecord->ExceptionCode;
+    faultData = p->ExceptionRecord->NumberParameters > 1 ? (u32)p->ExceptionRecord->ExceptionInformation[1] : 0;
+    // a call to nowhere: name the place it came from
+    if (faultData == ip && on_stack(p->ContextRecord->Esp)) { u32 b = *(u32 *)p->ContextRecord->Esp; if (in_original(b) || in_copy(b)) faultAt = b; }
     p->ContextRecord->Eip = (u32)&recover;
     p->ContextRecord->Esp = savedEsp;
     p->ContextRecord->EFlags &= ~0x500;
@@ -137,6 +143,7 @@ static void redirect(u32 at, void *to) {
     DWORD o; VirtualProtect((void *)at, 5, PAGE_EXECUTE_READWRITE, &o);
     *(unsigned char *)at = 0xE9; *(u32 *)(at + 1) = (u32)to - at - 5;
 }
+static void *__cdecl cast(void *object, int, void *, void *, int) { return object; }      // dynamic_cast without class information
 static u32 atoi_hex(const char *s) { return s ? strtoul(s, 0, 16) : 0; }
 static void redirect_all(const char *list, u32 base, void *to) {
     for (; list && *list; ) { redirect(base + strtoul(list, (char **)&list, 16), to); if (*list == ',') ++list; }
@@ -165,7 +172,7 @@ static void imports(u32 base) {
 }
 static Res run(u32 f, int seed) {
     memcpy(arena, fresh, ARENA); memset((char *)arena + ARENA, 0xCD, HEAP); top = ARENA; back = 0;
-    target = f; faulted = 0;
+    target = f; faulted = 0; logN[side_] = 0; seed_ = seed;
     if (!th) { faulted = 1; th = CreateThread(0, 1 << 20, worker, 0, 0, 0); if (WaitForSingleObject(done, 10000)) ExitProcess(3); faulted = 0; }
     SetEvent(go);
     Res r = {0};
@@ -250,7 +257,18 @@ static bool close_(double a, double b) {              // results on the FPU stac
     double d = a > b ? a - b : b - a, m = (a < 0 ? -a : a) + (b < 0 ? -b : b);
     return a == b || d <= m * 1e-5;
 }
+// With stand-ins: memory in which every container is empty, so that loops end. Four words in a row lead to the
+// same small block, whose words all lead to the block itself: begin = end, a list or tree with only its head.
+static void calm(int phase) {
+    for (u32 i = 0; i < ARENA / 4; ++i) {
+        u32 block = i >= 0x8000 / 4 ? i / 16 : 0x200 + ((i + phase) / 4 * 37 + phase) % 0x1F0;
+        fresh[i] = phase && i >= 0x8000 / 4 && i % 16 == 1 ? 0 : (u32)arena + block * 64;      // the root of an empty tree is zero
+    }
+    thisp = (u32)arena;
+    for (int i = 0; i < 8; ++i) args[i] = (u32)arena + (i + 1) * 0xC00;
+}
 static void fill(int seed) {
+    if ((siteN || slotN) && (seed == 1 || seed == 2 || seed == 4 || seed == 5)) { calm(seed == 5 ? 3 : seed == 4 ? 0 : seed); if (seed == 5) { args[1] = 3; args[2] = 2; } if (seed == 4) args[0] = 1; return; }
     if (seed >= 18) { vector_(seed); return; }
     if (seed >= 12) { tree(seed); return; }
     u32 x = 12345u + 7919u * seed;
@@ -270,6 +288,7 @@ static void fill(int seed) {
     }
     thisp = (u32)arena;
     for (int i = 0; i < 8; ++i) args[i] = (u32)arena + (i + 1) * BLOCK;
+    if (siteN || slotN) for (u32 b = 0; b < 9; ++b) if (!inside(fresh[b * BLOCK / 4])) fresh[b * BLOCK / 4] = (u32)arena + 0x8000 + b * 0x400;
     if (seed == 10) args[0] = args[1] = args[2] = 0x3F200000;
     if (seed >= 8) return;
     if (seed % 4 == 1) { args[1] = 3; args[2] = 2; }
@@ -307,6 +326,7 @@ int main(int argc, char **argv) {
     go = CreateEventA(0, 0, 0, 0); done = CreateEventA(0, 0, 0, 0);
     redirect_all(getenv("DT_ORGNEW"), 0, take); redirect_all(getenv("DT_ORGDEL"), 0, drop);
     redirect_all(getenv("DT_CPYNEW"), (u32)h, take); redirect_all(getenv("DT_CPYDEL"), (u32)h, drop);
+    redirect_all(getenv("DT_ORGCAST"), 0, cast); redirect_all(getenv("DT_CPYCAST"), (u32)h, cast);
     redirect_all(getenv("DT_ORGNODE"), 0, drop_node); redirect_all(getenv("DT_CPYNODE"), (u32)h, drop_node);
     // constants with a start-up routine: run both tables, what needs the heap or the system just faults
     { u32 *t = (u32 *)atoi_hex(getenv("DT_ORG")); int k = getenv("DT_ORGN") ? atoi(getenv("DT_ORGN")) : 0; int bad = 0;
@@ -318,27 +338,32 @@ int main(int argc, char **argv) {
       char nm[600]; sprintf(nm, "%s.log", argv[4]); FILE *g = fopen(nm, "w"); fprintf(g, "start-up %d of %d, %d of %d, %lu ms, %u bytes\n", k - bad, k, m - bad2, m, GetTickCount() - t0, perm - permLo); starting = false; fclose(g); fclose(why); }
     patience = 100;
     void *pool = getenv("DT_CPYPOOL") ? (void *)((u32)h + atoi_hex(getenv("DT_CPYPOOL"))) : 0;
-    FILE *l = fopen(argv[3], "r"), *o = fopen(argv[4], "w"); char line[200]; u32 va, rva;
+    FILE *l = fopen(argv[3], "r"), *o = fopen(argv[4], "w"); static char line[400000]; u32 va, rva;
     fprintf(o, "va\tdecided\tsame\tmemory\tpop\tone_faults\teax_differs\tdetail\tfillings\tactive\tone_takes\n");
+    FILE *trace = 0; if (getenv("DT_TRACE")) { char tn[600]; sprintf(tn, "%s.trace", argv[4]); trace = fopen(tn, "a"); }
     while (fgets(line, sizeof line, l)) {
         if (sscanf(line, "%x %x", &va, &rva) != 2) continue;
+        put_back(); stand_in(strchr(line, ';'), (u32)h);
         u32 mask = 0; int dec = 0, same = 0, mem = 0, pop = 0, one = 0, ax = 0, tout = 0, act = 0, lone = 0; char det[300] = "";
         for (int seed = 0; seed < 33 && tout < 2; ++seed) {     // the last twelve only when the others say little
             if (seed == 18 && dec > 2) seed = 30;
             fill(seed);
             at_[0] = 2; at_[1] = seed; goneN = 0;
-            Res a = run(va, seed); memcpy(after, arena, ALL);
+            fill_globals(); side_ = 0; Res a = run(va, seed); memcpy(after, arena, ALL); keep_globals();
             if (a.state == 2) { ++tout; continue; }
-            at_[0] = 3;
+            u32 where = faultData; at_[0] = 3;
             if (pool) memset(pool, 0, 16 * 4);             // our node pool must not hand out memory of an earlier function
-            Res c = run((u32)h + rva, seed);
+            side_ = 1; Res c = run((u32)h + rva, seed); side_ = 0; int calls = 0; if (!a.state && !c.state && (siteN || slotN || globalN)) calls = compare_calls(seed);
             if (!c.state) c.back += listed((u32 *)pool);
-            if (a.state && c.state) continue;
+            // both stopped: say where, the row stays undecided unless another filling gets through
+            if (trace && (a.state || c.state)) { fprintf(trace, "%08X seed %d calls %d %d: %d at %08X on %08X, copy %d at %08X on %08X\n", va, seed, logN[0], logN[1], a.state, a.at, where, c.state, c.at ? c.at - (u32)h : 0, faultData); fflush(trace); }
+            if (a.state && c.state) { if (!det[0] || !strncmp(det, "both", 4) && seed < 12) sprintf(det, "both stop at %08X on %08X, copy %08X on %08X", a.at, where, c.at ? c.at - (u32)h : 0, faultData); continue; }
             if (a.state != c.state) {
                 ++one; if (!det[0]) sprintf(det, "seed %d original %d at %08X copy %d at %08X", seed, a.state, a.at, c.state, c.at ? c.at - (u32)h : 0);
                 continue;
             }
-            ++dec; int bad = 0;
+            ++dec; int bad = 0; if (!strncmp(det, "both", 4)) det[0] = 0;
+            if (calls) { if (!mem++ && !det[0]) strcpy(det, callText); bad = 1; }
             // runs in which the original did something to memory, and runs in which only one side took any
             if (memcmp(after, fresh, ARENA) || a.top > ARENA || a.back) ++act;
             if ((a.top > ARENA) != (c.top > ARENA)) ++lone;
