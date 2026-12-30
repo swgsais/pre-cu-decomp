@@ -47,20 +47,21 @@ def load_pairs():
     return {l.split()[0][2:]: l.split()[1] for l in open(PAIRS)}
 
 
-def run(original, wanted, name):
+def compare(original, trials, name):
+    """one result row for each (address, symbol), in the same order; None where the DLL does not have the symbol"""
     os.makedirs(OUT + 'dll', exist_ok=True)
     for ext in ('.dll', '.map'):
         shutil.copy(DLL + ext, OUT + 'dll/swgrecomp' + ext)
-    at, pairs = load_map(OUT + 'dll/swgrecomp.map'), load_pairs()
+    at = load_map(OUT + 'dll/swgrecomp.map')
     table = lambda symbols: ','.join('%X' % at[s] for s in symbols if s in at)
     env = dict(os.environ, DT_ORG='%X' % INIT, DT_ORGN=str(INIT_COUNT), DT_CPY='%X' % at['___xc_a'],
                DT_CPYN=str((at['___xc_z'] - at['___xc_a']) // 4), DT_ORGNEW=NEW, DT_ORGDEL=DELETE,
                DT_CPYNEW=table(OUR_NEW), DT_CPYDEL=table(OUR_DELETE),
                DT_ORGNODE=DELETE_NODE, DT_CPYNODE=table(OUR_DELETE_NODE),
                DT_CPYPOOL=table([OUR_POOL]))
-    addresses = [l.strip() for l in open(wanted) if l.strip()]
-    work = ['%s %X' % (v, at[pairs[v]]) for v in addresses if pairs.get(v) in at]
-    print('functions', len(work), 'of', len(addresses))
+    present = [i for i, (_, u) in enumerate(trials) if u in at]
+    work = ['%s %X' % (trials[i][0], at[trials[i][1]]) for i in present]
+    print('functions', len(work), 'of', len(trials))
     tool, original, dll = map(os.path.abspath, ('build/difftest.exe', original, OUT + 'dll/swgrecomp.dll'))
 
     def part(i):
@@ -93,8 +94,20 @@ def run(original, wanted, name):
 
     with concurrent.futures.ThreadPoolExecutor(WORKERS) as pool:
         parts = list(pool.map(part, range(PARTS)))
-    rows = sorted(r for p, _ in parts for r in p)
     print('restarts', sum(n for _, n in parts))
+    result = [None] * len(trials)
+    for i, (rows, _) in enumerate(parts):
+        mine = present[i::PARTS]
+        assert len(rows) == len(mine) and all(r[0].upper() == trials[k][0].upper() for r, k in zip(rows, mine))
+        for r, k in zip(rows, mine):
+            result[k] = r
+    return result
+
+
+def run(original, wanted, name):
+    pairs = load_pairs()
+    addresses = [l.strip() for l in open(wanted) if l.strip()]
+    rows = sorted(r for r in compare(original, [(v, pairs.get(v)) for v in addresses], name) if r)
     open(OUT + name + '.tsv', 'w').write('\n'.join('\t'.join(r) for r in rows) + '\n')
     count = collections.Counter(('decided' if int(r[1]) else 'open',) + tuple(
         label for i, label in ((3, 'mem'), (4, 'pop'), (5, 'one'), (6, 'eax')) if int(r[i])) for r in rows)

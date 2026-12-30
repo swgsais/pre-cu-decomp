@@ -266,3 +266,60 @@ about 130 the run could not decide or does not cover them. Their names and sizes
 
 **Checks.** No new bad pair in the static checks. World run and three gate runs off screen passed, one of them with the old allow list.
 163,024 functions are rebuilt, 3,518 belong to libraries, 1,127 are open, and 60,053 rebuilt functions run in the client.
+
+## Round 65: callers, class tables and clean-up blocks
+
+The side-by-side run cannot decide every function: loops over made-up memory often stop early, and an empty function does nothing at all.
+This round used other evidence for those.
+
+**Two-way call check** (`object_selection.py`, `call_check.py`). For each paired function the calls of the original are compared with ours,
+in both directions. A call that ours never makes, also not inside an inlined function, is a difference in our source or a wrong partner.
+Reading the list gave these corrections in our source:
+
+- `SwgCuiTargets::update` shows the page for a target whose object is missing.
+- `CuiRadialMenuManager::performMenuAction` asks for the hopper of the crafting station without an argument.
+- `Object::lookAt_p` goes through `lookAt_o`, and `Vector::reflectIncoming` through `reflectOutgoing`.
+- `ClientProceduralTerrainAppearance::isDay` falls back to its base class.
+- `CollisionProperty::TemplateFlags` has three small test functions of its own.
+- `SwgCuiOptGraphics.cpp` has its own functions for three default values.
+- Smaller ones in `CreatureController`, `CuiObjectTextManager`, `SwgCuiCharacterSheet`, `GameMusicManager`, `TerrainGenerator` and `PvpData`.
+
+Eighteen older partners were a sibling with the same code, for example the same template for another type. Their callers show the right one.
+
+**One candidate left** (`weigh_candidates.py`). When the run is undecided, a candidate is kept only if our versions of all known callers
+reach it and all known callees are reached by it. Of 69 functions with one candidate left, 59 were accepted after reading both bodies, 7 of them
+with a neighbour of the proposed partner (`resize` for `erase`, `__unguarded_partition` for `__adjust_heap`). Ten were turned down.
+
+**Class tables** (`class_tables.py`). A function in a table with run-time type data belongs to that class, and its slot gives the
+name. The packet classes `FixedLogicalPacket<128>` to `<1024>` have no type data. Their four tables are known from `SetDataLen`.
+A constructor that only stores a table is named after that table.
+
+**Clean-up blocks** (`cleanup_blocks.py`, `cleanup_partners.py`). The empty destructors of allocators are called only from the blocks that run after an
+exception. The handler number leads from the block to the function that owns it, and the member offset tells the third pointer of a
+vector from an allocator on the stack. That names the type.
+
+**Reading by callers.** After the automatic passes every remaining open function was read by hand: its pseudocode, its callers, and the
+callees with their names. The caller's source usually shows the call, and with it the container and its type. These rules helped:
+
+- **Two functions with the same code** are often a map member and the tree member it forwards to (`map::lower_bound` and
+  `_Rb_tree::lower_bound`), a vector's destructor and its clear function, or `operator+=` and `append`. The old compiler put the small one
+  inside the other, so both have the same instructions under two names.
+- **A vector destructor that calls no base destructor** in its clean-up is `_M_clear`. The one with the clean-up is the destructor.
+- **A "container destructor" that works at an offset inside `this`** is the destructor of a pair or a structure.
+- **Containers of one type stay in a fixed order** in the file. One known neighbour gives the names of the row.
+- **A name that does not exist in our library** is often a typedef: `WeightVector` is `vector<pair<int,int>>` in the symbol.
+- **A map function that calls the node functions of another map** shows that the two maps were swapped. This was found for the table map
+  and the callback map in `DataTableManager`.
+- **A copy constructor of a structure can look like that of a pair.** `TypeInfo` starts with a `NetworkId`, so it was taken for
+  `pair<NetworkId const,TypeInfo>`. The offset of the second member decides.
+
+**Checks.** The library was linked four times. Each time the static checks and the side-by-side run named wrong matches (about 33 in all), and
+most of those functions then got the right partner. One wrong match was a real difference: `NetworkHandler::onReceive` adds an empty
+entry to its packet queue with `push_back()`, where we built an entry and copied it.
+
+**Result.** 849 more functions have a partner. 279 functions are open, down from 1,127. Twenty of the matched ones are recorded as `same-body`: their
+code is the same as that of a function already rebuilt, so the name rests on the callers, not on a comparison of their own.
+Most of the open ones are template functions whose type is not known yet, or functions our library does not contain.
+
+The game ran off screen with 60,786 replaced functions: once in the world and twice on the character screen, without a crash or a difference in the picture.
+A third run on the character screen used the older list of functions with the new library and gave the same result.

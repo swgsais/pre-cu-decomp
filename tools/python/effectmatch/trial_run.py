@@ -10,11 +10,7 @@ if sys.argv[1]=='prep':
     open('build/_want_trial.txt','w',newline='\n').write('\n'.join(sorted(w))+'\n'); print(len(w)); sys.exit()
 D.DLL='build/trial/swgrecomp'; X=os.environ['SWG_EXE']; res=collections.defaultdict(dict)
 if sys.argv[1]=='run':
-    for k in range(MAX):
-        L=[(t,c[k]) for t,c in C.items() if len(c)>k]
-        if not L: break
-        open('build/_trp.txt','w').writelines('0x%08X %s\n'%x for x in L); open('build/_trv.txt','w').writelines('%08X\n'%t for t,_ in L)
-        D.PAIRS='build/_trp.txt'; D.run(X,'build/_trv.txt','trial')
-        d={l.split('\t')[0]:l.rstrip('\n').split('\t') for l in open('build/dt/trial.tsv')}
-        for t,u in L: res[t][u]=d.get('%08X'%t)
+    L=[(t,u) for t,c in C.items() for u in c]
+    for (t,u),r in zip(L,D.compare(X,[('%08X'%t,u) for t,u in L],'trial')): res[t][u]=r
+    n=sum(r is None for d in res.values() for r in d.values()); print('trials',sum(map(len,res.values())),'without a result',n)     # should be few: these candidates are not in the trial DLL
     pickle.dump(dict(res),open('build/trial_s.pkl' if SD else 'build/trial.pkl','wb'))

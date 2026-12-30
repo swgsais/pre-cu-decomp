@@ -78,4 +78,17 @@ print('by place',n)
 tr=pickle.load(open('build/eftrial.pkl','rb')); n=0
 for u,(t,_,_) in tr.items():
     if t not in C and t not in own and u not in K and u in G: C[t]=({u},0); n+=1
-print('by name',n,len(C)); pickle.dump(C,open('build/efloop.pkl','wb'))
+print('by name',n,len(C))
+# a partner calls the partners of the matched functions that the original calls. Candidates that miss one are dropped when another
+# candidate misses none: this tells lower_bound from upper_bound, and trees of the same shape from each other
+BY=collections.defaultdict(set)
+for u,t in K.items(): BY[t].add(u)
+GENERIC=('??2@','??3@','??_U@','??_V@','??$iterator_category@','??$_Destroy@','??$__destroy','??$checked_delete@','?deallocate@','?_M_deallocate@')
+n=0
+for t,(c,k) in C.items():
+    if len(c)<2: continue
+    w=[BY[x] for x in set(oc(t)) if BY.get(x) and not any(u.startswith(GENERIC) for u in BY[x])]
+    if not w: continue
+    m={u:sum(not (x&rch(u)) for x in w) for u in c}; lo=min(m.values()); y={u for u in c if m[u]==lo}
+    if len(y)<len(c): C[t]=(y,k); n+=1
+print('fewer by callees',n,'trials',sum(len(c) for c,_ in C.values())); pickle.dump(C,open('build/efloop.pkl','wb'))

@@ -332,7 +332,6 @@ va	symbol	evidence
 0x00A9CE10	?getKeyFloat@ConfigFile@@SAMPBD0HM@Z	last unpaired row and symbol of its name group, similarity 0.33
 0x00A9CE40	?getKeyString@ConfigFile@@SAPBDPBD0H0@Z	last unpaired row and symbol of its name group, similarity 0.33
 0x00A9FD00	?install@Os@@SAXPAUHINSTANCE__@@PBDPAUHICON__@@2@Z	refers to the same things: 10 shared, similarity 1.00
-0x00A9FE20	?install@Os@@SAXXZ	last unpaired row and symbol of its name group
 0x00AA3AC0	??0TemporaryCrcString@@QAE@ABV0@@Z	refers to the same things: 2 shared, similarity 0.67
 0x00AA3FE0	??0PersistentCrcString@@QAE@ABV0@@Z	refers to the same things: 3 shared, similarity 0.60
 0x00AA4110	??0PersistentCrcString@@IAE@PBDW4ConstChar@0@@Z	refers to the same things: 4 shared, similarity 1.00
