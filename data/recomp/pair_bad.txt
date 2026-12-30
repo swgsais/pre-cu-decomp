@@ -37,6 +37,7 @@
 ??0?$vector@PAVCachedTexture@CustomizableShaderTemplate@@V?$allocator@PAVCachedTexture@CustomizableShaderTemplate@@@_STL@@@_STL@@QAE@I@Z
 ??0?$vector@UCustomization@CustomizationManager@@V?$allocator@UCustomization@CustomizationManager@@@_STL@@@_STL@@QAE@ABV01@@Z
 ??0?$vector@UMorphParameter@CustomizationManager@@V?$allocator@UMorphParameter@CustomizationManager@@@_STL@@@_STL@@QAE@ABV01@@Z
+??0?$vector@URoute@TravelManagerNamespace@@V?$allocator@URoute@TravelManagerNamespace@@@_STL@@@_STL@@QAE@ABV?$allocator@URoute@TravelManagerNamespace@@@1@@Z
 ??0?$vector@UTravelPoint@SwgCuiTicketPurchase@@V?$allocator@UTravelPoint@SwgCuiTicketPurchase@@@_STL@@@_STL@@QAE@ABV01@@Z
 ??0?$vector@V?$ConstWatcher@VClientWaypointObject@@@@V?$allocator@V?$ConstWatcher@VClientWaypointObject@@@@@_STL@@@_STL@@QAE@ABV01@@Z
 ??0?$vector@VMapLocation@@V?$allocator@VMapLocation@@@_STL@@@_STL@@QAE@ABV01@@Z

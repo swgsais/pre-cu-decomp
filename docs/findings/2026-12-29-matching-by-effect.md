@@ -323,3 +323,45 @@ Most of the open ones are template functions whose type is not known yet, or fun
 
 The game ran off screen with 60,786 replaced functions: once in the world and twice on the character screen, without a crash or a difference in the picture.
 A third run on the character screen used the older list of functions with the new library and gave the same result.
+
+## Round 66: siblings, twins and small source differences
+
+**Swapped siblings.** In the old STLport `~vector` and `~_Vector_base` have an exception frame and `_M_clear` has none. The size a function
+gives back, and the number of bytes it returns with, tell other siblings apart: `find` from `_M_find`, `map::insert` from
+`insert_unique`, the allocator from its proxy. Entries that had the name of a neighbour were moved to the right one.
+
+**Twins** (`deep_twins.py`). An open function is compared with every rebuilt one by machine code. Call targets that differ are compared the
+same way. A twin shows what kind of function it is, and the callers show the type. 74 of the 223 functions that were open at that point
+had a twin.
+
+**Differences in our source.** An open function that is called from a rebuilt one, and for which our library has no name, often means that the
+source differs. Corrected in this round:
+
+- `CuiCraftManagerSimulator` sorts the schematics and uses `binary_search`.
+- `SwgCuiStatusGround` looks up hidden states with an `int8`.
+- `SwgCuiToolbar` makes its panes with the constructor that takes a count.
+- `BitArray::setAllBits` takes a `bool`.
+- `TravelManager` makes an empty `Route`, fills it in and then adds it to the list.
+- `SwgCuiStatMigration` keeps its attributes in a structure of its own, not in `pair<int,int>`. The name of the structure is ours.
+- `SwgCuiAttributeModifiers` has a map with a value type of its own. The original has separate map functions for it. The name and the
+  member are ours, because the map is never filled.
+- `NetworkHandler::IncomingData` has a destructor that is not inlined.
+- `IMEManager` reads the language in a function of its own.
+
+**Library functions.** Ten open functions are parts of STLport, the C runtime or import stubs, and are recorded as such.
+
+**Same code, same type.** A few template functions exist twice for one type, once inlined into a caller and once not. The second one has the
+name of the first and is recorded as `same-body`.
+
+**Checks.** The library was linked four times. The checks named three wrong matches, all of them constructors. `0x012511A0` is the constructor of
+`Route`, not of a vector. `0x0086C9E0` is `OrCondition::OrCondition`: it stores the class table of that class, and the caller makes the
+object for the block `OR`. `0x0121AC80` makes the pair for the map of shared group data in `CustomizationManager`. For the last two a first
+correction from the name alone was wrong again. The class table and the calls around the call site decided it.
+
+**Result.** 115 functions are open, down from 279. Most of them are template functions whose type is not known, empty functions that nothing calls
+by name, or copies whose name is already held by another function with the same code.
+
+The final build ran off screen with 60,923 replaced functions, once in the world and twice on the character screen, and once more on the
+character screen with the older list of 60,786. Nothing crashed. Two of the character pictures were outside the limits of the automatic
+picture measure. By eye the figure and the scene are intact. In one the character stands in another idle pose with a hand at the chin. The
+other shows no visible difference. The measure needs to allow for idle poses.
