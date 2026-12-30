@@ -195,3 +195,9 @@ same one. See the round 70 section of [matching by effect](2026-12-29-matching-b
 Steps 33 to 50 now begin with the fillings that hold valid or empty containers, and four time outs are allowed instead of two. Functions that
 still cannot run can often be settled through a tested function with the same code. See the round 71 section of
 [matching by effect](2026-12-29-matching-by-effect.md).
+
+### Round 72: runtime data and library stand-ins
+
+Both C libraries get per-thread data, locks and a fixed clock, and the same stand-ins for file, print and time functions. `abort` and similar ends
+count like a throw. Steps 40 to 42 use memory in which every pointer chain ends. See the round 72 section of
+[matching by effect](2026-12-29-matching-by-effect.md).

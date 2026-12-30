@@ -520,3 +520,40 @@ Nothing crashed. The figure check gave 14.5, 1.7 and 1.6, and the first is above
 earlier picture showed. Two longer runs of the same build (60 pictures each) did not show it again. Five long runs of the original without any
 rebuilt function (380 pictures) did: it is the end of a stretch, one of the random idle gestures. `hook_login_gate.py --extra-frames N`
 takes such a series. A figure value above the limit has to be compared with a series of the original before it is called harmless or a fault.
+
+## Round 72: errors that only one side raises
+
+The 527 functions left without a test or a proof ran again with a better test: memory in which every pointer chain ends, working per-thread data,
+locks and clock for both C libraries, the same stand-ins for C library calls, and `abort` counted as an end.
+
+| Functions of the 527 | Final build |
+| --- | --- |
+| Agree | 248 |
+| Differ | 34 |
+| Undecided | 245 |
+
+Three of the undecided are settled through a tested function with the same code. Of the 34 that differ, most were read and are equal: order of
+evaluation, inlined helpers, stand-ins and memory that VC6 leaves unset. Not read to the end: 0x00422E80, 0x005F0B70, 0x00D69660 and 0x012C2880.
+A sample of 611 earlier tests was repeated. 14 newly differed. Nine were read and are equal, five agree fully when the real callees run.
+
+Two mistakes came out of the round.
+
+**Range errors of the library.** `__stl_throw_length_error` (0x012EB850) and `__stl_throw_out_of_range` (0x012EB610) throw C++ exceptions. Ours
+printed a line and called `abort`, because the STLport headers do that unless `_STLP_EXTERN_RANGE_ERRORS` is set. They now live in
+`stlport453/src/dll_main.cpp`. The 172 functions of the original that call the throw function were compared. No other missing throw was found among
+those that have a rebuilt version.
+
+**A size check that the original does not have.** The readers for strings (0x00439F60) and nested streams (0x00ADB5F0) take the payload straight
+from the buffer. Ours read it through `ReadIterator::get`, which throws when the stated size exceeds the message. The comment in `Archive.h` said
+the target does the same; the disassembly shows that it does not. The original is unsafe with damaged messages here, and so is the rebuilt code now.
+
+The second one was hidden twice. The test had marked it as a difference in memory use, which is usually noise, and the list of throwing functions
+showed a throw on both sides, though for different reasons. `tools/python/effectmatch/extra_throws.py` lists functions where only ours throws
+directly. It does not find a throw in a callee or a second reason to throw, so that kind may still exist elsewhere.
+
+**Lost pairs.** Making the range errors external changed what our compiler builds in, and 16 helpers lost their link to the original. They are
+pinned in `pair_manual.tsv`. A second build was not usable, because it had reused the merged library of the round before.
+
+**Result.** 61,499 functions are live, as before. The final build ran off screen once in the world and three times on the character screen, and
+nothing crashed. The figure check gave 1.3, 10.0 and 1.7. The 10.0 is above the limit of 6: the figure had turned its head. A picture from the
+long runs of the original shows the same pose (difference 0.83 in the head area).

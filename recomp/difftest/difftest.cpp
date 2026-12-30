@@ -166,6 +166,26 @@ static u32 atoi_hex(const char *s) { return s ? strtoul(s, 0, 16) : 0; }
 static void redirect_all(const char *list, u32 base, void *to) {
     for (; list && *list; ) { redirect(base + strtoul(list, (char **)&list, 16), to); if (*list == ',') ++list; }
 }
+// What the C runtime of either side needs from the system: data for the thread, locks, the time. The test has one
+// thread and the time stands still, so both sides see the same.
+static u32 ptd_[2][0x200];
+static void *__cdecl org_ptd() { return ptd_[0]; }
+static void *__cdecl cpy_ptd() { return ptd_[1]; }
+static int __cdecl nothing_() { return 0; }
+static void *__cdecl take_clear(u32 n, u32 size) { void *p = take(n * size); if (p && n * size < HEAP) memset(p, 0, n * size); return p; }
+static u32 __cdecl time_(u32 *p) { if (p) *p = 0x40000000; return 0x40000000; }
+static unsigned __int64 __cdecl time64_(unsigned __int64 *p) { if (p) *p = 0x40000000; return 0x40000000; }
+static int __stdcall sys1(void *) { return 1; }
+static int __stdcall sys2(void *, u32) { return 1; }
+static int __stdcall sys3(void *, u32, u32) { return 1; }
+static int __stdcall clock_(u32 *p) { p[0] = 0x12345678; p[1] = 0; return 1; }
+static int __stdcall rate_(u32 *p) { p[0] = 1000000; p[1] = 0; return 1; }
+static u32 __stdcall ticks_() { return 0x123456; }
+static const struct { const char *name; void *to; } system_[] = {
+    {"EnterCriticalSection", sys1}, {"LeaveCriticalSection", sys1}, {"InitializeCriticalSection", sys1}, {"DeleteCriticalSection", sys1},
+    {"TryEnterCriticalSection", sys1}, {"InitializeCriticalSectionAndSpinCount", sys2}, {"InitializeCriticalSectionEx", sys3},
+    {"QueryPerformanceCounter", clock_}, {"QueryPerformanceFrequency", rate_}, {"GetSystemTimeAsFileTime", clock_},
+    {"GetTickCount", ticks_}, {"OutputDebugStringA", sys1}, {0, 0}};
 // imports that only touch the caller's own memory or locks get their real address, the rest stay unresolved
 static void imports(u32 base) {
     static const char *const ok[] = {"EnterCriticalSection", "LeaveCriticalSection", "InitializeCriticalSection",
@@ -184,6 +204,7 @@ static void imports(u32 base) {
             u32 f = 0xFFFF0000; DWORD o;
             for (int i = 0; system && ok[i]; ++i)
                 if (!(*n >> 31) && !strcmp((char *)base + *n + 2, ok[i])) { u32 g = (u32)GetProcAddress(k, ok[i]); if (g) f = g; break; }
+            for (int i = 0; system && system_[i].name; ++i) if (!(*n >> 31) && !strcmp((char *)base + *n + 2, system_[i].name)) f = (u32)system_[i].to;
             VirtualProtect(a, 4, PAGE_EXECUTE_READWRITE, &o); *a = f;
         }
     }
@@ -285,7 +306,17 @@ static void calm(int phase) {
     thisp = (u32)arena;
     for (int i = 0; i < 8; ++i) args[i] = (u32)arena + (i + 1) * 0xC00;
 }
+// Memory in which every way ends: all words of a block lead to the next block, and every eighth block holds
+// zeros. Two of the arguments lie on the same way, so a walk from one to the other arrives.
+static void chain(int seed) {
+    for (u32 i = 0; i < ARENA / 4; ++i) fresh[i] = i / 16 % 8 == 7 ? 0 : (u32)arena + (i / 16 + 1) * 64;
+    thisp = (u32)arena + 24 * 64;
+    for (int i = 0; i < 8; ++i) args[i] = (u32)arena + (i + 5) * 512;
+    const int k = seed - 40;                           // which pair: 0 and 1, 1 and 2, the object and 0
+    (k == 2 ? thisp : args[k]) = (u32)arena + 2 * 64; args[k == 2 ? 0 : k + 1] = (u32)arena + 5 * 64;
+}
 static void fill(int seed) {
+    if (seed >= 40) { chain(seed); return; }
     if ((siteN || slotN) && (seed == 1 || seed == 2 || seed == 4 || seed == 5)) { calm(seed == 5 ? 3 : seed == 4 ? 0 : seed); if (seed == 5) { args[1] = 3; args[2] = 2; } if (seed == 4) args[0] = 1; return; }
     if (seed >= 18) { vector_(seed); return; }
     if (seed >= 12) { tree(seed); return; }
@@ -343,6 +374,15 @@ int main(int argc, char **argv) {
     AddVectoredExceptionHandler(1, veh);
     go = CreateEventA(0, 0, 0, 0); done = CreateEventA(0, 0, 0, 0);
     redirect_all(getenv("DT_ORGNEW"), 0, take); redirect_all(getenv("DT_ORGDEL"), 0, drop);
+    if (getenv("DT_CPYPTD")) {
+        redirect_all("1330DE4", 0, take_clear); redirect_all(getenv("DT_CPYCALLOC"), (u32)h, take_clear);
+        redirect_all("131D575", 0, time_); redirect_all(getenv("DT_CPYTIME"), (u32)h, time_); redirect_all(getenv("DT_CPYTIME64"), (u32)h, time64_);
+        redirect_all("13234B3,1323514", 0, nothing_); redirect_all(getenv("DT_CPYLOCK"), (u32)h, nothing_);
+        ((void (__cdecl *)(void *))0x013240DE)(ptd_[0]); redirect_all("13240F1", 0, org_ptd);
+        const char *q = getenv("DT_CPYPTD"); u32 v[6]; for (int i = 0; i < 6; ++i) { v[i] = (u32)h + strtoul(q, (char **)&q, 16); if (*q == ',') ++q; }
+        *(u32 *)v[2] = v[3]; *(u32 *)v[4] = v[5];         // the current locale and code page are the first ones
+        redirect(v[0], cpy_ptd); ((void (__cdecl *)(void *, void *))v[1])(ptd_[1], (void *)v[2]);
+    }
     redirect_all(getenv("DT_CPYNEW"), (u32)h, take); redirect_all(getenv("DT_CPYDEL"), (u32)h, drop);
     redirect_all(getenv("DT_ORGCAST"), 0, cast); redirect_all(getenv("DT_CPYCAST"), (u32)h, cast);
     redirect_all(getenv("DT_ORGNODE"), 0, drop_node); redirect_all(getenv("DT_CPYNODE"), (u32)h, drop_node);
@@ -366,11 +406,11 @@ int main(int argc, char **argv) {
         if (sscanf(line, "%x %x", &va, &rva) != 2) continue;
         put_back(); stand_in(strchr(line, ';'), (u32)h);
         u32 mask = 0; int dec = 0, same = 0, mem = 0, pop = 0, one = 0, ax = 0, tout = 0, act = 0, lone = 0; char det[300] = "", wildText[200];
-        const int last = getenv("DT_WILD") ? 33 + 18 : 33;
+        const int last = getenv("DT_WILD") ? 33 + 21 : 33;
         // empty containers and small valid trees first: random memory often ends in an endless loop or recursion
-        static const int order[18] = {1, 2, 4, 5, 9, 11, 12, 13, 14, 15, 16, 17, 0, 3, 6, 7, 8, 10};
+        static const int order[21] = {1, 2, 40, 41, 42, 4, 5, 9, 11, 12, 13, 14, 15, 16, 17, 0, 3, 6, 7, 8, 10};
         const bool only = last > 33 && !strcmp(getenv("DT_WILD"), "only");      // skip the other stages, for functions they hardly reach
-        for (int step = only ? 33 : 0; step < last && (tout < 4 || step < 33); ++step) {     // the last twelve only when the others say little
+        for (int step = only ? 33 : 0; step < last && (tout < 6 || step < 33); ++step) {     // the last twelve only when the others say little
             if (step < 33 && tout > 1) step = 33;
             if (step == 18 && dec > 2) step = 30;
             if (step >= 33 && dec > (only ? 5 : 0)) break;
@@ -379,7 +419,7 @@ int main(int argc, char **argv) {
             fill(seed);
             at_[0] = 2; at_[1] = seed; goneN = 0;
             fill_globals(); side_ = 0; Res a = run(va, seed); memcpy(after, arena, ALL); keep_globals(); if (wild_) wild_keep();
-            if (a.state == 2) { ++tout; continue; }
+            if (a.state == 2) { ++tout; if (!det[0] || !strncmp(det, "both", 4)) sprintf(det, "loops at %08X", a.at); continue; }
             u32 where = faultData; at_[0] = 3;
             if (pool) memset(pool, 0, 16 * 4);             // our node pool must not hand out memory of an earlier function
             if (edgeMade) *(u32 *)edge = 0;
@@ -398,7 +438,7 @@ int main(int argc, char **argv) {
                 ++one; if (!det[0]) sprintf(det, "seed %d original %d at %08X copy %d at %08X", seed, a.state, a.at, c.state, c.at ? c.at - (u32)h : 0);
                 continue;
             }
-            ++dec; int bad = 0; if (!strncmp(det, "both", 4)) det[0] = 0;
+            ++dec; int bad = 0; if (!strncmp(det, "both", 4) || !strncmp(det, "loops", 5)) det[0] = 0;
             if (calls) { if (!mem++ && !det[0]) strcpy(det, callText); bad = 1; }
             if (apart) { if (!mem++) strcpy(det, wildText); bad = 1; }
             // runs in which the original did something to memory, and runs in which only one side took any
@@ -417,7 +457,7 @@ int main(int argc, char **argv) {
             if (a.ended) c.top = a.top, c.back = a.back;
             if (!(wild_ ? det[0] : strstr(det, "takes") || strstr(det, "gives")) && a.top != c.top) sprintf(det, "seed %d takes %u and %u bytes", seed, a.top - ARENA, c.top - ARENA);
             if (a.back != c.back && c.back < 0x1000000 && !strstr(det, "gives")) sprintf(det, "seed %d gives back %u and %u bytes", seed, a.back, c.back);
-            if (!bad) ++same; else mask |= 1u << seed;
+            if (!bad) ++same; else mask |= 1u << (seed >= 40 ? seed - 22 : seed);
         }
         fprintf(o, "%08X\t%d\t%d\t%d\t%d\t%d\t%d\t%s\t%05X\t%d\t%d\n", va, dec, same, mem, pop, one, ax, det, mask, act, lone); fflush(o);
     }

@@ -21,6 +21,11 @@ X87_USE = ('fstp', 'fst', 'fcom', 'fcomp', 'fcompp', 'fucom', 'fucomp', 'fucompp
 WILD = 'DT_WILD' in os.environ          # memory on demand, see recomp/difftest/wild.h
 RUN_FOR_REAL = re.compile(r'^\?\?[01_]|^_|^\?\?[23]|_STL@@|^\?\?\$')
 
+# library calls with a stand-in: arguments and result; the copy has the same name with an underscore, or the 32-bit time version
+LIBRARY = dict(fopen='PP P', fclose='P 4', fread='P44P 4', fwrite='P44P 4', fflush='P 4', ftell='P 4', fseek='P44 4', fgets='P4P P',
+               fputs='PP 4', getenv='P P', strtod='PP D', atof='P D', mktime='P 4', gmtime='P P', strftime='P4PP 4',
+               fprintf='PP 4', printf='P 4', __RTtypeid='P P')
+
 
 class Image:
     """decoded functions of one side, on demand"""
@@ -32,12 +37,22 @@ class Image:
         self.starts = sorted(starts)
         self.names = {i.address: (i.name or b'%d' % i.ordinal).decode() for d in self.pe.DIRECTORY_ENTRY_IMPORT for i in d.imports}
         self.decoder = capstone.Cs(capstone.CS_ARCH_X86, capstone.CS_MODE_32)
-        self.seen = {}
+        self.seen, self.removed = {}, {}
 
     def body(self, va):
         if va not in self.seen:
             self.seen[va] = self.read(va)
         return self.seen[va]
+
+    def removes(self, va):
+        """bytes of arguments a function removes itself, None when unknown"""
+        if va not in self.removed:
+            i = bisect.bisect_right(self.starts, va)
+            end = min(self.starts[i] if i < len(self.starts) else va + 0x4000, va + 0x4000)
+            code = self.decoder.disasm_lite(bytes(self.memory[va - self.base:end - self.base]), va) if 0 <= va - self.base < len(self.memory) else ()
+            found = {int(o or '0', 0) for _, _, m, o in code if m == 'ret'}
+            self.removed[va] = next(iter(found)) if len(found) == 1 else None
+        return self.removed[va]
 
     def read(self, va):
         i = bisect.bisect_right(self.starts, va)
@@ -45,27 +60,27 @@ class Image:
         code = list(self.decoder.disasm_lite(bytes(self.memory[va - self.base:end - self.base]), va))
         labels = {int(o, 16) for _, _, m, o in code if m[0] == 'j' and o.startswith('0x')}
         calls, virtual, tails, imports, rets, data = [], [], [], [], set(), set()
-        pushed, written, early = 0, set(), True
+        pushed, written, early, before = 0, set(), True, []
         for k, (at, size, m, o) in enumerate(code):
             if at in labels:
-                pushed = 0
+                pushed, before = 0, []
             for x in re.findall(r'\[(?:e\w\w(?:\*[1248])? \+ )?0x([0-9a-f]{6,8})\]', o):
                 data.add(int(x, 16))
             if m == 'push':
                 if o in SAVED and o not in written or o == 'ecx' and k < 9 and 'ecx' not in written:
                     continue
-                if early and k < 6 and (o == '-1' or o.startswith('0x') or o == 'eax'):      # exception frame
+                if early and k < 6 and any('fs:[' in x[3] for x in code[k:k + 5]) and (o == '-1' or o.startswith('0x') or o == 'eax'):      # exception frame
                     continue
                 pushed += 4
             elif m == 'sub' and o.startswith('esp, '):
                 if k > 12:
                     pushed += int(o[5:], 0)
             elif m == 'ret':
-                rets.add(int(o or '0', 0)); pushed = 0
+                rets.add(int(o or '0', 0)); pushed, before = 0, []
             elif m == 'call' or m == 'jmp' and not (o.startswith('0x') and va <= int(o, 16) < end):
                 after = code[k + 1] if k + 1 < len(code) else (0, 0, '', '')
                 cleanup = after[2] == 'add' and after[3].startswith('esp, ')
-                pop = 0 if cleanup else pushed
+                pop, keep = 0 if cleanup else pushed, 0
                 if o.startswith('0x'):
                     if size == 5:
                         far = self.jump_thunk(int(o, 16))
@@ -75,6 +90,16 @@ class Image:
                             imports.append((at, far, sum(8 if c in 'DQ' else 4 for c in s[2]) if known else pop, 'F' if s and s[1] in 'FD' else 'P'))
                         else:
                             calls.append((at, int(o, 16)))
+                            # the original pushes the arguments of this call before the virtual call that gives its object
+                            need = None if cleanup else self.removes(int(o, 16))
+                            missing = (need or 0) - pushed
+                            for n in reversed(before):
+                                if missing <= 0:
+                                    break
+                                back, slot, had, number = virtual[n]
+                                virtual[n] = (back, slot, had - min(had, missing), number); missing -= min(had, missing)
+                            if need and 0 < pushed - need <= 16:
+                                keep = pushed - need
                 else:
                     x = re.fullmatch(r'dword ptr \[0x([0-9a-f]+)\]', o)
                     if x and int(x[1], 16) in self.names:
@@ -86,8 +111,11 @@ class Image:
                             tails.append(int(x[1] or '0', 0))
                     elif m == 'call':
                         x = re.fullmatch(r'dword ptr \[e\w\w(?: \+ (0x[0-9a-f]+|\d+))?\]', o)
+                        if pop and self.cleaned_later(code, k + 1, pop):
+                            pop = 0
                         virtual.append((at + size, int(x[1] or '0', 0) if x else 0xFFFF, pop, self.takes_float(code, k + 1)))
-                pushed, early = 0, False
+                        before.append(len(virtual) - 1)
+                pushed, early = keep, False
             elif m[0] == 'j':
                 early = False
             w = re.match(r'(e\w\w)\b', o)
@@ -100,6 +128,16 @@ class Image:
         if not 0 <= i < len(self.memory) - 6 or bytes(self.memory[i:i + 2]) != b'\xff\x25':
             return None
         return self.names.get(int.from_bytes(bytes(self.memory[i + 2:i + 6]), 'little'))
+
+    @staticmethod
+    def cleaned_later(code, k, size):
+        """the caller removes the arguments, but some moves later"""
+        for at, length, m, o in code[k:k + 10]:
+            if m == 'add' and o.startswith('esp, '):
+                return int(o[5:], 0) == size
+            if m in ('push', 'pop', 'call', 'ret') or m[0] == 'j':
+                return False
+        return False
 
     @staticmethod
     def takes_float(code, k):
@@ -192,6 +230,13 @@ def main():
     pe = pefile.PE(difftest.DLL + '.dll', fast_load=True); base = pe.OPTIONAL_HEADER.ImageBase
     start = {copies[s] + base: v for v, s in pairs.items() if s in copies}
     registry = [int(r['va'], 16) for r in csv.DictReader(open('symbols/functions.csv', encoding='utf-8'))]
+    library = {}
+    for r in csv.DictReader(open('symbols/functions.csv', encoding='utf-8')):
+        if r['status'] == 'library' and r['name'] in LIBRARY:
+            kinds, result = LIBRARY[r['name']].split()
+            for symbol in ('_' + r['name'], '__%s32' % r['name']):
+                if symbol in copies:
+                    va = int(r['va'], 16); start[copies[symbol] + base] = va; library[va] = '0 N%s %s' % (result, kinds)
     org = Image(exe, registry)
     cpy = Image(difftest.DLL + '.dll', [a + base for a in copies.values() if a < 0x1600000])
     cpy.names.update(org.names)            # library calls of the copy go through the original's import table
@@ -225,6 +270,8 @@ def main():
 
     def stand_in(key):
         """bytes removed, kind of the object and the result, kinds of the arguments; None when it must run for real"""
+        if key in library:
+            return library[key]
         symbol = pairs.get(key)
         if not symbol or symbol not in copies or re.match(r'_|\?\?[23]|\?\?_[UV]', symbol):
             return None
@@ -290,8 +337,18 @@ def main():
         # a call through a pointer: known by the address it leads to, which is the same made-up one on both sides
         if WILD:
             stood = {int(x.split()[2], 16) for x in items if x[0] in 'OC'}
-            for kind, bodies, off in (('U', further(org, va, stood, resolve_org), 0), ('T', further(cpy, mine, stood, resolve_cpy), base)):
-                extra_slots.extend('%s %X 0 %X N%s -' % (kind, x[0] - off, x[2], 'F' if x[3] else 'P') for body in bodies for x in body['virtual'])
+            both = (('U', further(org, va, stood, resolve_org), 0), ('T', further(cpy, mine, stood, resolve_cpy), base))
+            sizes = [collections.defaultdict(set), collections.defaultdict(set)]
+            for (_, bodies, _), size in zip(both, sizes):
+                for body in bodies:
+                    for x in body['virtual']:
+                        size[x[1]].add(x[2])
+            for (kind, bodies, off), other in zip(both, reversed(sizes)):
+                for body in bodies:
+                    for x in body['virtual']:
+                        # one place of the class table takes one number of arguments: the smaller count is the right one
+                        pop = min(other[x[1]]) if x[1] != 0xFFFF and len(other[x[1]]) == 1 and min(other[x[1]]) < x[2] else x[2]
+                        extra_slots.append('%s %X 0 %X N%s -' % (kind, x[0] - off, pop, 'F' if x[3] else 'P'))
             own = signature(pairs[va])
             items.append('U 1 0 %X N%s -' % (next(iter(org.body(va)['rets']), 0), 'F' if own and own[1] in 'FD' else 'P'))
         for g in sorted(set().union(*(x['data'] for x in bodies_a))):

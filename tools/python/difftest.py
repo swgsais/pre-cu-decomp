@@ -26,6 +26,11 @@ OUR_POOL = '?_S_free_list@?$__node_alloc@$00$0A@@_STL@@0RCRAV_Node_alloc_obj@2@C
 OUR_DELETE = ['??3@YAXPAX@Z', '??3@YAXPAXPBDH@Z', '??_V@YAXPAX@Z', '??_V@YAXPAXPBDH@Z', '??3@YAXPAXI@Z',
               '??_V@YAXPAXI@Z', '_free', '_atexit', '__onexit', '??0?$_Node_Alloc_Lock@$00$0A@@_STL@@QAE@XZ',
               '??1?$_Node_Alloc_Lock@$00$0A@@_STL@@QAE@XZ']
+# the runtime's data for a thread: who makes it, who fills it, and the locale and code page it starts with
+PTD = ['?internal_get_ptd_head_slow@@YAPAU__acrt_ptd@@XZ', '?construct_ptd@@YAXQAU__acrt_ptd@@QAPAU__crt_locale_data@@@Z',
+       '___acrt_current_locale_data', '___acrt_initial_locale_data', '___acrt_current_multibyte_data', '___acrt_initial_multibyte_data']
+# where the runtime gives up and ends the process; counted as a throw
+ENDS = ['_abort', '_terminate', '__invoke_watson', '___report_gsfailure', '___report_rangecheckfailure', '__purecall']
 OUR_DELETE_NODE = ['?deallocate@?$__node_alloc@$00$0A@@_STL@@SAXPAXI@Z',
                    '?_M_deallocate@?$__node_alloc@$00$0A@@_STL@@CAXPAXI@Z']
 
@@ -58,7 +63,10 @@ def compare(original, trials, name, extra={}):
                DT_CPYN=str((at['___xc_z'] - at['___xc_a']) // 4), DT_ORGNEW=NEW, DT_ORGDEL=DELETE,
                DT_CPYNEW=table(OUR_NEW), DT_CPYDEL=table(OUR_DELETE),
                DT_ORGCAST='131E6F1', DT_CPYCAST=table(['___RTDynamicCast']), DT_ORGNODE=DELETE_NODE, DT_CPYNODE=table(OUR_DELETE_NODE),
-               DT_CPYPOOL=table([OUR_POOL]), DT_ORGTHROW='131EC55', DT_CPYTHROW=table(['__CxxThrowException@8']))
+               DT_CPYPOOL=table([OUR_POOL]), DT_ORGTHROW='131EC55,1320814', DT_CPYTHROW=table(['__CxxThrowException@8'] + ENDS))
+    if all(x in at for x in PTD):
+        env.update(DT_CPYPTD=table(PTD), DT_CPYCALLOC=table(['__calloc_base']), DT_CPYTIME=table(['__time32']),
+                   DT_CPYTIME64=table(['__time64']), DT_CPYLOCK=table(['___acrt_lock', '___acrt_unlock']))
     present = [i for i, (_, u) in enumerate(trials) if u in at]
     work = ['%s %X' % (trials[i][0], at[trials[i][1]]) + (';' + extra[trials[i][0]] if extra.get(trials[i][0]) else '') for i in present]
     print('functions', len(work), 'of', len(trials))
