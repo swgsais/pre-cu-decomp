@@ -365,3 +365,30 @@ The final build ran off screen with 60,923 replaced functions, once in the world
 character screen with the older list of 60,786. Nothing crashed. Two of the character pictures were outside the limits of the automatic
 picture measure. By eye the figure and the scene are intact. In one the character stands in another idle pose with a hand at the chin. The
 other shows no visible difference. The measure needs to allow for idle poses.
+
+## Round 67: rebuilt functions that were not live
+
+About 640 rebuilt functions were not used in the hybrid client, start-up functions not counted. This round looked at the reason for each group.
+
+- **A static check that reports the address of an empty comparator is a false alarm.** 260 functions, most of them red-black tree functions, failed
+  a check only because our compiler passes the address of an empty helper object where the original passes a copy. 181 of them agree in the
+  side-by-side run. It could not decide the other 79, and those are accepted from their code. All are listed in `data/recomp/check_reviewed.tsv`.
+- **An old deny list needs a new test after the layouts are corrected.** `WaveForm`, `Transform2d` and `PolySolver` (59 functions) had been
+  switched off early in the project. 38 agree in the side-by-side run. The 18 undecided `WaveForm` functions were read against the original and
+  show no difference in logic. The three polynomial solvers differ in the side-by-side run, which feeds them memory contents as numbers. A
+  small program that maps the original's sections and calls its solvers with random numbers of ordinary size gives the same number of roots
+  every time. The largest relative error is 1e-9 for the second and third degree and 1e-7 for the fourth.
+- **`noinline` on a class template member also holds for its explicit specialisation.** The original keeps one constructor for each
+  `UIStandardLoader<T>`, except for the text style manager, where it is expanded in the derived class. That one needs a specialisation of the
+  whole class.
+- **Stream classes.** The class tables, one base table and the locale identifiers of the STLport stream classes were read from their
+  constructors and from `basic_ios::imbue`, then checked through the deleting destructor in the first slot of each class table.
+- **Partners.** 119 small functions got a partner by name, through their deleting destructor or through a copy of an inline header function,
+  and 29 deleting destructors had a partner in the library that was never entered. 57 functions were missing in the size list.
+
+**Result.** 61,486 functions are live, up from 60,923. Of the 563 new ones, 416 agree in the side-by-side run and 143 could not be decided by it.
+Four differ there: the three polynomial solvers and the deleting destructor of `IncomingData`, whose original clears a field of an object that is
+about to be freed.
+
+The final build ran off screen once in the world and three times on the character screen, one of these with the older list. Nothing crashed. Two
+character pictures are over the limit of the picture measure because the idle pose differs. By eye they are intact.

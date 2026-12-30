@@ -1,9 +1,3 @@
 va	name	failed_checks
 0x0127A380	FloorTri::getEdgeType	arguments
 
-0x012CE800	ToolBugReportingNamespace::getMinidump	gate-review
-0x012CEA10	ToolBugReportingNamespace::getBacktrace	gate-review
-0x012CEC30	ToolBugReportingNamespace::getBody	gate-review
-0x012CF050	ToolBugReportingNamespace::getCode	gate-review
-0x012CF440	ToolBugReporting::sendCrashReport	gate-review
-0x012CFAB0	ToolBugReporting::clearCrashReport	gate-review

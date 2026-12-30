@@ -21,6 +21,7 @@
 #include "sharedMath/Plane.h"
 #include "sharedMath/Quaternion.h"
 #include "sharedMath/Vector.h"
+#include "sharedTerrain/Array2d.h"
 #include "sharedTerrain/FloraGroup.h"
 #include "sharedTerrain/RadialGroup.h"
 #include "sharedTerrain/ShaderGroup.h"
@@ -57,4 +58,5 @@ DELETING(ShaderGroup::FamilyChildData);                        // 0x00B6B6E0
 DELETING(RadialGroup::FamilyChildData);                        // 0x00B6D420
 DELETING(ArrayList<Vector>);                                   // 0x00B8D060
 DELETING(ArrayList<Plane>);                                    // 0x00B8D0A0
+DELETING(Array2d<ShaderGroup::Info>);                         // 0x00B8D0E0
 DELETING(UILoaderToken);                                       // 0x01166490

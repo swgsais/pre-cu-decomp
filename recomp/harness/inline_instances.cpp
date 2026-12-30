@@ -37,6 +37,16 @@
 #include "clientUserInterface/CuiDataDrivenPage.h"
 #include "sharedGame/HyperspaceManager.h"
 #include "sharedGame/SuiEventSubscription.h"
+#include "clientGame/CreatureObject.h"
+#include "clientObject/DetailAppearanceTemplate.h"
+#include "clientUserInterface/CuiChatRoomDataNode.h"
+#include "sharedCollision/CollisionProperty.h"
+#include "sharedFoundation/DataResource.h"
+#include "sharedFoundation/NetworkId.h"
+#include "sharedNetworkMessages/ChatPersistentMessageToClient.h"
+#include "sharedNetworkMessages/GenericValueTypeMessage.h"
+#include "sharedObject/Controller.h"
+#include "sharedTerrain/TerrainGenerator.h"
 
 #include <new>
 
@@ -47,6 +57,21 @@ namespace InlineInstances
 {
 #define KEEP(name, member) extern auto const keep_##name = member
 
+	KEEP(objectIsActive, &Object::isActive); // 0x00B222D0
+	KEEP(collisionIsIdle, &CollisionProperty::isIdle); // 0x0125FF30
+	KEEP(layerItemIsActive, &TerrainGenerator::LayerItem::isActive); // 0x00B62F20
+	KEEP(controllerGetOwner, static_cast<Object * (Controller::*)()>(&Controller::getOwner)); // 0x006E4C80
+	KEEP(chatRoomGetMembers, &CuiChatRoomDataNode::getMembers); // 0x0103B280
+	KEEP(chatRoomGetInvitees, &CuiChatRoomDataNode::getInvitees); // 0x0103B290
+	KEEP(chatRoomGetModerators, &CuiChatRoomDataNode::getModerators); // 0x0103B2A0
+	KEEP(getUsePivotPoint, &DetailAppearanceTemplate::getUsePivotPoint); // 0x00799940
+	KEEP(getWearableData, &CreatureObject::getWearableData); // 0x00438B50
+	KEEP(assignedToIncapacitateMe, &CreatureObject::isPlaybackScriptAssignedToIncapacitateMe); // 0x00438060
+	KEEP(getCrcName, &DataResource::getCrcName); // 0x00AA5740
+	KEEP(persistentGetData, &ChatPersistentMessageToClient::getData); // 0x00AF0AF0
+	typedef GenericValueTypeMessage<std::pair<NetworkId, bool> > NetworkIdBoolMessage;
+	KEEP(networkIdBoolGetValue, &NetworkIdBoolMessage::getValue); // 0x00520E70
+	KEEP(stringGetValue, &GenericValueTypeMessage<std::string>::getValue); // 0x00520FA0
 	KEEP(getLocalFrameJ_p, &Transform::getLocalFrameJ_p);                             // 0x0040EC40
 	KEEP(getLocalFrameK_p, &Transform::getLocalFrameK_p);                             // 0x0040EC60
 	KEEP(magnitudeBetweenSquared, &Vector::magnitudeBetweenSquared);                  // 0x004294F0
