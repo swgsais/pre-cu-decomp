@@ -201,3 +201,9 @@ still cannot run can often be settled through a tested function with the same co
 Both C libraries get per-thread data, locks and a fixed clock, and the same stand-ins for file, print and time functions. `abort` and similar ends
 count like a throw. Steps 40 to 42 use memory in which every pointer chain ends. See the round 72 section of
 [matching by effect](2026-12-29-matching-by-effect.md).
+
+### Round 73: clean state and content
+
+Both programs' data is restored before every filling, page by page. `DT_KEEP=1` switches that off. When the amounts of memory differ, the content is
+compared along the pointers; `DT_BLOCKS=file` writes the blocks of both sides for such a case. A watchdog ends a process that makes no progress. See the
+round 73 section of [matching by effect](2026-12-29-matching-by-effect.md).

@@ -533,7 +533,8 @@ locks and clock for both C libraries, the same stand-ins for C library calls, an
 | Undecided | 245 |
 
 Three of the undecided are settled through a tested function with the same code. Of the 34 that differ, most were read and are equal: order of
-evaluation, inlined helpers, stand-ins and memory that VC6 leaves unset. Not read to the end: 0x00422E80, 0x005F0B70, 0x00D69660 and 0x012C2880.
+evaluation, inlined helpers, stand-ins and memory that VC6 leaves unset. 0x00422E80, 0x005F0B70, 0x00D69660 and 0x012C2880 were read to the end in
+round 73 and are equal.
 A sample of 611 earlier tests was repeated. 14 newly differed. Nine were read and are equal, five agree fully when the real callees run.
 
 Two mistakes came out of the round.
@@ -557,3 +558,37 @@ pinned in `pair_manual.tsv`. A second build was not usable, because it had reuse
 **Result.** 61,499 functions are live, as before. The final build ran off screen once in the world and three times on the character screen, and
 nothing crashed. The figure check gave 1.3, 10.0 and 1.7. The 10.0 is above the limit of 6: the figure had turned its head. A picture from the
 long runs of the original shows the same pose (difference 0.83 in the head area).
+
+## Round 73: differences in memory use
+
+The size check of round 72 had been hidden among functions whose only difference was the amount of memory they take. 239 live functions were in that
+group. The test now looks closer, and three gaps in it were closed.
+
+- **Content.** When the amounts differ, the blocks are compared along the pointers that both sides leave behind, wherever the blocks lie.
+- **Clean state.** The data sections and the start-up memory of both programs are write-protected. The first write to a page is noted, and all written
+  pages are restored before the next filling. Before, state left by one function changed the answer for a later one, in both directions.
+- **Protected copy.** The saved state is read-only, because a tested function may write anywhere.
+
+The deeper test also hung now and then: a thread stopped while it held a system lock left the whole process waiting. A watchdog now ends the process
+after 20 to 40 seconds without progress, and only the function it was working on loses its answer.
+
+| Test | Newly answered and equal | Newly different |
+| --- | --- | --- |
+| Basic, 61,503 functions | 1,163 | 17 |
+| Deeper, 4,195 functions | 1,266 | 275 |
+
+Of the 239 functions, 182 agree, 53 differ and 4 are undecided. The newly different ones were sorted by cause, and the ones whose cause was not clear from
+the kind of difference were read. Causes: values that VC6 leaves unset, evaluation order, helpers that our compiler builds in, page destructors, container
+growth, and number printing. The last one is a property of the C library: VC6 prints 17 significant digits and three exponent digits
+(`1e+009`), the current library prints all digits and two (`1e+09`). Not every function in the sorted groups was read on its own.
+
+One mistake was found. `GameObjectTypes::install` (0x011B1EB0) fills its name table in another order than the lineage source and writes
+`powerup_weapon_mine` twice. The resulting table is the same. Ours now follows the original.
+
+Two comparisons of whole tables found nothing else. The scripts are `text_order.py`, `text_exists.py` and `name_tables.py` in `tools/python/effectmatch`.
+
+- The texts of 1,454 functions that use two or more, in order and by existence.
+- The names and numbers in 673 `install` functions. The differences left are texts that our compiler loads in pieces, and helpers built in on one side.
+
+**Result.** 61,499 functions are live, as before. The final build ran off screen once in the world and three times on the character screen, and nothing
+crashed. The figure check gave 1.1, 1.4 and 1.5 (limit 6).

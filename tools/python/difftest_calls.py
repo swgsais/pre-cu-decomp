@@ -73,7 +73,7 @@ class Image:
                     continue
                 pushed += 4
             elif m == 'sub' and o.startswith('esp, '):
-                if k > 12:
+                if k > 12 and o[5:6].isdigit():         # anything else is data read as code
                     pushed += int(o[5:], 0)
             elif m == 'ret':
                 rets.add(int(o or '0', 0)); pushed, before = 0, []
