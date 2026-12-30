@@ -189,3 +189,9 @@ with `/LARGEADDRESSAWARE` so that high addresses can be given too. See the round
 
 `DT_WILD=only` runs just steps 33 to 50. A throw, the call limit and a too large memory request are compared as ends when both sides reach the
 same one. See the round 70 section of [matching by effect](2026-12-29-matching-by-effect.md).
+
+### Round 71: order of the fillings
+
+Steps 33 to 50 now begin with the fillings that hold valid or empty containers, and four time outs are allowed instead of two. Functions that
+still cannot run can often be settled through a tested function with the same code. See the round 71 section of
+[matching by effect](2026-12-29-matching-by-effect.md).

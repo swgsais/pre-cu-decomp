@@ -367,13 +367,15 @@ int main(int argc, char **argv) {
         put_back(); stand_in(strchr(line, ';'), (u32)h);
         u32 mask = 0; int dec = 0, same = 0, mem = 0, pop = 0, one = 0, ax = 0, tout = 0, act = 0, lone = 0; char det[300] = "", wildText[200];
         const int last = getenv("DT_WILD") ? 33 + 18 : 33;
+        // empty containers and small valid trees first: random memory often ends in an endless loop or recursion
+        static const int order[18] = {1, 2, 4, 5, 9, 11, 12, 13, 14, 15, 16, 17, 0, 3, 6, 7, 8, 10};
         const bool only = last > 33 && !strcmp(getenv("DT_WILD"), "only");      // skip the other stages, for functions they hardly reach
-        for (int step = only ? 33 : 0; step < last && (tout < 2 || step < 33); ++step) {     // the last twelve only when the others say little
+        for (int step = only ? 33 : 0; step < last && (tout < 4 || step < 33); ++step) {     // the last twelve only when the others say little
             if (step < 33 && tout > 1) step = 33;
             if (step == 18 && dec > 2) step = 30;
             if (step >= 33 && dec > (only ? 5 : 0)) break;
             if (step == 33) { if (last == 33) break; det[0] = 0; tout = one = 0; }
-            wild_ = soft = step >= 33; const int seed = wild_ ? step - 33 : step;
+            wild_ = soft = step >= 33; const int seed = wild_ ? order[step - 33] : step;
             fill(seed);
             at_[0] = 2; at_[1] = seed; goneN = 0;
             fill_globals(); side_ = 0; Res a = run(va, seed); memcpy(after, arena, ALL); keep_globals(); if (wild_) wild_keep();

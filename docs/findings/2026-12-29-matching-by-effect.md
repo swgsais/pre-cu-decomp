@@ -484,3 +484,39 @@ rounds differently. Five were real:
 **Result.** 61,499 functions are live, as before. The final build ran off screen once in the world and three times on the character screen.
 Nothing crashed. The figure check gave 8.5, 1.2 and 1.8, and the first is above the limit of 6. All three runs used the same build and the
 same list. In the pictures the figure of the first run stands in another idle pose and is otherwise intact.
+
+## Round 71: proof through a tested function with the same code
+
+Round 70 left 1,720 functions undecided (536 and 1,184). They were taken up in three ways.
+
+**Another order of the test memory.** The fillings that hold valid or empty containers now come first, because two time outs used to end the
+test before they were tried. Of the 1,720 functions, 442 agree, 147 differ and 1,131 stay undecided.
+
+**Same code as a tested function.** `tools/python/effectmatch/twin_proof.py` looks for a function that was tested as equal and has the same
+original body and the same body of ours, apart from addresses. The addresses that change must change together: the two calls have to be a known
+pair, or lead to the same code again. This settles 604 of the 1,131, among them most tree functions, whose loops never end on random memory.
+In 16 of the 604 the class table changes as well, and those rest on the class table map. Exception tables are not compared.
+
+| Undecided functions | Count |
+| --- | --- |
+| Same code as a tested function | 604 |
+| Same original code as a tested function, but ours differs or a called function is not a known pair | 49 |
+| No tested function with the same original code | 478 |
+
+The 478 were compared by the strings, fields and functions they use. The ones that stood out were read and none was a mistake. This is weaker
+than a test: it would not notice a wrong condition.
+
+**Fields that constructors write.** `tools/python/effectmatch/ctor_fields.py` lists the fields that only one side writes, for 5,612
+constructors. Templates, network messages and strings were set aside, because the newer compiler clears values there that VC6 leaves unset. The
+suspicious ones of the rest were read.
+
+One mistake came out of the round. `SwgCuiTicketPurchase` (0x00D83C40) cleared `m_travelType`. The original leaves it alone.
+
+The differences of the test were sorted by kind again and the suspicious ones read. The others are uninitialised memory, allocation order,
+the counter that numbers objects, dead stores and rounding.
+
+**Result.** 61,499 functions are live, as before. The final build ran off screen once in the world and three times on the character screen.
+Nothing crashed. The figure check gave 14.5, 1.7 and 1.6, and the first is above the limit of 6: the figure held both arms out wide, which no
+earlier picture showed. Two longer runs of the same build (60 pictures each) did not show it again. Five long runs of the original without any
+rebuilt function (380 pictures) did: it is the end of a stretch, one of the random idle gestures. `hook_login_gate.py --extra-frames N`
+takes such a series. A figure value above the limit has to be compared with a series of the original before it is called harmless or a fault.

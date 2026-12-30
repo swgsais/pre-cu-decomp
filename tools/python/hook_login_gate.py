@@ -27,6 +27,7 @@ def main():
     ap.add_argument('--launcher', default=LAUNCHER, help='launcher built next to the DLL to test')
     ap.add_argument('--allow-file', default=os.path.join(REPO, 'data', 'recomp', 'hook_allow.txt'), help='hooks to enable (default: the committed allow list)')
     ap.add_argument('--shots', default='', help='with --no-focus: folder that receives a capture at each step')
+    ap.add_argument('--extra-frames', type=int, default=0, help='with --shots: keep capturing once a second, to compare idle gestures with a --no-hooks run')
     ap.add_argument('--control', default='', help='capture of an unhooked run at the same step; the figure on the creation screen must look alike')
     ap.add_argument('--control-max', type=float, default=15, help='largest mean grey-level difference that passes (idle pose about 9, missing figure about 36)')
     a = ap.parse_args()
@@ -108,6 +109,12 @@ def main():
         im = nofocus.capture(hv._find_window(pid)) if a.no_focus else ImageGrab.grab(bbox=(0, 0, 1920, 1080))
         part = lambda i: i.convert('L').resize((480, 270)).crop((110, 20, 200, 250))
         figure = ImageStat.Stat(ImageChops.difference(part(im), part(Image.open(a.control)))).mean[0]
+    for n in range(a.extra_frames if a.no_focus and a.shots else 0):
+        time.sleep(1)
+        if guard and guard.seen: raise SystemExit('STOP window on screen: ' + guard.seen)
+        w = hv._find_window(pid) if pid else None
+        if not w: break
+        nofocus.capture(w).convert('RGB').resize((960, 540)).save(os.path.join(a.shots, 'long_%03d.png' % n))
     verdict = 'FAIL(no client)'
     if not a.advance: advanced = True
     logp = os.path.join(os.path.dirname(a.exe), 'swgrecomp.log')
