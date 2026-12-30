@@ -68,7 +68,13 @@ class Image:
                 pop = 0 if cleanup else pushed
                 if o.startswith('0x'):
                     if size == 5:
-                        calls.append((at, int(o, 16)))
+                        far = self.jump_thunk(int(o, 16))
+                        if far:                 # an import reached through a jump: its name says what it removes
+                            s = signature(far) if far[0] == '?' else None
+                            known = s and s[0] and 'X' not in s[2]
+                            imports.append((at, far, sum(8 if c in 'DQ' else 4 for c in s[2]) if known else pop, 'F' if s and s[1] in 'FD' else 'P'))
+                        else:
+                            calls.append((at, int(o, 16)))
                 else:
                     x = re.fullmatch(r'dword ptr \[0x([0-9a-f]+)\]', o)
                     if x and int(x[1], 16) in self.names:
@@ -88,6 +94,12 @@ class Image:
             if w and m not in ('push', 'cmp', 'test', 'call', 'jmp'):
                 written.add(w[1])
         return dict(tails=tails, calls=calls, virtual=virtual, imports=imports, rets=rets, data=data)
+
+    def jump_thunk(self, va):
+        i = va - self.base
+        if not 0 <= i < len(self.memory) - 6 or bytes(self.memory[i:i + 2]) != b'\xff\x25':
+            return None
+        return self.names.get(int.from_bytes(bytes(self.memory[i + 2:i + 6]), 'little'))
 
     @staticmethod
     def takes_float(code, k):
@@ -160,6 +172,18 @@ def closure(image, start, expand, resolve):
     return found, bodies
 
 
+def further(image, start, stood, resolve):
+    """a body and everything it reaches without passing a stand-in"""
+    todo, seen, bodies = [start], {start}, []
+    while todo and len(bodies) < 150:
+        body = image.body(todo.pop(0)); bodies.append(body)
+        for _, to in body['calls']:
+            key, to = resolve(to)
+            if key not in stood and to not in seen:
+                seen.add(to); todo.append(to)
+    return bodies
+
+
 def main():
     exe, wanted, name = sys.argv[1:4]
     every = 'all' in sys.argv[4:]
@@ -170,6 +194,7 @@ def main():
     registry = [int(r['va'], 16) for r in csv.DictReader(open('symbols/functions.csv', encoding='utf-8'))]
     org = Image(exe, registry)
     cpy = Image(difftest.DLL + '.dll', [a + base for a in copies.values() if a < 0x1600000])
+    cpy.names.update(org.names)            # library calls of the copy go through the original's import table
     undecided = set()
     for line in open(difftest.OUT + 'all.tsv'):
         c = line.split('\t')
@@ -230,7 +255,7 @@ def main():
         for key in set(a) & set(b):
             if key == va or (not every and key not in undecided):
                 continue
-            real = key in pairs and RUN_FOR_REAL.search(pairs[key])
+            real = key in pairs and RUN_FOR_REAL.search(pairs[key]) and '0MemoryBlockManager@@' not in pairs[key]
             how = stand_in(key)
             if not how:
                 continue
@@ -256,15 +281,17 @@ def main():
                     for x in g[key]:
                         pop = x[2] if x[2] in other else next(iter(other)) if len(other) == 1 and side == 'C' else x[2]
                         number = key if kind == 'virtual' else sum(ord(c) * 31 ** (i % 5) for i, c in enumerate(key)) & 0xFFFFFF
-                        real = 'F' if kind == 'virtual' and x[3] else 'P'
+                        real = 'F' if kind == 'virtual' and x[3] else x[3] if kind == 'imports' and len(x) > 3 else 'P'
                         if kind == 'imports' and key in KEEP_IMPORT:
                             continue
                         items.append('%s %X %X %X %s%s -' % ({'O': 'V', 'C': 'W'}[side] if code == 'V' else {'O': 'I', 'C': 'J'}[side],
                                                               x[0] - off, 0x80000000 | number, pop, 'N', real))
+        extra_slots = []
         # a call through a pointer: known by the address it leads to, which is the same made-up one on both sides
         if WILD:
-            for kind, bodies, off in (('U', bodies_a, 0), ('T', bodies_b, base)):
-                items.extend('%s %X 0 %X N%s -' % (kind, x[0] - off, x[2], 'F' if x[3] else 'P') for body in bodies for x in body['virtual'])
+            stood = {int(x.split()[2], 16) for x in items if x[0] in 'OC'}
+            for kind, bodies, off in (('U', further(org, va, stood, resolve_org), 0), ('T', further(cpy, mine, stood, resolve_cpy), base)):
+                extra_slots.extend('%s %X 0 %X N%s -' % (kind, x[0] - off, x[2], 'F' if x[3] else 'P') for body in bodies for x in body['virtual'])
             own = signature(pairs[va])
             items.append('U 1 0 %X N%s -' % (next(iter(org.body(va)['rets']), 0), 'F' if own and own[1] in 'FD' else 'P'))
         for g in sorted(set().union(*(x['data'] for x in bodies_a))):
@@ -273,6 +300,7 @@ def main():
         stats['with stand-ins'] += bool(items)
         if len(items) > 900:
             items = items[:900]; stats['cut'] += 1
+        items += extra_slots[:3000]
         lines.append((va, ';'.join(items))); rest['%08X' % va] = ';'.join(later[:900 - len(items)])
     print(dict(stats), 'functions', len(lines))
     extra = {'%08X' % va: text for va, text in lines}

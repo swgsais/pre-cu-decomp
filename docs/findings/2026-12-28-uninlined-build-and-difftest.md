@@ -184,3 +184,8 @@ where a newer compiler clears them, and the flag 4 of a deleting destructor.
 `DT_WILD=1` adds steps 33 to 50, in which memory appears at any address a function uses (`recomp/difftest/wild.h`). The test program is linked
 with `/LARGEADDRESSAWARE` so that high addresses can be given too. See the round 69 section of
 [matching by effect](2026-12-29-matching-by-effect.md).
+
+### Round 70: shared ends
+
+`DT_WILD=only` runs just steps 33 to 50. A throw, the call limit and a too large memory request are compared as ends when both sides reach the
+same one. See the round 70 section of [matching by effect](2026-12-29-matching-by-effect.md).

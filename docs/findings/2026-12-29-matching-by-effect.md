@@ -453,3 +453,34 @@ overflow in float to int conversion, order of evaluation and values that VC6 lea
 
 **Result.** 61,499 functions are live, up from 61,490. The final build ran off screen once in the world and three times on the
 character screen, one of these with the older list. Nothing crashed and the pictures are right.
+
+## Round 70: ends that both sides share
+
+The 1,686 functions left undecided by round 69 were sorted by the place where the test stops. The test was extended for the large groups:
+
+- A thrown error, more than 400 calls and a request for too much memory count as an end when both sides end the same way. What happened
+  before that point is compared.
+- Calls through pointers inside functions that run for real get stand-ins too.
+- Imports reached through a jump, such as those of the visibility library, are recognised as imports.
+- More fillings hold only empty containers, so that loops over random memory end.
+- `DT_WILD=only` skips the other stages, for functions that they hardly reach.
+
+| Functions | Agree | Differ | Undecided |
+| --- | --- | --- | --- |
+| 1,686 left from round 69 | 1,050 | 100 | 536 |
+| 10,953 tested only lightly before, mainly constructors and destructors | 8,604 | 1,165 | 1,184 |
+
+The differences were sorted by kind and the suspicious ones read against the original. They were not all read one by one. Most of those read
+come from the newer compiler: it clears values that VC6 leaves unset, checks array sizes for overflow, drops dead stores in destructors and
+rounds differently. Five were real:
+
+- `SwgCuiPersistentMessageComposer` (0x00D6D400) cleared `m_textMaxReached`. The original leaves it alone.
+- `SwgCuiGroundRadar` (0x00F02770) cleared `m_blipImage` and `m_textHeight`. The original leaves both alone.
+- `SwgCuiSkills2ProfessionGraph` (0x00FF2B60) did not clear its five arrays.
+- `Connection` (0x012B6150) did not clear `m_currentFrame`. The other constructor (0x012B6810) does not do it in the original either.
+- `UdpManager::CreateAndBindSocket` (0x012C1230) and `SendPortAlive` (0x012C2120) used option 4 for `IP_TTL`. The original was compiled
+  with `winsock.h`, where it is 7.
+
+**Result.** 61,499 functions are live, as before. The final build ran off screen once in the world and three times on the character screen.
+Nothing crashed. The figure check gave 8.5, 1.2 and 1.8, and the first is above the limit of 6. All three runs used the same build and the
+same list. In the pictures the figure of the first run stands in another idle pose and is otherwise intact.

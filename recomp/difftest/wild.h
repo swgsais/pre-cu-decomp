@@ -6,7 +6,10 @@ static const int PAGES = 192; static const u32 PAGE = 0x1000, LOW = 0x48000000;
 struct Page { u32 at; };
 static bool wild_; static Page pages[2][PAGES]; static int pageN[2];
 static u32 *kept;                                       // the original's pages after its run
+static bool wild_calm() { return seed_ == 1 || seed_ == 2 || seed_ == 4 || seed_ == 5 || seed_ == 9 || seed_ == 11; }
 static u32 wild_word(u32 at) {
+    // in the calm fillings four words in a row lead to the same small block: every container is empty
+    if (wild_calm()) { u32 g = (at >> 4) * 2654435761u + seed_ * 40503u; g ^= g >> 15; return (u32)arena + (0x200 + g % 0x1F0) * 64; }
     u32 h = at * 2654435761u + seed_ * 40503u; h ^= h >> 15; h *= 1274126177u; h ^= h >> 13;
     u32 k = (h >> 24) % 16, o = h & 0xFFFF;
     // the low byte also serves as a truth value, and the two compilers test one that is neither 0 nor 1 differently

@@ -58,7 +58,7 @@ def compare(original, trials, name, extra={}):
                DT_CPYN=str((at['___xc_z'] - at['___xc_a']) // 4), DT_ORGNEW=NEW, DT_ORGDEL=DELETE,
                DT_CPYNEW=table(OUR_NEW), DT_CPYDEL=table(OUR_DELETE),
                DT_ORGCAST='131E6F1', DT_CPYCAST=table(['___RTDynamicCast']), DT_ORGNODE=DELETE_NODE, DT_CPYNODE=table(OUR_DELETE_NODE),
-               DT_CPYPOOL=table([OUR_POOL]))
+               DT_CPYPOOL=table([OUR_POOL]), DT_ORGTHROW='131EC55', DT_CPYTHROW=table(['__CxxThrowException@8']))
     present = [i for i, (_, u) in enumerate(trials) if u in at]
     work = ['%s %X' % (trials[i][0], at[trials[i][1]]) + (';' + extra[trials[i][0]] if extra.get(trials[i][0]) else '') for i in present]
     print('functions', len(work), 'of', len(trials))

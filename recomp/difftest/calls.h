@@ -4,7 +4,7 @@ struct Site { u32 at, id; int pop, size; bool member; char ret, spec[14]; unsign
 struct Slot { u32 back, id; int pop; char ret; };
 struct Global { u32 a, b, wasA, wasB, after; bool filled; };
 struct Call { u32 id, self, a[12]; int n; char spec[14]; bool member; };
-static const int SITES = 1000, CALLS = 400;
+static const int SITES = 4000, CALLS = 400;
 static Site sites[SITES]; static Slot slots[SITES]; static Global globals[SITES];
 static int siteN, slotN, globalN, logN[2], side_, seed_;
 static Call logs[2][CALLS];
@@ -25,7 +25,7 @@ static u32 object_(u32 h) {
 // notes the call and leaves the answer in sEax, sEdx, sNumber and sFloat
 static void answer(u32 id, char ret, const char *spec, bool member, u32 self, u32 *sp, int words) {
     int &n = logN[side_];
-    if (n >= CALLS) *(volatile int *)4 = 0;            // a loop that never ends
+    if (n >= CALLS) stop_here(2, 0);                   // a loop that never ends
     int nth = 0; for (int i = 0; i < n; ++i) nth += logs[side_][i].id == id;
     Call &c = logs[side_][n++]; c.id = id; c.member = member; c.self = member ? self : 0; strcpy(c.spec, spec); c.n = 0;
     if (*spec == '-') for (; c.n < words && c.n < 12; ++c.n) c.a[c.n] = sp[c.n];
@@ -75,7 +75,10 @@ static bool virtual_call(EXCEPTION_POINTERS *p) {
     if (!slotN || e.ExceptionCode != EXCEPTION_ACCESS_VIOLATION || (u32)e.ExceptionInformation[1] != c.Eip || !on_stack(c.Esp)) return false;
     u32 *sp = (u32 *)c.Esp;
     for (int i = 0; i < slotN; ++i) if (slots[i].back == sp[0] || slots[i].back == 1 && c.Esp == startEsp - 4) {     // 1: a jump at the end of the function under test
-        if (logN[side_] >= CALLS) return false;
+        if (logN[side_] >= CALLS) {
+            if (!soft) return false;
+            ended = 2; resEsp = startEsp; resEax = resEdx = 0; fpu = 0; c.Esp = savedEsp; c.Eip = (u32)&recover; return true;
+        }
         answer(slots[i].id ? slots[i].id : c.Eip, slots[i].ret, "-", slots[i].id != 0, c.Ecx, sp + 1, slots[i].pop / 4);
         c.Eax = sEax; c.Edx = 0; c.Esp += 4 + slots[i].pop; vTarget = sp[0]; c.Eip = sFloat ? (u32)&float_back : vTarget;
         return true;
@@ -144,7 +147,8 @@ static bool same_value(u32 a, u32 b, char kind) {
 }
 static int compare_calls(int seed) {
     int bad = 0; static bool used[CALLS]; memset(used, 0, sizeof used); callText[0] = 0;
-    for (int i = 0; i < logN[0] && !bad; ++i) {
+    const bool cut = ended == 2; const int first = cut ? CALLS - 60 : logN[0];      // both were stopped, not quite at the same place
+    for (int i = 0; i < first && !bad; ++i) {
         Call &a = logs[0][i]; int j = 0; while (j < logN[1] && (used[j] || logs[1][j].id != a.id)) ++j;
         if (j == logN[1]) { sprintf(callText, "seed %d call %08X missing in the copy", seed, a.id); bad = 1; break; }
         used[j] = true; Call &b = logs[1][j];
@@ -157,7 +161,7 @@ static int compare_calls(int seed) {
             ++w;
         }
     }
-    for (int j = 0; j < logN[1] && !bad; ++j) if (!used[j]) { sprintf(callText, "seed %d call %08X only in the copy", seed, logs[1][j].id); bad = 1; }
+    for (int j = 0; j < logN[1] && !bad && !cut; ++j) if (!used[j]) { sprintf(callText, "seed %d call %08X only in the copy", seed, logs[1][j].id); bad = 1; }
     for (int i = 0; i < globalN && !bad; ++i) { Global &g = globals[i]; u32 b = *(u32 *)g.b;
         if (g.filled && !same_value(g.after, b, 'P')) { sprintf(callText, "seed %d global %08X: %08X and %08X", seed, g.a, g.after, b); bad = 1; } }
     return bad;
