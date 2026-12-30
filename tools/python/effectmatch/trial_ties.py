@@ -3,14 +3,11 @@ import sys
 s_=open('tools/python/effectmatch/match.py').read(); s_=s_[:s_.index('NEW={}; HOW={}')]
 sys.argv=['x']; exec(s_)
 R0=pickle.load(open('build/trial.pkl','rb'))
-def verdict(r):
-    if not r or int(r[1])==0 or int(r[2])==0: return 'open'
-    if any(int(x) for x in r[3:6]) or 'takes' in r[7] or 'gives' in r[7]: return 'differs'
-    return 'agrees'
+sys.path.insert(0,'tools/python/effectmatch'); from judge_pairs import verdict
 own=set(K.values()); CA={}; OP={}; nag=[]
 for t,d in R0.items():
     if t in own: continue
-    v={u:verdict(r) for u,r in d.items() if u not in K}
+    v={u:verdict(r,u) for u,r in d.items() if u not in K}
     a={u for u in v if v[u]=='agrees'}; o={u for u in v if v[u]=='open'}
     if a: CA[t]=a; OP[t]=o
     elif not o: nag.append(t)

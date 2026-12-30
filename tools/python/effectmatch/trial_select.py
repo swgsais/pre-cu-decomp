@@ -3,11 +3,7 @@
 import os,sys,pickle,collections
 sys.path.insert(0,'tools/python'); from gen_hooks import undecorate as U
 R=pickle.load(open('build/trial.pkl','rb')); C=pickle.load(open('build/efloop.pkl','rb'))
-def verdict(r):
-    if not r or int(r[1])==0: return 'open'
-    if int(r[2])==0: return 'open'
-    if any(int(x) for x in r[3:6]) or 'takes' in r[7] or 'gives' in r[7]: return 'differs'
-    return 'agrees'
+sys.path.insert(0,'tools/python/effectmatch'); from judge_pairs import verdict
 SD=len(sys.argv)>1; TR={}
 if SD: R=pickle.load(open('build/trial_s.pkl','rb')); C,TR=pickle.load(open('build/efloop_s.pkl','rb'))
 import csv,re,struct,bisect,pefile,capstone
@@ -37,7 +33,7 @@ def typ(u):
     s=U(u); m=re.search(r'\w+::Messages::\w+',s); return m[0] if m else None
 used=set(V.values()); pick={}; left=collections.Counter(); rule=collections.Counter()
 for t,d in R.items():
-    v={u:verdict(r) for u,r in d.items()}; a=[u for u in v if v[u]=='agrees']; h='trial'
+    v={u:verdict(r,u) for u,r in d.items()}; a=[u for u in v if v[u]=='agrees']; h='trial'
     if not a: left['none agrees']+=1; continue
     nopen=sum(x=='open' for x in v.values())
     if len(a)>1:

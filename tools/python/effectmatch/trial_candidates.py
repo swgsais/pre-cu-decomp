@@ -24,7 +24,8 @@ C={}; st=collections.Counter()
 WIDE=os.environ.get('WIDE'); reach=collections.Counter()
 if WIDE:
     for n in {n for l in cl.values() for n in l}: reach.update(rch(n))
-def few(v,B,m=16): return set(sorted(B,key=lambda u:(reach[u],u))[:m])
+MAX=int(os.environ.get('TRIAL_MAX','16'))
+def few(v,B,m=MAX): return set(sorted(B,key=lambda u:(reach[u],u))[:m])
 for v in OPEN:
     r=R[v]; e=E_.get(v); rd=e is not None and not isinstance(e,str); f=file_of(v); S=OBK.get(key(f)) if f else None
     B=None; k=0
@@ -41,6 +42,8 @@ for v in OPEN:
     x=fam(r['name']) if r['name'].startswith(('_STL','pc_')) else None
     if x:
         y={u for u in B if fs(u)==x}
+        if x=='clear' and 'rbtree' in r['name']: y|={u for u in B if u.startswith(('??1?$_Rb_tree@','??1?$set@','??1?$map@','??1?$multimap@','??1?$multiset@'))}     # frees the head node as well
+        if WIDE and k and y and r['name'].startswith('pc_') and len(y)<MAX: y|=few(v,B-y,MAX-len(y))      # a provisional name may tell the wrong role
         if not y:
             st['role not there']+=1
             if not WIDE or not k: continue
@@ -51,14 +54,14 @@ for v in OPEN:
     B={u for u in B if not (u.startswith('?deallocate@') and not dealloc_ok(v,u))}
     a={u for u in B if rd and E_.get(u) and not isinstance(E_[u],str) and E_[u][0]==e[0]}
     b={u for u in B if not rd or not E_.get(u) or isinstance(E_[u],str)}
-    if a: B=a
+    if a: B=a if not WIDE or not k else a|few(v,B-a,MAX-len(a)) if len(a)<MAX else a
     elif b: B=b; h='unreadable'
     else: st['only other effects']+=bool(B); B=few(v,B) if WIDE else B
     if not B: st['none']+=1; continue
     if len(B)>8 and '<' in r['name']:
         l=loose(r['name']); y={u for u in B if loose(undd(u))==l}
         if y: B=y
-    if len(B)>8:
+    if len(B)>(MAX if WIDE else 8):
         st['over 8']+=1
         if not WIDE or not k: continue
         B=few(v,B)

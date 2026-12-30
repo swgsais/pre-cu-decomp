@@ -12,7 +12,7 @@ for k,v in [l.split('=',1) for l in t.split('\n') if '=' in l]: env['PATH' if k.
 CL=shutil.which('cl',path=env['PATH'])
 def one(a):
     i,f=a; o='%s/%04d.obj'%(D,i)
-    p=subprocess.run([CL,'@build/cl.rsp','/c',*FL,'/Fo'+o,f],capture_output=True,env=env,creationflags=0x4000)
+    p=subprocess.run([CL,'@build/cl.rsp',*(['/DSWG_OWN_STREAMS'] if f.endswith('ToolBugReporting.cpp') else []),'/c',*FL,'/Fo'+o,f],capture_output=True,env=env,creationflags=0x4000)
     return p.returncode,f,p.stdout.decode('latin-1')
 bad=0
 with ThreadPoolExecutor(20) as X, open(D+'/log.txt','w',encoding='latin-1') as g:

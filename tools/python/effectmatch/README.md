@@ -80,3 +80,12 @@ A deleting destructor that makes a single call besides `operator delete` calls t
 
 `stack_args.py` holds two quick vetoes that the other scripts ask for: the argument bytes the callers push, and the exact
 code of originals shorter than 5 bytes. Run it after `object_code.py` and whenever the library was rebuilt.
+
+`../export_anonymous.py FILE…` makes the functions with types of unnamed namespaces public in objects and libraries. Run it after each
+compile and before `object_calls.py`, or these functions stay invisible.
+
+`TRIAL_MAX=32` (for `trial_candidates.py` and `trial_run.py`) compares up to 32 candidates per function. `trial_assign.py` runs last. It gives
+each function that is left one of its equal candidates and notes `instance-uncertain:one-of-N`.
+
+`judge_pairs.py NAME` reads a finished run of `../difftest.py` and lists wrong results. Run it over the whole hook table after each round,
+not only over the new functions. `trial_select.py` and `trial_ties.py` use the same rule.

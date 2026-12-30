@@ -319,10 +319,10 @@ int main(int argc, char **argv) {
     patience = 100;
     void *pool = getenv("DT_CPYPOOL") ? (void *)((u32)h + atoi_hex(getenv("DT_CPYPOOL"))) : 0;
     FILE *l = fopen(argv[3], "r"), *o = fopen(argv[4], "w"); char line[200]; u32 va, rva;
-    fprintf(o, "va\tdecided\tsame\tmemory\tpop\tone_faults\teax_differs\tdetail\tfillings\n");
+    fprintf(o, "va\tdecided\tsame\tmemory\tpop\tone_faults\teax_differs\tdetail\tfillings\tactive\tone_takes\n");
     while (fgets(line, sizeof line, l)) {
         if (sscanf(line, "%x %x", &va, &rva) != 2) continue;
-        u32 mask = 0; int dec = 0, same = 0, mem = 0, pop = 0, one = 0, ax = 0, tout = 0; char det[300] = "";
+        u32 mask = 0; int dec = 0, same = 0, mem = 0, pop = 0, one = 0, ax = 0, tout = 0, act = 0, lone = 0; char det[300] = "";
         for (int seed = 0; seed < 33 && tout < 2; ++seed) {     // the last twelve only when the others say little
             if (seed == 18 && dec > 2) seed = 30;
             fill(seed);
@@ -339,6 +339,9 @@ int main(int argc, char **argv) {
                 continue;
             }
             ++dec; int bad = 0;
+            // runs in which the original did something to memory, and runs in which only one side took any
+            if (memcmp(after, fresh, ARENA) || a.top > ARENA || a.back) ++act;
+            if ((a.top > ARENA) != (c.top > ARENA)) ++lone;
             if (a.pop != c.pop) { ++pop; bad = 1; if (!det[0]) sprintf(det, "seed %d removes %u and %u", seed, a.pop, c.pop); }
             for (u32 i = 0, n = (a.top == c.top ? ALL : ARENA) / 4; i < n; ++i) if (after[i] != arena[i] && !was_freed((u32)arena + i * 4) && !near_(after[i], arena[i]) && !empty_(after[i], arena[i], i < ARENA / 4 ? fresh[i] : 0xCDCDCDCD) && !(after[i] >= 0x401000 && after[i] < 0x1B00000 && arena[i] >= dllLo && arena[i] < dllHi)) {   // two addresses inside the images: a vtable, a text
                 if (!mem++) sprintf(det, "seed %d offset %X: %08X and %08X, was %08X", seed, i * 4, after[i], arena[i], i < ARENA / 4 ? fresh[i] : 0xCDCDCDCD);
@@ -349,11 +352,11 @@ int main(int argc, char **argv) {
                 bad = 1;
             } else if (!a.fpu && a.eax != c.eax && !(a.eax >= 0x401000 && a.eax < 0x1B00000 && c.eax >= dllLo && c.eax < dllHi)) { ++ax; if (!det[0]) sprintf(det, "seed %d eax %08X and %08X", seed, a.eax, c.eax); }
             // sizes tell apart instances that do the same with elements of another size
-            if (!det[0] && a.top != c.top && a.top > ARENA && c.top > ARENA) sprintf(det, "seed %d takes %u and %u bytes", seed, a.top - ARENA, c.top - ARENA);
+            if (!strstr(det, "takes") && !strstr(det, "gives") && a.top != c.top) sprintf(det, "seed %d takes %u and %u bytes", seed, a.top - ARENA, c.top - ARENA);
             if (a.back != c.back && c.back < 0x1000000 && !strstr(det, "gives")) sprintf(det, "seed %d gives back %u and %u bytes", seed, a.back, c.back);
             if (!bad) ++same; else mask |= 1u << seed;
         }
-        fprintf(o, "%08X\t%d\t%d\t%d\t%d\t%d\t%d\t%s\t%05X\n", va, dec, same, mem, pop, one, ax, det, mask); fflush(o);
+        fprintf(o, "%08X\t%d\t%d\t%d\t%d\t%d\t%d\t%s\t%05X\t%d\t%d\n", va, dec, same, mem, pop, one, ax, det, mask, act, lone); fflush(o);
     }
     fclose(o); ExitProcess(0);
 }

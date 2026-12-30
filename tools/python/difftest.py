@@ -79,13 +79,13 @@ def run(original, wanted, name):
                         code & 0xFFFFFFFF, ('original', 'copied')[side], where))
                 continue
             got = [l.rstrip('\n').split('\t') for l in open(f + '.tsv')][1:]
-            got = [r for r in got if len(r) == 9]
+            got = [r for r in got if len(r) == 11]
             rows += got
             queue = queue[len(got):]
             side, seed = struct.unpack('<2I', open(f + '.tsv.at', 'rb').read())
             if queue and code:                       # the function took the process with it: next one
                 rows.append([queue[0].split()[0]] + ['0'] * 6 + ['process ended %X in the %s, seed %d' % (
-                    code & 0xFFFFFFFF, ('original', 'copy')[side - 2], seed), '0'])
+                    code & 0xFFFFFFFF, ('original', 'copy')[side - 2], seed), '0', '0', '0'])
                 queue, restarts = queue[1:], restarts + 1
             elif queue:
                 raise SystemExit('stopped early without an error in ' + f)

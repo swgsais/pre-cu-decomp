@@ -1,5 +1,5 @@
 # C runtime functions of the hook DLL that are replaced by a jump to the original's runtime.
-# symbol = name in the DLL (x86 C decoration); registry_name = row in symbols/functions.csv (area crt).
+# symbol = name in the DLL (x86 C decoration); registry_name = row in symbols/functions.csv (area crt), or an address.
 # hook_rev_list.py adds them to the reverse list, so the DLL's copy starts with a jump to the original.
 # Only functions whose arguments and result have the same form in both runtimes belong here.
 symbol	registry_name
@@ -51,3 +51,38 @@ _xmlNewNode	xmlNewNode
 _xmlNewProp	xmlNewProp
 _xmlNewText	xmlNewText
 _xmlParseMemory	xmlParseMemory
+_swg_stl_Filebuf_base_ctor	0x0130AE00
+_swg_stl_Loc_init_ctor	0x012F91E0
+_swg_stl_Loc_init_dtor	0x012F9200
+_swg_stl_ios_base_ctor	0x0130A2A0
+_swg_stl_ios_base_dtor	0x0130A3F0
+_swg_stl_locale_ctor	0x012F9340
+_swg_stl_locale_dtor	0x012F9390
+_swg_stl_locale_get_facet	0x012F93D0
+_swg_stl_locale_use_facet	0x012F93F0
+_swg_stl_ios_base_imbue	0x01309C10
+_swg_stl_ios_base_throw_failure	0x0130A010
+_swg_stl_filebuf_file_size	0x0130AE60
+_swg_stl_filebuf_open	0x0130AFB0
+_swg_stl_filebuf_close	0x0130B040
+_swg_stl_filebuf_write	0x0130B190
+_swg_stl_filebuf_seek	0x0130B350
+_swg_stl_filebuf_unmap	0x0130B470
+_swg_stl_underflow_doit	0x0130B4A0
+_swg_stl_ctype_scan_not	0x01313310
+_swg_stl_streambuf_dtor	0x01312A90
+_swg_stl_streambuf_imbue	0x01312B10
+_swg_stl_streambuf_setbuf	0x01312B20
+_swg_stl_streambuf_seekoff	0x01312B30
+_swg_stl_streambuf_seekpos	0x01312B50
+_swg_stl_streambuf_sync	0x01312B70
+_swg_stl_streambuf_showmanyc	0x01312B80
+_swg_stl_streambuf_xsgetn	0x01312B90
+_swg_stl_streambuf_underflow	0x01312C30
+_swg_stl_streambuf_uflow	0x01312C40
+_swg_stl_streambuf_pbackfail	0x01312C70
+_swg_stl_streambuf_xsputn	0x01312C80
+_swg_stl_streambuf_xsputnc	0x01312D30
+_swg_stl_streambuf_overflow	0x01312DF0
+_swg_stl_streambuf_snextc_aux	0x01312E00
+_swg_stl_streambuf_pubimbue	0x01312E60

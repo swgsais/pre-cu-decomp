@@ -42,6 +42,7 @@ with open(out,'w') as f, open(out+'.rt','w') as g:
         for l in open('data/recomp/crt_bind.tsv'):
             c=l.split()
             if len(c)!=2 or l.startswith('#') or c[0]=='symbol' or c[0] not in S: continue
+            if c[1].startswith('0x'): R[c[1]]=[c[1]]
             if len(R.get(c[1],[]))!=1: sys.exit('crt_bind.tsv: %s is not one registry row in area crt'%c[1])
             v=R[c[1]][0][2:]; f.write('%x %s %s\n'%(S[c[0]]-base,v,c[0])); g.write('%x %s\n'%(S[c[0]]-base,v)); crt+=1
 print('reverse pairs',n,'shared address skipped',shared,'runtime functions',crt,'too short to jump',small)

@@ -215,3 +215,54 @@ A constructor returns `this`, so the empty functions first taken for allocator c
 **Checks.** No new bad pair in the static checks. In the side-by-side run of the new functions the remaining differences
 are known ones: values left in a register, members cleared by today's compiler, and stores to an object that is going away. World
 run and three gate runs off screen passed, one of them with the old allow list.
+
+## Round 64: functions the tools could not see
+
+**Types of unnamed namespaces.** Today's compiler makes every function that uses a type from an unnamed namespace private to its
+object file, and also the template functions made for such a type. All matching tools read only public symbols, so our versions
+of these functions did not exist for them. `tools/python/export_anonymous.py` makes the names with `?A0x` public in the objects and in the
+library before the matching reads them. It is only for the matching and the test library.
+
+**The stream library of the bug reporter.** `ToolBugReporting.cpp` used today's C++ streams as a stand-in. It is now built with the
+streams of STLport, and the compiled part of that library is bound to the original (`SWG_OWN_STREAMS`, `crt_bind.tsv`). About 80 open
+functions got a version of ours. Two types had changed in the C library since 2004: the fields of `FILE` are hidden and
+`mbstate_t` is a structure. STLport now has its own view of both.
+
+**Names that belong to the neighbour.** `lower_bound` and `_M_lower_bound`, `find` and `_M_find`, and a pair constructor and
+`_Construct` do almost the same. Several older names were swapped. The bytes that the function removes from the stack tell
+them apart: a member that returns an iterator has a hidden argument.
+
+**Trees labelled "clear".** About 60 functions with the provisional name `pc_stl_rbtree…_clear` also free the head node, so they are
+destructors. The candidate search no longer trusts the role in a provisional name.
+
+**More candidates.** With `TRIAL_MAX=32` up to 32 candidates per function run next to the original (before: 8).
+`trial_assign.py` gives a function one of its equal candidates when nothing else can decide.
+
+**Old rejections.** 79 pairs with the same name had been rejected in earlier rounds because of tool mistakes that are fixed now.
+The list of rejected pairs needs a new test after each change of the rules.
+
+**Wrong matches of this round.** The first two test builds contained 46 wrong ones, found by the static checks and the side-by-side
+run. In 23 cases the partner was the neighbour with the similar name. One more came out in the game run with the old allow list: the
+client crashed at the start because `010BCE00`, a tree insert with nodes of 20 bytes, was tied to one of ours with larger nodes.
+Nineteen short runs that halve the list of new functions found it. The side-by-side run had seen the other size and reported an earlier,
+harmless remark instead. It now always reports it. The total can also differ in correct functions, because today's compiler
+leaves out temporary strings, so it only decides for small library functions.
+
+**Two blind spots of the side-by-side run.** The next run with the old allow list still crashed. The second wrong pair, `01404EA0`, had returned
+another value in every run. The report listed that and the selection did not count it, because functions without a result leave
+anything in the register. Memory that only one side takes was not counted either: `00407180` takes a tree node and
+was tied to an empty constructor. `judge_pairs.py` now reads the result type from the symbol and counts both.
+
+**All pairs again.** The stricter rule was applied to all 60,000 pairs of the hook table. Of the new ones 15 more were wrong, and 8 of rounds 62
+and 63 that were live, among them `004D31C0`, which returns the number 20,000 and had been taken for `vector::empty`. The remaining
+reports are results in 8 or 16 bits, table look-ups out of range and conversions of numbers that are not valid.
+
+**Two mistakes in our source, found the same way.** `PlayerCreatureController::shouldApplyAnimationDrivenLocomotion` returns true for an
+object that is not a creature; ours returned false. `SwgCuiAvatarCreationHelper::finishCreation` removes the watcher itself from the
+pool, not the pointer in it.
+
+**What stays open.** A run in which the original does nothing proves nothing. About 90 of the new pairs are of this kind, and for
+about 130 the run could not decide or does not cover them. Their names and sizes were compared by eye, and they stay `tentative`.
+
+**Checks.** No new bad pair in the static checks. World run and three gate runs off screen passed, one of them with the old allow list.
+163,024 functions are rebuilt, 3,518 belong to libraries, 1,127 are open, and 60,053 rebuilt functions run in the client.

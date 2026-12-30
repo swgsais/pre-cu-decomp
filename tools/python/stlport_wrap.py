@@ -33,6 +33,11 @@ NATIVE = {
     'cinttypes': '', 'future': '', 'optional': '', 'system_error': '', 'filesystem': '', 'regex': ''}
 
 
+# A source file built with SWG_OWN_STREAMS gets the STLport streams, as the target has them. The compiled
+# part of that library stays in the target.
+OWN = {'sstream', 'fstream', 'iostream', 'ostream', 'istream', 'iomanip', 'streambuf', 'locale', 'strstream', 'ios'}
+
+
 # The seed source was moved to the C++11 names; the target uses STLport's hash containers.
 HASHED = {
     'unordered_map': ('hash_map', [('unordered_map', 'hash_map'), ('unordered_multimap', 'hash_multimap')]),
@@ -74,6 +79,8 @@ def main():
             t += ['#  ifdef SWG_RESTORE_STD', '#   undef SWG_RESTORE_STD', '#   define std STLPORT', '#  endif', '# endif']
         else:
             t += ['# include <../stlport/%s>' % h] + EXTRA.get(h, [])
+        if h in OWN:
+            t[3:4] = ['#elif defined(SWG_OWN_STREAMS)', '# include <../stlport/%s>' % h, '#else']
         with open(os.path.join(OUT, h), 'w', newline='\n') as f:
             f.write('\n'.join(t + ['#endif', '']))
     with open(os.path.join(OUT, 'swg_stlport.h'), 'w', newline='\n') as f:
