@@ -682,3 +682,26 @@ No other real difference was found among the hits that were read. Most of them c
 Result: 61,778 functions switched on (unchanged). The corrected functions that the side-by-side test can run gave the same results as the target, apart
 from two window destructors with a known test artefact. `InitializeOperatingSystem` could not be compared this way. One world run and six runs of the
 character screen had no crash (figure difference 1.1 to 1.5, limit 6).
+
+## Round 78: the undecided functions and the last open ones
+
+The tests cannot decide 198 live functions, because they end, loop or need devices on one or both sides. Their called functions, member offsets and
+constants were compared by script. Nearly all differences in the lists are inlining or runtime library names. Those that did not look like it were read
+(`Os::update`, `PlayerMusicManager::remove`, `CuiLayer::EngineCanvas::RenderLineStrip`, `collisionDetectionOnHit`, `IMEManager::ResendCharacter`), and
+they agree.
+
+**The last four open functions**
+
+- 0x0089ADA0 is the copy constructor of `CuiLoginManagerAvatarInfo`. The compiler makes it.
+- 0x006E0DC0 is the start-up code of `s_defaultInputSchemeTypes`, which our source already had as an array of three strings.
+- 0x010FF060 is a member of `UIPage` that nothing calls. It tells whether the page has a visible widget. The name `HasVisibleWidget` is ours.
+- 0x004FF610 is a second copy of the element-wise copy at 0x004E30C0. The reason for the second copy is not known.
+
+Eight empty functions without a certain name are left.
+
+**Result.** The build has no errors. 61,780 functions are live, two more than before. 0x004FF610 and 0x010FF060 agree with the original in the
+side-by-side test. The build ran off screen once in the world and three times on the character screen without a crash. The figure check gave 1.8, 10.3
+and 1.8. The pose of the second run was found in a series of the original without rebuilt functions (difference 0.88), so it is an idle gesture.
+
+The 199 live functions without a test result are 143 of the game and engine, 32 of STLport, 14 made by the compiler and 10 of the libraries under
+`external/3rd` (five of those are the network library and three the interface library). The split uses the recorded source file and name.
