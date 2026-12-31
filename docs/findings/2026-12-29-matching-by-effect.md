@@ -705,3 +705,17 @@ and 1.8. The pose of the second run was found in a series of the original withou
 
 The 199 live functions without a test result are 143 of the game and engine, 32 of STLport, 14 made by the compiler and 10 of the libraries under
 `external/3rd` (five of those are the network library and three the interface library). The split uses the recorded source file and name.
+
+## Round 79: the functions whose test showed a difference
+
+1,187 live functions had a test with a difference and none without one. They ran again with the present build and the present test, in which
+every pointer chain ends. 245 now agree, so 942 are left.
+
+- 381 of the 942 are destructors in which the original clears a member that is never read again. The modern compiler leaves such stores out.
+- For the others, the first difference of each was sorted by kind. About 30 whose difference could have been a mistake in the source were read against
+  the original, some of them only in the part that the test pointed at. No mistake was found. The causes were: `value()` of built-in types, which
+  VC6 leaves unset; the wider number range of the x87 unit, where our SSE code gives 0, infinity or no number; copies of temporaries; order of
+  evaluation; and padding bytes.
+- The rest of the 942 is not proven. The static comparisons of rounds 75 to 77 covered them, but nobody has read each one.
+
+No source was changed in this round.
