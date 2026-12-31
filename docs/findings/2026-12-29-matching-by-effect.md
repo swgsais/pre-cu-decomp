@@ -718,4 +718,17 @@ every pointer chain ends. 245 now agree, so 942 are left.
   evaluation; and padding bytes.
 - The rest of the 942 is not proven. The static comparisons of rounds 75 to 77 covered them, but nobody has read each one.
 
-No source was changed in this round.
+No C++ source was changed in this round.
+
+### Twelve names taken off the block list
+
+`data/recomp/pair_bad.txt` blocks a symbol, not a match. A symbol that was once matched to a wrong address stays blocked after it has been
+matched to the right one. Six of these twelve date from round 41, when `_Rb_tree::erase(key)` had been matched to `erase(iterator)`. The reasons for the
+others were not written down one by one.
+
+- Removed: the symbols of 00543AA0, 005578D0, 006445A0, 007D8530, 00A0F040, 00A2F1C0, 00AC2EB0, 00AE83B0, 00D9F0F0, 00EA7700, 01211F30, 01411950.
+- All twelve agree with the original in the side-by-side test, plain and with stand-ins and random memory. For 00543AA0 and 01411950 that holds up
+  to the point where both the original and the copy stop on the test memory. In 01411950 only two runs gave a result.
+- Full rebuild: no errors; the candidate list grew by exactly these twelve. One world run and two character-screen runs with them on: no crash,
+  pictures as before. The live list now has 61,792 functions.
+- Still blocked: 0071D3E0, 00FEE200 and 011E1080 have never given a test result. 0089ADA0 differs in its only test.
