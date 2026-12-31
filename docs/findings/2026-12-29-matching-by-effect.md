@@ -662,3 +662,23 @@ have provisional names, and the neighbours in the source order give a probable n
 Result: 61,778 functions switched on (one more). One world run and five runs of the character screen had no crash. The figure check gave 1.7 with the
 old list and 1.3, 7.1, 11.4 and 11.4 with the new one (limit 6). In the last three the figure looks aside. Recordings of the unchanged original show the
 same poses (difference 2.3 and 5.9), with the same share of dark points (3.3 %), so this is not counted as a defect.
+
+## Round 77: numbers passed to calls, and null tests
+
+The functions whose test results differ were compared once more by script: strings, member offsets, called functions, bucket counts of hash tables,
+constants pushed for calls, decimal numbers, constant start values of members, global variables, and null tests before calls.
+
+**Corrected**
+
+- `DataTable` (0x00B8DE50) asks for 17 buckets for its column map (0x00B8DF01), not for the default 100. This also explains the different memory use of
+  0x00B8DE50 and 0x01402000 in the tests (212 against 772 bytes).
+- `NonTrackingProjectile` (0x00602180) collides with the flags 0x00FD (0x00602248). Ours also had `CF_skeletal`.
+- `InitializeOperatingSystem` of the UDP library (0x012C08F0) asks for Winsock 1.1, not 2.2.
+- `CuiMediator::ReleaserFunctor` does not test for null (0x00A7B8F0, 0x00D2C050, 0x00D442C0).
+- `SwgCuiLoginScreen` (0x00C8D5D0) takes the random server index with a signed division.
+
+No other real difference was found among the hits that were read. Most of them come from inlining, folded constants and merged loops.
+
+Result: 61,778 functions switched on (unchanged). The corrected functions that the side-by-side test can run gave the same results as the target, apart
+from two window destructors with a known test artefact. `InitializeOperatingSystem` could not be compared this way. One world run and six runs of the
+character screen had no crash (figure difference 1.1 to 1.5, limit 6).

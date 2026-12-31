@@ -105,3 +105,8 @@ not only over the new functions. `trial_select.py` and `trial_ties.py` use the s
 
 - `load_signs.py EXE DLL MAP PAIRS`: functions that widen or divide signed on one side and unsigned on the other.
 - `ctype_args.py EXE DLL MAP PAIRS`: how characters are widened before `tolower`, `isspace` and the like.
+
+## Round 77
+
+- `call_constants.py EXE DLL MAP PAIRS`: constants that only one side passes to a call. Small numbers count too.
+- `null_guards.py EXE DLL MAP PAIRS`: calls whose object pointer only one side tests for null.
