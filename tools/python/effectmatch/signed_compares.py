@@ -12,13 +12,14 @@ S=sorted(set(A.values())); V=sorted(int(r[0],16) for r in list(csv.reader(open('
 P={int(l.split()[0],16):l.split()[1] for l in open(sys.argv[4])}
 md=capstone.Cs(capstone.CS_ARCH_X86,capstone.CS_MODE_32)
 def c(m,ba,L,a):
-    n=L[bisect.bisect_right(L,a)]; s=u=0; p=''
+    n=L[bisect.bisect_right(L,a)]; s=u=0; p=''; one=None
     for x in md.disasm(bytes(m[a-ba:n-ba]),a):
         k=x.mnemonic
         if p[:3] in('cmp','tes','sub','dec') :
-            if k[0]=='j' and k in('jl','jle','jg','jge') or k in('cmovl','cmovg','cmovle','cmovge'): s+=1
-            if k in('jb','jbe','ja','jae','cmovb','cmova','cmovbe','cmovae'): u+=1
-        p=k
+            if k[0]=='j' and k in('jl','jle','jg','jge') or k in('cmovl','cmovg','cmovle','cmovge','setl','setle','setg','setge'): s+=1
+            if k in('jb','jbe','ja','jae','cmovb','cmova','cmovbe','cmovae','setb','setbe','seta','setae') or k=='sbb' and p=='cmp' and not one: u+=1
+        if k=='cmp': one=re.search(r', (1|0xffffffff)$',x.op_str)   # cmp x, 1 / sbb is a test for zero
+        if k not in('mov','pop','push','lea'): p=k                     # these keep the flags
     return s,u
 for v,s in P.items():
     if s not in A: continue

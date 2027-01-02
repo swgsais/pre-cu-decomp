@@ -430,7 +430,7 @@ _globaltimeout	0x018EB95C	fit of offsets and access kinds over 6 users, first 0x
 ?shared@?1??convertSharedHairTemplateNameToServerHairTemplateName@CustomizationManager@@SA?AV?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@ABV34@@Z@4V34@B	0x0199B2D8	fit of offsets and access kinds over 1 users, first 0x01218DD0
 ?sids@?1??getResourceAttributeNameStringId@Crafting@@YAABVStringId@@H@Z@4V?$map@HVStringId@@U?$less@H@_STL@@V?$allocator@U?$pair@$$CBHVStringId@@@_STL@@@3@@_STL@@A	0x0199B808	fit of offsets and access kinds over 1 users, first 0x0123FDC0
 ?$S3@?1??getResourceAttributeName@Crafting@@YAABV?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@H@Z@4IA	0x0199B8B4	fit of offsets and access kinds over 1 users, first 0x0123F9F0
-?s_resultName_internal_failure@?1??getCraftingResultName@Crafting@@YAXW4CraftingResult@2@AAV?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@@Z@4V45@B	0x0199B8B8	fit of offsets and access kinds over 1 users, first 0x0123F670
+?s_resultName_internal_failure@?1??getCraftingResultName@Crafting@@YAXW4CraftingResult@2@AAV?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@@Z@4V45@B	0x0199B924	text "internal_failure" is built here; the nine texts before it start at 0x0199B8B8
 ?$S2@?1??getCraftingResultName@Crafting@@YAXW4CraftingResult@2@AAV?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@@Z@4IA	0x0199B930	fit of offsets and access kinds over 1 users, first 0x0123F670
 ?s_names@?A0xf27cd266@@3V?$map@V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@HU?$less@V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@@2@V?$allocator@U?$pair@$$CBV?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@H@_STL@@@2@@_STL@@A	0x0199C724	fit of offsets and access kinds over 2 users, first 0x0124C4B0
 ?s_componentNameTypeMap@ShipComponentTypeNamespace@@3V?$hash_map@V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@W4Type@ShipComponentType@@U?$hash@V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@@2@U?$equal_to@V?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@@2@V?$allocator@U?$pair@$$CBV?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@W4Type@ShipComponentType@@@_STL@@@2@@_STL@@A	0x0199C7A8	fit of offsets and access kinds over 2 users, first 0x01254A30
@@ -442,7 +442,7 @@ _globaltimeout	0x018EB95C	fit of offsets and access kinds over 6 users, first 0x
 ?cs_boxPlaneNormals@Intersect3dNamespace@@3QBVVector@@B	0x0199CBF8	fit of offsets and access kinds over 3 users, first 0x0126C270
 ?results@?1??queryMaterial@SpatialDatabase@@QBE_NPBVCellProperty@@ABVSphere@@ABVVector@@W4MaterialType@@_N4PBVObject@@AAM@Z@4V?$vector@PAVCollisionProperty@@V?$allocator@PAVCollisionProperty@@@_STL@@@_STL@@A	0x0199CCF4	fit of offsets and access kinds over 1 users, first 0x01281C30
 ?tempResults@?1??queryObjects@SpatialDatabase@@QBE_NPBVCellProperty@@ABVMultiShape@@ABVVector@@PAV?$vector@PAVObject@@V?$allocator@PAVObject@@@_STL@@@_STL@@3@Z@4V?$vector@PAVCollisionProperty@@V?$allocator@PAVCollisionProperty@@@_STL@@@7@A	0x0199CD50	fit of offsets and access kinds over 1 users, first 0x01280C30
-?ms_ignoreTime@CollisionResolveNamespace@@3MA	0x0199CEE4	fit of offsets and access kinds over 2 users, first 0x0129FB00
+?ms_ignoreTime@CollisionResolveNamespace@@3MA	0x0199CEA0	start-up routine 0x0129E3C0 stores REAL_MAX; compared as a float at 0x0129FC88
 ?logAllNetworkTraffic@?9??send@Connection@@UAEXABVByteStream@Archive@@_N@Z@4_NB	0x0199D310	fit of order of use over 1 users, first 0x012B7F60
 ?reportMessages@?1??send@Connection@@UAEXABVByteStream@Archive@@_N@Z@4_NB	0x0199D311	fit of order of use over 1 users, first 0x012B7F60
 ?emitter@?1???1Connection@@MAE@XZ@4V?$Transceiver@PAVConnection@@PAX@MessageDispatch@@A	0x0199D334	fit of offsets and access kinds over 1 users, first 0x012B6CA0
@@ -615,7 +615,7 @@ _pcre_free	0x018F20FC	read by SetupSharedRegex::install 0x012E5E60
 ?accelMax@CdVariables@?A0x8bdac9a8@@3VCdVariableData@2@B	0x01999010	start-up order: between two placed variables of the same file; 2 of 4 users use this address
 ?accelMin@CdVariables@?A0x8bdac9a8@@3VCdVariableData@2@B	0x01999020	start-up order: between two placed variables of the same file; 3 of 4 users use this address
 ?turnRateMax@CdVariables@?A0x8bdac9a8@@3VCdVariableData@2@B	0x01999030	start-up order: between two placed variables of the same file; 3 of 4 users use this address
-?turnRateMin@CdVariables@?A0x8bdac9a8@@3VCdVariableData@2@B	0x01999040	start-up order: between two placed variables of the same file; 0 of 4 users use this address
+?turnRateMin@CdVariables@?A0x8bdac9a8@@3VCdVariableData@2@B	0x01999044	passed at 0x011AC5C3 and 0x011ACA81; 0x01999040 before it is PI_OVER_180
 ?speedMax@CdVariables@?A0x8bdac9a8@@3VCdVariableData@2@B	0x01999054	start-up order: between two placed variables of the same file; 3 of 4 users use this address
 ?s_stopParsingChar@?A0xa3a1222e@@3_SA	0x01937300	start-up order: next to two placed variables of the same file; 1 of 1 users use this address
 ?s_targetChar@?A0xa3a1222e@@3_SA	0x01937302	start-up order: next to two placed variables of the same file; 1 of 1 users use this address
@@ -850,7 +850,7 @@ _pcre_free	0x018F20FC	read by SetupSharedRegex::install 0x012E5E60
 ?ms_categoryList@OverheadMapNamespace@@3V?$vector@EV?$allocator@E@_STL@@@_STL@@A	0x0191CDC4	vector filled by PlanetMapManagerClient::getCategories in 0x006DE8D0
 ?nameSeparator@?1??refreshLocationList@OverheadMap@@ABEXXZ@4V?$basic_string@_SV?$char_traits@_S@_STL@@V?$allocator@_S@2@@_STL@@B	0x0191CDB0	built from the text " - " under a guard in 0x006DE8D0
 ?s_sequenceWaitingRemove@CuiMissionManagerNamespace@@3EA	0x01931E99	the one byte left between the waiting-accept and the request-details counter
-?ms_mission@CuiMissionManagerNamespace@@3V?$ConstWatcher@VClientMissionObject@@@@A	0x01931E88	registered by the start-up code at this address; the map had its second word
+?ms_mission@CuiMissionManagerNamespace@@3V?$ConstWatcher@VClientMissionObject@@@@A	0x01931E8C	start-up routine 0x00977F00 constructs it here, 0x0097B500 passes it to WatchedByList; 0x01931E88 is the word of the clean-up bits
 ?ms_firstLocaleLoaded@LocalizationManager@@0PAV?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@A	0x01998D94	word after ms_singletonHashMap, dereferenced as the key in 0x0118C410
 ?s_distanceObjectMap@SwgCuiSpaceRadarSpherical_BlipPaneNamespace@@3V?$map@MVCachedNetworkId@@U?$less@M@_STL@@V?$allocator@U?$pair@$$CBMVCachedNetworkId@@@_STL@@@3@@_STL@@A	0x01995648	map cleared, filled and walked in 0x010CF980
 ?s_conRatios@?1??getConMessage@CuiCombatManager@@SA_NABVCreatureObject@@AAUUIColor@@PAV?$basic_string@_SV?$char_traits@_S@_STL@@V?$allocator@_S@2@@_STL@@@Z@4QBU?$pair@U?$pair@VStringId@@UUIColor@@@_STL@@M@6@B	0x01928528	six 36-byte rows built from here in 0x008C9940
@@ -999,3 +999,11 @@ _swg_stl_filebuf_page_size	0x018ED6E4	basic_filebuf::overflow 0x012D1180 reads i
 ?$S1@?1??solveQuartic@PolySolver@@SAHQBNQAN@Z@4IA	0x019BB4F8	local static of PolySolver::solveQuartic 0x013EC2D0
 ?nan@?1??solveQuartic@PolySolver@@SAHQBNQAN@Z@4NB	0x019BB4F0	local static of PolySolver::solveQuartic 0x013EC2D0
 ?ms_unusedFlag@TerrainGeneratorNamespace@@3_NA	0x019471D0	the setter 0x00B62B70 and the getter 0x00B62B80 are its only users
+?ms_ignoreNormal@CollisionResolveNamespace@@3VVector@@A	0x0199CEA4	start-up routine 0x0129E380 copies Vector::zero to it
+?ms_ignoreFloor@CollisionResolveNamespace@@3PBVFloor@@B	0x0199CEE4	read as a pointer at 0x0129FBA8; the three variables had each other's places
+?$S1@?N@??update@SwgCuiAvatarSelection@@UAEXM@Z@4IA	0x0195232C	guard byte tested at 0x00C629FA
+?TIMEOUT_CONNECTING_TO_GAME@?N@??update@SwgCuiAvatarSelection@@UAEXM@Z@4MB	0x01952328	float stored at 0x00C62A14
+?skip_props_array@?CF@??performParsing@ShowParser@SwgCuiCommandParserUI@@UAE_NABVNetworkId@@ABV?$vector@V?$basic_string@_SV?$char_traits@_S@_STL@@V?$allocator@_S@2@@_STL@@V?$allocator@V?$basic_string@_SV?$char_traits@_S@_STL@@V?$allocator@_S@2@@_STL@@@2@@_STL@@ABV?$basic_string@_SV?$char_traits@_S@_STL@@V?$allocator@_S@2@@6@AAV76@PBVCommandParser@@@Z@4QBVUILowerString@@B	0x0198AA1C	first of fifteen pointers stored at 0x010289A6; range 0x0198AA1C to 0x0198AA58 passed at 0x01028A79
+?s_resultNames@?1??getCraftingResultName@Crafting@@YAXW4CraftingResult@2@AAV?$basic_string@DV?$char_traits@D@_STL@@V?$allocator@D@2@@_STL@@@Z@4QBV45@B	0x0199B8B8	first of nine texts built by 0x0123F670: "critical_success", "great_success", "good_success" and so on
+?$S13@?1??makeLocator@CollisionWorld@@SA?AVFloorLocator@@PBVCellProperty@@ABVVector@@@Z@4IA	0x0199CA0C	the only list and guard word of makeLocator 0x01268920; the address was known for the old signature
+?tempLocs@?1??makeLocator@CollisionWorld@@SA?AVFloorLocator@@PBVCellProperty@@ABVVector@@@Z@4V?$vector@VFloorLocator@@V?$allocator@VFloorLocator@@@_STL@@@_STL@@A	0x0199CA00	the only list and guard word of makeLocator 0x01268920; the address was known for the old signature

@@ -110,3 +110,28 @@ not only over the new functions. `trial_select.py` and `trial_ties.py` use the s
 
 - `call_constants.py EXE DLL MAP PAIRS`: constants that only one side passes to a call. Small numbers count too.
 - `null_guards.py EXE DLL MAP PAIRS`: calls whose object pointer only one side tests for null.
+
+## Round 80
+
+Run all of these after every rebuild, together with `../hook_stride_check.py`. Each of them found wrong pairs that the difference test had passed.
+
+- `element_sizes.py EXE DLL MAP PAIRS`: sizes that both sides divide or multiply by, such as the element size of a list.
+- `same_code_names.py EXE PAIRS`: originals with identical code whose names have different members.
+- `argument_use.py EXE PAIRS`: how the original uses each stack argument, against the types in the mangled name.
+- `return_values.py PAIRS RESULT.tsv...`: results of `../difftest.py` in which a returned number differs. The test itself only notes it.
+- `this_use.py EXE DLL MAP PAIRS`: pairs in which only one side reads the object in `ecx`, and constructors that do not return their object.
+  Helpers that one compiler inlined show up as well: read the first use of `ecx` before you call a row wrong.
+- `signed_compares.py` also counts `setcc` and `cmp; sbb`, and `load_signs.py` also counts division by multiplication.
+- `cleanup_calls.py EXE PAIRS`: destructors called by deleting destructors and in exception clean-up blocks, against the class or container
+  that calls them. Empty helpers have the same code for every type, so only their callers can name them. Reads only the original.
+- `object_offsets.py EXE DLL MAP PAIRS [OWN.tsv]`: offsets used from `this`, also after the object moved to another register. Run
+  `../static_compare/offset_filter.py` on the result. It takes out rows whose offset the other side reaches in two steps.
+- `table_stores.py EXE DLL MAP PAIRS [all]`: which class tables a function stores at which offsets, named through the type information of both
+  programs. Without `all` only constructors and destructors. `../static_compare/table_store_filter.py` takes out the base classes.
+
+More checks that read only the code are in `../static_compare/`.
+
+An equal test result covers only the branches that ran. `../code_blocks.py EXE build/blocks.bin` and then `../branch_search.py EXE LIST NAME` count the
+blocks that ran and change compared values until the other side of a branch runs too. Rerun `code_blocks.py` after every change to the sizes in
+`data/target/functions.csv`. `DT_STEADY=1` gives each stand-in one fixed answer, so a different order of calls is not reported.
+Before a note counts as a real difference, run that function alone: a value left behind by an earlier function looks the same.

@@ -134,7 +134,7 @@ va	symbol	evidence
 0x006F5240	?countermeasure@Missile@@QAEXXZ	only member of its name group with ret 0
 0x006F5F20	??0FriendData@CommunityManager@@QAE@XZ	only member of its name group with ret 0
 0x006F7B30	??0Alarm@AlarmManager@@QAE@XZ	only member of its name group with ret 0
-0x006F7BE0	?setRecurTime@Alarm@AlarmManager@@QAEXJ@Z	only member of its name group with ret 4
+0x006F7BE0	?setRecurTime@Alarm@AlarmManager@@QAEXI@Z	only member of its name group with ret 4
 0x006F7BF0	?setRecurTime@Alarm@AlarmManager@@QAEXHH@Z	only member of its name group with ret 8
 0x006F8AD0	??0Musician@PlayerMusicManager@@QAE@XZ	only member of its name group with ret 0
 0x006F8BA0	??0Musician@PlayerMusicManager@@QAE@PAVCreatureObject@@@Z	only member of its name group with ret 4

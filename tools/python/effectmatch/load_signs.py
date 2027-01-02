@@ -18,6 +18,8 @@ def g(m,ba,L,a):
         k=x.mnemonic
         if k in('movsx','movzx'): q[('signed ' if k=='movsx' else 'unsigned ')+('byte' if 'byte' in x.op_str or re.search(r', [abcd][lh]$',x.op_str) else 'word')]+=1
         elif k in('idiv','div'): q[k]+=1
+        elif k=='mul': q['div']+=1                            # division by a constant: high half of a product
+        elif k=='imul' and ',' not in x.op_str: q['idiv']+=1
     return q
 for v,s in P.items():
     if s not in A: continue

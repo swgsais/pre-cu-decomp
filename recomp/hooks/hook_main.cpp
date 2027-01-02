@@ -918,6 +918,7 @@ extern "C" bool __cdecl __vcrt_initialize();
 extern "C" bool __cdecl __acrt_initialize();
 extern "C" CrtInitFn __xi_a[], __xi_z[];
 extern "C" int __cdecl _initterm_e(CrtInitFn *, CrtInitFn *);
+extern "C" int __cdecl _set_SSE2_enable(int);
 
 static void startRuntime()
 {
@@ -930,6 +931,10 @@ static void startRuntime()
 	const bool a = __vcrt_initialize();
 	const bool b = __acrt_initialize();
 	const int c = _initterm_e(__xi_a, __xi_z);
+	// The original's C library has only x87 versions of pow, acos, asin, sin, cos, tan and log10.
+	// With the 24-bit precision the client sets, the SSE2 versions give other floats: acos 8 %, asin 20 %,
+	// pow 4 % of ordinary values.
+	_set_SSE2_enable(0);
 	logf_("runtime: started (%d %d %d)\n", a ? 1 : 0, b ? 1 : 0, c);
 }
 

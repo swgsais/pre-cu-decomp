@@ -443,7 +443,7 @@ va	symbol	kind	evidence
 0x006F61C0	?getName@FriendData@CommunityManager@@QBEABV?$basic_string@_SV?$char_traits@_S@_STL@@V?$allocator@_S@2@@_STL@@XZ	hook	1 of 1 call-site votes; registry has the same name
 0x006F65A0	?isOnline@FriendData@CommunityManager@@QBE_NXZ	hook	2 of 2 call-site votes; registry has the same name
 0x006F7B30	??0Alarm@AlarmManager@@QAE@XZ	hook	2 of 2 call-site votes; registry has the same name
-0x006F7BE0	?setRecurTime@Alarm@AlarmManager@@QAEXJ@Z	hook	1 of 1 call-site votes; registry has the same name
+0x006F7BE0	?setRecurTime@Alarm@AlarmManager@@QAEXI@Z	hook	1 of 1 call-site votes; registry has the same name
 0x006F7BF0	?setRecurTime@Alarm@AlarmManager@@QAEXHH@Z	hook	1 of 1 call-site votes; registry has the same name
 0x006F8BA0	??0Musician@PlayerMusicManager@@QAE@PAVCreatureObject@@@Z	hook	1 of 1 call-site votes; registry has the same name
 0x006FC440	??0InterpolatedSound@@QAE@XZ	hook	2 of 2 call-site votes; registry has the same name

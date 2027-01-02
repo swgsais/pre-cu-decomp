@@ -44,8 +44,12 @@ static void __cdecl stop_here(u32 kind, u32 on) {
             jmp recover }
 }
 static void __stdcall thrown(void *, void *) { stop_here(1, 0); }
+// The game keeps the FPU in single precision (FloatingPointUnit::install, 0x00AA7B00): every x87 result is rounded to 24 bits.
+// DT_FPU=37F is the state after fninit, with 64 bits.
+static volatile unsigned short fpuMode = 0x007F;
 static __declspec(naked) void invoke() {
     __asm { fninit
+            fldcw fpuMode
             mov savedEsp, esp
             mov savedEbp, ebp
             mov savedEbx, ebx
@@ -84,9 +88,19 @@ static __declspec(naked) void invoke() {
             jmp recover }
 }
 static DWORD faultCode; static u32 faultData;
+// The code of both sides can only be written while the stand-ins are put in: a tested function may write anywhere, and
+// a changed instruction would stay for every later function.
+static u32 codeLo[2] = {0x401000, 0}, codeHi[2] = {0x15DC000, 0};
+static void code_writable(bool on, u32 lo = 0, u32 hi = 0) {
+    DWORD o; const DWORD p = on ? PAGE_EXECUTE_READWRITE : PAGE_EXECUTE_READ;
+    if (hi) VirtualProtect((void *)lo, hi - lo, p, &o);
+    else for (int i = 0; i < 2; ++i) if (codeHi[i]) VirtualProtect((void *)codeLo[i], codeHi[i] - codeLo[i], p, &o);
+}
+#include "patch.h"
 #include "calls.h"
 static bool was_freed(u32 a);
 #include "wild.h"
+#include "cover.h"
 // Every run starts from the data the start-up code left: a static made by an earlier function lies in test memory that is
 // used again, so its guard would say ready while its content is gone. The pages are read-only until the first write.
 struct Zone { u32 lo, hi; char *saved, *dirty; };
@@ -100,9 +114,9 @@ static void watch(u32 lo, u32 hi) {
     if (!VirtualProtect((void *)lo, hi - lo, PAGE_READONLY, &o)) ExitProcess(8);
     zones[zoneN++] = z;
 }
-static void watch_data(u32 base) {
+static void watch_data(u32 base, const char *name = ".data\0") {
     IMAGE_NT_HEADERS32 *nt = (IMAGE_NT_HEADERS32 *)(base + ((IMAGE_DOS_HEADER *)base)->e_lfanew); IMAGE_SECTION_HEADER *x = IMAGE_FIRST_SECTION(nt);
-    for (int i = 0; i < nt->FileHeader.NumberOfSections; ++i) if (!memcmp(x[i].Name, ".data\0", 6)) watch(base + x[i].VirtualAddress, base + x[i].VirtualAddress + x[i].Misc.VirtualSize);
+    for (int i = 0; i < nt->FileHeader.NumberOfSections; ++i) if (!memcmp(x[i].Name, name, 6)) watch(base + x[i].VirtualAddress, base + x[i].VirtualAddress + x[i].Misc.VirtualSize);
 }
 static bool first_write(EXCEPTION_POINTERS *p) {
     if (p->ExceptionRecord->ExceptionCode != EXCEPTION_ACCESS_VIOLATION || p->ExceptionRecord->ExceptionInformation[0] != 1) return false;
@@ -122,7 +136,7 @@ static void first_state() {
     writtenN = 0;
 }
 static LONG CALLBACK veh(EXCEPTION_POINTERS *p) {
-    if (first_write(p)) return EXCEPTION_CONTINUE_EXECUTION;
+    if (cover_hit(p) || first_write(p)) return EXCEPTION_CONTINUE_EXECUTION;
     u32 ip = p->ContextRecord->Eip;
     if (!faulted && virtual_call(p)) return EXCEPTION_CONTINUE_EXECUTION;
     if (faulted) return EXCEPTION_CONTINUE_SEARCH;
@@ -150,20 +164,27 @@ static DWORD WINAPI worker(void *) {
         SetEvent(done);
     }
 }
-// x87 and SSE round differently: two numbers a few units in the last place apart are the same
+// x87 and SSE round differently: two numbers a few units in the last place apart are the same. DT_ULPS=0 takes only equal ones.
+// Only values that can be numbers count: a zero against a small integer, or 3 against 4, is a difference.
+static u32 nearUlps = 0x400;
+static bool strict;                                                // DT_STRICT=1: a byte that only the original writes is a difference too
 static u32 permLo, permHi;
+static bool number_(u32 a) { a &= 0x7FFFFFFF; return !a || a >= 0x21800000 && a < 0x7F800000; }   // zero, or 2^-60 and more
 static bool near_(u32 a, u32 b) {
     if ((a & 0x7FFFFFFF) == 0x7FC00000 && (b & 0x7FFFFFFF) == 0x7FC00000) return true;   // no number, either sign
     if (a >= permLo && a < permHi && b >= permLo && b < permHi) return true;
-    if ((a ^ b) >> 31) return ((a | b) & 0x7FFFFFFF) < 0x35000000;
     u32 x = a & 0x7FFFFFFF, y = b & 0x7FFFFFFF, d = x > y ? x - y : y - x;
-    if (x - (u32)arena < ALL || y - (u32)arena < ALL || x < 0x00800000 && x) return false;
-    return d <= 0x400 || (x < 0x35000000 && y < 0x35000000);
+    if (!x && !y) return true;
+    if (!nearUlps || !number_(a) || !number_(b)) return false;
+    if (x < 0x35000000 && y < 0x35000000) return true;             // both next to zero: what is left of a difference of equal numbers
+    if ((a ^ b) >> 31 || x - (u32)arena < ALL || y - (u32)arena < ALL) return false;
+    return d <= nearUlps;
 }
 // Two harmless differences. The original's compiler copies the one byte of an empty object (a comparator)
 // from whatever is on its stack, ours does not; and ours has parts of the node pool inlined, so its nodes
 // come from memory of the start-up code instead of the place both sides share.
 static bool empty_(u32 a, u32 b, u32 was) {
+    if (strict) return false;
     if (b == was && !((a ^ b) & 0xFF000000) && ((a ^ b) < 0x100 || (a & 0xFF) == ((a >> 8) & 0xFF))) return true;
     return (b >= permLo && b < permHi) || (a >= permLo && a < permHi);
 }
@@ -171,7 +192,9 @@ static bool empty_(u32 a, u32 b, u32 was) {
 // or two blocks from the heap: our node pool uses a freed block again, the original's replaced one does not
 static bool heap_(u32 a) { return a - (u32)arena >= ARENA && a - (u32)arena < ALL; }
 static bool moved(u32 a, u32 b) { return wild_ && (heap_(a) && heap_(b) || a - LOW < 0x10000 && a - LOW == (b & ~3u) || b - LOW < 0x10000 && b - LOW == (a & ~3u)); }
-static bool other_word(u32 a, u32 b, u32 was) { return a != b && !moved(a, b) && !near_(a, b) && !empty_(a, b, was) && !(in_original(a) && in_copy(b)) && !(on_stack(a) && on_stack(b)); }
+// one or two bytes written next to old ones: no number
+static bool part_(u32 a, u32 b, u32 was) { return !((a ^ was) >> 8) && !((b ^ was) >> 8) || !((a ^ was) >> 16) && !((b ^ was) >> 16); }
+static bool other_word(u32 a, u32 b, u32 was) { return a != b && !moved(a, b) && (part_(a, b, was) || !near_(a, b)) && !empty_(a, b, was) && !(in_original(a) && in_copy(b)) && !(on_stack(a) && on_stack(b)); }
 struct Res { int state; u32 eax, pop, at, fpu, top, back, ended, on; float st; };           // state 0 ok, 1 fault, 2 time out
 static HANDLE th; static DWORD patience = 2000;
 // both sides allocate from the same place in the same order, so equal code gets equal addresses
@@ -400,7 +423,89 @@ static void chain(int seed) {
     const int k = seed - 40;                           // which pair: 0 and 1, 1 and 2, the object and 0
     (k == 2 ? thisp : args[k]) = (u32)arena + 2 * 64; args[k == 2 ? 0 : k + 1] = (u32)arena + 5 * 64;
 }
+// DT_SHAPES=1: shapes for members that the general ones do not get through.
+// 60..67 a tree with three nodes in key order and a key that is in it or not (the key reads as a 64-bit number or as
+// a PersistentCrcString); 70..79 a vector of six 28-byte elements, two strings and a number each, and a small count;
+// 80, 81 a source object with texts; 82..96 ranges that are valid for every element size
+static void shaped(int seed) {
+    memset(fresh, 0, ARENA);
+    u32 base = (u32)arena, *f = fresh;
+    #define AT(a) f[((a) - base) / 4]
+    // both sides use the original's class table of PersistentCrcString. A copy: the CRC table lies right behind it
+    // in the image, and a function that takes the address for its data would change it for all later ones
+    const u32 TABLE = base + 0xE000; for (u32 i = 0; i < 4; ++i) AT(TABLE + i * 4) = ((const u32 *)0x015EA5B8)[i];
+    thisp = base; for (int i = 0; i < 8; ++i) args[i] = 0;
+    for (u32 n = 0; n < 16; ++n) AT(base + 0xC000 + n * 0x20) = 0x00003161 + (n << 8);
+    if (seed < 70) {
+        u32 h = base + 0xB000, key = base + 0x3000, k = (seed - 60) % 4, text = seed >= 64; k = k == 3 ? 9 : k + 1;
+        u32 n1 = h + 0x100, n2 = h + 0x200, n3 = h + 0x300;
+        AT(base) = h; AT(base + 4) = 3;
+        AT(h + 4) = n2; AT(h + 8) = n1; AT(h + 12) = n3;
+        AT(n2) = 1; AT(n2 + 4) = h; AT(n2 + 8) = n1; AT(n2 + 12) = n3;
+        AT(n1 + 4) = n2; AT(n3 + 4) = n2;
+        for (u32 n = 1; n < 4; ++n) { u32 v = h + n * 0x100 + 16; AT(v) = text ? TABLE : n * 16; AT(v + 4) = n; AT(v + 8) = text ? base + 0xC000 + n * 0x20 : 0; }
+        AT(key) = text ? TABLE : k * 16; AT(key + 4) = k; AT(key + 8) = text ? base + 0xC000 + k * 0x20 : 0;
+        args[0] = key;
+    } else if (seed >= 82) {
+        // every word points four characters further into a text, so any three words in a row are a string of four
+        // characters with room for three more, wherever an element starts. The letters are addresses as well, in rising
+        // order, so a comparison of what the elements point at gets through. The length is a multiple of the usual sizes
+        static const u32 lengths[3] = {1008, 960, 1056};        // 12 16 24 28 36 48 56 112, 20 32 40 60 64 80, 44 88 132
+        const u32 n = lengths[(seed - 82) % 3], from = base + 0x6000, to = base + 0x8000, kind = (seed - 82) / 3;
+        for (u32 i = 0; i < 0x1000; i += 4) { AT(from + i) = base + 0xC000 + i; AT(to + i) = base + 0xD800 + i; AT(base + 0xC000 + i) = AT(base + 0xD800 + i) = AT(base + 0xF000 + i) = base + 0xF000 + i; }
+        if (kind == 0) { args[0] = from; args[1] = from + n; args[2] = to; args[3] = base + 0x3000; }      // first, last, result, tag
+        else if (kind == 3) {                                   // first, last, a value that is in the middle, tag
+            for (u32 i = 0; i < n; i += 4) AT(base + 0x3000 + i) = f[(from + n / 2 + i - base) / 4];
+            args[0] = from; args[1] = from + n; args[2] = base + 0x3000; args[3] = base + 0x3800;
+        }
+        else {                                                  // a vector that is full, or one with room
+            AT(base) = from; AT(base + 4) = kind == 1 ? from + n : from + 2 * n; AT(base + 8) = kind == 1 ? from + n : from + 3 * n;
+            args[0] = kind == 1 ? from + n : from; args[1] = kind == 1 ? to : from + n;                    // position, value or first, last
+            args[2] = base + 0x3000; args[3] = args[4] = 1;                                               // tag, count, at the end
+            if (kind == 4) { args[0] = 5; args[1] = to; }                                                 // a new length, value
+        }
+    } else if (seed >= 80) {                           // 80, 81: copy of a wide text, a text, three numbers and a text
+        u32 from = base + 0x3000, w = base + 0xC400, n = seed == 80 ? 2 : 40;
+        for (u32 i = 0; i < n; ++i) { ((unsigned short *)&AT(w))[i] = (unsigned short)('a' + i); ((char *)&AT(w + 0x100))[i] = (char)('A' + i); ((char *)&AT(w + 0x200))[i] = (char)('0' + i % 10); }
+        AT(from) = w; AT(from + 4) = w + n * 2; AT(from + 8) = w + n * 2 + 2;
+        AT(from + 12) = w + 0x100; AT(from + 16) = w + 0x100 + n; AT(from + 20) = w + 0x101 + n;
+        AT(from + 24) = 5; AT(from + 28) = 6; AT(from + 32) = 7;
+        AT(from + 36) = w + 0x200; AT(from + 40) = w + 0x200 + n; AT(from + 44) = w + 0x201 + n;
+        args[0] = from;
+    } else {
+        static const u32 counts[5] = {0, 2, 6, 8, 11};
+        u32 begin = base + 0x6000, end = begin + 6 * 28;
+        for (u32 n = 0; n < 6; ++n) for (u32 i = 0; i < 2; ++i) {
+            u32 t = base + 0xC000 + (n * 2 + i) * 0x20, e = begin + n * 28 + i * 12;
+            AT(e) = t; AT(e + 4) = t + 2; AT(e + 8) = t + 0x10; AT(begin + n * 28 + 24) = n + 1;
+        }
+        AT(base) = begin; AT(base + 4) = end; AT(base + 8) = seed >= 75 ? end + 6 * 28 : end;
+        args[0] = counts[(seed - 70) % 5];
+    }
+    #undef AT
+}
+// DT_NUMBERS: 32 fillings with numbers a game would use. Random memory is mostly addresses and the same few values, so
+// "x - n" and "x + n" can look alike: n was 0 in nearly every run.
+static void numbers(int seed) {
+    const int k = seed - 100, form = k % 8; const bool simple = k < 16; u32 x = 977u + 104729u * seed;
+    auto next = [&]() { x = x * 1664525u + 1013904223u; return x >> 8; };
+    auto real = [&]() { float v; if (simple) v = (float)(int)(next() % 4096 + 1) / 16.0f; else { u32 m = 0x3C000000u + (next() % 20) * 0x800000u + (next() & 0x7FFFFF); memcpy(&v, &m, 4); }
+                        if (next() % 10 < 3) v = -v; u32 m; memcpy(&m, &v, 4); return m; };
+    auto whole = [&]() { return next() % 8 ? next() % 24 : 0u - next() % 24; };
+    auto place = [&]() { return (u32)arena + (next() & (ARENA - 0x200) & ~3u); };
+    for (u32 i = 0; i < ARENA / 4; ++i) {
+        const u32 w = next() % 12;
+        fresh[i] = form == 0 || form == 1 || form == 3 || form == 4 ? real() : form == 2 ? (w < 6 ? real() : w < 9 ? whole() : place()) : form == 7 ? (w < 4 ? real() : w < 8 ? whole() : place()) : whole();
+    }
+    thisp = (u32)arena;
+    for (int i = 0; i < 8; ++i) {
+        const u32 w = form == 7 ? next() % 3 : 0;
+        args[i] = form == 1 || form == 3 && i || w == 1 ? real() : form == 4 || form == 5 || w == 2 ? whole() : (u32)arena + (i + 1) * BLOCK;
+    }
+}
 static void fill(int seed) {
+    if (seed >= 100) { numbers(seed); return; }
+    if (seed >= 60) { shaped(seed); return; }
     if (seed >= 40) { chain(seed); return; }
     if ((siteN || slotN) && (seed == 1 || seed == 2 || seed == 4 || seed == 5)) { calm(seed == 5 ? 3 : seed == 4 ? 0 : seed); if (seed == 5) { args[1] = 3; args[2] = 2; } if (seed == 4) args[0] = 1; return; }
     if (seed >= 18) { vector_(seed); return; }
@@ -468,6 +573,9 @@ int main(int argc, char **argv) {
         *(u32 *)v[2] = v[3]; *(u32 *)v[4] = v[5];         // the current locale and code page are the first ones
         redirect(v[0], cpy_ptd); ((void (__cdecl *)(void *, void *))v[1])(ptd_[1], (void *)v[2]);
     }
+    // The copy's runtime keeps an encoded pointer to the application's maths error routine. Without its start-up code the encoded value is 0,
+    // which decodes to an address of nowhere. The encoded form of "none" is the cookie itself.
+    if (getenv("DT_CPYMATH")) { const char *q = getenv("DT_CPYMATH"); u32 v[2]; for (int i = 0; i < 2; ++i) { v[i] = (u32)h + strtoul(q, (char **)&q, 16); if (*q == ',') ++q; } *(u32 *)v[0] = *(u32 *)v[1]; }
     redirect_all(getenv("DT_CPYNEW"), (u32)h, take); redirect_all(getenv("DT_CPYDEL"), (u32)h, drop);
     redirect_all(getenv("DT_ORGCAST"), 0, cast); redirect_all(getenv("DT_CPYCAST"), (u32)h, cast);
     redirect_all(getenv("DT_ORGNODE"), 0, drop_node); redirect_all(getenv("DT_CPYNODE"), (u32)h, drop_node);
@@ -479,6 +587,24 @@ int main(int argc, char **argv) {
       u32 *q = (u32 *)((u32)h + atoi_hex(getenv("DT_CPY"))); int m = getenv("DT_CPYN") ? atoi(getenv("DT_CPYN")) : 0, bad2 = 0; char wn[600]; sprintf(wn, "%s.why", argv[4]); FILE *why = fopen(wn, "w");
       for (int i = 0; i < m; ++i) if (q[i]) { at_[0] = 1; at_[1] = q[i] - (u32)h; Res z = run(q[i], 0); bad2 += z.state != 0; if (z.state && getenv("DT_WHY")) fprintf(why, "%X %d %X %X %X\n", q[i] - (u32)h, z.state, z.at ? z.at - (u32)h : 0, z.at, (u32)h); }
       char nm[600]; sprintf(nm, "%s.log", argv[4]); FILE *g = fopen(nm, "w"); fprintf(g, "start-up %d of %d, %d of %d, %lu ms, %u bytes\n", k - bad, k, m - bad2, m, GetTickCount() - t0, perm - permLo); starting = false; fclose(g); fclose(why); }
+    // DT_GLOBALS=name: the data of both sides as the start-up routines left it, for a comparison of the initial values
+    if (getenv("DT_GLOBALS")) {
+        char gn[600]; sprintf(gn, "%s.org", getenv("DT_GLOBALS")); FILE *g = fopen(gn, "wb"); fwrite((void *)0x15DC000, 1, 0x19BD000 - 0x15DC000, g); fclose(g);
+        sprintf(gn, "%s.cpy", getenv("DT_GLOBALS")); g = fopen(gn, "wb"); fwrite((void *)(dllLo + 0x1000), 1, dllHi - dllLo - 0x1000, g); fclose(g);
+        // .mem: every other readable block, as (address, size, bytes): the texts and nodes the variables point to
+        sprintf(gn, "%s.mem", getenv("DT_GLOBALS")); g = fopen(gn, "wb"); MEMORY_BASIC_INFORMATION mb; u32 total = 0;
+        for (u32 at = 0x10000; at < 0x7FFF0000 && VirtualQuery((void *)at, &mb, sizeof mb); at = (u32)mb.BaseAddress + mb.RegionSize) {
+            u32 base = (u32)mb.BaseAddress, size = mb.RegionSize;
+            if (mb.State != MEM_COMMIT || mb.Type == MEM_IMAGE || mb.Protect & (PAGE_GUARD | PAGE_NOACCESS) || !(mb.Protect & 0xEE)) continue;
+            if (base < 0x19BD000 && base + size > 0x400000 || base < dllHi && base + size > dllLo || total + size > 0x10000000) continue;
+            fwrite(&base, 4, 1, g); fwrite(&size, 4, 1, g); fwrite((void *)base, 1, size, g); total += size;
+        }
+        fclose(g);
+        ExitProcess(0);
+    }
+    if (getenv("DT_FPU")) fpuMode = (unsigned short)strtoul(getenv("DT_FPU"), 0, 16);
+    if (getenv("DT_STRICT")) strict = true;
+    if (getenv("DT_ULPS")) nearUlps = strtoul(getenv("DT_ULPS"), 0, 10);
     if (getenv("DT_WILD")) run(0x0131DB41, 0);           // _cfltcvt_init: the original can write numbers with a point
     patience = 100;
     if (getenv("DT_WILD")) { redirect_all(getenv("DT_ORGTHROW"), 0, thrown); redirect_all(getenv("DT_CPYTHROW"), (u32)h, thrown); }
@@ -486,28 +612,30 @@ int main(int argc, char **argv) {
     if (pool) edge = (u32)pool + 0x7FFFFFFC;
     FILE *l = fopen(argv[3], "r"), *o = fopen(argv[4], "w"); static char line[400000]; u32 va, rva;
     fprintf(o, "va\tdecided\tsame\tmemory\tpop\tone_faults\teax_differs\tdetail\tfillings\tactive\tone_takes\n");
+    FILE *cov = 0; cover_load(); if (coverFirst.size()) { char cn[600]; sprintf(cn, "%s.cov", argv[4]); cov = fopen(cn, "a"); }
     FILE *trace = 0; if (getenv("DT_TRACE")) { char tn[600]; sprintf(tn, "%s.trace", argv[4]); trace = fopen(tn, "a"); }
     static u32 ptdWas[2][0x200]; memcpy(ptdWas, ptd_, sizeof ptd_);
-    if (!getenv("DT_KEEP")) { watch_data(0x400000); watch_data((u32)h); watch(permLo, perm); }
+    // The constants of the original lie in memory of our own: a stray write there would change them for every later function.
+    if (!getenv("DT_KEEP")) { watch_data(0x400000); watch_data(0x400000, ".rdata"); watch_data((u32)h); watch(permLo, perm); }
+    // the copy for the check at the end is read-only too: otherwise a stray write into it looks like changed code
+    const u32 codeSize = 0x15DC000 - 0x401000; char *codeWas = (char *)VirtualAlloc(0, codeSize, MEM_RESERVE | MEM_COMMIT, PAGE_READWRITE);
+    memcpy(codeWas, (void *)0x401000, codeSize); { DWORD o; VirtualProtect(codeWas, codeSize, PAGE_READONLY, &o); }
+    codeLo[1] = (u32)h + 0x1000; codeHi[1] = codeLo[1] + IMAGE_FIRST_SECTION((IMAGE_NT_HEADERS32 *)((u32)h + ((IMAGE_DOS_HEADER *)h)->e_lfanew))->Misc.VirtualSize;
     while (fgets(line, sizeof line, l)) {
         if (sscanf(line, "%x %x", &va, &rva) != 2) continue;
-        put_back(); stand_in(strchr(line, ';'), (u32)h);
+        code_writable(true); put_back(); stand_in(strchr(line, ';'), (u32)h); code_writable(false); cover_function(va);
         u32 mask = 0; int dec = 0, same = 0, mem = 0, pop = 0, one = 0, ax = 0, tout = 0, act = 0, lone = 0; char det[300] = "", wildText[200];
         const int last = getenv("DT_WILD") ? 33 + 21 : 33;
         // empty containers and small valid trees first: random memory often ends in an endless loop or recursion
         static const int order[21] = {1, 2, 40, 41, 42, 4, 5, 9, 11, 12, 13, 14, 15, 16, 17, 0, 3, 6, 7, 8, 10};
         const bool only = last > 33 && !strcmp(getenv("DT_WILD"), "only");      // skip the other stages, for functions they hardly reach
-        for (int step = only ? 33 : 0; step < last && (tout < 6 || step < 33); ++step) {     // the last twelve only when the others say little
-            if (step < 33 && tout > 1) step = 33;
-            if (step == 18 && dec > 2) step = 30;
-            if (step >= 33 && dec > (only ? 5 : 0)) break;
-            if (step == 33) { if (last == 33) break; det[0] = 0; tout = one = 0; }
-            wild_ = soft = step >= 33; const int seed = wild_ ? order[step - 33] : step;
-            fill(seed);
+        static const bool shapes = getenv("DT_SHAPES") != 0, number = getenv("DT_NUMBERS") != 0;
+        auto attempt = [&](int step, int seed) -> void {
+            fill(seed); quiet_block(); patch_bytes(0, fresh, 0, ARENA); patch_bytes(1, (void *)args, 0, 32);
             at_[0] = 2; at_[1] = seed; goneN = 0;
             first_state(); memcpy(ptd_, ptdWas, sizeof ptd_);
-            fill_globals(); side_ = 0; Res a = run(va, seed); memcpy(after, arena, ALL); keep_globals(); if (wild_) wild_keep();
-            if (a.state == 2) { ++tout; if (!det[0] || !strncmp(det, "both", 4)) sprintf(det, "loops at %08X", a.at); continue; }
+            fill_globals(); side_ = 0; cover_arm(); Res a = run(va, seed); cover_disarm(); cover_bases(step, seed); memcpy(after, arena, ALL); keep_globals(); if (wild_) wild_keep();
+            if (a.state == 2) { ++tout; if (!det[0] || !strncmp(det, "both", 4)) sprintf(det, "loops at %08X", a.at); return; }
             u32 where = faultData; at_[0] = 3;
             if (pool) memset(pool, 0, 16 * 4);             // our node pool must not hand out memory of an earlier function
             if (edgeMade) *(u32 *)edge = 0;
@@ -516,15 +644,15 @@ int main(int argc, char **argv) {
             if (!c.state) c.back += listed((u32 *)pool);
             // both stopped: say where, the row stays undecided unless another filling gets through
             if (trace && (a.state || c.state)) { fprintf(trace, "%08X seed %d calls %d %d: %d at %08X on %08X, copy %d at %08X on %08X\n", va, seed, logN[0], logN[1], a.state, a.at, where, c.state, c.at ? c.at - (u32)h : 0, faultData); fflush(trace); }
-            if (a.state && c.state) { if (!det[0] || !strncmp(det, "both", 4) && seed < 12) sprintf(det, "both stop at %08X on %08X, copy %08X on %08X", a.at, where, c.at ? c.at - (u32)h : 0, faultData); continue; }
+            if (a.state && c.state) { if (!det[0] || !strncmp(det, "both", 4) && seed < 12) sprintf(det, "both stop at %08X on %08X, copy %08X on %08X", a.at, where, c.at ? c.at - (u32)h : 0, faultData); return; }
             if (!a.state && !c.state && a.ended != c.ended) {
                 ++one; if (!det[0]) sprintf(det, "seed %d original ends by %u, copy by %u", seed, a.ended, c.ended);
-                continue;
+                return;
             }
             if (a.ended == 3 && a.on != c.on) { a.pop = a.on; c.pop = c.on; }
             if (a.state != c.state) {
                 ++one; if (!det[0]) sprintf(det, "seed %d original %d at %08X copy %d at %08X", seed, a.state, a.at, c.state, c.at ? c.at - (u32)h : 0);
-                continue;
+                return;
             }
             ++dec; int bad = 0; if (!strncmp(det, "both", 4) || !strncmp(det, "loops", 5)) det[0] = 0;
             if (calls) { if (!mem++ && !det[0]) strcpy(det, callText); bad = 1; }
@@ -548,9 +676,46 @@ int main(int argc, char **argv) {
             if (a.ended) c.top = a.top, c.back = a.back;
             if (!(wild_ || strstr(det, "content") ? det[0] : strstr(det, "takes") || strstr(det, "gives")) && a.top != c.top) sprintf(det, "seed %d takes %u and %u bytes", seed, a.top - ARENA, c.top - ARENA);
             if (a.back != c.back && c.back < 0x1000000 && !strstr(det, "gives") && !strstr(det, "content")) sprintf(det, "seed %d gives back %u and %u bytes", seed, a.back, c.back);
-            if (!bad) ++same; else mask |= 1u << (seed >= 40 ? seed - 22 : seed);
+            if (!bad) { ++same; cover_count(); } else mask |= 1u << (seed >= 60 ? step : seed >= 40 ? seed - 22 : seed);
+        };
+        patchN = 0;
+        if (number) { for (int step = 0; step < 32 && tout < 4; ++step) attempt(step, 100 + step); }
+        else for (int step = shapes ? 0 : only ? 33 : 0; shapes ? step < 35 : step < last && (tout < 6 || step < 33); ++step) {     // the last twelve only when the others say little
+            if (!shapes && step < 33 && tout > 1) step = 33;
+            if (!shapes && step == 18 && dec > 2) step = 30;
+            if (step >= 33 && dec > (only ? 5 : 0)) break;
+            if (step == 33) { if (last == 33) break; det[0] = 0; tout = one = 0; }
+            wild_ = soft = step >= 33; const int seed = shapes ? (step < 8 ? 60 + step : 62 + step) : wild_ ? order[step - 33] : step;
+            attempt(step, seed);
+        }
+        if (cov && coverN) {
+            // the search: every open branch in turn, one value at a time, until nothing new is reached
+            const u32 first = covered(); const int kept[9] = {dec, same, mem, pop, one, ax, tout, act, lone}; const u32 keptMask = mask; char keptText[300]; strcpy(keptText, det);
+            static int next[WAYS]; memset(next, 0, wayN * sizeof *next); int runs = 0, slow = 0, notes = 0, nulls = 0; static char note[8][700]; static const int most = getenv("DT_FIND") ? atoi(getenv("DT_FIND")) : 0;
+            for (bool more = true; more && runs < most && slow < 6;) {
+                more = false;
+                for (u32 i = 0; i < wayN && runs < most && slow < 6; ++i) {
+                    Patch p; int got = 0; if (!open_way(i)) continue;
+                    while ((got = candidate(i, next[i], p)) == 0) ++next[i];
+                    if (got < 0) continue;
+                    const Base &b = bases[i][next[i]++ / 20]; more = true; ++runs;
+                    patchN = b.n; memcpy(patches, b.p, b.n * sizeof *patches); patches[patchN++] = p;
+                    wild_ = soft = getenv("DT_WILD") != 0; det[0] = 0; mem = pop = one = ax = tout = 0;
+                    nullN[0] = nullN[1] = 0; attempt(b.step, b.seed); slow += tout;
+                    if ((mem || pop || one || ax) && notes < 8 && (!nullN[0] && !nullN[1] || nulls++ < 2)) {
+                        char *t = note[notes]; t += sprintf(t, "%s%s %s [step %d", nullN[0] || nullN[1] ? "null-" : "", mem ? "mem" : pop ? "pop" : one ? "one" : "eax", det, b.step);
+                        for (int k = 0; k < patchN; ++k) t += sprintf(t, " %u:%X:%u=%X", patches[k].kind, patches[k].at, patches[k].size, patches[k].value);
+                        strcpy(t, "]"); bool again = false; for (int k = 0; k < notes; ++k) again |= !strncmp(note[k], note[notes], 30); if (!again) ++notes;
+                    }
+                }
+            }
+            patchN = 0; dec = kept[0]; same = kept[1]; mem = kept[2]; pop = kept[3]; one = kept[4]; ax = kept[5]; tout = kept[6]; act = kept[7]; lone = kept[8]; mask = keptMask; strcpy(det, keptText);
+            fprintf(cov, "%08X\t%u\t%u\t%u\t%d\t", va, coverN, first, covered(), runs); for (u32 i = 0; i < coverN; ++i) if (!coverSeen[i]) fprintf(cov, "%X ", coverAt[i] - va);
+            fprintf(cov, "\t"); for (int k = 0; k < notes; ++k) fprintf(cov, "%s | ", note[k]); fprintf(cov, "\n"); fflush(cov);
         }
         fprintf(o, "%08X\t%d\t%d\t%d\t%d\t%d\t%d\t%s\t%05X\t%d\t%d\n", va, dec, same, mem, pop, one, ax, det, mask, act, lone); fflush(o);
     }
+    { code_writable(true); put_back(); u32 changed = 0, where = 0; for (u32 i = 0; i < codeSize; ++i) if (codeWas[i] != ((char *)0x401000)[i]) { ++changed; where = 0x401000 + i; }
+      if (changed) { char cn[600]; sprintf(cn, "%s.code", argv[4]); if (FILE *c = fopen(cn, "w")) { fprintf(c, "%u bytes of code changed, last at %08X\n", changed, where); fclose(c); } } }
     fclose(o); ExitProcess(0);
 }

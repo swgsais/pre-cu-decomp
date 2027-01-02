@@ -72,6 +72,10 @@ namespace InlineInstances
 	typedef GenericValueTypeMessage<std::pair<NetworkId, bool> > NetworkIdBoolMessage;
 	KEEP(networkIdBoolGetValue, &NetworkIdBoolMessage::getValue); // 0x00520E70
 	KEEP(stringGetValue, &GenericValueTypeMessage<std::string>::getValue); // 0x00520FA0
+	KEEP(getPosition_p, static_cast<Vector const (Transform::*)() const>(&Transform::getPosition_p));  // 0x0040EC20
+	KEEP(vectorTimes, static_cast<Vector const (Vector::*)(float) const>(&Vector::operator*));        // 0x004AF540
+	KEEP(vectorPlusEqual, &Vector::operator+=);                                       // 0x00507820
+	KEEP(vectorPlus, static_cast<Vector const (Vector::*)(Vector const &) const>(&Vector::operator+)); // 0x0053DD40
 	KEEP(getLocalFrameJ_p, &Transform::getLocalFrameJ_p);                             // 0x0040EC40
 	KEEP(getLocalFrameK_p, &Transform::getLocalFrameK_p);                             // 0x0040EC60
 	KEEP(magnitudeBetweenSquared, &Vector::magnitudeBetweenSquared);                  // 0x004294F0

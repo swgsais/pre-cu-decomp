@@ -4,10 +4,11 @@
 // its own by changing the base register of the instruction.
 static const int PAGES = 192; static const u32 PAGE = 0x1000, LOW = 0x48000000;
 struct Page { u32 at; };
-static bool wild_; static Page pages[2][PAGES]; static int pageN[2];
+static bool wild_; static int nullN[2]; static Page pages[2][PAGES]; static int pageN[2];
 static u32 *kept;                                       // the original's pages after its run
 static bool wild_calm() { return seed_ == 1 || seed_ == 2 || seed_ == 4 || seed_ == 5 || seed_ == 9 || seed_ == 11; }
 static u32 wild_word(u32 at) {
+    u32 set; if (patched(4, at, 0, set)) return set;
     // in the calm fillings four words in a row lead to the same small block: every container is empty
     if (seed_ >= 40) return (u32)arena + ((at >> 4) * 2654435761u >> 26) * 512;      // the start of a way that ends
     if (wild_calm()) { u32 g = (at >> 4) * 2654435761u + seed_ * 40503u; g ^= g >> 15; return (u32)arena + (0x200 + g % 0x1F0) * 64; }
@@ -54,7 +55,7 @@ static bool wild_access(EXCEPTION_POINTERS *p) {
     if (d == c.Eip || !in_original(c.Eip) && !in_copy(c.Eip)) return false;
     if (d >= 0x10000) return wild_page(d);
     DWORD *b = base_of(c); if (!b || *b >= 0x10000) return false;
-    *b = (*b & ~3u) + LOW; return true;                              // the next try finds no page there and makes one
+    ++nullN[side_]; *b = (*b & ~3u) + LOW; return true;                              // the next try finds no page there and makes one
 }
 static void wild_drop(int side) {
     for (int i = 0; i < pageN[side]; ++i) VirtualFree((void *)(pages[side][i].at & 0xFFFF0000), 0, MEM_RELEASE);

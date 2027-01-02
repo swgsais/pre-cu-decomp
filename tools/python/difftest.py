@@ -8,8 +8,8 @@
 # of the inputs. A difference is a reason to read both bodies, no difference is not a proof.
 import collections, concurrent.futures, ctypes, os, re, shutil, struct, subprocess, sys
 
-DLL = 'build/recomp_stl/Release/swgrecomp'
-PAIRS = 'build/hooks/pairs.txt'
+DLL = os.environ.get('DT_DLL', 'build/recomp_stl/Release/swgrecomp')   # without .dll
+PAIRS = os.environ.get('DT_PAIRS', 'build/hooks/pairs.txt')
 OUT = 'build/dt/'
 WORKERS, PARTS = 12, 72
 # the original's start-up table and heap functions (0.0.119.798)
@@ -29,6 +29,8 @@ OUR_DELETE = ['??3@YAXPAX@Z', '??3@YAXPAXPBDH@Z', '??_V@YAXPAX@Z', '??_V@YAXPAXP
 # the runtime's data for a thread: who makes it, who fills it, and the locale and code page it starts with
 PTD = ['?internal_get_ptd_head_slow@@YAPAU__acrt_ptd@@XZ', '?construct_ptd@@YAXQAU__acrt_ptd@@QAPAU__crt_locale_data@@@Z',
        '___acrt_current_locale_data', '___acrt_initial_locale_data', '___acrt_current_multibyte_data', '___acrt_initial_multibyte_data']
+# the encoded pointer to the application's maths error routine, and the value it is encoded with
+MATH = ['?user_matherr@@3V?$dual_state_global@P6AHPAU_exception@@@Z@__crt_state_management@@A', '___security_cookie']
 # where the runtime gives up and ends the process; counted as a throw
 ENDS = ['_abort', '_terminate', '__invoke_watson', '___report_gsfailure', '___report_rangecheckfailure', '__purecall']
 OUR_DELETE_NODE = ['?deallocate@?$__node_alloc@$00$0A@@_STL@@SAXPAXI@Z',
@@ -64,6 +66,8 @@ def compare(original, trials, name, extra={}):
                DT_CPYNEW=table(OUR_NEW), DT_CPYDEL=table(OUR_DELETE),
                DT_ORGCAST='131E6F1', DT_CPYCAST=table(['___RTDynamicCast']), DT_ORGNODE=DELETE_NODE, DT_CPYNODE=table(OUR_DELETE_NODE),
                DT_CPYPOOL=table([OUR_POOL]), DT_ORGTHROW='131EC55,1320814', DT_CPYTHROW=table(['__CxxThrowException@8'] + ENDS))
+    if all(x in at for x in MATH):
+        env['DT_CPYMATH'] = table(MATH)
     if all(x in at for x in PTD):
         env.update(DT_CPYPTD=table(PTD), DT_CPYCALLOC=table(['__calloc_base']), DT_CPYTIME=table(['__time32']),
                    DT_CPYTIME64=table(['__time64']), DT_CPYLOCK=table(['___acrt_lock', '___acrt_unlock']))

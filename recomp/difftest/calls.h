@@ -9,7 +9,7 @@ static Site sites[SITES]; static Slot slots[SITES]; static Global globals[SITES]
 static int siteN, slotN, globalN, logN[2], side_, seed_;
 static Call logs[2][CALLS];
 static unsigned char *thunks;
-static u32 sEsp, sEcx, sEax, sEdx, sPop, sFloat, vTarget; static double sNumber;
+static u32 sEsp, sEcx, sEax, sEdx, sEdxIn, sBack, sPop, sFloat, vTarget; static double sNumber;
 static char callText[300];
 
 static bool on_stack(u32 v) { return v > savedEsp - 0xF0000 && v < savedEsp + 0x100; }
@@ -30,7 +30,9 @@ static void answer(u32 id, char ret, const char *spec, bool member, u32 self, u3
     Call &c = logs[side_][n++]; c.id = id; c.member = member; c.self = member ? self : 0; strcpy(c.spec, spec); c.n = 0;
     if (*spec == '-') for (; c.n < words && c.n < 12; ++c.n) c.a[c.n] = sp[c.n];
     else for (; *spec && c.n < 11; ++spec) { c.a[c.n++] = *sp++; if (*spec == 'D' || *spec == 'Q') c.a[c.n++] = *sp++; }
-    u32 h = mix(id, nth); const bool many = nth > 7;
+    // DT_STEADY=1: the same answer each time, so that the order of two calls does not matter
+    static const bool steady = getenv("DT_STEADY") != 0;
+    u32 h = mix(id, steady ? 0 : nth); const bool many = nth > 7;
     // results through a reference to a plain number
     if (c.spec[0] != '-') { int k = 0; for (const char *q = c.spec; *q; ++q, ++k) { u32 v = c.a[k];
         if (*q == 'O' && !(v & 3) && (on_stack(v) || v - (u32)arena < ALL)) *(u32 *)v = many ? 0 : h % 4; 
@@ -44,15 +46,23 @@ static void answer(u32 id, char ret, const char *spec, bool member, u32 self, u3
     case '2': case '4': case 'Q': sEax = many ? 0 : h % 4; break;
     case 'S': sEax = self; break;
     case 'V': sEax = 0x77777777; break;
+    case 'a': case 'b': case 'c': case 'd': {          // floats in the room that the caller gives
+        static const int words_[] = {2, 3, 4, 12}; u32 v = c.a[0]; sEax = v;
+        if (!(v & 3) && (on_stack(v) || v - (u32)arena < ALL - 64)) for (int i = 0; i < words_[ret - 'a']; ++i) ((float *)v)[i] = (mix(id, (steady ? 0 : nth * 16) + i) % 64) / 16.0f;
+        break; }
     default: sEax = many ? 0 : object_(h);
     }
+    lastCall = id; lastNth = nth; u32 other; if (patched(2, id, nth, other)) sEax = other;
 }
 static void __cdecl stand(void) {
     u32 *p = (u32 *)sEsp; Site &s = sites[p[0]]; sPop = s.pop;
     answer(s.id, s.ret, s.spec, s.member, sEcx, p + 2, s.pop / 4);
+    if (s.ret != 'Q') sEdx = sEdxIn;                   // the original's compiler goes on using ecx and edx after a call that leaves them alone
+    sBack = p[1];
 }
 static __declspec(naked) void common() {
     __asm { mov sEcx, ecx
+            mov sEdxIn, edx
             mov sEsp, esp
             cld
             call stand
@@ -63,10 +73,10 @@ static __declspec(naked) void common() {
             mov eax, sEax
             mov edx, sEdx
             mov esp, sEsp
-            add esp, 4
-            pop ecx
+            mov ecx, sEcx
+            add esp, 8
             add esp, sPop
-            jmp ecx }
+            jmp sBack }
 }
 static __declspec(naked) void float_back() { __asm { fld sNumber
                                                      jmp vTarget } }
@@ -80,7 +90,7 @@ static bool virtual_call(EXCEPTION_POINTERS *p) {
             ended = 2; resEsp = startEsp; resEax = resEdx = 0; fpu = 0; c.Esp = savedEsp; c.Eip = (u32)&recover; return true;
         }
         answer(slots[i].id ? slots[i].id : c.Eip, slots[i].ret, "-", slots[i].id != 0, c.Ecx, sp + 1, slots[i].pop / 4);
-        c.Eax = sEax; c.Edx = 0; c.Esp += 4 + slots[i].pop; vTarget = sp[0]; c.Eip = sFloat ? (u32)&float_back : vTarget;
+        c.Eax = sEax; if (slots[i].ret == 'Q') c.Edx = 0; c.Esp += 4 + slots[i].pop; vTarget = sp[0]; c.Eip = sFloat ? (u32)&float_back : vTarget;
         return true;
     }
     return false;
@@ -93,7 +103,7 @@ static void restore_globals() {
 }
 static void put_back() {
     restore_globals();
-    for (int i = 0; i < siteN; ++i) memcpy((void *)sites[i].at, sites[i].old, sites[i].size);
+    for (int i = siteN; i--;) memcpy((void *)sites[i].at, sites[i].old, sites[i].size);      // backwards: two may overlap
     siteN = slotN = globalN = 0;
 }
 static void stand_in(char *text, u32 copy) {
@@ -124,6 +134,7 @@ static void fill_globals() {
     for (int i = 0; i < globalN; ++i) {
         Global &g = globals[i]; g.wasA = *(u32 *)g.a; g.wasB = *(u32 *)g.b; g.filled = !g.wasA && !g.wasB;
         if (g.filled) *(u32 *)g.a = *(u32 *)g.b = object_(mix(g.a, 0));
+        u32 v; if (patched(3, g.a, 0, v)) { *(u32 *)g.a = *(u32 *)g.b = v; g.filled = true; }
     }
 }
 static void keep_globals() { for (int i = 0; i < globalN; ++i) globals[i].after = *(u32 *)globals[i].a; }

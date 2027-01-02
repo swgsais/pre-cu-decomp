@@ -161,8 +161,8 @@ def split(text):
 
 def kind_of(t):
     """P pointer, W buffer, O pointer to a plain number that may be written, F float, D double, Q 8 bytes, 1 2 4 numbers, V void, X by value"""
-    t = t.strip()
-    if t.endswith(('*', '&', ' const')) or '(' in t:
+    t = re.sub(r' const$', '', t.strip())
+    if t.endswith(('*', '&')) or '(' in t:
         base = t.rstrip('*& ')
         if '(' not in t and 'const' not in t and base in ('float', 'int', 'long', 'unsigned long', 'unsigned int'):
             return 'O'
@@ -174,6 +174,10 @@ def kind_of(t):
              'unsigned char': '1', 'short': '2', 'unsigned short': '2', 'wchar_t': '2', 'char16_t': '2', 'int': '4', 'long': '4',
              'unsigned int': '4', 'unsigned long': '4', 'void': 'V', '...': 'E'}
     return table.get(t, '4' if t.startswith('enum ') else 'X')
+
+
+# results that the caller makes room for, and nothing but floats in them: a 8 bytes, b 12, c 16, d 48
+PLAIN = {'Vector2d': 'a', 'Vector': 'b', 'Sphere': 'c', 'Quaternion': 'c', 'VectorArgb': 'c', 'Transform': 'd'}
 
 
 def signature(symbol):
@@ -193,6 +197,9 @@ def signature(symbol):
     args = [kind_of(a) for a in split(text[i + 1:end])]
     args = [a for a in args if a not in 'VE']
     result = kind_of(m[2]) if m[2] else ('S' if symbol.startswith(('??0', '??_G', '??_E')) else 'V')
+    plain = PLAIN.get(re.sub(r'^class | const$', '', m[2].strip())) if result == 'X' else None
+    if plain:
+        return member, plain, 'P' + ''.join(args)
     return member, result, ''.join(args)
 
 

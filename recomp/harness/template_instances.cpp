@@ -83,3 +83,4 @@ template UIWidget *CuiMediator::getCodeDataObject<UIWidget>(const UIData *, UITy
 template void CuiMediator::getCodeDataObject<UIButton>(UITypeID, UIButton *&, const char *) const; // 0x00D59D40
 template void CuiMediator::getCodeDataObject<UIEllipse>(UITypeID, UIEllipse *&, const char *) const; // 0x00FF9080
 template void CuiMediator::getCodeDataObject<UIPage>(UITypeID, UIPage *&, const char *) const; // 0x00FF9F50
+template _STL::basic_string<char,_STL::char_traits<char>,_STL::allocator<char> > &_STL::basic_string<char,_STL::char_traits<char>,_STL::allocator<char> >::operator+=(char); // 0x012ECB70
