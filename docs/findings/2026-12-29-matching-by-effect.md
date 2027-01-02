@@ -777,3 +777,9 @@ Causes seen for the others:
   pointers, so the extra argument is the empty `less<Object *>` object and holds a leftover word.
 
 So no source change came out of the four readings. About 160 rows have only the comparison of call lists behind them.
+
+Two older questions are closed by comparing both bodies:
+
+- 00AC58B0 `MessageManager::Data::~Data`: both sides destroy the callback table and then the receiver table. The original has the two
+  destructors inlined, ours calls them.
+- 00423690 `Game::remove`: the original does not unregister `reportNetworkTraffic` either, although `Game::install` registers it. Our source keeps this.
