@@ -732,3 +732,35 @@ others were not written down one by one.
 - Full rebuild: no errors; the candidate list grew by exactly these twelve. One world run and two character-screen runs with them on: no crash,
   pictures as before. The live list now has 61,792 functions.
 - Still blocked: 0071D3E0, 00FEE200 and 011E1080 have never given a test result. 0089ADA0 differs in its only test.
+
+### Second reading of the differing functions
+
+Another 30 or so were compared with the source, most of them only in the part shown by the first page of the pseudocode. No mistake was found.
+Further harmless causes: a result pointer that overlaps an argument in the test memory, so the order of reads and writes shows
+(005786E0, 013ED900); a `bool` argument other than 0 or 1 stored in a bit field (00B222E0, 00B22B60); the order in which
+arguments are evaluated (00765920). For 010EED40 both sides make the same first search; the cause of the one differing run was not settled.
+
+### Third reading of the differing functions
+
+About 110 more were looked at on 2027-01-01 (local time): collision, terrain, interface, clean-up code, and every row where only one side made a call
+or wrote an output that stood out. For some only the first page of the pseudocode was compared, and for a few our source was not at hand,
+so this is a search for mistakes and not a proof of equality. About 180 rows of the list are still unread.
+
+One real source difference was found, kept on purpose:
+
+- 012A2D70 `IntersectSegSeg`, 012A2E00 `IntersectLineSeg`, 012A2E70 `IntersectRaySeg` (observed in the disassembly): the original does not
+  initialise its two temporaries. They share the stack slots of the first two arguments. When the lines are parallel, `IntersectLineLine`
+  writes nothing and the original goes on with the argument pointers read as floats. For ordinary 32-bit stack and heap addresses these are tiny positive numbers
+  (inferred), so the result is a hit at about 0. Our source starts both at 0 and gives a hit at exactly 0. The two direct callers of
+  `IntersectLineSeg`, both in `FloorMesh.cpp`, treat these alike. Without the 0 our compiler would leave unrelated stack contents there.
+
+Causes seen for the others:
+
+- a `bool` argument other than 0 or 1 (00B353A0 `setState`: 1 and 9);
+- last-digit rounding or cancellation (00585C30, 012A1E20, 006DBA20 with large angles);
+- float to integer overflow (00B9A780, 01107940);
+- an index outside the table (00866DB0);
+- the upper bytes of a pushed `bool` (0063F6C0);
+- a helper that our compiler inlines, where the original calls it (00BF99C0).
+
+008479B0 looks like `6 - x / 60` in the disassembly, but the factor before it is -1440, so it equals our `6 + x / 60`. Our compiler does the same.
