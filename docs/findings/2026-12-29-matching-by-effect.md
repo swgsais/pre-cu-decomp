@@ -744,7 +744,7 @@ arguments are evaluated (00765920). For 010EED40 both sides make the same first 
 
 About 110 more were looked at on 2027-01-01 (local time): collision, terrain, interface, clean-up code, and every row where only one side made a call
 or wrote an output that stood out. For some only the first page of the pseudocode was compared, and for a few our source was not at hand,
-so this is a search for mistakes and not a proof of equality. About 180 rows of the list are still unread.
+so this is a search for mistakes and not a proof of equality. The rest of the list is covered by the fourth reading below.
 
 One real source difference was found, kept on purpose:
 
@@ -764,3 +764,16 @@ Causes seen for the others:
 - a helper that our compiler inlines, where the original calls it (00BF99C0).
 
 008479B0 looks like `6 - x / 60` in the disassembly, but the factor before it is -1440, so it equals our `6 + x / 60`. Our compiler does the same.
+
+### Fourth reading of the differing functions
+
+- 18 more rows were read by hand, again partly only the first page. No mistake was found.
+- For the last 165 rows a script listed the game functions that each side calls (standard library, allocation and destructor calls left out).
+  26 rows call the same functions. The other 139 differ in their lists. Most of these look like small helpers that one compiler
+  inlines and the other calls. That is a judgement from the lists, not a check of each body.
+- The rows that did not look like that were read: 00413490 `Audio::queueSample`, 006DEE40 `renderLineList`, 013EB4E0 `setCornerC`,
+  009C6C90 `positionMediator` and 00759330 `drawBox` (corner order and all 24 indices compared). They agree with our source.
+- 00FD5F80 `SwgCuiAllTargets::update` seems to hand the camera to its sort in the pseudocode. The disassembly of the sort compares the raw
+  pointers, so the extra argument is the empty `less<Object *>` object and holds a leftover word.
+
+So no source change came out of the four readings. About 160 rows have only the comparison of call lists behind them.
